@@ -232,6 +232,6 @@ export function isSetAsideString(
 ): boolean {
   if (typeof raw !== "string" || raw.length === 0 || known.includes(raw)) return false;
   const using = standIn === undefined ? "leaving it unset" : `using ${JSON.stringify(standIn)}`;
-  emitConfigNoticeOnce(`[atomic-agent] ${field} ${JSON.stringify(raw)} is not known to this build (a newer app may have written it); ${using} here — update atomic-agent to use it`);
+  emitConfigNoticeOnce(`[forgeworks-ai] ${field} ${JSON.stringify(raw)} is not known to this build (a newer app may have written it); ${using} here — update forgeworks-ai to use it`);
   return true;
 }

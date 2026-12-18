@@ -42,17 +42,17 @@ describe("resolveImageProtocol", () => {
 
   it("is off unless the operator opts in", () => {
     expect(resolveImageProtocol(kitty)).toBeNull();
-    expect(resolveImageProtocol({ ...kitty, ATOMIC_AGENT_INLINE_IMAGES: "0" })).toBeNull();
-    expect(resolveImageProtocol({ ...kitty, ATOMIC_AGENT_INLINE_IMAGES: "1" })).toBe("kitty");
+    expect(resolveImageProtocol({ ...kitty, FORGEWORKS_INLINE_IMAGES: "0" })).toBeNull();
+    expect(resolveImageProtocol({ ...kitty, FORGEWORKS_INLINE_IMAGES: "1" })).toBe("kitty");
   });
 
   it("lets the opt-out win", () => {
     expect(
-      resolveImageProtocol({ ...kitty, ATOMIC_AGENT_INLINE_IMAGES: "1", ATOMIC_AGENT_NO_INLINE_IMAGES: "1" }),
+      resolveImageProtocol({ ...kitty, FORGEWORKS_INLINE_IMAGES: "1", FORGEWORKS_NO_INLINE_IMAGES: "1" }),
     ).toBeNull();
   });
 
   it("still needs a supporting terminal when opted in", () => {
-    expect(resolveImageProtocol({ TERM_PROGRAM: "Apple_Terminal", ATOMIC_AGENT_INLINE_IMAGES: "1" })).toBeNull();
+    expect(resolveImageProtocol({ TERM_PROGRAM: "Apple_Terminal", FORGEWORKS_INLINE_IMAGES: "1" })).toBeNull();
   });
 });

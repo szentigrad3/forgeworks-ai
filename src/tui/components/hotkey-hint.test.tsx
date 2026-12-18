@@ -198,7 +198,7 @@ describe("HotkeyHint draft chips", () => {
 describe("HotkeyHint new-window chip", () => {
   it("advertises the ctrl+n new-window key in the idle strip", () => {
     // Ctrl+N opens a fresh OS terminal window running another
-    // atomic-agent in the same working dir. This chip is the only place
+    // forgeworks-ai in the same working dir. This chip is the only place
     // the key is written down on screen (`/window` lives in the menu),
     // and the binding is guarded off exactly where the other strips
     // take over (palette, approval), so the idle strip is the one place

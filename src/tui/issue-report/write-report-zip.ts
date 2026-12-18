@@ -51,7 +51,7 @@ export function reportZipFileName(
   level: string,
   now: Date = new Date(),
 ): string {
-  return `atomic-agent-report-${debugBundleTimestamp(now)}-${level}.zip`;
+  return `forgeworks-ai-report-${debugBundleTimestamp(now)}-${level}.zip`;
 }
 
 /** Inline trace text per session is capped so one huge session cannot eat every page. */

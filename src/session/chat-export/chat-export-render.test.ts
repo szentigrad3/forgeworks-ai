@@ -66,8 +66,8 @@ describe("renderChatHtml", () => {
       ]),
     );
     expect(html).toContain('<section class="msg user"><h2>You</h2>');
-    expect(html).toContain('<section class="msg assistant"><h2>Atomic Agent</h2>');
-    expect(html).toContain("Shared from Atomic Agent 0.7.1 on 2026-11-12");
+    expect(html).toContain('<section class="msg assistant"><h2>Forgeworks AI</h2>');
+    expect(html).toContain("Shared from Forgeworks AI 0.7.1 on 2026-11-12");
   });
 });
 
@@ -105,13 +105,13 @@ describe("renderChatMarkdown", () => {
         "",
         "q",
         "",
-        "## Atomic Agent",
+        "## Forgeworks AI",
         "",
         "a",
         "",
         "---",
         "",
-        "Shared from Atomic Agent 0.7.1 on 2026-11-12. Messages only: tool output, reasoning and local paths were removed.",
+        "Shared from Forgeworks AI 0.7.1 on 2026-11-12. Messages only: tool output, reasoning and local paths were removed.",
         "",
       ].join("\n"),
     );

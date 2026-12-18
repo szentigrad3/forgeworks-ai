@@ -27,7 +27,7 @@ describe("TaskRunner keep-awake hold", () => {
   };
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-keep-awake-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-keep-awake-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-1", workingDir: "/tmp/work" });
     events = [];

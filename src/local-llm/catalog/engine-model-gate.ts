@@ -54,7 +54,7 @@ export function engineTooOldMessage(
   engineTag: string | null | undefined,
 ): string {
   const have = engineTag ? `the installed engine is ${engineTag}` : "no engine is installed yet";
-  return `${def.name} needs an engine based on llama.cpp b${def.minEngineBuild} or newer; ${have}. Update the engine (atomic-agent models update) and try again once a newer engine is released.`;
+  return `${def.name} needs an engine based on llama.cpp b${def.minEngineBuild} or newer; ${have}. Update the engine (forgeworks-ai models update) and try again once a newer engine is released.`;
 }
 
 /**

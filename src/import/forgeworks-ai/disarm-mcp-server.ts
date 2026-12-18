@@ -1,7 +1,7 @@
 import type { McpServerConfig } from "../../mcp/mcp-types.js";
 
 /**
- * ATO-2473: an MCP server from another Atomic Agent data folder runs a
+ * ATO-2473: an MCP server from another Forgeworks AI data folder runs a
  * command on this computer, and that folder may be someone else's or
  * tampered with. So it arrives switched off, with the source's own
  * approval and trust choices dropped (`approval`, `trust`,

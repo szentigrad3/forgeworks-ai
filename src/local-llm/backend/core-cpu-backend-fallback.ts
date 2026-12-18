@@ -21,7 +21,7 @@ export const CORE_CPU_FALLBACK_LINE =
 
 /** The line both start paths print once the CPU build served the model and the choice is saved. */
 export const CORE_CPU_RECORDED_LINE =
-  'recorded coreBackendVariant "cpu" in config.json — to try the GPU build again (e.g. after a driver update), set it to "auto" and run: atomic-agent models update';
+  'recorded coreBackendVariant "cpu" in config.json — to try the GPU build again (e.g. after a driver update), set it to "auto" and run: forgeworks-ai models update';
 
 /**
  * llama.cpp's own words for a model it cannot read: an architecture, a
@@ -159,7 +159,7 @@ export async function fallBackToCoreCpuBuild(
   setConfiguredCoreBackendVariant("cpu");
   try {
     // One line in the server log, where a support reader looks for why the build changed.
-    appendFileSync(resolveLogFilePath(dataDir), `[atomic-agent] ${CORE_CPU_FALLBACK_LINE}\n`);
+    appendFileSync(resolveLogFilePath(dataDir), `[forgeworks-ai] ${CORE_CPU_FALLBACK_LINE}\n`);
   } catch {
     /* a log that cannot be written must not block the switch */
   }

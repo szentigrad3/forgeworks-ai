@@ -10,22 +10,22 @@ import {
 
 describe("parseGithubRemote", () => {
   it.each([
-    "https://github.com/AtomicBot-ai/atomic-agent.git",
-    "https://github.com/AtomicBot-ai/atomic-agent",
-    "https://github.com/AtomicBot-ai/atomic-agent/",
-    "http://github.com/AtomicBot-ai/atomic-agent.git",
-    "https://user@github.com/AtomicBot-ai/atomic-agent.git",
-    "git@github.com:AtomicBot-ai/atomic-agent.git",
-    "git@github.com:AtomicBot-ai/atomic-agent",
-    "ssh://git@github.com/AtomicBot-ai/atomic-agent.git",
-    "git://github.com/AtomicBot-ai/atomic-agent.git",
-    "  https://github.com/AtomicBot-ai/atomic-agent.git\n",
-    "ssh://git@ssh.github.com:443/AtomicBot-ai/atomic-agent.git",
-    "https://github.com:443/AtomicBot-ai/atomic-agent",
+    "https://github.com/szentigrad3/forgeworks-ai.git",
+    "https://github.com/szentigrad3/forgeworks-ai",
+    "https://github.com/szentigrad3/forgeworks-ai/",
+    "http://github.com/szentigrad3/forgeworks-ai.git",
+    "https://user@github.com/szentigrad3/forgeworks-ai.git",
+    "git@github.com:szentigrad3/forgeworks-ai.git",
+    "git@github.com:szentigrad3/forgeworks-ai",
+    "ssh://git@github.com/szentigrad3/forgeworks-ai.git",
+    "git://github.com/szentigrad3/forgeworks-ai.git",
+    "  https://github.com/szentigrad3/forgeworks-ai.git\n",
+    "ssh://git@ssh.github.com:443/szentigrad3/forgeworks-ai.git",
+    "https://github.com:443/szentigrad3/forgeworks-ai",
   ])("parses %s", (url) => {
     expect(parseGithubRemote(url)).toEqual({
-      owner: "AtomicBot-ai",
-      repo: "atomic-agent",
+      owner: "szentigrad3-ai",
+      repo: "forgeworks-ai",
     });
   });
 

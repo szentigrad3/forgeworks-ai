@@ -1,5 +1,5 @@
 /**
- * The headless flags of `atomic-agent run` (ATO-2307): how the run
+ * The headless flags of `forgeworks-ai run` (ATO-2307): how the run
  * reports itself to a script, which model it pins, which saved chat it
  * continues, and the task given as an argument instead of stdin.
  * `parseRunArgs` hands every flag it does not own to `readHeadlessFlag`.

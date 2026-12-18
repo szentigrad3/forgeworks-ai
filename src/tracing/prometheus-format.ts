@@ -2,7 +2,7 @@
  * Prometheus text exposition format, version 0.0.4 (ATO-646). A small
  * hand-written formatter rather than a client library: the agent only
  * needs to print counters, gauges and summaries it already aggregates,
- * and this keeps `atag serve` free of a new dependency.
+ * and this keeps `fai serve` free of a new dependency.
  *
  * https://prometheus.io/docs/instrumenting/exposition_formats/
  */

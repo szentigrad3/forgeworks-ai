@@ -15,7 +15,7 @@ describe("wizardKeyEnvVar", () => {
 
   it("names the another-computer variable, not the shared compat one", () => {
     const name = wizardKeyEnvVar(lan, []);
-    expect(name).toMatch(/^ATOMIC_AGENT_KEY_/);
+    expect(name).toMatch(/^FORGEWORKS_KEY_/);
     expect(name).not.toBe("OPENAI_COMPAT_API_KEY");
   });
 

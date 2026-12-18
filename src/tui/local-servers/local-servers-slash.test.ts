@@ -15,7 +15,7 @@ describe("/servers in the TUI (ATO-2490)", () => {
   });
 
   it("the command's terminal hints read as TUI commands", () => {
-    expect(tuiServersText("Run it with: atomic-agent models use custom-local-a-1\n")).toBe("Switch to it with /model use custom-local-a-1");
+    expect(tuiServersText("Run it with: forgeworks-ai models use custom-local-a-1\n")).toBe("Switch to it with /model use custom-local-a-1");
   });
 
   it("the listing is one note; a pull streams its lines", async () => {

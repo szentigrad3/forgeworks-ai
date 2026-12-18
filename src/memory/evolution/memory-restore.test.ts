@@ -15,7 +15,7 @@ describe("memory change journal and undo (ATO-1059)", () => {
   let profile: ProfileStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-memory-restore-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-memory-restore-"));
     const dbFile = join(tmp, "memory.sqlite");
     notes = new MemoryStore({ dbFile, maxEntries: 100 });
     profile = new ProfileStore({ dbFile });

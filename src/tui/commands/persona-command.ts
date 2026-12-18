@@ -38,7 +38,7 @@ export function parsePersonaCommand(args: string): PersonaCommand {
 function describeResolution(resolution: PersonaResolution): string {
   if (resolution.persona) {
     const from =
-      resolution.source === "env" ? "ATOMIC_AGENT_PERSONA"
+      resolution.source === "env" ? "FORGEWORKS_PERSONA"
       : resolution.source === "project" ? `the binding for ${resolution.projectDir ?? "this folder"}`
       : "agent.personas.active";
     return `A new session here uses: ${resolution.persona.name} (from ${from}).`;
@@ -115,7 +115,7 @@ export function runPersonaCommand(
       }
     }
     if (getConfig().agent.personaOverride) {
-      say(`Note: ATOMIC_AGENT_PERSONA=${getConfig().agent.personaOverride} is set and wins over this setting.`);
+      say(`Note: FORGEWORKS_PERSONA=${getConfig().agent.personaOverride} is set and wins over this setting.`);
     }
   } catch (error) {
     say(`persona: ${error instanceof Error ? error.message : String(error)}`);

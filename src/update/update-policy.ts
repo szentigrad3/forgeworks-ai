@@ -7,7 +7,7 @@ import { compareSemver, isNewerVersion, parseSemver } from "./compare-semver.js"
  * already reads (`releases/latest`), as one HTML comment, so it needs no new
  * endpoint and is invisible on the release page:
  *
- *   <!-- atomic-agent-update-policy: {"minimum":"0.6.12","broken":["0.6.10"]} -->
+ *   <!-- forgeworks-ai-update-policy: {"minimum":"0.6.12","broken":["0.6.10"]} -->
  *
  * - `minimum`: every version below it must update;
  * - `broken`: exact versions with a known breakage that must update.
@@ -26,7 +26,7 @@ export type RequiredUpdateReason = "broken" | "below-minimum";
 
 export const EMPTY_UPDATE_POLICY: UpdatePolicy = { minimum: null, broken: [] };
 
-const MARKER = /<!--\s*atomic-agent-update-policy:\s*(\{[\s\S]*?\})\s*-->/;
+const MARKER = /<!--\s*forgeworks-ai-update-policy:\s*(\{[\s\S]*?\})\s*-->/;
 
 const clean = (v: string): string => v.trim().replace(/^v/i, "");
 

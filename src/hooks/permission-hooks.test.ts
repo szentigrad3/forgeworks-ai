@@ -70,7 +70,7 @@ describe("PermissionRequest / Notification hooks (ATO-2462)", () => {
     hooks.onPrompt(request());
     await vi.waitFor(() => expect(run).toHaveBeenCalledTimes(1));
     expect(inputs.ping).toMatchObject({
-      hook_event_name: "Notification", notification_type: "permission_prompt", message: "Atomic Agent needs your permission to use Bash",
+      hook_event_name: "Notification", notification_type: "permission_prompt", message: "Forgeworks AI needs your permission to use Bash",
     });
     expect(inputs.ask).toBeUndefined();
   });
@@ -78,6 +78,6 @@ describe("PermissionRequest / Notification hooks (ATO-2462)", () => {
   it("names what the person is asked", () => {
     expect(notificationTypeFor({ category: "user_question" })).toBe("elicitation_dialog");
     expect(notificationTypeFor({ category: "fs_write_workspace" })).toBe("permission_prompt");
-    expect(notificationMessageFor({ category: "user_question", tool: "ask_user" })).toBe("Atomic Agent has a question for you");
+    expect(notificationMessageFor({ category: "user_question", tool: "ask_user" })).toBe("Forgeworks AI has a question for you");
   });
 });

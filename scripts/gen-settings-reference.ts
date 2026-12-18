@@ -5,7 +5,7 @@
  *     description of every `config.json` key, read from the JSDoc on
  *     `UserConfigFile` and the domain types it is built from. The runtime
  *     cannot read comments (they are stripped from `dist/`), so this file
- *     carries them into `atomic-agent config list --describe`, the TUI's
+ *     carries them into `forgeworks-ai config list --describe`, the TUI's
  *     `/settings` and the desktop's "All settings" list.
  *   - `docs/user/settings-reference.md`: the same list for people, plus the
  *     table of environment variables (`src/config/env-settings.ts`).
@@ -131,7 +131,7 @@ export function extractSettingDocs(schemaFile: string = SCHEMA_FILE): Record<str
   // carries the comment for the same path (`memory.*`, `http.*`), so it
   // is the fallback for a key whose file-side declaration has none.
   const userRoot = findInterface("UserConfigFile");
-  const runtimeRoot = findInterface("AtomicAgentConfig");
+  const runtimeRoot = findInterface("ForgeworksAIConfig");
 
   const walk = (root: ts.InterfaceDeclaration, key: string): { symbol: ts.Symbol; type: ts.Type } | null => {
     let type: ts.Type | undefined = checker.getTypeAtLocation(root);

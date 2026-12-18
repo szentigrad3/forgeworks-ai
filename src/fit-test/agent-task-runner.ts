@@ -1,6 +1,6 @@
 /**
  * Runs one fit-test task through the real agent (ATO-1090): a child
- * `atomic-agent run` in a fresh temp working dir AND a fresh temp state
+ * `forgeworks-ai run` in a fresh temp working dir AND a fresh temp state
  * dir, pointed at the model the parent loaded.
  *
  * Dry by construction:
@@ -112,9 +112,9 @@ export function createAgentTaskRunner(options: AgentTaskRunnerOptions): (task: F
       const self = selfInvocation({ execPath: process.execPath, argv: process.argv, execArgv: process.execArgv, isSea: isSeaBuild() });
       const maxSteps = task.maxSteps ?? options.defaultMaxSteps ?? 15;
       const args = [...self.args, "run", "--cwd", workDir, "--max-steps", String(maxSteps)];
-      const env: NodeJS.ProcessEnv = { ...process.env, ATOMIC_AGENT_STATE_DIR: stateDir, FORCE_COLOR: "0", NO_COLOR: "1" };
-      if (options.modelApiKey) env.ATOMIC_AGENT_LLAMA_API_KEY = options.modelApiKey;
-      else delete env.ATOMIC_AGENT_LLAMA_API_KEY;
+      const env: NodeJS.ProcessEnv = { ...process.env, FORGEWORKS_STATE_DIR: stateDir, FORCE_COLOR: "0", NO_COLOR: "1" };
+      if (options.modelApiKey) env.FORGEWORKS_LLAMA_API_KEY = options.modelApiKey;
+      else delete env.FORGEWORKS_LLAMA_API_KEY;
       const started = Date.now();
       const result = await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean; stopped: boolean }>((resolve, reject) => {
         const child = spawn(self.cmd, args, { env, stdio: ["pipe", "pipe", "pipe"], ...(process.platform === "win32" ? { windowsHide: true } : {}) });

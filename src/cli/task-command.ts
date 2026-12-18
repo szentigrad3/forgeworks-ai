@@ -27,7 +27,7 @@ import {
 
 const HELP =
   [
-    "atomic-agent task — manage durable task queue",
+    "forgeworks-ai task — manage durable task queue",
     "",
     "Tasks are deferred runTurn submissions kept in <stateDir>/tasks.sqlite.",
     "Eager drain on create is controlled by tasks.runOnCreate; scheduled",
@@ -51,7 +51,7 @@ const HELP =
     "                            Telegram's servers; skipped with a warning when the",
     "                            channel is down or unpaired). --notify push sends a",
     "                            short phone push through ntfy instead (set it up",
-    "                            with `atomic-agent push on`).",
+    "                            with `forgeworks-ai push on`).",
     "                            --max-cost-usd stops a run once its estimated spend",
     "                            reaches that many dollars, with a closing summary;",
     "                            local (unpriced) models count as $0. Fusion workers",
@@ -75,13 +75,13 @@ const HELP =
     "                            when there is news (see `task heartbeat --help`)",
     "",
     "Examples:",
-    "  atomic-agent task list --status pending",
-    "  atomic-agent task create --session s-abc --message 'tidy inbox'",
-    "  atomic-agent task create --message 'morning digest' --cron '0 9 * * *' --tz Europe/Berlin --notify telegram",
-    "  atomic-agent task run --all-pending --session s-abc",
-    "  atomic-agent task tick",
-    "  atomic-agent task board",
-    "  atomic-agent task move <id> review --note 'check the wording'",
+    "  forgeworks-ai task list --status pending",
+    "  forgeworks-ai task create --session s-abc --message 'tidy inbox'",
+    "  forgeworks-ai task create --message 'morning digest' --cron '0 9 * * *' --tz Europe/Berlin --notify telegram",
+    "  forgeworks-ai task run --all-pending --session s-abc",
+    "  forgeworks-ai task tick",
+    "  forgeworks-ai task board",
+    "  forgeworks-ai task move <id> review --note 'check the wording'",
   ].join("\n") + "\n";
 
 export async function taskCommand(args: string[]): Promise<number> {
@@ -165,7 +165,7 @@ function handleList(args: string[]): number {
 function handleShow(args: string[]): number {
   const id = args[0];
   if (!id) {
-    process.stderr.write("usage: atomic-agent task show <id>\n");
+    process.stderr.write("usage: forgeworks-ai task show <id>\n");
     return 1;
   }
   const store = openTaskStore();
@@ -203,7 +203,7 @@ async function handleCreate(args: string[]): Promise<number> {
 
   if (!message) {
     process.stderr.write(
-      "usage: atomic-agent task create [--session <id>] --message <text> [--at <ms|iso> | --cron <expr> | --every <seconds>] [--tz <iana>] [--notify telegram|push] [--max-attempts N] [--max-steps N] [--max-cost-usd <n>] [--max-duration <dur>]\n",
+      "usage: forgeworks-ai task create [--session <id>] --message <text> [--at <ms|iso> | --cron <expr> | --every <seconds>] [--tz <iana>] [--notify telegram|push] [--max-attempts N] [--max-steps N] [--max-cost-usd <n>] [--max-duration <dur>]\n",
     );
     return 1;
   }
@@ -400,7 +400,7 @@ function parseAtTime(raw: string): number | null {
 function handleCancel(args: string[]): number {
   const id = args[0];
   if (!id) {
-    process.stderr.write("usage: atomic-agent task cancel <id>\n");
+    process.stderr.write("usage: forgeworks-ai task cancel <id>\n");
     return 1;
   }
   const store = openTaskStore();
@@ -437,7 +437,7 @@ async function handleRun(args: string[]): Promise<number> {
   const explicitId = args.find((arg) => !arg.startsWith("--"));
   if (!allPending && !explicitId) {
     process.stderr.write(
-      "usage: atomic-agent task run <id> | --all-pending [--session <id>]\n",
+      "usage: forgeworks-ai task run <id> | --all-pending [--session <id>]\n",
     );
     return 1;
   }

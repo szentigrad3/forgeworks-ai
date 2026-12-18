@@ -85,7 +85,7 @@ describe("TelegramLockfile", () => {
       // ours is there" and unlink anyway. On POSIX that deletes the
       // file regardless: unlink permission comes from the *directory*,
       // which is ours, so an unreadable lock held by another user's
-      // atomic-agent would be swept away and its token handed to a
+      // forgeworks-ai would be swept away and its token handed to a
       // second poller.
       writeFileSync(path, String(process.ppid), "utf8");
       chmodSync(path, 0o000);

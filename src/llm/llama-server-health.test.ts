@@ -37,13 +37,13 @@ describe("checkLlamaServer", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "llama-health-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -318,7 +318,7 @@ describe("checkLlamaServer", () => {
     }
 
     afterEach(() => {
-      delete process.env.ATOMIC_AGENT_LLAMA_API_KEY;
+      delete process.env.FORGEWORKS_LLAMA_API_KEY;
     });
 
     it("a probe of another host carries no authorization", async () => {
@@ -345,7 +345,7 @@ describe("checkLlamaServer", () => {
     });
 
     it("the operator's env key still goes to the URL they probe", async () => {
-      process.env.ATOMIC_AGENT_LLAMA_API_KEY = "operator-key";
+      process.env.FORGEWORKS_LLAMA_API_KEY = "operator-key";
       useManagedMode();
       const fetchMock = vi.fn(async (_url: unknown, _init?: RequestInit) =>
         jsonResponse({ status: "ok" }),
@@ -377,7 +377,7 @@ describe("llama-server answered 404/405 (ATO-870)", () => {
       expect(hint.split("\n")[0]).toBe(
         `${URL_8090} answered ${status}: this is not llama-server, or no model is loaded there`,
       );
-      expect(hint).toContain("atomic-agent config set localModels.url <url>");
+      expect(hint).toContain("forgeworks-ai config set localModels.url <url>");
       expect(hint).not.toContain("models start");
       expect(hint).not.toContain("not reachable");
       expect(hint).not.toContain("\u2014");
@@ -388,7 +388,7 @@ describe("llama-server answered 404/405 (ATO-870)", () => {
     for (const message of ["fetch failed", "connect ECONNREFUSED 127.0.0.1:8090"]) {
       const hint = formatLlamaTransportHint(URL_8090, message);
       expect(hint).toContain(`llama-server is not reachable at ${URL_8090}`);
-      expect(hint).toContain("atomic-agent models start");
+      expect(hint).toContain("forgeworks-ai models start");
     }
     expect(
       formatLlamaTransportHint(URL_8090, "llama-server returned http 404"),
@@ -399,7 +399,7 @@ describe("llama-server answered 404/405 (ATO-870)", () => {
 describe("formatLlamaWrongServerHint: recheck and the old port (ATO-708, ATO-873)", () => {
   it("names the recheck command", () => {
     expect(formatLlamaWrongServerHint("http://127.0.0.1:8090", 404)).toContain(
-      "  recheck it:          atomic-agent models check",
+      "  recheck it:          forgeworks-ai models check",
     );
   });
 

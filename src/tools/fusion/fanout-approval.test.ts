@@ -50,7 +50,7 @@ function question(
     turnId: "t1",
     tasks,
     workingDir: "/repo",
-    agentStateDir: "/home/u/.atomic-agent",
+    agentStateDir: "/home/u/.forgeworks-ai",
     approvals: gate,
     approvalRequired: true,
     signal: new AbortController().signal,
@@ -99,17 +99,17 @@ describe("askFanoutWrite (ATO-2446)", () => {
             id: "a",
             title: "Edit config",
             instructions: "Edit it.",
-            files: ["/home/u/.atomic-agent/plugins/x.json"],
+            files: ["/home/u/.forgeworks-ai/plugins/x.json"],
           },
         ],
-        workingDir: "/home/u/.atomic-agent",
+        workingDir: "/home/u/.forgeworks-ai",
       }),
     );
     expect(answer.ok).toBe(false);
     if (answer.ok) return;
     expect(answer.kind).toBe("agent-state-dir");
     expect(prompts).toHaveLength(0);
-    expect(gate.fanoutScopes.turnGrantCovers(SESSION, ["/home/u/.atomic-agent"])).toBe(false);
+    expect(gate.fanoutScopes.turnGrantCovers(SESSION, ["/home/u/.forgeworks-ai"])).toBe(false);
   });
 
   it("returns the user's no as byUser, and grants nothing", async () => {

@@ -1,5 +1,5 @@
 /**
- * `atag connect linear` (ATO-2464): set up the Linear channel in one go.
+ * `fai connect linear` (ATO-2464): set up the Linear channel in one go.
  *
  * Asks how Linear should reach the agent (polling, the default, needs no
  * public address; a webhook is instant but needs a tunnel; a Linear app
@@ -36,10 +36,10 @@ import {
 import type { WizardIo } from "./connect-prompts.js";
 
 export const CONNECT_LINEAR_HELP = [
-  "Usage: atag connect linear [--poll | --webhook | --app] [--owner <linear-user-id>] [--mention <handle>]",
-  "       atag connect linear --off",
+  "Usage: fai connect linear [--poll | --webhook | --app] [--owner <linear-user-id>] [--mention <handle>]",
+  "       fai connect linear --off",
   "",
-  "Connect Atomic Agent to Linear: mention @agent in an issue comment and it answers there.",
+  "Connect Forgeworks AI to Linear: mention @agent in an issue comment and it answers there.",
   "",
   "  --poll      Check Linear every minute. No public address or tunnel needed (default)",
   "  --webhook   Linear calls the agent at once; needs a tunnel such as cloudflared",
@@ -241,7 +241,7 @@ async function pickOwners(
 
 function nextSteps(mode: Mode, mention: string | undefined): string {
   const handle = `@${(mention ?? "agent").split(",")[0]}`;
-  const lines = ["", "Saved. Restart the agent (the TUI, `atag serve` or the desktop app) to start the Linear channel."];
+  const lines = ["", "Saved. Restart the agent (the TUI, `fai serve` or the desktop app) to start the Linear channel."];
   if (mode !== "poll") {
     lines.push(
       "Linear has to reach this computer. Start a tunnel, for example:",

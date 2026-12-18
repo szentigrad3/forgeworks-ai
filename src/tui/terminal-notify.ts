@@ -69,10 +69,10 @@ export function formatTurnNotification(params: {
   const where = params.workingDirName ? ` · ${params.workingDirName}` : "";
   const head =
     params.outcome === "failed"
-      ? "atomic-agent: turn failed"
+      ? "forgeworks-ai: turn failed"
       : params.outcome === "cancelled"
-        ? "atomic-agent: turn cancelled"
-        : "atomic-agent: turn done";
+        ? "forgeworks-ai: turn cancelled"
+        : "forgeworks-ai: turn done";
   const steps = `${params.stepCount} step${params.stepCount === 1 ? "" : "s"}`;
   return {
     title: head,

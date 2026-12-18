@@ -124,7 +124,7 @@ describe("startDaemon under Atomic Core", () => {
       }));
       // An earlier llama-server-engine run that ran out of memory.
       const log = resolveLogFilePath(dataDir);
-      writeFileSync(log, "[atomic-agent] launch: model old\nggml_metal: kIOGPUCommandBufferCallbackErrorOutOfMemory\n");
+      writeFileSync(log, "[forgeworks-ai] launch: model old\nggml_metal: kIOGPUCommandBufferCallbackErrorOutOfMemory\n");
       await startDaemon({ engine: "atomic-core", dataDir, modelId: MODEL, port, device: "cpu", throughputProbe: false });
       expect(describeServerFault(readFileSync(log, "utf-8"))).toBeNull();
       // Core appends its llama-server's output to this same log (the load's `logPath`).

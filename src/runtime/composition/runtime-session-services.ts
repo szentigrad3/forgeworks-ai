@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { randomUUID } from "node:crypto";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { SessionStore, createEmptySessionState, createFusionWorkerSession, pruneSessions, readSessionPins, type FusionWorkerMeta, type SessionState } from "../../session/index.js";
 import { WEBHOOK_SESSIONS_FILENAME } from "../../http/webhook-session-store.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
@@ -12,7 +12,7 @@ import { sweepOrphanIncognitoSessions } from "../incognito-sessions.js";
 import { forgetPrivacyVault, linkPrivacyVault } from "../../privacy/index.js";
 
 export function prepareRuntimeSessionStore(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   logger: StructuredLogger,
 ) {
   // Constructed before the tool registry: `os.fs.locate_project`

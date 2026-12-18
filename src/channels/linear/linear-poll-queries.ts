@@ -18,14 +18,14 @@ import type { LinearWebhookPayload } from "./linear-types.js";
 export const LINEAR_POLL_MAX_PAGES = 4;
 const PAGE_SIZE = 50;
 
-const COMMENTS_QUERY = `query AtomicAgentRecentComments($since: DateTimeOrDuration!, $after: String) {
+const COMMENTS_QUERY = `query ForgeworksAIRecentComments($since: DateTimeOrDuration!, $after: String) {
   comments(first: ${PAGE_SIZE}, after: $after, orderBy: createdAt, filter: { createdAt: { gt: $since } }) {
     nodes { id body createdAt url parent { id } user { id name } botActor { id name } issue { id identifier title url } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
 
-const ASSIGNED_QUERY = `query AtomicAgentRecentAssignments($viewer: ID!, $since: DateTimeOrDuration!) {
+const ASSIGNED_QUERY = `query ForgeworksAIRecentAssignments($viewer: ID!, $since: DateTimeOrDuration!) {
   issues(first: ${PAGE_SIZE}, filter: { assignee: { id: { eq: $viewer } }, updatedAt: { gt: $since } }) {
     nodes { id identifier title description url history(first: 20) { nodes { createdAt actorId fromAssigneeId toAssigneeId } } }
   }

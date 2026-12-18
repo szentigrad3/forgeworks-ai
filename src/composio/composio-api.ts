@@ -2,7 +2,7 @@
  * Minimal Composio REST client — the only file that talks to
  * `backend.composio.dev` over HTTP.
  *
- * atomic-agent deliberately does **not** depend on `@composio/core`.
+ * forgeworks-ai deliberately does **not** depend on `@composio/core`.
  * The integration needs two calls (create a tool-router session, list
  * the user's connected accounts), and the SDK would drag a transitive
  * dependency tree into a project that ships a single-file SEA binary.

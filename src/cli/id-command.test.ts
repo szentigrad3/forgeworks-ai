@@ -15,7 +15,7 @@ function run(args: string[], readId: () => string | null) {
   return code.then((c) => ({ code: c, out, err }));
 }
 
-describe("atag id (ATO-1466)", () => {
+describe("fai id (ATO-1466)", () => {
   it("prints the support id alone on stdout", async () => {
     const r = await run([], () => ID);
     expect(r.code).toBe(0);
@@ -37,7 +37,7 @@ describe("atag id (ATO-1466)", () => {
       return ID;
     });
     expect(r.code).toBe(0);
-    expect(r.out).toContain("Usage: atomic-agent id");
+    expect(r.out).toContain("Usage: forgeworks-ai id");
     expect(read).toBe(false);
   });
 

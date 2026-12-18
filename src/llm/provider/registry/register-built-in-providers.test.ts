@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { resetConfigCache } from "../../../config/index.js";
 import { getUserConfigPath, writeUserConfigFileSync } from "../../../config/config-file.js";
 import { USER_CONFIG_DEFAULTS } from "../../../config/config-schema.js";
@@ -47,7 +47,7 @@ async function firstBody(
     }),
   );
   const provider = await factory({
-    config: {} as AtomicAgentConfig,
+    config: {} as ForgeworksAIConfig,
     entry,
     logger: {
       debug: vi.fn(),
@@ -122,7 +122,7 @@ describe("userModels[] wire options through the built-in factories", () => {
         }),
       );
       const provider = await factory({
-        config: {} as AtomicAgentConfig,
+        config: {} as ForgeworksAIConfig,
         entry: {
           id: kind,
           kind,
@@ -157,7 +157,7 @@ describe("userModels[] wire options through the built-in factories", () => {
     const factory = getProviderFactory("openai-compatible");
     if (!factory) throw new Error("openai-compatible is not registered");
     const provider = await factory({
-      config: {} as AtomicAgentConfig,
+      config: {} as ForgeworksAIConfig,
       entry: {
         id: "plain",
         kind: "openai-compatible",
@@ -173,7 +173,7 @@ describe("userModels[] wire options through the built-in factories", () => {
 
 describe("llm.openrouter.preferCacheRoutes through the openrouter factory", () => {
   async function openRouterBody(
-    config: Partial<AtomicAgentConfig>,
+    config: Partial<ForgeworksAIConfig>,
     entry: Partial<LlmProviderConfigEntry>,
   ): Promise<Record<string, unknown>> {
     registerBuiltInProviderKinds();
@@ -193,7 +193,7 @@ describe("llm.openrouter.preferCacheRoutes through the openrouter factory", () =
       }),
     );
     const provider = await factory({
-      config: config as AtomicAgentConfig,
+      config: config as ForgeworksAIConfig,
       entry: {
         id: "openrouter",
         kind: "openrouter",
@@ -217,7 +217,7 @@ describe("llm.openrouter.preferCacheRoutes through the openrouter factory", () =
 
   it("is off when the file says so, and yields to the entry's own preferences", async () => {
     const off = await openRouterBody(
-      { llm: { openrouter: { preferCacheRoutes: false } } } as Partial<AtomicAgentConfig>,
+      { llm: { openrouter: { preferCacheRoutes: false } } } as Partial<ForgeworksAIConfig>,
       {},
     );
     expect(off).not.toHaveProperty("provider");
@@ -258,7 +258,7 @@ describe("the vision request budget through the llama-server factory", () => {
       }),
     );
     const provider = await factory({
-      config: {} as AtomicAgentConfig,
+      config: {} as ForgeworksAIConfig,
       entry: {
         id: "local-llama",
         kind: "llama-server",
@@ -304,18 +304,18 @@ describe("the vision request budget through the llama-server factory", () => {
   }
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS;
+    delete process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS;
     resetConfigCache();
   });
 
   it("follows the operator's localModels.requestTimeoutMs", async () => {
-    process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS = "20";
+    process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS = "20";
     resetConfigCache();
     expect(await visionOutcome({})).toBe("rejected");
   });
 
   it("lets the entry's own requestTimeoutMs win", async () => {
-    process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS = "600000";
+    process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS = "600000";
     resetConfigCache();
     expect(await visionOutcome({ requestTimeoutMs: 20 })).toBe("rejected");
   });
@@ -359,7 +359,7 @@ describe("extra keys by env var name (ATO-471)", () => {
     registerBuiltInProviderKinds();
     const factory = getProviderFactory(entry.kind);
     if (!factory) throw new Error(`${entry.kind} is not registered`);
-    return factory({ config: {} as AtomicAgentConfig, entry, logger: silentLogger });
+    return factory({ config: {} as ForgeworksAIConfig, entry, logger: silentLogger });
   }
 
   const created: string[] = [];
@@ -389,8 +389,8 @@ describe("extra keys by env var name (ATO-471)", () => {
 
   it("reads the extra key from <stateDir>/.env: the pool has both keys and config.json holds no key", async () => {
     const stateDir = mkdtempSync(join(tmpdir(), "atomic-471-"));
-    const previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    const previousStateDir = process.env.FORGEWORKS_STATE_DIR;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     created.push("ATO471_K1", "K2");
     try {
       writeFileSync(join(stateDir, ".env"), "ATO471_K1=key-one\nK2=key-two\n", "utf8");
@@ -432,8 +432,8 @@ describe("extra keys by env var name (ATO-471)", () => {
       expect(onDisk).not.toContain("key-one");
       expect(onDisk).not.toContain("key-two");
     } finally {
-      if (previousStateDir === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-      else process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+      if (previousStateDir === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+      else process.env.FORGEWORKS_STATE_DIR = previousStateDir;
       resetConfigCache();
       rmSync(stateDir, { recursive: true, force: true });
     }
@@ -446,7 +446,7 @@ describe("audio input through the built-in factories (ATO-497)", () => {
     const factory = getProviderFactory(entry.kind);
     if (!factory) throw new Error(`${entry.kind} is not registered`);
     return factory({
-      config: {} as AtomicAgentConfig,
+      config: {} as ForgeworksAIConfig,
       entry,
       logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() } as never,
     });
@@ -478,7 +478,7 @@ describe("the experimental subscription-oauth kind (ATO-1453)", () => {
     const stateDir = mkdtempSync(join(tmpdir(), "oauth-factory-"));
     try {
       const provider = await factory!({
-        config: { paths: { stateDir } } as unknown as AtomicAgentConfig,
+        config: { paths: { stateDir } } as unknown as ForgeworksAIConfig,
         entry: { id: "chatgpt-sub", kind: "subscription-oauth", defaultChatModel: "gpt-x" },
         logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() } as never,
       });

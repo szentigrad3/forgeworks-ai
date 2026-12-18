@@ -11,8 +11,8 @@ function input(
   overrides: Partial<UninstallPlanInput> = {},
 ): UninstallPlanInput {
   return {
-    stateDir: "/Users/op/.atomic-agent",
-    execPath: "/Users/op/.local/bin/atomic-agent",
+    stateDir: "/Users/op/.forgeworks-ai",
+    execPath: "/Users/op/.local/bin/forgeworks-ai",
     homeDir: "/Users/op",
     platform: "darwin",
     binaryPresent: true,
@@ -26,8 +26,8 @@ describe("planUninstallTargets", () => {
       (t) => t.group === "data",
     );
     expect(data.map((t) => t.path)).toEqual([
-      "/Users/op/.atomic-agent",
-      "/Users/op/Documents/atomic-agent-debug",
+      "/Users/op/.forgeworks-ai",
+      "/Users/op/Documents/forgeworks-ai-debug",
     ]);
   });
 
@@ -36,8 +36,8 @@ describe("planUninstallTargets", () => {
       .filter((t) => t.group === "program")
       .map((t) => t.path);
     expect(program).toEqual([
-      "/Users/op/.local/bin/atomic-agent",
-      "/Users/op/.local/bin/atag",
+      "/Users/op/.local/bin/forgeworks-ai",
+      "/Users/op/.local/bin/fai",
       "/Users/op/.local/bin/grammars",
       "/Users/op/.local/bin/starter-skills",
       "/Users/op/.local/bin/assets",
@@ -51,13 +51,13 @@ describe("planUninstallTargets", () => {
     const program = planUninstallTargets(
       input({
         platform: "win32",
-        execPath: "C:\\Users\\op\\bin\\atomic-agent.exe",
+        execPath: "C:\\Users\\op\\bin\\forgeworks-ai.exe",
         homeDir: "C:\\Users\\op",
       }),
     ).filter((t) => t.group === "program");
     expect(program.slice(0, 2).map((t) => t.path.replace(/\\/g, "/"))).toEqual([
-      "C:/Users/op/bin/atomic-agent.exe",
-      "C:/Users/op/bin/atag.cmd",
+      "C:/Users/op/bin/forgeworks-ai.exe",
+      "C:/Users/op/bin/fai.cmd",
     ]);
   });
 
@@ -74,21 +74,21 @@ describe("planUninstallTargets", () => {
   });
 
   it("plans data only when a Linux package owns the program", () => {
-    // The package manager removes /usr/lib/atomic-agent; rm -rf by hand
+    // The package manager removes /usr/lib/forgeworks-ai; rm -rf by hand
     // would leave dpkg or rpm naming files that are gone.
     const targets = planUninstallTargets(
       input({
         platform: "linux",
-        execPath: "/usr/lib/atomic-agent/atomic-agent",
+        execPath: "/usr/lib/forgeworks-ai/forgeworks-ai",
         homeDir: "/home/op",
-        stateDir: "/home/op/.atomic-agent",
+        stateDir: "/home/op/.forgeworks-ai",
         installSource: "deb",
       }),
     );
     expect(targets.every((t) => t.group === "data")).toBe(true);
     expect(targets.map((t) => t.path)).toEqual([
-      "/home/op/.atomic-agent",
-      "/home/op/Documents/atomic-agent-debug",
+      "/home/op/.forgeworks-ai",
+      "/home/op/Documents/forgeworks-ai-debug",
     ]);
   });
 
@@ -100,8 +100,8 @@ describe("planUninstallTargets", () => {
 
 describe("isInstalledBinary", () => {
   it.each([
-    ["/Users/op/.local/bin/atomic-agent", true],
-    ["/Users/op/.local/bin/atomic-agent.exe", true],
+    ["/Users/op/.local/bin/forgeworks-ai", true],
+    ["/Users/op/.local/bin/forgeworks-ai.exe", true],
     ["/usr/local/bin/node", false],
     ["/usr/local/bin/node22", false],
     ["/opt/homebrew/bin/tsx", false],
@@ -114,8 +114,8 @@ describe("isSafeToRemove", () => {
   const home = "/Users/op";
 
   it("accepts the paths the plan actually names", () => {
-    expect(isSafeToRemove("/Users/op/.atomic-agent", home)).toBe(true);
-    expect(isSafeToRemove("/Users/op/.local/bin/atag", home)).toBe(true);
+    expect(isSafeToRemove("/Users/op/.forgeworks-ai", home)).toBe(true);
+    expect(isSafeToRemove("/Users/op/.local/bin/fai", home)).toBe(true);
     expect(isSafeToRemove("/opt/aa-state", home)).toBe(true);
   });
 

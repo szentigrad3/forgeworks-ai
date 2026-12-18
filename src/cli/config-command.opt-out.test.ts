@@ -20,12 +20,12 @@ import { resetConfigCache } from "../config/index.js";
 
 describe("config set analytics.enabled false", () => {
   let stateDir: string;
-  const prevSurface = process.env.ATOMIC_AGENT_SURFACE;
+  const prevSurface = process.env.FORGEWORKS_SURFACE;
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-optout-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    delete process.env.ATOMIC_AGENT_SURFACE;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    delete process.env.FORGEWORKS_SURFACE;
     resetConfigCache();
     reportAnalyticsOptOut.mockClear();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
@@ -34,9 +34,9 @@ describe("config set analytics.enabled false", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    if (prevSurface === undefined) delete process.env.ATOMIC_AGENT_SURFACE;
-    else process.env.ATOMIC_AGENT_SURFACE = prevSurface;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    if (prevSurface === undefined) delete process.env.FORGEWORKS_SURFACE;
+    else process.env.FORGEWORKS_SURFACE = prevSurface;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -81,14 +81,14 @@ describe("config set analytics.enabled false", () => {
   });
 
   it("skips it when the desktop app runs the command", async () => {
-    process.env.ATOMIC_AGENT_SURFACE = "desktop";
+    process.env.FORGEWORKS_SURFACE = "desktop";
     const code = await configCommand(["set", "analytics.enabled", "false"]);
     expect(code).toBe(0);
     expect(reportAnalyticsOptOut).not.toHaveBeenCalled();
   });
 
   it("skips it for the whole-file form under the desktop app too", async () => {
-    process.env.ATOMIC_AGENT_SURFACE = "desktop";
+    process.env.FORGEWORKS_SURFACE = "desktop";
     const code = await configCommand([
       "set",
       JSON.stringify({ analytics: { enabled: false } }),

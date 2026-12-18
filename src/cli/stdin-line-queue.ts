@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 
 /**
- * The one reader of stdin for `atomic-agent run`. Every line is queued
+ * The one reader of stdin for `forgeworks-ai run`. Every line is queued
  * the moment readline emits it and handed out in arrival order, to the
  * chat loop and to the approval prompt alike.
  *

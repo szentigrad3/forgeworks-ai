@@ -1,5 +1,5 @@
 /**
- * The real `atag tui` in a real pseudo-terminal (ATO-658).
+ * The real `fai tui` in a real pseudo-terminal (ATO-658).
  *
  * Everything else in src/tui renders React into a string. These tests
  * launch the CLI under node-pty and read the screen and the terminal
@@ -34,8 +34,8 @@ const TEST_MS = 180_000;
 const deps = await loadPtyDeps();
 // The workflow that installs the packages sets this, so a native module
 // that fails to load there is a red run, not a silent skip.
-if (deps === null && process.env.ATOMIC_AGENT_PTY_TESTS === "1") {
-  throw new Error("ATOMIC_AGENT_PTY_TESTS=1 but node-pty or @xterm/headless did not load");
+if (deps === null && process.env.FORGEWORKS_PTY_TESTS === "1") {
+  throw new Error("FORGEWORKS_PTY_TESTS=1 but node-pty or @xterm/headless did not load");
 }
 
 function cliCommand(): { command: string; args: string[] } {
@@ -61,8 +61,8 @@ function childEnv(stateDir: string): Record<string, string> {
     CI: "false",
     TERM: "xterm-256color",
     COLORTERM: "truecolor",
-    ATOMIC_AGENT_STATE_DIR: stateDir,
-    ATOMIC_AGENT_TUI_SKIP_LLAMA_SETUP: "1",
+    FORGEWORKS_STATE_DIR: stateDir,
+    FORGEWORKS_TUI_SKIP_LLAMA_SETUP: "1",
     DO_NOT_TRACK: "1",
   };
 }
@@ -98,7 +98,7 @@ afterEach(async () => {
   for (const dir of stateDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-describe.skipIf(deps === null)("atag tui in a real terminal", () => {
+describe.skipIf(deps === null)("fai tui in a real terminal", () => {
   it("boots into the alternate screen with mouse reporting on", async () => {
     const session = boot();
     const text = await firstFrame(session);

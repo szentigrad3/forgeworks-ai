@@ -5,7 +5,7 @@ import type {
   CommandOptions,
   CommandResult,
 } from "../../../sandbox/command-runner.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { createHttpDefaults } from "../../../config/http-config.js";
 import type { ToolContext } from "../../tool-registry.js";
 import type { ApprovalRequest } from "../../../approval/approval-gate.js";
@@ -44,8 +44,8 @@ function makeCommandResult(overrides: Partial<CommandResult>): CommandResult {
 }
 
 function makeHttpConfig(
-  overrides: Partial<AtomicAgentConfig["http"]> = {},
-): Pick<AtomicAgentConfig, "http"> {
+  overrides: Partial<ForgeworksAIConfig["http"]> = {},
+): Pick<ForgeworksAIConfig, "http"> {
   return {
     http: {
       enabled: true,

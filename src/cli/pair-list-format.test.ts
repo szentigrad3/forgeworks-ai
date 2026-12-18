@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { formatDeviceLine, humanDate, timeAgo } from "./pair-list-format.js";
 
-/** ATO-2758: `atag pair --list` prints dates people read. */
+/** ATO-2758: `fai pair --list` prints dates people read. */
 describe("pair --list dates", () => {
   const now = new Date("2026-11-27T12:00:00.000Z");
   const utc = { locale: "en-US", timeZone: "UTC" };

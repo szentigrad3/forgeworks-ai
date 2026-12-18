@@ -21,7 +21,7 @@ describe("memory.procedures.recall", () => {
   let store: ProcedureStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tool-procedures-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tool-procedures-"));
     store = new ProcedureStore({ dbFile: join(tmp, "memory.sqlite") });
   });
 

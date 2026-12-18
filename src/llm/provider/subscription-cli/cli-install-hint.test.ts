@@ -7,7 +7,7 @@ describe("cliInstallHint (ATO-1679)", () => {
   it("gives a Windows user the PowerShell installer and a claude.exe path", () => {
     const hint = cliInstallHint("claude", "win32");
     expect(hint).toContain("in PowerShell with `irm https://claude.ai/install.ps1 | iex`");
-    expect(hint).toContain("restart Atomic Agent");
+    expect(hint).toContain("restart Forgeworks AI");
     expect(hint).toContain("claude.exe");
     expect(hint).not.toContain("curl");
   });

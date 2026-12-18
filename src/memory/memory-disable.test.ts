@@ -20,7 +20,7 @@ describe("turning one memory entry off (ATO-1124)", () => {
   const stores: Array<{ close(): void }> = [];
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-memory-disable-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-memory-disable-"));
     dbFile = join(tmp, "memory.sqlite");
   });
 

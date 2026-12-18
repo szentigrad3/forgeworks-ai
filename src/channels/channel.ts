@@ -16,7 +16,7 @@
 
 import type { ApprovalGate } from "../approval/approval-gate.js";
 import type { ApprovalRouter } from "../approval/approval-router.js";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { ExtraChannelConfig } from "../config/extra-channel-config.js";
 import type { ChannelState, ChannelStatus } from "../runtime/channel-status.js";
 import type { AgentRuntime } from "../runtime/runtime-contract.js";
@@ -43,7 +43,7 @@ export interface Channel {
 /** Everything a channel adapter may need from the runtime to build itself. */
 export interface ChannelContext {
   runtime: AgentRuntime;
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   /** This channel's own `channels.<id>` block (defaults when absent). */
   channelConfig: ExtraChannelConfig;
   logger: StructuredLogger;

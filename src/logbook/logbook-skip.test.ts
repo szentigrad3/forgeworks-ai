@@ -9,9 +9,9 @@ describe("logbookSkipReason", () => {
     expect(logbookSkipReason({ name: "Passwords", bundleId: "com.apple.Passwords" }, [])).toMatch(/password or login/);
   });
 
-  it("skips system settings, Atomic Agent itself and script runners", () => {
+  it("skips system settings, Forgeworks AI itself and script runners", () => {
     expect(logbookSkipReason({ name: "System Settings", bundleId: "com.apple.systempreferences" }, [])).toMatch(/protected/);
-    expect(logbookSkipReason({ name: "Atomic Agent", bundleId: "io.atomicagent.desktop" }, [])).toMatch(/protected/);
+    expect(logbookSkipReason({ name: "Forgeworks AI", bundleId: "io.atomicagent.desktop" }, [])).toMatch(/protected/);
     expect(logbookSkipReason({ name: "Keyboard Maestro", bundleId: "com.stairways.keyboardmaestro.editor" }, [])).toMatch(/protected/);
   });
 

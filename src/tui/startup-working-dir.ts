@@ -25,11 +25,11 @@ export interface StartupWorkingDir {
 }
 
 /**
- * Which folder a launch opens in (ATO-5: a bare `atomic-agent` should
+ * Which folder a launch opens in (ATO-5: a bare `forgeworks-ai` should
  * land in the agent where the operator left off).
  *
  * The folder the shell is in still wins whenever it means something: a
- * `cd project && atomic-agent` must open `project`, exactly as before.
+ * `cd project && forgeworks-ai` must open `project`, exactly as before.
  * Only a launch from the home directory — a fresh terminal window, a
  * double-clicked binary — carries no intent of its own, and there the
  * last session's folder is restored when it still exists. An explicit

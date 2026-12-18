@@ -31,7 +31,7 @@ function run(args: string[], servers: DetectedLocalServer[]) {
   return code.then((c) => ({ code: c, out: out.join(""), err: err.join("") }));
 }
 
-describe("atomic-agent local-servers (ATO-2489)", () => {
+describe("forgeworks-ai local-servers (ATO-2489)", () => {
   it("--json prints exactly what the probe found, for the desktop app", async () => {
     const res = await run(["--json"], [LLAMA_APP, OLLAMA]);
     expect(res.code).toBe(0);

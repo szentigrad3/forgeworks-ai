@@ -579,7 +579,7 @@ jobs:
             # packaging/update-policy.json; gh puts these notes above the generated ones (ATO-1007).
             jq -e '(.minimum == null or (.minimum | type == "string")) and (.broken | type == "array")' \
               packaging/update-policy.json >/dev/null
-            printf '<!-- atomic-agent-update-policy: %s -->\n' "$(jq -c . packaging/update-policy.json)" \
+            printf '<!-- forgeworks-ai-update-policy: %s -->\n' "$(jq -c . packaging/update-policy.json)" \
               > "$RUNNER_TEMP/update-policy-notes.md"
             gh release create "$TAG" --draft --title "$TAG" --generate-notes \
               --notes-file "$RUNNER_TEMP/update-policy-notes.md"

@@ -45,7 +45,7 @@ afterEach(() => setUiLanguage("en"));
 describe("onboarding in the interface language (ATO-571)", () => {
   it("draws English by default, as before", () => {
     const frame = chooseFrame();
-    expect(frame).toContain("atomic-agent can drive models three ways.");
+    expect(frame).toContain("forgeworks-ai can drive models three ways.");
     expect(frame).toContain("Local models");
     expect(frame).toContain("Custom endpoint");
     expect(onboardingSubtitleFor("choose")).toBe("setup · step 1 of 2");
@@ -59,7 +59,7 @@ describe("onboarding in the interface language (ATO-571)", () => {
   it("draws the choose step, its chrome and the intro in Russian", () => {
     setUiLanguage("ru");
     const frame = chooseFrame();
-    expect(frame).toContain("atomic-agent работает с моделями тремя способами.");
+    expect(frame).toContain("forgeworks-ai работает с моделями тремя способами.");
     expect(frame).toContain("Локальные модели");
     expect(frame).toContain("Облачные модели");
     expect(frame).toContain("Свой сервер");

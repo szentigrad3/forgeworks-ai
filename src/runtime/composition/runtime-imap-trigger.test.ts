@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig, WebhookConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig, WebhookConfig } from "../../config/index.js";
 import { IMAP_ATTACHMENT_DEFAULTS } from "../../config/imap-trigger-config.js";
 import { WebhookSessionStore } from "../../http/webhook-session-store.js";
 import { FakeImapServer } from "../../imap-mail/fake-imap-server-test-helpers.js";
@@ -43,7 +43,7 @@ function setup(webhooks: Record<string, WebhookConfig>, tasksEnabled = true) {
     webhooks,
     paths: { stateDir },
     tasks: { enabled: tasksEnabled, maxAttempts: 3 },
-  } as unknown as Pick<AtomicAgentConfig, "webhooks" | "paths" | "tasks">;
+  } as unknown as Pick<ForgeworksAIConfig, "webhooks" | "paths" | "tasks">;
   const sidecar = createRuntimeImapTrigger({
     config,
     taskRunner: { create } as never,

@@ -9,7 +9,7 @@
  * - pull:   `POST /api/pull {model, stream: true}`, NDJSON progress lines.
  * - delete: `DELETE /api/delete {model}` (`ollama rm`).
  * - show:   `POST /api/show {model}`; its `modelfile` names the GGUF blob on
- *           disk (`FROM /…/blobs/sha256-…`), which "use in Atomic Agent" links.
+ *           disk (`FROM /…/blobs/sha256-…`), which "use in Forgeworks AI" links.
  *
  * Errors are short sentences meant for a screen; Ollama's own words stay in
  * `detail` for a Details disclosure.

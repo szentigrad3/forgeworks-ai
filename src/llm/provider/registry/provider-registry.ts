@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { LlamaServerClient } from "../../llama-server-client.js";
 import type { ModelProfile } from "../../model-profile.js";
 import type { LlmProvider } from "../llm-provider.js";
@@ -53,7 +53,7 @@ export class ProviderRegistry {
   }
 
   static async fromConfig(
-    config: AtomicAgentConfig,
+    config: ForgeworksAIConfig,
     ctx: Omit<ProviderFactoryContext, "entry"> & {
       llamaClient: LlamaServerClient;
       getProfile: () => ModelProfile;
@@ -219,7 +219,7 @@ export class ProviderRegistry {
    */
   async replaceProviderFromConfig(
     id: string,
-    config: AtomicAgentConfig,
+    config: ForgeworksAIConfig,
     ctx: Omit<ProviderFactoryContext, "entry">,
   ): Promise<void> {
     registerBuiltInProviderKinds();
@@ -250,7 +250,7 @@ export class ProviderRegistry {
    * in-memory map (TUI add flow). Existing ids are left untouched.
    */
   async mergeProvidersFromConfig(
-    config: AtomicAgentConfig,
+    config: ForgeworksAIConfig,
     ctx: Omit<ProviderFactoryContext, "entry">,
   ): Promise<readonly string[]> {
     registerBuiltInProviderKinds();

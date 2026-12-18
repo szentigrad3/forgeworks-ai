@@ -9,9 +9,9 @@ executable per target, produced via Node SEA. The embedded entry is
 `dist-sea/cli.mjs` (esbuild bundle of `src/cli/index.ts` and dependencies,
 see `npm run bundle:sea`) with `mainFormat: "module"` in
 `sea-config.json`. The separate **Tauri sidecar** entry is still
-`atomic-agent-sidecar` when installed from npm; it is not the SEA
+`forgeworks-ai-sidecar` when installed from npm; it is not the SEA
 release described here. llama-server is **not** bundled — connect over
-HTTP (`localModels.url` in `config.json`) or use `atomic-agent models` for managed
+HTTP (`localModels.url` in `config.json`) or use `forgeworks-ai models` for managed
 local runtimes. Neither Chrome/Edge nor Playwright browser binaries are
 bundled; `playwright-core` attaches to the already-installed system
 browser.
@@ -79,8 +79,8 @@ bundle:build-binary`.
    npm run bundle:package
    ```
 
-The output lands at `bundle/atomic-agent-<slug>.<ext>` and
-`bundle/atomic-agent-<slug>.<ext>.sha256` (for `shasum -a 256 -c`).
+The output lands at `bundle/forgeworks-ai-<slug>.<ext>` and
+`bundle/forgeworks-ai-<slug>.<ext>.sha256` (for `shasum -a 256 -c`).
 
 ## Troubleshooting: `killed` in zsh (macOS)
 
@@ -92,14 +92,14 @@ The output lands at `bundle/atomic-agent-<slug>.<ext>` and
   CI later replaces that ad-hoc signature with the Developer ID one. If
   you hit `killed`, first verify the binary is signed:
   ```bash
-  codesign -dv ./bundle/darwin-arm64/atomic-agent
+  codesign -dv ./bundle/darwin-arm64/forgeworks-ai
   # Format=Mach-O thin (arm64)  Signature=adhoc  ← expected
   ```
 - `xattr -l` showing **`com.apple.provenance` only** is **not** quarantine.
   Blocking downloads use **`com.apple.quarantine`**. `provenance` alone does
   not explain a silent `killed`.
 - Compare: if **`node dist-sea/cli.mjs --help`** works but
-  **`./bundle/.../atomic-agent`** is killed, the problem is the SEA binary
+  **`./bundle/.../forgeworks-ai`** is killed, the problem is the SEA binary
   path (signing, Node version, SEA config), not the JS sources. If both
   fail, debug the bundle first.
 - For jetsam / real OOM, check **Console** (or `log show --predicate
@@ -131,7 +131,7 @@ its `.sha256` (ATO-680):
 - **Build provenance.** The `release` job runs `actions/attest-build-provenance`
   over every asset and `SHA256SUMS`. It needs no secret, only the job's
   `id-token: write` and `attestations: write`. Anyone can check a download:
-  `gh attestation verify atomic-agent-linux-x64.tar.gz --repo AtomicBot-ai/atomic-agent`.
+  `gh attestation verify forgeworks-ai-linux-x64.tar.gz --repo szentigrad3/forgeworks-ai`.
 - **Release signature.** The job writes `SHA256SUMS` (`sha256sum` of every asset
   except the `.sha256` files) and, when the `RELEASE_SIGNING_KEY` secret is set,
   `SHA256SUMS.sig`: a raw 64-byte Ed25519 signature made with
@@ -144,7 +144,7 @@ OpenSSL 3 both verify the plain form with no extra code or tool.
 
 Who checks it:
 
-- `atomic-agent update` ([src/update/release-signature.ts](../../src/update/release-signature.ts))
+- `forgeworks-ai update` ([src/update/release-signature.ts](../../src/update/release-signature.ts))
   fetches `SHA256SUMS.sig` and `SHA256SUMS` from the release, verifies them with
   the embedded public key, and hands the archive's signed digest to the installer
   as `ATOMIC_AGENT_EXPECTED_SHA256`. A bad signature, or a signed list that does
@@ -199,16 +199,16 @@ this covers which archive the updater accepts.
 The deb and rpm (`npm run linux:packages -- build`, [linux-packages.ts](../linux-packages.ts),
 [nfpm.yaml](../../packaging/nfpm.yaml)) and the AUR PKGBUILD (`pkgbuild`,
 [PKGBUILD.in](../../packaging/PKGBUILD.in)) carry the Linux bundles above
-unchanged: `atomic-agent-linux-<x64|arm64>.tar.gz` is extracted whole under
-`/usr/lib/atomic-agent` (the SEA binary and the asset directories the runtime
-resolves next to it cannot go under `/usr/bin`), and `/usr/bin/atomic-agent`
+unchanged: `forgeworks-ai-linux-<x64|arm64>.tar.gz` is extracted whole under
+`/usr/lib/forgeworks-ai` (the SEA binary and the asset directories the runtime
+resolves next to it cannot go under `/usr/bin`), and `/usr/bin/forgeworks-ai`
 and `/usr/bin/atag` are symlinks into it. Node resolves `process.execPath`
 through `/proc/self/exe`, so the runtime finds grammars, starter-skills,
 vendor/rg and node_modules exactly as under `~/.local/bin`. A package also
-leaves `/usr/lib/atomic-agent/install-source` holding `deb`, `rpm` or `aur`:
+leaves `/usr/lib/forgeworks-ai/install-source` holding `deb`, `rpm` or `aur`:
 [install-source.ts](../../src/update/install-source.ts) reads it, and with the
-binary at that path `atomic-agent update` refuses and names the package
-manager, the TUI makes no update offer, `atomic-agent uninstall` lists data
+binary at that path `forgeworks-ai update` refuses and names the package
+manager, the TUI makes no update offer, `forgeworks-ai uninstall` lists data
 only, and the analytics install channel reports the package. `install.sh`
 warns when its copy shadows a package. Each package depends on the newest
 glibc any ELF in the tree requires, read with `readelf` (2.34 today, from
@@ -219,7 +219,7 @@ every `NEEDED` library of those files and fails on one that
 `DECLARED_LIBRARIES` does not cover, so a new Node or addon dependency has to
 be declared in `nfpm.yaml` and `PKGBUILD.in` before a package is built.
 Packages are named
-`atomic-agent_<version>_<arch>.<deb|rpm>` (an underscore: no `atomic-agent-*`
+`forgeworks-ai_<version>_<arch>.<deb|rpm>` (an underscore: no `forgeworks-ai-*`
 glob matches them) and get a `.sha256` each. The pure parts (names, layout,
 upload order) are in [linux-packaging.ts](../linux-packaging.ts) with
 [its tests](../linux-packaging.test.ts).
@@ -243,8 +243,8 @@ published release replaces the binaries people install (it did once, for
 v0.6.11, when the step still ignored a failed `gh release create`).
 
 **The repository** (`npm run linux:repo`, [linux-repo.ts](../linux-repo.ts))
-is the bucket `atomic-agent-packages` on Hetzner Object Storage in
-Falkenstein, served at `https://atomic-agent-packages.fsn1.your-objectstorage.com`
+is the bucket `forgeworks-ai-packages` on Hetzner Object Storage in
+Falkenstein, served at `https://forgeworks-ai-packages.fsn1.your-objectstorage.com`
 (its own bucket, apart from atc's; Hetzner terminates HTTPS only on its own
 host). The bucket is private and every object is uploaded `public-read`.
 GitHub Releases are the source of truth: on every published stable release
@@ -257,23 +257,23 @@ signs `InRelease`/`Release.gpg` and `repomd.xml.asc`, publishes the key as
 indexes, then what points at them; deletions last; packages cached a year,
 everything else `no-cache`), and installs from the live repository in Debian
 and Fedora. Its `aur` job renders the PKGBUILD from the release's `.sha256`
-digests and pushes `atomic-agent-bin` to the AUR for the latest release only,
+digests and pushes `forgeworks-ai-bin` to the AUR for the latest release only,
 skipping a version the AUR already has. Both steps are idempotent.
 
 **The desktop app** is the repository's second product
 (`PRODUCTS` in [linux-packaging.ts](../linux-packaging.ts)). Its deb and rpm
-(`Atomic-Agent-<version>-<arch>.<deb|rpm>`, package `atomic-agent-desktop`,
-under `/opt/Atomic Agent`, its own copy of the agent inside) are built by
+(`Atomic-Agent-<version>-<arch>.<deb|rpm>`, package `forgeworks-ai-desktop`,
+under `/opt/Forgeworks AI`, its own copy of the agent inside) are built by
 electron-builder in the desktop workflow on the desktop branches and uploaded
 with `SHA256SUMS.txt` to a `desktop-vX.Y.Z` release by hand. Publishing that
 release runs the same linux-repo.yml: `release` names the product, `fetch`
 keeps a window of ten per product and checks the desktop's packages against
 `SHA256SUMS.txt`, `build` signs any rpm that arrived unsigned with `rpmsign`
 (electron-builder signs none, and the `.repo` file has `gpgcheck=1`),
-`smoke-repo` installs `atomic-agent-desktop` and checks its libraries with
+`smoke-repo` installs `forgeworks-ai-desktop` and checks its libraries with
 `ldd` and its bundled agent
 ([smoke-linux-desktop-package.sh](../smoke-linux-desktop-package.sh)), and
-`aur` pushes `atomic-agent-desktop-bin` from
+`aur` pushes `forgeworks-ai-desktop-bin` from
 [PKGBUILD-desktop.in](../../packaging/PKGBUILD-desktop.in), which repacks the
 release's deb. The deployment rule of the environment `packages` must admit
 `desktop-v*` tags as well as `v*`.
@@ -291,10 +291,10 @@ before it signs alone.
 From a published release (or `latest`):
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/OWNER/atomic-agent/BRANCH/scripts/install.sh" | sh
+curl -fsSL "https://raw.githubusercontent.com/OWNER/forgeworks-ai/BRANCH/scripts/install.sh" | sh
 ```
 
-Set `ATOMIC_AGENT_REPO=owner/atomic-agent` if the default in
+Set `ATOMIC_AGENT_REPO=owner/forgeworks-ai` if the default in
 [scripts/install.sh](../install.sh) does not match your fork.
 Optional: `ATOMIC_AGENT_VERSION`, `ATOMIC_AGENT_INSTALL_DIR`.
 
@@ -321,7 +321,7 @@ an unsigned binary with `npm run bundle:build-binary` and
 ## What the bundle contains
 
 ```
-atomic-agent[.exe]            # SEA binary (CLI entry)
+forgeworks-ai[.exe]            # SEA binary (CLI entry)
 grammars/tool-call.gbnf      # GBNF for structured tool-call decoding
 vendor/rg[.exe]              # pinned ripgrep for os.fs.grep (sibling of binary)
 prebuilds/…                  # better-sqlite3 native prebuilds for the target
@@ -412,17 +412,17 @@ which are standard OS utilities and need no bundling.
 ## Runtime requirements (documented in README.txt)
 
 - **External llama-server (or managed mode).** Set
-  `localModels.url` (`atomic-agent config set localModels.url http://host:port`)
+  `localModels.url` (`forgeworks-ai config set localModels.url http://host:port`)
   as needed.
 - **Google Chrome or Microsoft Edge installed** on the host. We use the
   system browser via `playwright-core` (`channel: chrome|msedge`).
 - **macOS:** Accessibility + Screen Recording permissions must be granted
-  to the `atomic-agent` binary for window-management and reliable keyboard
+  to the `forgeworks-ai` binary for window-management and reliable keyboard
   automation. Users grant this the first time the tool is used.
 - **Linux:** `wmctrl` needed for `os.window.*`; `xdg-open`/`pbpaste`
   equivalents are consumed by `clipboardy` where applicable.
 - **Skills** live under `$ATOMIC_AGENT_STATE_DIR/skills/` and
-  `./.atomic-agent/skills/`. The redistributable ships a `starter-skills/`
+  `./.forgeworks-ai/skills/`. The redistributable ships a `starter-skills/`
   tree next to the binary; each boot the runtime replaces matching names
   under the global skills dir so starter packs stay current (project-local
   skills are unchanged).

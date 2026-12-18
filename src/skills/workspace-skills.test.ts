@@ -22,7 +22,7 @@ describe("session workspace skills and live policy", () => {
   beforeEach(() => {
     base = realpathSync(mkdtempSync(join(tmpdir(), "workspace-skills-")));
     a = join(base, "a"); b = join(base, "b"); home = join(base, "home"); mkdirSync(a); mkdirSync(b); mkdirSync(home);
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(base, "state")); resetConfigCache();
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(base, "state")); resetConfigCache();
   });
   afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(base, { recursive: true, force: true }); });
   function put(dir: string, name = "example", body = dir, extra = "") {
@@ -54,7 +54,7 @@ describe("session workspace skills and live policy", () => {
   });
 
   it("deduplicates all copies by name, global first then project source priority, with root-only discovery", () => {
-    const dirs = [".atomic-agent/skills", ".agents/skills", ".claude/skills", ".cursor/skills", ".pi/skills"].map(p => join(a, p));
+    const dirs = [".forgeworks-ai/skills", ".agents/skills", ".claude/skills", ".cursor/skills", ".pi/skills"].map(p => join(a, p));
     dirs.push(getConfig().paths.globalSkillsDir);
     const paths = dirs.map(d => put(d)); put(join(a, "nested/.agents/skills"), "nested");
     const found = load(); expect(found.entries).toHaveLength(1);
@@ -93,7 +93,7 @@ describe("session workspace skills and live policy", () => {
     const alias = join(base, "alias"); symlinkSync(a, alias);
     setSkillDisabled("x", true, alias);
     expect(readUserConfigFileSync(getConfig().paths.userConfigFile)?.skills.cloudWorkspaces).toEqual([{ workingDir: a, projectSkillsEnabled: true, disabled: ["x"] }]);
-    expect(existsSync(join(a, ".atomic-agent"))).toBe(false);
+    expect(existsSync(join(a, ".forgeworks-ai"))).toBe(false);
   });
 
   it("rereads changed bodies, deactivates switched/deleted sources and never mutates local loads", () => {
@@ -196,7 +196,7 @@ describe("session workspace skills and live policy", () => {
     // Trust is per folder: the same name elsewhere is still pending.
     expect(load(b).entries[0]?.disabledReasons).toEqual(["not trusted in this folder yet"]);
     // Local (non-compatibility) discovery is gated the same way.
-    put(join(a, ".atomic-agent/skills"), "native");
+    put(join(a, ".forgeworks-ai/skills"), "native");
     expect(load(a, false).entries.find(e => e.record.manifest.name === "native")?.disabledReasons).toEqual(["not trusted in this folder yet"]);
     recordProjectTrust(a, "declined", { skills: ["example"], instructions: [] });
     expect(() => trusted.assertAvailable("example")).toThrow(/declined in this folder/);
@@ -308,10 +308,10 @@ describe("session workspace skills and live policy", () => {
   it("resolves the shared folder from the home folder, an override, or turns it off", () => {
     expect(sharedAgentSkillsDir(home)).toBe(join(home, ".agents", "skills"));
     expect(sharedAgentSkillsDir(null)).toBeNull();
-    expect(sharedAgentSkillsDir(undefined, { ATOMIC_AGENT_SHARED_SKILLS_DIR: join(base, "custom") })).toBe(join(base, "custom"));
+    expect(sharedAgentSkillsDir(undefined, { FORGEWORKS_SHARED_SKILLS_DIR: join(base, "custom") })).toBe(join(base, "custom"));
     put(join(base, "custom"), "custom-one");
     const c = getConfig();
-    vi.stubEnv("ATOMIC_AGENT_SHARED_SKILLS_DIR", join(base, "custom"));
+    vi.stubEnv("FORGEWORKS_SHARED_SKILLS_DIR", join(base, "custom"));
     const viaEnv = loadWorkspaceSkills(a, { globalDir: c.paths.globalSkillsDir, projectDirName: c.paths.projectSkillsDirName, configFile: c.paths.userConfigFile, defaults: c.skills });
     expect(viaEnv.entries.map(e => e.record.manifest.name)).toContain("custom-one");
     put(shared(), "off"); expect(load().entries.some(e => e.record.manifest.name === "off")).toBe(true);

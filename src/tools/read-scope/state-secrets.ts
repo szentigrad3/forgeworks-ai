@@ -15,7 +15,7 @@ import { secretDirectoryHolding } from "./secret-directories.js";
  *
  * Writes to `config.json` and `.env` were always `trust_config`; reads
  * were not, and neither was a shell command. At level 4 the shell runs
- * unasked, so a prompt-injected `cat ~/.atomic-agent/.env` printed
+ * unasked, so a prompt-injected `cat ~/.forgeworks-ai/.env` printed
  * every provider key into the transcript, and `sed -i … config.json`
  * could raise the approval level for the next boot without a question
  * (ATO-760). The environment filter (ATO-347) keeps keys out of a
@@ -30,11 +30,11 @@ import { secretDirectoryHolding } from "./secret-directories.js";
  * Read tools are checked exactly: the target is canonicalised, so a
  * symlink or a `..` detour to `.env` is caught. The shell check is
  * BEST-EFFORT, a token scan of the command line, not a parser: it sees
- * `~/…`, `$HOME/…`, `${HOME}/…`, `$ATOMIC_AGENT_STATE_DIR/…`, absolute
+ * `~/…`, `$HOME/…`, `${HOME}/…`, `$FORGEWORKS_STATE_DIR/…`, absolute
  * paths, paths relative to `cwd` (`cat .env` run inside the state
- * directory), quoted forms, globs (`~/.atomic-agent/*`) and the state
+ * directory), quoted forms, globs (`~/.forgeworks-ai/*`) and the state
  * directory (or a folder of it that holds a secret) named as a whole —
- * `grep -r sk- ~/.atomic-agent`, `tar czf x.tgz ~/.atomic-agent`. It
+ * `grep -r sk- ~/.forgeworks-ai`, `tar czf x.tgz ~/.forgeworks-ai`. It
  * does not see a path built at run time (`d=~/.atomic; cat ${d}-agent/.env`,
  * base64, a script file that opens it), or a recursive command run
  * inside the state directory without naming a path. Those are what
@@ -215,8 +215,8 @@ const GLOB = /[*?[]/;
 /** `$HOME`, `${HOME}`, the state dir variable, and their Windows spellings, spelled out. */
 function expandVariables(line: string, home: string, stateDir: string): string {
   return line
-    .replace(/\$\{ATOMIC_AGENT_STATE_DIR\}|\$ATOMIC_AGENT_STATE_DIR\b/g, stateDir)
-    .replace(/%ATOMIC_AGENT_STATE_DIR%|\$env:ATOMIC_AGENT_STATE_DIR\b/gi, stateDir)
+    .replace(/\$\{FORGEWORKS_STATE_DIR\}|\$FORGEWORKS_STATE_DIR\b/g, stateDir)
+    .replace(/%FORGEWORKS_STATE_DIR%|\$env:FORGEWORKS_STATE_DIR\b/gi, stateDir)
     .replace(/\$\{HOME\}|\$HOME\b/g, home)
     .replace(/%USERPROFILE%|\$env:USERPROFILE\b|\$env:HOME\b/gi, home);
 }

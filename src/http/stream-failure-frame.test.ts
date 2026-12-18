@@ -43,7 +43,7 @@ describe("loop_failed over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "sess-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
 
   const refusal = () =>
@@ -342,7 +342,7 @@ describe("a billing refusal over SSE", () => {
     completionId: "cmpl-1",
     created: 0,
     session: { id: "sess-1" },
-    request: { model: "atomic-agent", extensionsEnabled: true },
+    request: { model: "forgeworks-ai", extensionsEnabled: true },
   } as never;
 
   const outOfFunds = (): OpenAiHttpError => {
@@ -497,7 +497,7 @@ describe("the failure catalog entry on error frames", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "sess-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
   const rateLimited = () =>
     new TransportError(

@@ -80,7 +80,7 @@ describe("runModelsSearch", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-search-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     out = [];
     err = [];
@@ -96,7 +96,7 @@ describe("runModelsSearch", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

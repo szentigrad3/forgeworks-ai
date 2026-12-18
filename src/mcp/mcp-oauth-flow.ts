@@ -268,7 +268,7 @@ export class McpOAuthFlow {
     const state = reqUrl.searchParams.get("state") ?? "";
     const entry = state ? this.pending.get(state) : undefined;
     if (!entry) {
-      sendPage(res, 400, "This sign-in link has expired or was already used. Start sign-in again from Atomic Agent.");
+      sendPage(res, 400, "This sign-in link has expired or was already used. Start sign-in again from Forgeworks AI.");
       return;
     }
     clearTimeout(entry.timer);
@@ -309,13 +309,13 @@ export class McpOAuthFlow {
     if (failure) {
       this.lastErrors.set(entry.server, failure);
       this.deps.logger?.warn("mcp.oauth_callback_failed", { server: entry.server });
-      sendPage(res, 400, `${failure} You can close this tab and try again from Atomic Agent.`);
+      sendPage(res, 400, `${failure} You can close this tab and try again from Forgeworks AI.`);
       this.closeListenerIfIdle();
       return;
     }
     this.lastErrors.delete(entry.server);
     this.deps.logger?.info("mcp.oauth_signed_in", { server: entry.server });
-    sendPage(res, 200, "You are signed in. You can close this tab and return to Atomic Agent.");
+    sendPage(res, 200, "You are signed in. You can close this tab and return to Forgeworks AI.");
     this.closeListenerIfIdle();
     await this.reconnectQuietly(entry.server);
   }
@@ -333,7 +333,7 @@ export class McpOAuthFlow {
   private async openListener(): Promise<number> {
     const handler = (req: IncomingMessage, res: ServerResponse): void => {
       this.handleCallback(req, res).catch(() => {
-        if (!res.headersSent) sendPage(res, 500, "Something went wrong. Start sign-in again from Atomic Agent.");
+        if (!res.headersSent) sendPage(res, 500, "Something went wrong. Start sign-in again from Forgeworks AI.");
       });
     };
     for (const port of this.deps.ports ?? MCP_OAUTH_PORTS) {
@@ -402,7 +402,7 @@ function escapeHtml(text: string): string {
 
 function sendPage(res: ServerResponse, status: number, message: string): void {
   const body =
-    "<!doctype html><html><head><meta charset=\"utf-8\"><title>Atomic Agent</title>" +
+    "<!doctype html><html><head><meta charset=\"utf-8\"><title>Forgeworks AI</title>" +
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>" +
     "<body style=\"font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;line-height:1.5\">" +
     `<p>${escapeHtml(message)}</p></body></html>`;

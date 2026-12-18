@@ -15,9 +15,9 @@ import {
  * `--`. They follow the guest read rules: `.env`, `.env.*` and `.envrc`
  * in any folder and any case, the credential files and folders of
  * `SECRET_HOME_PATHS` / `MCP_SECRET_HOME_PATHS`, and the agent's state
- * folder under its default name (`.atomic-agent`), wherever they sit in
+ * folder under its default name (`.forgeworks-ai`), wherever they sit in
  * the repository (a working directory may be the home folder itself).
- * A state folder moved by `ATOMIC_AGENT_STATE_DIR` to another name is
+ * A state folder moved by `FORGEWORKS_STATE_DIR` to another name is
  * not matched here; the read rules still refuse naming it directly.
  * A pathspec made only of excludes still matches every other file
  * (git 2.13+). The owner's calls are unchanged.
@@ -36,7 +36,7 @@ import {
 const EXCLUDE = ":(top,exclude,glob,icase)";
 
 /** The default state folder's name (`ENV_DEFAULTS.STATE_DIR`, pinned by a test). */
-export const DEFAULT_STATE_DIR_NAME = ".atomic-agent";
+export const DEFAULT_STATE_DIR_NAME = ".forgeworks-ai";
 
 function excludeEverywhere(path: string): string[] {
   return [`${EXCLUDE}**/${path}`, `${EXCLUDE}**/${path}/**`];

@@ -47,8 +47,8 @@
  *   caller refuses the command (Jan's rule: no sandbox, no shell) and
  *   says how to turn the mode off.
  *
- * Off by default. Turned on with `ATOMIC_AGENT_SANDBOX=workspace`; the
- * network inside it is off unless `ATOMIC_AGENT_SANDBOX_NETWORK=on`.
+ * Off by default. Turned on with `FORGEWORKS_SANDBOX=workspace`; the
+ * network inside it is off unless `FORGEWORKS_SANDBOX_NETWORK=on`.
  * A config key and a desktop/TUI switch come next (ATO-1078). Stdio MCP
  * servers go through the same wrapper when the mode is on (ATO-620).
  */
@@ -81,8 +81,8 @@ export interface OsSandboxSettings {
   network: boolean;
 }
 
-export const SANDBOX_MODE_ENV = "ATOMIC_AGENT_SANDBOX";
-export const SANDBOX_NETWORK_ENV = "ATOMIC_AGENT_SANDBOX_NETWORK";
+export const SANDBOX_MODE_ENV = "FORGEWORKS_SANDBOX";
+export const SANDBOX_NETWORK_ENV = "FORGEWORKS_SANDBOX_NETWORK";
 
 /**
  * Read the switch from the agent's environment. Anything but

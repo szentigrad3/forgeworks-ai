@@ -14,7 +14,7 @@ import {
 } from "../llm/provider/subscription-oauth/index.js";
 import { loginCommand, type LoginCommandDeps } from "./login-command.js";
 
-/** ATO-2510: `atag login chatgpt --json`, one JSON object per line for the desktop app. */
+/** ATO-2510: `fai login chatgpt --json`, one JSON object per line for the desktop app. */
 
 const jwt = (payload: Record<string, unknown>): string =>
   [
@@ -30,7 +30,7 @@ const TOKENS: OAuthTokens = {
   expiresAt: 1_900_000_000_000,
 };
 
-describe("atomic-agent login chatgpt --json (ATO-2510)", () => {
+describe("forgeworks-ai login chatgpt --json (ATO-2510)", () => {
   let dir: string;
   let store: FileTokenStore;
   let out: string;

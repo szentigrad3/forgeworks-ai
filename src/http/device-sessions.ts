@@ -21,7 +21,7 @@ import { secretEquals } from "./secret-equal.js";
 /**
  * ATO-2308: what serve needs from the paired-device store. `identify`
  * runs on every cookie-signed request, so the file is re-read only when
- * it changes (like `createHttpTokenSource`): `atag pair --revoke` in
+ * it changes (like `createHttpTokenSource`): `fai pair --revoke` in
  * another terminal applies from the next request, without a restart.
  */
 export interface DeviceSessions {
@@ -60,7 +60,7 @@ export function createDeviceSessions(stateDir: string, options: DeviceSessionsOp
   let stamp = "";
   let cached: readonly PairedDevice[] = [];
   const lastTouch = new Map<string, number>();
-  // Wrong codes since the newest pairing was made; `atag pair` in another process makes them too.
+  // Wrong codes since the newest pairing was made; `fai pair` in another process makes them too.
   let codeFailures = 0;
   // Per caller address, same epoch; at most MAX_CODE_FAILURES entries, since only failures add one.
   const failuresByAddress = new Map<string, number>();

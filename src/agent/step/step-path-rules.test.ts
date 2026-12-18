@@ -4,7 +4,7 @@ import { assistantToolCallTurn, toolResultTurn, userTurn } from "../../session/c
 import type { PathRule, SessionWorkspace } from "../../session/workspace-context.js";
 import type { StepEvent } from "../step-events.js";
 
-const sqlRule: PathRule = { path: ".atomic-agent/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" };
+const sqlRule: PathRule = { path: ".forgeworks-ai/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" };
 const call = (tool: string, args: Record<string, unknown>, at: number) => assistantToolCallTurn({ tool, args, at });
 
 describe("emitAttachedPathRules (ATO-2443)", () => {

@@ -2,11 +2,11 @@ import { serveApiKeyError } from "./serve-api-key-rules.js";
 import type { ServeArgs } from "./serve-args.js";
 
 /**
- * `atomic-agent serve --api-key-stdin` (ATO-2538): the key arrives as the
+ * `forgeworks-ai serve --api-key-stdin` (ATO-2538): the key arrives as the
  * first line of stdin, the way `docker login --password-stdin` and
  * `gh auth login --with-token` take a secret.
  *
- * Why not the environment: removing `ATOMIC_AGENT_API_KEY` from
+ * Why not the environment: removing `FORGEWORKS_API_KEY` from
  * `process.env` (serve-command.ts) stops serve's children inheriting it,
  * but the launch environment block stays readable by every process of the
  * same user (`/proc/<pid>/environ` on Linux, `ps eww` on macOS), the

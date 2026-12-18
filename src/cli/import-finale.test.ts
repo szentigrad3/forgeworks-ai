@@ -27,20 +27,20 @@ describe("import finale (ATO-818)", () => {
       "  ✓ memory     6 imported",
       "  ✓ skills     9 imported, 1 skipped",
       "",
-      "  44 chats and 6 memories are now in Atomic Agent.",
+      "  44 chats and 6 memories are now in Forgeworks AI.",
     ]);
   });
 
   it("marks a kind with failures and says nothing for a preview", () => {
     const bad = buildReport([...items("cron", "migrated", 2), ...items("cron", "error", 1)], true);
     expect(finaleLines(bad)[0]).toBe("  ! cron  2 imported, 1 failed");
-    expect(finaleSentence(finaleRows(bad))).toBe("2 items are now in Atomic Agent.");
+    expect(finaleSentence(finaleRows(bad))).toBe("2 items are now in Forgeworks AI.");
     expect(finaleLines(buildReport(items("sessions", "migrated", 3), false))).toEqual([]);
   });
 
   it("uses the singular for one", () => {
     expect(finaleSentence(finaleRows(buildReport(items("sessions", "migrated", 1), true)))).toBe(
-      "1 chat is now in Atomic Agent.",
+      "1 chat is now in Forgeworks AI.",
     );
   });
 
@@ -50,7 +50,7 @@ describe("import finale (ATO-818)", () => {
     await writeImportFinale(report, { write: (t) => out.push(t), isTTY: false, sleep: async () => { slept += 1; } });
     expect(slept).toBe(0);
     expect(out).toHaveLength(1);
-    expect(out[0]).toContain("44 chats and 6 memories are now in Atomic Agent.");
+    expect(out[0]).toContain("44 chats and 6 memories are now in Forgeworks AI.");
   });
 
   it("brings the rows in one by one on a terminal", async () => {

@@ -25,7 +25,7 @@ posix("recursive readers rooted at the state folder (ATO-2496)", () => {
 
   beforeEach(() => {
     home = mkdtempSync(join(tmpdir(), "recursive-readers-"));
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     work = join(home, "project");
     mkdirSync(join(stateDir, "auth"), { recursive: true });
     mkdirSync(work, { recursive: true });

@@ -8,7 +8,7 @@ const NAME = "os.code.rewrite";
 export const OS_CODE_REWRITE_CONTRACT = {
   name: NAME,
   description:
-    "Structural search and replace with ast-grep: every match of `pattern` (code with `$NAME` / `$$$ARGS` metavariables, matched on the syntax tree, never inside comments or strings) is replaced by `rewrite`, where the same metavariables insert what they matched. Example: pattern `oldName($$$A)`, rewrite `newName($$$A)`. `apply=false` (default) is a DRY-RUN that returns the diff without touching files; `apply=true` writes every changed file at once after approval, or none if any file cannot be changed. Needs the `ast-grep` CLI on PATH (or ATOMIC_AGENT_AST_GREP_PATH).",
+    "Structural search and replace with ast-grep: every match of `pattern` (code with `$NAME` / `$$$ARGS` metavariables, matched on the syntax tree, never inside comments or strings) is replaced by `rewrite`, where the same metavariables insert what they matched. Example: pattern `oldName($$$A)`, rewrite `newName($$$A)`. `apply=false` (default) is a DRY-RUN that returns the diff without touching files; `apply=true` writes every changed file at once after approval, or none if any file cannot be changed. Needs the `ast-grep` CLI on PATH (or FORGEWORKS_AST_GREP_PATH).",
   readonly: false,
   resourceClass: "approval_gated",
   descriptor: {

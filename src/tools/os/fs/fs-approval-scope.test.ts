@@ -187,7 +187,7 @@ describe("fs approval scope", () => {
     let envFile: string;
 
     beforeEach(async () => {
-      stateDir = join(home, ".atomic-agent");
+      stateDir = join(home, ".forgeworks-ai");
       configFile = join(stateDir, "config.json");
       envFile = join(stateDir, ".env");
       await mkdir(stateDir, { recursive: true });

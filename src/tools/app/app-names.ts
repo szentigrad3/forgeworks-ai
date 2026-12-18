@@ -7,7 +7,7 @@
  *   <stateDir>/apps/<id>/versions/      earlier pages (app-versions.ts)
  *   <stateDir>/apps/<id>/install.json   the OS shortcut, when installed
  *
- * The desktop and the terminal share the state dir (`~/.atomic-agent`),
+ * The desktop and the terminal share the state dir (`~/.forgeworks-ai`),
  * so an app the agent saves shows up in the desktop's My apps and one
  * saved there can be edited from a chat. Pure: no disk here.
  */

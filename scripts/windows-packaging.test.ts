@@ -29,12 +29,12 @@ describe("release tags and assets", () => {
   });
 
   it("names the installers electron-builder writes", () => {
-    expect(desktopInstaller("0.0.8", "x64")).toBe("Atomic-Agent-Setup-0.0.8-x64.exe");
-    expect(desktopInstaller("0.0.8", "arm64")).toBe("Atomic-Agent-Setup-0.0.8-arm64.exe");
+    expect(desktopInstaller("0.0.8", "x64")).toBe("ForgeworksAI-Setup-0.0.8-x64.exe");
+    expect(desktopInstaller("0.0.8", "arm64")).toBe("ForgeworksAI-Setup-0.0.8-arm64.exe");
   });
 
   it("reads digests", () => {
-    expect(parseDigestFile(`${ZIP}  atomic-agent-win32-x64.zip\n`)).toBe(ZIP);
+    expect(parseDigestFile(`${ZIP}  forgeworks-ai-win32-x64.zip\n`)).toBe(ZIP);
     expect(() => parseDigestFile("")).toThrow();
     const sums = parseSha256Sums(`${SETUP_X64}  Atomic-Agent-Setup-0.0.8-x64.exe\n`);
     expect(sums.get("Atomic-Agent-Setup-0.0.8-x64.exe")).toBe(SETUP_X64);
@@ -45,26 +45,26 @@ describe("the Scoop manifest", () => {
   const manifest = JSON.parse(renderScoopManifest("0.7.0", ZIP)) as Record<string, any>;
 
   it("unpacks the release zip and shims both commands", () => {
-    expect(SCOOP_MANIFEST_PATH).toBe("bucket/atomic-agent.json");
+    expect(SCOOP_MANIFEST_PATH).toBe("bucket/forgeworks-ai.json");
     expect(manifest.version).toBe("0.7.0");
     expect(manifest.architecture["64bit"]).toEqual({
-      url: "https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.7.0/atomic-agent-win32-x64.zip",
+      url: "https://github.com/szentigrad3/forgeworks-ai/releases/download/v0.7.0/forgeworks-ai-win32-x64.zip",
       hash: ZIP,
     });
-    expect(manifest.bin).toEqual(["atomic-agent.exe", ["atomic-agent.exe", "atag"]]);
+    expect(manifest.bin).toEqual(["forgeworks-ai.exe", ["forgeworks-ai.exe", "fai"]]);
     expect(manifest.license).toBe("MIT");
   });
 
   it("checks for CLI tags only and updates from the published .sha256", () => {
     const regex = new RegExp(manifest.checkver.regex);
     const feed = [
-      '<link rel="alternate" href="https://github.com/AtomicBot-ai/atomic-agent/releases/tag/desktop-v0.0.9"/>',
-      '<link rel="alternate" href="https://github.com/AtomicBot-ai/atomic-agent/releases/tag/v0.8.0-rc.1"/>',
-      '<link rel="alternate" href="https://github.com/AtomicBot-ai/atomic-agent/releases/tag/v0.7.1"/>',
+      '<link rel="alternate" href="https://github.com/szentigrad3/forgeworks-ai/releases/tag/desktop-v0.0.9"/>',
+      '<link rel="alternate" href="https://github.com/szentigrad3/forgeworks-ai/releases/tag/v0.8.0-rc.1"/>',
+      '<link rel="alternate" href="https://github.com/szentigrad3/forgeworks-ai/releases/tag/v0.7.1"/>',
     ].join("\n");
     expect(regex.exec(feed)?.[1]).toBe("0.7.1");
     const auto = manifest.autoupdate.architecture["64bit"];
-    expect(auto.url).toContain("/releases/download/v$version/atomic-agent-win32-x64.zip");
+    expect(auto.url).toContain("/releases/download/v$version/forgeworks-ai-win32-x64.zip");
     expect(auto.hash).toEqual({ url: "$url.sha256" });
   });
 
@@ -77,13 +77,13 @@ describe("the Scoop manifest", () => {
 describe("the winget manifests", () => {
   it("lay out the three files where winget-pkgs keeps them", () => {
     expect(wingetManifestDir(WINGET_CLI_ID, "0.7.0")).toBe(
-      "manifests/a/AtomicBot/AtomicAgent/CLI/0.7.0",
+      "manifests/s/szentigrad3/ForgeworksAI/CLI/0.7.0",
     );
     const paths = renderWingetDesktop("0.0.8", { x64: SETUP_X64 }).map((f) => f.path);
     expect(paths).toEqual([
-      "manifests/a/AtomicBot/AtomicAgent/0.0.8/AtomicBot.AtomicAgent.yaml",
-      "manifests/a/AtomicBot/AtomicAgent/0.0.8/AtomicBot.AtomicAgent.installer.yaml",
-      "manifests/a/AtomicBot/AtomicAgent/0.0.8/AtomicBot.AtomicAgent.locale.en-US.yaml",
+      "manifests/s/szentigrad3/ForgeworksAI/0.0.8/szentigrad3.ForgeworksAI.yaml",
+      "manifests/s/szentigrad3/ForgeworksAI/0.0.8/szentigrad3.ForgeworksAI.installer.yaml",
+      "manifests/s/szentigrad3/ForgeworksAI/0.0.8/szentigrad3.ForgeworksAI.locale.en-US.yaml",
     ]);
   });
 
@@ -94,7 +94,7 @@ describe("the winget manifests", () => {
     expect(installer).toContain("InstallerType: nullsoft");
     expect(installer).toContain("Scope: user");
     expect(installer).toContain(
-      '- Architecture: x64\n  InstallerUrl: "https://github.com/AtomicBot-ai/atomic-agent/releases/download/desktop-v0.0.8/Atomic-Agent-Setup-0.0.8-x64.exe"',
+      '- Architecture: x64\n  InstallerUrl: "https://github.com/szentigrad3/forgeworks-ai/releases/download/desktop-v0.0.8/ForgeworksAI-Setup-0.0.8-x64.exe"',
     );
     expect(installer).toContain(`InstallerSha256: ${SETUP_X64.toUpperCase()}`);
     expect(installer).toContain("- Architecture: arm64");
@@ -108,14 +108,14 @@ describe("the winget manifests", () => {
     expect(version!.text).toContain("DefaultLocale: en-US");
     expect(installer!.text).toContain("InstallerType: zip");
     expect(installer!.text).toContain("NestedInstallerType: portable");
-    expect(installer!.text).toContain("- RelativeFilePath: atomic-agent.exe");
+    expect(installer!.text).toContain("- RelativeFilePath: forgeworks-ai.exe");
     // A symlink in WinGet\Links would make the exe look for grammars\ and node_modules\ beside the link.
     expect(installer!.text).toContain("ArchiveBinariesDependOnPath: true");
     expect(installer!.text).not.toContain("PortableCommandAlias");
-    expect(installer!.text).toContain("/releases/download/v0.7.0/atomic-agent-win32-x64.zip");
-    expect(locale!.text).toContain("PackageName: \"Atomic Agent CLI\"");
+    expect(installer!.text).toContain("/releases/download/v0.7.0/forgeworks-ai-win32-x64.zip");
+    expect(locale!.text).toContain("PackageName: \"Forgeworks AI CLI\"");
     expect(locale!.text).toContain("License: MIT");
-    expect(locale!.text).toContain("ReleaseNotesUrl: \"https://github.com/AtomicBot-ai/atomic-agent/releases/tag/v0.7.0\"");
+    expect(locale!.text).toContain("ReleaseNotesUrl: \"https://github.com/szentigrad3/forgeworks-ai/releases/tag/v0.7.0\"");
   });
 
   it("wingetcreate update gets one url|arch per installer", () => {

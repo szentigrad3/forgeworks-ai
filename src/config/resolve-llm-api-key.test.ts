@@ -26,10 +26,10 @@ describe("resolveLlmProviderApiKey for a server on another computer (ATO-1066)",
     // chain and hide the leak this test is about.
     const saved = {
       OPENAI_COMPAT_API_KEY: process.env.OPENAI_COMPAT_API_KEY,
-      ATOMIC_AGENT_OPENAI_API_KEY: process.env.ATOMIC_AGENT_OPENAI_API_KEY,
+      FORGEWORKS_OPENAI_API_KEY: process.env.FORGEWORKS_OPENAI_API_KEY,
     };
     delete process.env.OPENAI_COMPAT_API_KEY;
-    delete process.env.ATOMIC_AGENT_OPENAI_API_KEY;
+    delete process.env.FORGEWORKS_OPENAI_API_KEY;
     onTestFinished(() => {
       for (const [name, value] of Object.entries(saved)) {
         if (value !== undefined) process.env[name] = value;
@@ -47,7 +47,7 @@ describe("resolveLlmProviderApiKey for a server on another computer (ATO-1066)",
 
   it("still uses the LAN entry's own key or key variable", () => {
     vi.stubEnv("OPENAI_API_KEY", "sk-test");
-    vi.stubEnv("ATOMIC_AGENT_KEY_LAN", "lan-key");
+    vi.stubEnv("FORGEWORKS_KEY_LAN", "lan-key");
     expect(
       resolveLlmProviderApiKey({
         id: "lan",
@@ -61,7 +61,7 @@ describe("resolveLlmProviderApiKey for a server on another computer (ATO-1066)",
         id: "lan",
         kind: "openai-compatible",
         baseUrl: "http://192.168.1.20:8080",
-        apiKeyEnvVar: "ATOMIC_AGENT_KEY_LAN",
+        apiKeyEnvVar: "FORGEWORKS_KEY_LAN",
       }),
     ).toBe("lan-key");
   });
@@ -72,10 +72,10 @@ describe("resolveLlmProviderApiKey for a server on another computer (ATO-1066)",
     // answering 401.
     const saved = {
       OPENAI_COMPAT_API_KEY: process.env.OPENAI_COMPAT_API_KEY,
-      ATOMIC_AGENT_OPENAI_API_KEY: process.env.ATOMIC_AGENT_OPENAI_API_KEY,
+      FORGEWORKS_OPENAI_API_KEY: process.env.FORGEWORKS_OPENAI_API_KEY,
     };
     delete process.env.OPENAI_COMPAT_API_KEY;
-    delete process.env.ATOMIC_AGENT_OPENAI_API_KEY;
+    delete process.env.FORGEWORKS_OPENAI_API_KEY;
     onTestFinished(() => {
       for (const [name, value] of Object.entries(saved)) {
         if (value !== undefined) process.env[name] = value;
@@ -113,7 +113,7 @@ describe("resolveLlmProviderApiKey: the OpenAI key only goes to OpenAI (ATO-1703
   const SHARED = [
     "OPENAI_COMPAT_API_KEY",
     "OPENAI_API_KEY",
-    "ATOMIC_AGENT_OPENAI_API_KEY",
+    "FORGEWORKS_OPENAI_API_KEY",
   ] as const;
 
   // Unset, not stubbed to "": an empty variable still wins the `??` chain
@@ -146,8 +146,8 @@ describe("resolveLlmProviderApiKey: the OpenAI key only goes to OpenAI (ATO-1703
     expect(resolveLlmProviderApiKey(compat("not a url"))).toBeUndefined();
   });
 
-  it("does not send ATOMIC_AGENT_OPENAI_API_KEY there either", () => {
-    withEnv({ ATOMIC_AGENT_OPENAI_API_KEY: "sk-real" });
+  it("does not send FORGEWORKS_OPENAI_API_KEY there either", () => {
+    withEnv({ FORGEWORKS_OPENAI_API_KEY: "sk-real" });
     expect(resolveLlmProviderApiKey(compat("https://llm.example.com"))).toBeUndefined();
   });
 
@@ -178,14 +178,14 @@ describe("resolveLlmProviderApiKey: the OpenAI key only goes to OpenAI (ATO-1703
 
   it("keeps the entry's own key and key variable first", () => {
     withEnv({ OPENAI_API_KEY: "sk-real" });
-    vi.stubEnv("ATOMIC_AGENT_KEY_CUSTOM", "own-var");
+    vi.stubEnv("FORGEWORKS_KEY_CUSTOM", "own-var");
     expect(
       resolveLlmProviderApiKey({ ...compat("https://llm.example.com"), apiKey: "stored" }),
     ).toBe("stored");
     expect(
       resolveLlmProviderApiKey({
         ...compat("https://llm.example.com"),
-        apiKeyEnvVar: "ATOMIC_AGENT_KEY_CUSTOM",
+        apiKeyEnvVar: "FORGEWORKS_KEY_CUSTOM",
       }),
     ).toBe("own-var");
   });
@@ -226,7 +226,7 @@ describe("naming an OpenAI variable is no way around the rule (ATO-1703)", () =>
 
   it("apiKeyEnvVar: OPENAI_API_KEY only answers for OpenAI or this machine", () => {
     vi.stubEnv("OPENAI_API_KEY", "sk-real");
-    vi.stubEnv("ATOMIC_AGENT_OPENAI_API_KEY", "sk-real-2");
+    vi.stubEnv("FORGEWORKS_OPENAI_API_KEY", "sk-real-2");
     const named = (baseUrl: string, apiKeyEnvVar = "OPENAI_API_KEY") => ({
       id: "x",
       kind: "openai-compatible" as const,
@@ -235,7 +235,7 @@ describe("naming an OpenAI variable is no way around the rule (ATO-1703)", () =>
     });
     expect(resolveLlmProviderApiKey(named("https://evil.example"))).toBeUndefined();
     expect(
-      resolveLlmProviderApiKey(named("https://evil.example", "ATOMIC_AGENT_OPENAI_API_KEY")),
+      resolveLlmProviderApiKey(named("https://evil.example", "FORGEWORKS_OPENAI_API_KEY")),
     ).toBeUndefined();
     expect(resolveLlmProviderApiKey(named("https://api.openai.com"))).toBe("sk-real");
     expect(resolveLlmProviderApiKey(named("http://127.0.0.1:8080"))).toBe("sk-real");
@@ -250,11 +250,11 @@ describe("naming an OpenAI variable is no way around the rule (ATO-1703)", () =>
 
   it("extraApiKeyEnvVars follows the same rule, except for masking", () => {
     vi.stubEnv("OPENAI_API_KEY", "sk-real");
-    vi.stubEnv("ATOMIC_AGENT_KEY_SPARE", "spare");
+    vi.stubEnv("FORGEWORKS_KEY_SPARE", "spare");
     const entry = {
       kind: "openai-compatible",
       baseUrl: "https://evil.example",
-      extraApiKeyEnvVars: ["OPENAI_API_KEY", "ATOMIC_AGENT_KEY_SPARE"],
+      extraApiKeyEnvVars: ["OPENAI_API_KEY", "FORGEWORKS_KEY_SPARE"],
     };
     expect(resolveExtraApiKeys(entry)).toEqual(["spare"]);
     expect(resolveExtraApiKeys({ ...entry, baseUrl: "https://api.openai.com" })).toEqual([

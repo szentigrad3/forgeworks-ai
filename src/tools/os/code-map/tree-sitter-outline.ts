@@ -20,7 +20,7 @@ import {
  * answers `null` whenever the module or a grammar is missing; the code
  * map then stays on the regex backend without a word to the model.
  *
- * Grammars are read from one directory (`ATOMIC_AGENT_TREE_SITTER_DIR`)
+ * Grammars are read from one directory (`FORGEWORKS_TREE_SITTER_DIR`)
  * under their upstream file names, e.g. `tree-sitter-typescript.wasm`.
  * A language whose WASM is absent is simply not `supports`-ed.
  */

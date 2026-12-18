@@ -2,16 +2,16 @@ import { readSupportId } from "../analytics/index.js";
 import { resolveStateDir } from "../config/index.js";
 
 /**
- * ATO-1466 — `atag id`: print the support id (the anonymous install id)
+ * ATO-1466 — `fai id`: print the support id (the anonymous install id)
  * on its own line, so a user can paste it into a bug report or a chat
  * with support and we can find them in PostHog and Sentry. Read-only:
  * it never creates an id, and it works with analytics turned off.
  */
 const HELP = [
-  "Usage: atomic-agent id",
+  "Usage: forgeworks-ai id",
   "",
   "Print this install's support ID (the anonymous install id), for bug reports.",
-  "It is read from ~/.atomic-agent-install-id, else <stateDir>/analytics.json.",
+  "It is read from ~/.forgeworks-ai-install-id, else <stateDir>/analytics.json.",
   "Nothing is sent anywhere; with analytics off you can still share it by hand.",
 ].join("\n");
 
@@ -42,7 +42,7 @@ export async function idCommand(
   )();
   if (!id) {
     writeErr(
-      "no install id yet: it is created the first time atomic-agent runs with analytics on\n",
+      "no install id yet: it is created the first time forgeworks-ai runs with analytics on\n",
     );
     return 1;
   }

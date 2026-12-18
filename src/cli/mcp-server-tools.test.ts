@@ -48,7 +48,7 @@ describe("buildMcpServeTools (ATO-549)", () => {
   let deps: McpServeToolDeps;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-mcp-serve-tools-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-mcp-serve-tools-"));
     const dbFile = join(tmp, "memory.sqlite");
     notes = new MemoryStore({ dbFile, maxEntries: 100 });
     profile = new ProfileStore({ dbFile });

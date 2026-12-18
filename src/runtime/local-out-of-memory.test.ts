@@ -15,7 +15,7 @@ const cfg = (mode: "managed" | "external") =>
     paths: { localModelsDataDir: "/state/models" },
   }) as never;
 
-const LAUNCH = "[atomic-agent] launch: model gemma-4-31b (gemma4, 60 layers)";
+const LAUNCH = "[forgeworks-ai] launch: model gemma-4-31b (gemma4, 60 layers)";
 const OOM_LOG = [LAUNCH, "E error: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)"].join("\n");
 
 function readers(log: string, launchContextSize: number | null = 262_144): LocalOutOfMemoryReaders {

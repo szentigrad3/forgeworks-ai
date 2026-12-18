@@ -102,7 +102,7 @@ export function createOpenAiStreamConsumer(
       // arguments may be mid-stream.
       let terminalObserved = false;
       const toolCalls = createToolCallAccumulator();
-      // A model that writes atag's text transcript (`assistant_tool_call:`
+      // A model that writes fai's text transcript (`assistant_tool_call:`
       // / `tool_result[...]:` lines) instead of calling tools does not
       // stop on its own — one ran 297 s and 33,678 tokens to the provider's
       // limit. Plain `content` only; the reasoning channel is scratch space.

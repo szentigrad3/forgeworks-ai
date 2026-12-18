@@ -45,15 +45,15 @@ describe("ChatOrchestrator while the starter model downloads (ATO-4564)", () => 
 
   beforeEach(() => {
     // Hermetic config: no cloud key from the developer's own state dir.
-    saved = process.env.ATOMIC_AGENT_STATE_DIR;
+    saved = process.env.FORGEWORKS_STATE_DIR;
     stateDir = mkdtempSync(join(tmpdir(), "starter-chat-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
   afterEach(() => {
-    if (saved === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-    else process.env.ATOMIC_AGENT_STATE_DIR = saved;
+    if (saved === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+    else process.env.FORGEWORKS_STATE_DIR = saved;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

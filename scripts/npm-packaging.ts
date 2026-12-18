@@ -4,10 +4,10 @@
  * does the file system; this module has no I/O so `npm-packaging.test.ts` can
  * cover it.
  *
- * Layout (the approach Codex and esbuild use): the package `atomic-agent` is a
- * small launcher whose `bin` is `atag` (and `atomic-agent`), and one package
- * per release target, `@atomicbot/atag-<slug>`, carries that target's release
- * bundle (`atomic-agent-<slug>.tar.gz|zip`) unpacked: the SEA binary and the
+ * Layout (the approach Codex and esbuild use): the package `forgeworks-ai` is a
+ * small launcher whose `bin` is `fai` (and `forgeworks-ai`), and one package
+ * per release target, `@szentigrad3/fai-<slug>`, carries that target's release
+ * bundle (`forgeworks-ai-<slug>.tar.gz|zip`) unpacked: the SEA binary and the
  * directories the runtime resolves next to it. The launcher lists every
  * platform package as an optionalDependency with `os` and `cpu` set, so npm
  * downloads only the one for the machine, and runs its binary in place.
@@ -24,18 +24,18 @@
  */
 import { BUNDLE_TARGETS, type BundleTarget } from "./bundle-targets.js";
 
-export const LAUNCHER_PACKAGE = "atomic-agent";
-export const PLATFORM_SCOPE = "@atomicbot";
-export const GITHUB_REPO = "AtomicBot-ai/atomic-agent";
+export const LAUNCHER_PACKAGE = "forgeworks-ai";
+export const PLATFORM_SCOPE = "@szentigrad3";
+export const GITHUB_REPO = "szentigrad3/forgeworks-ai";
 
-/** `@atomicbot/atag-<slug>`; packaging/npm/atomic-agent/lib/platform.js must agree. */
+/** `@szentigrad3/fai-<slug>`; packaging/npm/forgeworks-ai/lib/platform.js must agree. */
 export function platformPackageName(slug: string): string {
-  return `${PLATFORM_SCOPE}/atag-${slug}`;
+  return `${PLATFORM_SCOPE}/fai-${slug}`;
 }
 
 /** The release asset a platform package is made from. */
 export function archiveName(target: BundleTarget): string {
-  return `atomic-agent-${target.slug}.${target.archiveExt}`;
+  return `forgeworks-ai-${target.slug}.${target.archiveExt}`;
 }
 
 /** The release target of a slug, or throws for an unknown one. */
@@ -60,7 +60,7 @@ export function versionFromTag(tag: string): string {
   return version;
 }
 
-/** A pre-release goes to the `next` dist-tag, so `npm i -g atomic-agent` never picks it. */
+/** A pre-release goes to the `next` dist-tag, so `npm i -g forgeworks-ai` never picks it. */
 export function distTag(version: string): "latest" | "next" {
   return /^[^+]*-/.test(version) ? "next" : "latest";
 }
@@ -125,7 +125,7 @@ const REPOSITORY = {
   url: `git+https://github.com/${GITHUB_REPO}.git`,
 };
 
-/** The manifest of `@atomicbot/atag-<slug>`. */
+/** The manifest of `@szentigrad3/fai-<slug>`. */
 export function platformManifest(input: {
   slug: string;
   version: string;
@@ -137,9 +137,9 @@ export function platformManifest(input: {
   return {
     name: platformPackageName(target.slug),
     version: input.version,
-    description: `The ${target.slug} binary of atomic-agent. Install atomic-agent instead; it picks this package for you.`,
+    description: `The ${target.slug} binary of forgeworks-ai. Install forgeworks-ai instead; it picks this package for you.`,
     license: "MIT",
-    homepage: "https://atomicagent.io",
+    homepage: "https://forgeworks.ai",
     repository: REPOSITORY,
     os: [target.platform],
     cpu: [target.arch],
@@ -166,7 +166,7 @@ export function launcherManifest(
 
 /**
  * Package directories in publish order: every platform package before the
- * launcher, so `npm i -g atomic-agent` never sees a launcher whose platform
+ * launcher, so `npm i -g forgeworks-ai` never sees a launcher whose platform
  * package is not there yet.
  */
 export function publishOrder(slugs: readonly string[]): string[] {

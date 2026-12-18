@@ -1,5 +1,5 @@
 /**
- * What `atomic-agent overnight` prints (ATO-1113): one compact line per
+ * What `forgeworks-ai overnight` prints (ATO-1113): one compact line per
  * finished step, the final reply picked out of the event stream, and the
  * closing summary. Pure, so the wording is pinned by unit tests.
  */
@@ -98,7 +98,7 @@ export function formatOvernightSummary(input: OvernightSummaryInput): string {
   }
   if (task.status === "pending") {
     lines.push(
-      `  interrupted by the system; the task stays queued to resume (atomic-agent task show ${task.id})`,
+      `  interrupted by the system; the task stays queued to resume (forgeworks-ai task show ${task.id})`,
     );
   }
   if (task.lastError && task.status !== "completed") {
@@ -115,8 +115,8 @@ export function formatDetachedNotice(taskId: string, logPath: string, dir: strin
     `overnight run started in the background: ${taskId}`,
     `  working in: ${dir}`,
     `  log:        ${logPath}`,
-    `  check it:   atomic-agent task show ${taskId}`,
-    `  stop it:    atomic-agent task cancel ${taskId}`,
+    `  check it:   forgeworks-ai task show ${taskId}`,
+    `  stop it:    forgeworks-ai task cancel ${taskId}`,
     "",
   ].join("\n");
 }
@@ -130,9 +130,9 @@ export function formatDetachedNotice(taskId: string, logPath: string, dir: strin
 export function formatTelegramUndelivered(lastError: string | null, taskId: string): string {
   let why: string;
   if (isChannelLockConflict(lastError)) {
-    // "already running in another atomic-agent (pid 123)"
+    // "already running in another forgeworks-ai (pid 123)"
     const held = describeChannelLockConflict(lastError ?? "");
-    why = `Telegram is ${held || "already running in another atomic-agent"} ` +
+    why = `Telegram is ${held || "already running in another forgeworks-ai"} ` +
       "(the desktop app or the TUI), so this run could not use it";
   } else {
     why = lastError
@@ -141,7 +141,7 @@ export function formatTelegramUndelivered(lastError: string | null, taskId: stri
   }
   return (
     `  telegram report not sent: ${why}. ` +
-    `The result is above and in \`atomic-agent task show ${taskId}\`.\n`
+    `The result is above and in \`forgeworks-ai task show ${taskId}\`.\n`
   );
 }
 

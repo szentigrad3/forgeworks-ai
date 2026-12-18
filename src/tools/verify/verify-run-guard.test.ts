@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApprovalGate } from "../../approval/approval-gate.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ToolContext } from "../tool-registry.js";
 import { buildVerifyRunTool } from "./verify-run.js";
 import { parseVerifyRunArgs } from "./verify-run-args.js";
@@ -13,7 +13,7 @@ import { guardVerifyCommand, guardVerifyRun, verifyRunCommands } from "./verify-
 // ATO-1266: verify.run used to start any command without the shell
 // guard, so `rm -rf ~` in the "throwaway copy" reached the real home.
 
-const CONFIG: Pick<AtomicAgentConfig, "browser"> = {
+const CONFIG: Pick<ForgeworksAIConfig, "browser"> = {
   browser: {
     enabled: true,
     channel: "chrome",

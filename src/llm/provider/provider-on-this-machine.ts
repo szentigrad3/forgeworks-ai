@@ -6,7 +6,7 @@
  * `local`). Callers use it to keep machine details off remote providers.
  */
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { isLocalProviderUrl } from "./presets/is-local-provider-url.js";
 import { resolveLlmConfig, type LlmProviderConfigEntry } from "./registry/provider-types.js";
 
@@ -30,7 +30,7 @@ export function isProviderOnThisMachine(
  * provider) is on this machine.
  */
 export function servedProviderOnThisMachine(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   providerId?: string,
 ): boolean {
   const llm = resolveLlmConfig(config);

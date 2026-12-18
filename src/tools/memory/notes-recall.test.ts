@@ -24,7 +24,7 @@ describe("memory.notes.recall", () => {
   let store: MemoryStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-notes-recall-tool-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-notes-recall-tool-"));
     store = new MemoryStore({
       dbFile: join(tmp, "memory.sqlite"),
       maxEntries: 1000,

@@ -63,7 +63,7 @@ describe("SessionStore turn archive", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-turn-archive-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-turn-archive-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file });
   });

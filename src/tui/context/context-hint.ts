@@ -18,7 +18,7 @@ export const HINT_SHARE = 0.1;
  * says to restart (ATO-2772: the tip used to name the key, not the way).
  */
 export const TOOL_SEARCH_ON_COMMAND =
-  "atag config set agent.tools.search on, then restart";
+  "fai config set agent.tools.search on, then restart";
 
 /**
  * Two or three short lines, or `null` when nothing is big enough to mention.

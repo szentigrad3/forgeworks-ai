@@ -51,7 +51,7 @@ describe("SessionStore.listSummaryPage", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-summ-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-summ-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file });
   });
@@ -198,7 +198,7 @@ describe("SessionStore.listSummaryPage — the walk", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-page-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-page-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

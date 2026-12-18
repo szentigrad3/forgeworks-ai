@@ -51,7 +51,7 @@ export interface SlackInboundContext {
 const SEEN_CAP = 500;
 
 const HELP_TEXT = [
-  "*Atomic Agent on Slack*",
+  "*Forgeworks AI on Slack*",
   "DM me, or @mention me in a channel, and I'll act on it. Every DM and every thread is its own conversation.",
   "Commands: `/atomic <command>`, or type them with `!` in a message or thread:",
   "• `!status`: this conversation's session id",

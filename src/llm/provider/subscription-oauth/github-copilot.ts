@@ -121,8 +121,8 @@ export class CopilotSignInRequiredError extends Error {
   constructor(reason: "no_tokens" | "refused") {
     super(
       reason === "no_tokens"
-        ? "Not signed in to GitHub Copilot (experimental). Run `atag login copilot`."
-        : "Sign in again: GitHub no longer accepts the Copilot sign-in (experimental). Run `atag login copilot`.",
+        ? "Not signed in to GitHub Copilot (experimental). Run `fai login copilot`."
+        : "Sign in again: GitHub no longer accepts the Copilot sign-in (experimental). Run `fai login copilot`.",
     );
     this.name = "CopilotSignInRequiredError";
     this.reason = reason;
@@ -135,7 +135,7 @@ export class CopilotNotAvailableError extends Error {
 
   constructor(status: number) {
     super(
-      `This GitHub account has no Copilot access for other apps (GitHub answered ${status}). Check that Copilot is active on the account, then run \`atag login copilot\` again.`,
+      `This GitHub account has no Copilot access for other apps (GitHub answered ${status}). Check that Copilot is active on the account, then run \`fai login copilot\` again.`,
     );
     this.name = "CopilotNotAvailableError";
     this.status = status;

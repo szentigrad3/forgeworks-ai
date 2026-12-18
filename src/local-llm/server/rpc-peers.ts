@@ -5,7 +5,7 @@ import type { DeviceProbeSpawn } from "../backend/gpu-devices.js";
 /**
  * `localModels.managed.rpcServers` (ATO-2338): other computers on the
  * same network that lend their memory and compute to one model through
- * llama.cpp RPC. Each runs `atomic-agent models rpc-worker`, which starts
+ * llama.cpp RPC. Each runs `forgeworks-ai models rpc-worker`, which starts
  * llama.cpp's `rpc-server`; this computer's managed launch then adds
  * `--rpc host:port,...` and llama.cpp places layers on those devices as
  * if they were local GPUs. Empty (the default) keeps the launch

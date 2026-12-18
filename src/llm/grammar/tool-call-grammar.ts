@@ -124,7 +124,7 @@ export class ToolCallParseError extends Error {
 }
 
 export function loadToolCallGrammar(): string {
-  const override = process.env.ATOMIC_AGENT_TOOL_CALL_GRAMMAR;
+  const override = process.env.FORGEWORKS_TOOL_CALL_GRAMMAR;
   if (typeof override === "string" && override.length > 0) {
     return readFileSync(override, "utf8");
   }
@@ -144,7 +144,7 @@ export function loadToolCallGrammar(): string {
     return fromSea;
   }
   throw new Error(
-    "tool-call.gbnf not found (set ATOMIC_AGENT_TOOL_CALL_GRAMMAR, install grammars next to the binary, or run from a dev tree)",
+    "tool-call.gbnf not found (set FORGEWORKS_TOOL_CALL_GRAMMAR, install grammars next to the binary, or run from a dev tree)",
   );
 }
 

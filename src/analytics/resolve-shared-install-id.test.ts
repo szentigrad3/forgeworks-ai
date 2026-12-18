@@ -28,7 +28,7 @@ describe("resolveSharedInstallId", () => {
   beforeEach(() => {
     dir = mkdtempSync(join(tmpdir(), "atomic-shared-id-"));
     file = join(dir, "install-id");
-    env = { VITEST: "1", ATOMIC_AGENT_INSTALL_ID_FILE: file };
+    env = { VITEST: "1", FORGEWORKS_INSTALL_ID_FILE: file };
   });
 
   afterEach(() => {
@@ -79,7 +79,7 @@ describe("resolveSharedInstallId", () => {
       home,
     });
     expect(id).toBe(LOCAL);
-    expect(existsSync(join(home, ".atomic-agent-install-id"))).toBe(false);
+    expect(existsSync(join(home, ".forgeworks-ai-install-id"))).toBe(false);
   });
 
   it("falls back to the local id when the shared file cannot be written", () => {
@@ -90,17 +90,17 @@ describe("resolveSharedInstallId", () => {
       enabled: true,
       env: {
         VITEST: "1",
-        ATOMIC_AGENT_INSTALL_ID_FILE: join(dir, "placeholder", "x"),
+        FORGEWORKS_INSTALL_ID_FILE: join(dir, "placeholder", "x"),
       },
     });
     expect(id).toBe(LOCAL);
   });
 
-  it("returns the local id under ATOMIC_AGENT_ANALYTICS=off without writing", () => {
+  it("returns the local id under FORGEWORKS_ANALYTICS=off without writing", () => {
     const id = resolveSharedInstallId({
       localId: LOCAL,
       enabled: true,
-      env: { ...env, ATOMIC_AGENT_ANALYTICS: "off" },
+      env: { ...env, FORGEWORKS_ANALYTICS: "off" },
     });
     expect(id).toBe(LOCAL);
     expect(existsSync(file)).toBe(false);
@@ -115,10 +115,10 @@ describe("resolveSharedInstallId", () => {
 
   it("resolves the default path under the home dir", () => {
     expect(resolveSharedInstallIdPath({}, "/h")).toBe(
-      join("/h", ".atomic-agent-install-id"),
+      join("/h", ".forgeworks-ai-install-id"),
     );
     expect(
-      resolveSharedInstallIdPath({ ATOMIC_AGENT_INSTALL_ID_FILE: "/x/id" }, "/h"),
+      resolveSharedInstallIdPath({ FORGEWORKS_INSTALL_ID_FILE: "/x/id" }, "/h"),
     ).toBe("/x/id");
   });
 });
@@ -134,7 +134,7 @@ describe("resolveSharedInstallId — desktop adopts the terminal id", () => {
     file = join(dir, "install-id");
     terminalStateDir = join(dir, "terminal-state");
     mkdirSync(terminalStateDir, { recursive: true });
-    env = { VITEST: "1", ATOMIC_AGENT_INSTALL_ID_FILE: file };
+    env = { VITEST: "1", FORGEWORKS_INSTALL_ID_FILE: file };
   });
 
   afterEach(() => {

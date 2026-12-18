@@ -766,7 +766,7 @@ export class PlaywrightBackend implements BrowserBackend {
     if (!executable) {
       throw new Error(
         "Could not find a Chromium-family browser (Chrome, Edge, Brave, or Chromium). " +
-          "Install one, or set ATOMIC_AGENT_BROWSER_EXECUTABLE_PATH to the binary path.",
+          "Install one, or set FORGEWORKS_BROWSER_EXECUTABLE_PATH to the binary path.",
       );
     }
     // Drop locks left by a previous hard kill / SIGINT so Chromium can

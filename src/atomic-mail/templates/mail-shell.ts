@@ -1,7 +1,7 @@
 import { renderPixelText } from "./pixel-font.js";
 
 /**
- * The frame every Atomic Agent mail is drawn in: a CRT bezel, a
+ * The frame every Forgeworks AI mail is drawn in: a CRT bezel, a
  * transmission header, a pixel-font banner flanked by two invaders,
  * a readout panel, a footer that says who is speaking.
  *

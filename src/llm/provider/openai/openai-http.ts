@@ -817,7 +817,7 @@ function warnCreditLimitRetry(
     deps.logger.warn(message, context);
     return;
   }
-  process.stderr.write(`[atomic-agent] ${message}\n`);
+  process.stderr.write(`[forgeworks-ai] ${message}\n`);
 }
 
 /**

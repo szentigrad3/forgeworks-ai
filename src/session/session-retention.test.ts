@@ -40,7 +40,7 @@ describe("pruneSessions", () => {
   let tracesDir: string;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-retention-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-retention-"));
     tracesDir = join(tmp, "traces");
     mkdirSync(tracesDir, { recursive: true });
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });

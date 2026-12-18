@@ -15,7 +15,7 @@ import { usageHelp } from "../session/usage-report-args.js";
  * of the composer's hotkey chips and the approval card (and of Claude
  * Code's `esc to interrupt`). So the TUI writes `esc`, `ctrl+x` and
  * `usage:`. The CLI's `--help` keeps `Usage:` (`tui-args.ts` prints the
- * `atomic-agent tui` help, which is CLI text).
+ * `forgeworks-ai tui` help, which is CLI text).
  *
  * This guard reads every TUI source file with its comments taken out and
  * fails on the old spellings, so a new hint cannot bring them back. Text

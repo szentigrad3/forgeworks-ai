@@ -15,7 +15,7 @@ describe("models check (ATO-873)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-check-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
@@ -26,7 +26,7 @@ describe("models check (ATO-873)", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

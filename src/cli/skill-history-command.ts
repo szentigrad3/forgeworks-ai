@@ -41,14 +41,14 @@ export const SKILL_HISTORY_HELP_LINES = [
 export async function handleSkillLearned(args: string[]): Promise<number> {
   const command = parseLearnCommand(args.join(" "));
   if (command.kind === "error") {
-    process.stderr.write("usage: atomic-agent skill learned [show <id> [--json] | undo <id> | approve <id> | discard <id>]\n");
+    process.stderr.write("usage: forgeworks-ai skill learned [show <id> [--json] | undo <id> | approve <id> | discard <id>]\n");
     return 2;
   }
   const config = getConfig();
   const result = await runLearnCommand(
     command,
     { stateDir: config.paths.stateDir, skillsDir: config.paths.globalSkillsDir },
-    "atomic-agent skill learned",
+    "forgeworks-ai skill learned",
   );
   (result.ok ? process.stdout : process.stderr).write(`${result.text}\n`);
   return result.ok ? 0 : 1;
@@ -83,7 +83,7 @@ export async function handleSkillHistory(args: string[]): Promise<number> {
   if (name !== undefined) {
     const versions = await listSkillVersions(paths.historyDir, name);
     process.stdout.write(versions.length ? `versions: ${versions.join(" ")}\n` : "versions: (none)\n");
-    if (existsSync(join(paths.archiveDir, name))) process.stdout.write(`archived: yes (atomic-agent skill restore ${name})\n`);
+    if (existsSync(join(paths.archiveDir, name))) process.stdout.write(`archived: yes (forgeworks-ai skill restore ${name})\n`);
     const usage = await new SkillChangeRecorder(config.paths.globalSkillsDir, paths).ledger.get(name);
     if (usage) {
       const last = usage.lastUsedAt ? new Date(usage.lastUsedAt).toISOString() : "never";
@@ -98,7 +98,7 @@ export async function handleSkillRestore(args: string[]): Promise<number> {
   const versionIndex = args.indexOf("--version");
   const version = versionIndex >= 0 ? args[versionIndex + 1] : undefined;
   if (!name || (versionIndex >= 0 && (!version || version.startsWith("-")))) {
-    process.stderr.write("usage: atomic-agent skill restore <name> [--version <id>|archive]\n");
+    process.stderr.write("usage: forgeworks-ai skill restore <name> [--version <id>|archive]\n");
     return 2;
   }
   if (!isCuratableSkillName(name)) {
@@ -161,7 +161,7 @@ export async function handleSkillCurate(args: string[]): Promise<number> {
   for (const line of lines) process.stdout.write(`${dryRun ? "would " : ""}${line}\n`);
   for (const e of result.errors) process.stderr.write(`WARN: ${e.name}: ${e.error}\n`);
   if (!dryRun && result.archived.length > 0) {
-    process.stdout.write(`archived ${result.archived.length}; undo with: atomic-agent skill restore <name>\n`);
+    process.stdout.write(`archived ${result.archived.length}; undo with: forgeworks-ai skill restore <name>\n`);
   }
   return result.errors.length > 0 ? 1 : 0;
 }

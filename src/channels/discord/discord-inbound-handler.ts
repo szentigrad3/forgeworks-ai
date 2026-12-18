@@ -117,7 +117,7 @@ export const DISCORD_ATTACHMENT_DOWNLOAD_LIMIT_BYTES = 50 * 1024 * 1024;
 const ATTACHMENT_FETCH_TIMEOUT_MS = 60_000;
 
 const HELP_TEXT = [
-  "**atomic-agent — Discord remote control**",
+  "**forgeworks-ai — Discord remote control**",
   "",
   "DM me, or @mention me in a channel, and I'll act on it.",
   "Every channel (and thread) is its own conversation.",

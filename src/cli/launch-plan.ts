@@ -1,5 +1,5 @@
 /**
- * The env and args `atag launch` gives a CLI (launch-command.ts), and the
+ * The env and args `fai launch` gives a CLI (launch-command.ts), and the
  * masked shell lines `--print-env` shows for them.
  */
 
@@ -7,7 +7,7 @@ import { DEFAULT_LAUNCH_MODEL, type LaunchIntegration, type LaunchPlan } from ".
 import type { LaunchArgs } from "./launch-args.js";
 import { formatCommandLine, formatEnvLine, type PrintEnvShell } from "./print-env-format.js";
 
-export const MASKED = "<hidden: atag launch --print-key>";
+export const MASKED = "<hidden: fai launch --print-key>";
 
 /** Model label for the bare local model when the server names none. */
 export const LOCAL_MODEL_FALLBACK_NAME = "local-model";
@@ -34,7 +34,7 @@ export function formatPrintEnv(binary: string, plan: LaunchPlan, shell: PrintEnv
 /**
  * The CLI's env and args. Local mode points it at `<serve>/local` and
  * names the loaded model (the person's `--model` wins); agent mode at
- * the serve root with the `atomic-agent` label.
+ * the serve root with the `forgeworks-ai` label.
  */
 export function buildPlan(
   integration: LaunchIntegration,

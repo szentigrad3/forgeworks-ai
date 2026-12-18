@@ -54,7 +54,7 @@ describe("LocalModelsOrchestrator — a GGUF added from disk", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-orch-gguf-"));
     userDir = mkdtempSync(join(tmpdir(), "local-models-orch-gguf-user-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     previousFetch = globalThis.fetch;
     fetchMock = vi.fn(async () => new Response(null, { status: 500 }));
@@ -89,7 +89,7 @@ describe("LocalModelsOrchestrator — a GGUF added from disk", () => {
   afterEach(() => {
     globalThis.fetch = previousFetch;
     setCustomLocalModels([]);
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });

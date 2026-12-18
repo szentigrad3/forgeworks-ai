@@ -8,7 +8,7 @@ import { estimateSavedByLocal, resolveReferenceModel, type SavedByLocal } from "
 /**
  * One usage report (ATO-2442): the per-day summary, the tool and
  * project breakdown and the "saved by local" estimate, built once from
- * the history and read the same way by `atomic-agent usage`, the TUI's
+ * the history and read the same way by `forgeworks-ai usage`, the TUI's
  * `/usage` and `GET /api/usage` (the desktop's Usage tab).
  */
 export interface UsageReport {

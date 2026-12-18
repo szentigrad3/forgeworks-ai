@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import { checkMissingSearchKey } from "./warn-missing-search-key.js";
 
 function makeConfig(
-  overrides: Partial<AtomicAgentConfig["web"]["search"]> = {},
-): Pick<AtomicAgentConfig, "web"> {
+  overrides: Partial<ForgeworksAIConfig["web"]["search"]> = {},
+): Pick<ForgeworksAIConfig, "web"> {
   return {
     web: {
       search: {
@@ -25,7 +25,7 @@ function makeConfig(
         ...overrides,
       },
     },
-  } as Pick<AtomicAgentConfig, "web">;
+  } as Pick<ForgeworksAIConfig, "web">;
 }
 
 describe("checkMissingSearchKey", () => {

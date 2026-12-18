@@ -11,7 +11,7 @@ A short list of favorite chat models (ATO-2169), at most twenty, each `provider/
 
 One list for both apps (ATO-2500): the desktop model picker's Favorites group reads and writes the same `<stateDir>/model-favorites.json` (the desktop moved its old per-window list into it once). The terminal reads the file again on every ctrl+p and `/model favorite`, so a star set in the desktop is there on the next press; the bar's `fav n/m` follows on that read.
 
-`atomic-agent --models a/b,c/d` (or `atomic-agent tui --models ...`, pi's `--models`) gives this session its own ring, in that order, instead of the saved one. `/model favorite` then changes that session list and says it is not saved; the file is left alone.
+`forgeworks-ai --models a/b,c/d` (or `forgeworks-ai tui --models ...`, pi's `--models`) gives this session its own ring, in that order, instead of the saved one. `/model favorite` then changes that session list and says it is not saved; the file is left alone.
 
 ## Ownership and entry points
 

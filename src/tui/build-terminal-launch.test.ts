@@ -37,15 +37,15 @@ describe("agentArgv", () => {
       agentArgv(
         input({
           isSea: true,
-          execPath: "/usr/local/bin/atomic-agent",
-          argv: ["/usr/local/bin/atomic-agent", "/usr/local/bin/atomic-agent"],
+          execPath: "/usr/local/bin/forgeworks-ai",
+          argv: ["/usr/local/bin/forgeworks-ai", "/usr/local/bin/forgeworks-ai"],
         }),
       ),
-    ).toEqual(["/usr/local/bin/atomic-agent", "tui"]);
+    ).toEqual(["/usr/local/bin/forgeworks-ai", "tui"]);
   });
 
   it("always asks for the tui explicitly", () => {
-    // The parent may have been started as `atomic-agent` with no args.
+    // The parent may have been started as `forgeworks-ai` with no args.
     expect(
       agentArgv(input({ argv: ["/usr/local/bin/node", "/opt/a.js"] })),
     ).toContain("tui");
@@ -78,10 +78,10 @@ describe("buildTerminalLaunch — macOS", () => {
     // The spawned terminal starts a login shell and inherits nothing —
     // without this the second window would use a different state dir.
     const launch = buildTerminalLaunch(
-      input({ env: { ATOMIC_AGENT_STATE_DIR: "/tmp/state dir" } }),
+      input({ env: { FORGEWORKS_STATE_DIR: "/tmp/state dir" } }),
     );
     expect(launch?.args[1]).toContain(
-      "ATOMIC_AGENT_STATE_DIR='/tmp/state dir'",
+      "FORGEWORKS_STATE_DIR='/tmp/state dir'",
     );
   });
 
@@ -122,11 +122,11 @@ describe("buildTerminalLaunch — Linux", () => {
     expect(launch?.args[0]).toBe("-e");
   });
 
-  it("honours $ATOMIC_AGENT_TERMINAL over the probe order", () => {
+  it("honours $FORGEWORKS_TERMINAL over the probe order", () => {
     const launch = buildTerminalLaunch(
       input({
         platform: "linux",
-        env: { ATOMIC_AGENT_TERMINAL: "foot", TERMINAL: "xterm" },
+        env: { FORGEWORKS_TERMINAL: "foot", TERMINAL: "xterm" },
         hasBinary: () => true,
       }),
     );

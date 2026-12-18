@@ -5,7 +5,7 @@
  *
  * Shared by `/model` in the chat channels (`model-command.ts`) and by
  * `POST /api/llm/active` (`src/http/route-llm-active.ts`), the route the
- * desktop calls instead of restarting `atag serve` on every model pick
+ * desktop calls instead of restarting `fai serve` on every model pick
  * (ATO-1021). Both surfaces must land in exactly the same state, which
  * is why the order and the rollback live here once.
  *
@@ -14,7 +14,7 @@
  * on the same provider needs the rebuild.
  */
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import { getConfig } from "../config/index.js";
 import { LOCAL_PROVIDER_KIND } from "../config/llm-run-mode-config.js";
 import {
@@ -59,7 +59,7 @@ export type LlmSwitchOutcome = { ok: true } | { ok: false; error: string };
  */
 export function missingApiKey(
   entry: LlmProviderConfigEntry,
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
 ): { envVar: string | null } | null {
   const envVar = config.llm?.providers.find(
     (e) => e.id === entry.id,

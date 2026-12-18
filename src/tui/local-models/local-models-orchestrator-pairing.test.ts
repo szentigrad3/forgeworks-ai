@@ -56,7 +56,7 @@ describe("LocalModelsOrchestrator embedding pairing", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-pair-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     // These tests cover the llama.cpp engine; Atomic Core is the default since config v77.
     persistUserLocalModelsConfig({ managed: { engine: "llama-server" } });
@@ -73,7 +73,7 @@ describe("LocalModelsOrchestrator embedding pairing", () => {
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

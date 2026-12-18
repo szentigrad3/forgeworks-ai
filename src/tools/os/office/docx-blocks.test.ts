@@ -162,12 +162,12 @@ describe("appendToDocx into a document that already has lists", () => {
     expect((await text(zip, "word/_rels/document.xml.rels")).match(/numbering\.xml/g)).toHaveLength(1);
   });
 
-  it("marks an appended block as one tracked insertion by Atomic Agent", async () => {
+  it("marks an appended block as one tracked insertion by Forgeworks AI", async () => {
     const base = await createDocx(parseBlocks(["Existing text."]));
     const data = await appendToDocx(base, parseBlocks(["Added **line**", "| a | b |\n| c | d |"]), { revision: rev() });
     const doc = await text(await parts(data), "word/document.xml");
     expect(XMLValidator.validate(doc)).toBe(true);
-    expect(doc).toContain('w:author="Atomic Agent" w:date="2026-11-18T09:30:00Z"');
+    expect(doc).toContain('w:author="Forgeworks AI" w:date="2026-11-18T09:30:00Z"');
     expect(doc).toMatch(/<w:ins w:id="\d+" [^>]*><w:r><w:t xml:space="preserve">Added <\/w:t><\/w:r><\/w:ins>/);
     expect(doc).toMatch(/<w:trPr><w:ins [^>]*\/><\/w:trPr>/);
     expect(doc).toMatch(/<w:pPr><w:rPr><w:ins [^>]*\/><\/w:rPr><\/w:pPr>/);
@@ -180,8 +180,8 @@ describe("appendToDocx into a document that already has lists", () => {
   it("trackInserted flags a list paragraph's mark after its numbering", () => {
     const xml = trackInserted('<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>x</w:t></w:r></w:p>', rev(7));
     expect(xml).toBe(
-      '<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:rPr><w:ins w:id="8" w:author="Atomic Agent" w:date="2026-11-18T09:30:00Z"/></w:rPr></w:pPr>' +
-        '<w:ins w:id="7" w:author="Atomic Agent" w:date="2026-11-18T09:30:00Z"><w:r><w:t>x</w:t></w:r></w:ins></w:p>',
+      '<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:rPr><w:ins w:id="8" w:author="Forgeworks AI" w:date="2026-11-18T09:30:00Z"/></w:rPr></w:pPr>' +
+        '<w:ins w:id="7" w:author="Forgeworks AI" w:date="2026-11-18T09:30:00Z"><w:r><w:t>x</w:t></w:r></w:ins></w:p>',
     );
   });
 });
@@ -197,8 +197,8 @@ describe("trackedReplaceInPartXml", () => {
     expect(xml).toBe(
       "<w:p>" +
         '<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Hello </w:t></w:r>' +
-        '<w:del w:id="10" w:author="Atomic Agent" w:date="2026-11-18T09:30:00Z"><w:r><w:rPr><w:b/></w:rPr><w:delText xml:space="preserve">world</w:delText></w:r></w:del>' +
-        '<w:ins w:id="11" w:author="Atomic Agent" w:date="2026-11-18T09:30:00Z"><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">there</w:t></w:r></w:ins>' +
+        '<w:del w:id="10" w:author="Forgeworks AI" w:date="2026-11-18T09:30:00Z"><w:r><w:rPr><w:b/></w:rPr><w:delText xml:space="preserve">world</w:delText></w:r></w:del>' +
+        '<w:ins w:id="11" w:author="Forgeworks AI" w:date="2026-11-18T09:30:00Z"><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">there</w:t></w:r></w:ins>' +
         "</w:p>",
     );
   });

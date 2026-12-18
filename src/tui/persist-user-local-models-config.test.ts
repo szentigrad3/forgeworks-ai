@@ -43,14 +43,14 @@ describe("persistUserLocalLlmUrl", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-local-llm-persist-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -282,7 +282,7 @@ describe("persistUserLocalModelsConfig over a newer build's engine and variant",
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-local-llm-set-aside-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     setConfigNoticeSink(() => {});
     path = getUserConfigPath(stateDir);
@@ -296,7 +296,7 @@ describe("persistUserLocalModelsConfig over a newer build's engine and variant",
   afterEach(() => {
     setConfigNoticeSink(null);
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

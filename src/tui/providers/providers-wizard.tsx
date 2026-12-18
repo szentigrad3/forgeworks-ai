@@ -181,7 +181,7 @@ function renderLineField(props: {
 /**
  * ATO-1204: is this subscription CLI installed and signed in? Asked once when
  * the step opens (`--version`, and `codex login status`; never a turn), the
- * same check as `atomic-agent providers status`.
+ * same check as `forgeworks-ai providers status`.
  */
 function useSubscriptionCliStatus(
   cli: "claude" | "codex" | null,

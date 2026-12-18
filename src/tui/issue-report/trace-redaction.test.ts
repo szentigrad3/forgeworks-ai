@@ -211,7 +211,7 @@ describe("redactTraceNdjson", () => {
       ts: 4,
       outcome: "failed",
       reason:
-        "candidate hydration failed: unable to open database file /Users/valerii/proj/.atomic-agent/memory.sqlite",
+        "candidate hydration failed: unable to open database file /Users/valerii/proj/.forgeworks-ai/memory.sqlite",
     };
     const ndjson = `${JSON.stringify(row)}\n`;
     for (const level of ["errors", "scrubbed"] as const) {

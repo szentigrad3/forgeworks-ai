@@ -20,18 +20,18 @@ import { checkForAppUpdate } from "../update/index.js";
 describe("applyOfflineModeFromConfigFile (ATO-1084)", () => {
   const original = getGlobalDispatcher();
   let stateDir: string;
-  const savedEnv = process.env.ATOMIC_AGENT_OFFLINE;
+  const savedEnv = process.env.FORGEWORKS_OFFLINE;
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-offline-"));
-    delete process.env.ATOMIC_AGENT_OFFLINE;
+    delete process.env.FORGEWORKS_OFFLINE;
     resetOfflineNetworkForTests();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    if (savedEnv === undefined) delete process.env.ATOMIC_AGENT_OFFLINE;
-    else process.env.ATOMIC_AGENT_OFFLINE = savedEnv;
+    if (savedEnv === undefined) delete process.env.FORGEWORKS_OFFLINE;
+    else process.env.FORGEWORKS_OFFLINE = savedEnv;
     resetOfflineNetworkForTests();
     setGlobalDispatcher(original);
     resetTransportDeadlines();

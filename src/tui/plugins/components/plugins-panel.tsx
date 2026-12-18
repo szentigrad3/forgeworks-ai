@@ -27,7 +27,7 @@ const FIXED_ROWS = 4;
  * a "needs a key" mark when a switched-on MCP server lacks a variable.
  * Enter opens a plugin's parts, each with its own switch.
  *
- * Installing is not here on purpose: `atomic-agent plugin install
+ * Installing is not here on purpose: `forgeworks-ai plugin install
  * <folder>` (and the marketplace flow, which lands separately) own it.
  */
 export function PluginsPanel({ panel, maxRows = 14 }: PluginsPanelProps): ReactElement {
@@ -85,7 +85,7 @@ function ListView({ panel, maxRows }: { panel: PluginsPanelState; maxRows: numbe
       <Box marginTop={1} flexDirection="column">
         <Text color={theme.colors.muted}>No plugins installed.</Text>
         <Text color={theme.colors.muted}>
-          Install one from a terminal: atomic-agent plugin install {"<folder>"}
+          Install one from a terminal: forgeworks-ai plugin install {"<folder>"}
         </Text>
       </Box>
     );

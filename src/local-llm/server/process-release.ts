@@ -81,7 +81,7 @@ export function noteReleaseTimeout(
   try {
     appendFileSync(
       logPath,
-      `\n[atomic-agent] stop: ${what} ${result.waitedMs}ms after the stop; carrying on\n`,
+      `\n[forgeworks-ai] stop: ${what} ${result.waitedMs}ms after the stop; carrying on\n`,
     );
   } catch {
     /* no note: the start below reports its own failure */

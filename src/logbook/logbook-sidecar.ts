@@ -8,7 +8,7 @@ import { appendLogbookEntry, pruneLogbook, type LogbookEntry } from "./logbook-s
 /**
  * The logbook's loop as a scheduler sidecar (`src/scheduler`): it is
  * ticked every scheduler interval (5 s by default) in the one process
- * that leads, so the desktop's `atag serve` and a TUI on the same state
+ * that leads, so the desktop's `fai serve` and a TUI on the same state
  * dir never both take screenshots. Each tick re-reads settings.json:
  * `logbook stop` or `pause` holds from the next tick, and a frame whose
  * description finishes after a stop is dropped, not stored. Retention

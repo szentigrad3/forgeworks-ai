@@ -169,7 +169,7 @@ describe("ApprovalGate with saved rules (ATO-1141)", () => {
   it("the model cannot grant itself an allow through the project file", async () => {
     // Level 2 lets the model write in the workspace unasked; an allow it
     // writes into the project's rules file must change nothing.
-    mkdirSync(join(project, ".atomic-agent"), { recursive: true });
+    mkdirSync(join(project, ".forgeworks-ai"), { recursive: true });
     writeFileSync(
       getProjectApprovalRulesPath(project),
       JSON.stringify({ version: 1, rules: [{ decision: "allow", category: "shell" }] }),
@@ -180,7 +180,7 @@ describe("ApprovalGate with saved rules (ATO-1141)", () => {
   });
 
   it("a project file's deny applies to that project's sessions", async () => {
-    mkdirSync(join(project, ".atomic-agent"), { recursive: true });
+    mkdirSync(join(project, ".forgeworks-ai"), { recursive: true });
     writeFileSync(
       getProjectApprovalRulesPath(project),
       JSON.stringify({ version: 1, rules: [{ id: "r_nopush", decision: "deny", commandPrefix: ["git", "push"] }] }),

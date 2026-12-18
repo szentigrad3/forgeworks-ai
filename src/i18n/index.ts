@@ -62,7 +62,7 @@ export function languageFromLocale(raw: string | undefined | null): UiLanguage |
  * Which language to show, in this order:
  *
  * 1. `tui.language` in config.json, when it names a language (not `auto`);
- * 2. `ATOMIC_AGENT_LANG`, when it names a supported one;
+ * 2. `FORGEWORKS_LANG`, when it names a supported one;
  * 3. the system locale: the first of `LC_ALL`, `LC_MESSAGES`, `LANG` that
  *    is set, as POSIX reads them (`LC_ALL=C` means English even when
  *    `LANG` says otherwise);
@@ -74,7 +74,7 @@ export function resolveUiLanguage(
   const fromSetting = options.setting === "auto" ? null : languageFromLocale(options.setting);
   if (fromSetting) return fromSetting;
   const env = options.env ?? process.env;
-  const fromEnv = languageFromLocale(env["ATOMIC_AGENT_LANG"]);
+  const fromEnv = languageFromLocale(env["FORGEWORKS_LANG"]);
   if (fromEnv) return fromEnv;
   const locale = [env["LC_ALL"], env["LC_MESSAGES"], env["LANG"]].find(
     (value) => value !== undefined && value.trim() !== "",

@@ -136,7 +136,7 @@ describe("AgentLoop mid-turn steering", () => {
   let workingDir: string;
 
   beforeEach(() => {
-    workingDir = mkdtempSync(join(tmpdir(), "atomic-agent-steer-"));
+    workingDir = mkdtempSync(join(tmpdir(), "forgeworks-ai-steer-"));
   });
 
   afterEach(() => {

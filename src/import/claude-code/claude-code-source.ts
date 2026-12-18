@@ -9,7 +9,7 @@ import { basename, dirname, join } from "node:path";
  *
  * Layout:
  *  - `skills/<name>/SKILL.md`                — agent skills (same manifest
- *    family atomic-agent uses, so a skill imports as a directory copy).
+ *    family forgeworks-ai uses, so a skill imports as a directory copy).
  *  - `projects/<slug>/<uuid>.jsonl`          — session transcripts, one
  *    JSON event per line (`user` / `assistant` rows carry the messages).
  *  - `projects/<slug>/memory/*.md`           — per-project auto-memory

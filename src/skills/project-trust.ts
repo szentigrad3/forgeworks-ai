@@ -15,7 +15,7 @@ export const DECLINED_SKILL_REASON = "declined in this folder";
 /** Command an operator runs to trust a folder from a terminal. */
 export function projectTrustHint(workingDir: string): string {
   const arg = /^[\w@%+=:,./\\-]+$/.test(workingDir) ? workingDir : `"${workingDir}"`;
-  return `atomic-agent skill project on --workspace ${arg}`;
+  return `forgeworks-ai skill project on --workspace ${arg}`;
 }
 
 /** Trust key for a folder; a folder that cannot be resolved has no record. */

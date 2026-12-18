@@ -75,7 +75,7 @@ export interface AnalyticsClientOptions {
  *   - stamped with the `platform` OS tag (`darwin` / `linux` / `win32`);
  *   - stamped with the `app_version` tag (the running app version);
  *   - stamped with `arch` and `surface` (always; without dimensions the
- *     surface comes from `ATOMIC_AGENT_SURFACE`, else `cli`), and — when
+ *     surface comes from `FORGEWORKS_SURFACE`, else `cli`), and — when
  *     dimensions are given — `install_channel`, `install_source` and
  *     `desktop_version` (desktop only).
  *
@@ -213,7 +213,7 @@ export class AnalyticsClient {
 
 /**
  * Construct an {@link AnalyticsClient}, or return `null` when analytics is
- * disabled by config, forced off by `ATOMIC_AGENT_ANALYTICS=off`, or the
+ * disabled by config, forced off by `FORGEWORKS_ANALYTICS=off`, or the
  * project key is the placeholder sentinel. A `null` client is the
  * runtime's "analytics off" signal — callers guard on it before emitting
  * events.

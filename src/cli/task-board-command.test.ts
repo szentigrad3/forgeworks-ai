@@ -13,7 +13,7 @@ import {
   handleMove,
 } from "./task-board-command.js";
 
-/** ATO-2498: the task board from the terminal (`atag task board`, `atag task move`, ...). */
+/** ATO-2498: the task board from the terminal (`fai task board`, `fai task move`, ...). */
 describe("task board commands", () => {
   let tmp: string;
   let dbFile: string;

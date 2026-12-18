@@ -159,7 +159,7 @@ describe("local refusal tags (ATO-421, ATO-769)", () => {
       localEngine: "atomic-core",
       connectionRefused: true,
       engineLiveness: "pid 4242",
-      engineLivenessReason: "EACCES /Users/someone/.atomic-agent",
+      engineLivenessReason: "EACCES /Users/someone/.forgeworks-ai",
       engineLock: "/tmp/lock",
     });
     expect(odd).toMatchObject({ engine_liveness: "unknown", engine_liveness_reason: "unknown", engine_lock: "unknown" });
@@ -355,7 +355,7 @@ describe("sanitizeLlmFailureTags: the engine wait verdict (ATO-1432)", () => {
     const tags = sanitizeLlmFailureTags({
       localEngine: "atomic-core",
       engineWaitVerdict: "pid 4242",
-      engineWaitReason: "EACCES /Users/someone/.atomic-agent",
+      engineWaitReason: "EACCES /Users/someone/.forgeworks-ai",
     });
     expect(tags).toMatchObject({ engine_wait_verdict: "unknown", engine_wait_reason: "unknown" });
     expect(JSON.stringify(tags)).not.toContain("someone");

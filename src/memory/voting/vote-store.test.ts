@@ -19,7 +19,7 @@ interface Fixture {
 }
 
 function makeFixture(): Fixture {
-  const tmp = mkdtempSync(join(tmpdir(), "atomic-agent-vote-"));
+  const tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-vote-"));
   const db = new DatabaseCtor(join(tmp, "memory.sqlite"));
   db.pragma("foreign_keys = ON");
   applyMigrations(db);

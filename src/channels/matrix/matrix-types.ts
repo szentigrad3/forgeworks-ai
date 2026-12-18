@@ -1,7 +1,7 @@
 /**
  * Shared primitives for the Matrix remote-control channel (ATO-632).
  *
- * atomic-agent talks to a Matrix homeserver over the plain
+ * forgeworks-ai talks to a Matrix homeserver over the plain
  * Client-Server API with the global `fetch`: no `matrix-js-sdk`, no
  * `matrix-bot-sdk`. The channel needs a handful of endpoints (whoami,
  * sync, join, leave, send, typing); a client library would add a large
@@ -31,7 +31,7 @@ export const MATRIX_SYNC_TIMEOUT_MS = 30_000;
 
 /** Sent at most once per room per window when an encrypted event arrives. */
 export const ENCRYPTED_ROOM_NOTICE =
-  "This room is end-to-end encrypted, and atomic-agent cannot read encrypted messages yet. " +
+  "This room is end-to-end encrypted, and forgeworks-ai cannot read encrypted messages yet. " +
   "Talk to me in an unencrypted room (create a room with encryption off and invite me).";
 
 /** One encrypted-room notice per room per this many ms. */

@@ -14,8 +14,8 @@ import {
   type UninstallCommandDeps,
 } from "./uninstall-command.js";
 
-const STATE_DIR = "/Users/op/.atomic-agent";
-const BINARY = "/Users/op/.local/bin/atomic-agent";
+const STATE_DIR = "/Users/op/.forgeworks-ai";
+const BINARY = "/Users/op/.local/bin/forgeworks-ai";
 
 const SHARED: DesktopSharing = {
   stateDir: STATE_DIR,
@@ -46,7 +46,7 @@ function makePlan(
   };
 }
 
-describe("atomic-agent uninstall: desktop app sharing the state folder", () => {
+describe("forgeworks-ai uninstall: desktop app sharing the state folder", () => {
   let out: string[];
   let deps: UninstallCommandDeps;
   const resolvePlan = vi.fn();
@@ -105,12 +105,12 @@ describe("atomic-agent uninstall: desktop app sharing the state folder", () => {
       makePlan({
         ...noDesktopSharing(STATE_DIR),
         signals: ["legacy-dir"],
-        legacyDir: "/Users/op/.atomic-agent-desktop",
+        legacyDir: "/Users/op/.forgeworks-ai-desktop",
       }),
     );
     await uninstallCommand(["--dry-run"], deps);
     expect(stdout()).toContain(
-      legacyDesktopDirNotice("/Users/op/.atomic-agent-desktop"),
+      legacyDesktopDirNotice("/Users/op/.forgeworks-ai-desktop"),
     );
     expect(stdout()).not.toContain(DESKTOP_SHARED_WARNING);
   });

@@ -4,7 +4,7 @@ import { posix } from "node:path";
 
 /**
  * ATO-619: the Linux x64 builds of the stable turboquant repo
- * (`AtomicBot-ai/atomic-llama-cpp-turboquant`, the one Atomic Core installs
+ * (`szentigrad3-ai/atomic-llama-cpp-turboquant`, the one Atomic Core installs
  * from). Every zip carries `build/bin/llama-server` and the dispatched CPU
  * backends; the CUDA zips also bundle their CUDA runtime (`libcudart`,
  * `libcublas`), the ROCm zip needs a HIP runtime on the host, the Vulkan

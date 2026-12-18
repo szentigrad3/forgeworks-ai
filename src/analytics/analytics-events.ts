@@ -37,7 +37,7 @@ export interface AppInstalledContext {
   /** Install channel enum (also stamped globally). */
   installChannel?: string;
   /**
-   * The atomicagent.io article the install came from, already validated by
+   * The forgeworks.ai article the install came from, already validated by
    * `parseInstallPage` (`/blog/<slug>/` or `/compare/<slug>/`). Sent as
    * `install_page` on this event only; omitted when undefined.
    */

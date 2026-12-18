@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { CouncilReport } from "../llm/toolcall-bench/index.js";
 import type { runRuntimeCouncil } from "../runtime/council-service.js";
 import { councilProgressLine, createTuiCouncil } from "./council-runner.js";
@@ -25,7 +25,7 @@ function setup(run: Run) {
   const actions: TuiAction[] = [];
   const council = createTuiCouncil({
     emit: (a) => actions.push(a),
-    config: () => ({}) as AtomicAgentConfig,
+    config: () => ({}) as ForgeworksAIConfig,
     run,
   });
   const texts = () => actions.flatMap((a) => (a.type === "system_message" ? [a.text] : []));

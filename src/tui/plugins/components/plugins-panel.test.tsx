@@ -41,7 +41,7 @@ describe("PluginsPanel", () => {
   it("points to the CLI when nothing is installed", () => {
     const text = frame({ rows: [] });
     expect(text).toContain("No plugins installed.");
-    expect(text).toContain("atomic-agent plugin install <folder>");
+    expect(text).toContain("forgeworks-ai plugin install <folder>");
   });
 
   it("shows a plugin whose files are gone", () => {

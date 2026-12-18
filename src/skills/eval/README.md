@@ -3,7 +3,7 @@
 Status: current
 Owner: src/skills/eval/
 
-`atomic-agent skill eval <skill> [--tasks tasks.yaml]` runs each task twice: once with the skill in the model's catalog (`with`) and once with it hidden (`without`). It checks every answer and saves accuracy, wall time, tokens and cost for both to one JSON file. Epic ATO-996; format ATO-1099, command ATO-1098, judge ATO-1101, starter tasks ATO-1163.
+`forgeworks-ai skill eval <skill> [--tasks tasks.yaml]` runs each task twice: once with the skill in the model's catalog (`with`) and once with it hidden (`without`). It checks every answer and saves accuracy, wall time, tokens and cost for both to one JSON file. Epic ATO-996; format ATO-1099, command ATO-1098, judge ATO-1101, starter tasks ATO-1163.
 
 ## Entry points
 
@@ -112,11 +112,11 @@ Options: `--repeat <n>` runs everything n times; `--only with|without` runs one 
 
 ## Result file
 
-`<stateDir>/skill-evals/<skill>/<runId>.json` (`~/.atomic-agent/skill-evals/pdf/2026-11-12T09-30-00-000Z.json`). The run id is the start time in UTC, so names sort oldest first; `listSkillEvalResults` and `readLatestSkillEvalResult` read them. A plugin skill `plugin:name` is stored as `plugin_name`.
+`<stateDir>/skill-evals/<skill>/<runId>.json` (`~/.forgeworks-ai/skill-evals/pdf/2026-11-12T09-30-00-000Z.json`). The run id is the start time in UTC, so names sort oldest first; `listSkillEvalResults` and `readLatestSkillEvalResult` read them. A plugin skill `plugin:name` is stored as `plugin_name`.
 
 ```jsonc
 {
-  "schema": "atomic-agent.skill-eval/1",
+  "schema": "forgeworks-ai.skill-eval/1",
   "runId": "2026-11-12T09-30-00-000Z",
   "complete": true,                  // false when stopped (Ctrl-C) before the plan finished
   "skill": { "name": "pdf", "version": "1.0.0", "source": "global" },
@@ -154,7 +154,7 @@ Options: `--repeat <n>` runs everything n times; `--only with|without` runs one 
 
 `delta` is `with` minus `without`: positive accuracy means the skill helps, positive time, tokens or cost means it costs more. It is null unless both variants ran; a token or cost delta is null when either side reported none. A with/without table (the TUI, ATO-1100; the desktop button, ATO-1102) reads `summary` and `summary.perTask` as they are.
 
-`--json` prints this document (pretty-printed, the whole of stdout; progress goes to stderr). With `--all --json` stdout is one object `{ "schema": "atomic-agent.skill-eval-batch/1", "results": [ …one document per skill… ], "missing": ["skill-not-installed"] }`.
+`--json` prints this document (pretty-printed, the whole of stdout; progress goes to stderr). With `--all --json` stdout is one object `{ "schema": "forgeworks-ai.skill-eval-batch/1", "results": [ …one document per skill… ], "missing": ["skill-not-installed"] }`.
 
 Exit codes: 0 when every run finished; 1 when stopped early (Ctrl-C or SIGTERM abort the run, the partial result is still saved with `"complete": false` and printed) or a skill was not installed; 2 for bad arguments, a missing or invalid tasks file, or a judge that cannot be used.
 

@@ -32,7 +32,7 @@ describe("redactForShare", () => {
   });
 
   it("leaves URLs, relative paths and dates alone", () => {
-    const text = "see https://github.com/AtomicBot-ai/atomic-agent and src/a/b.ts on 12/11/2026";
+    const text = "see https://github.com/szentigrad3/forgeworks-ai and src/a/b.ts on 12/11/2026";
     expect(clean(text)).toBe(text);
   });
 

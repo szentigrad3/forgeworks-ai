@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import {
   formatCooldown,
   type CooldownReason,
@@ -123,7 +123,7 @@ export function keyReasonOf(err: unknown): WebSearchKeyRequired["reason"] {
  */
 export function describeUnusable(
   name: string,
-  search: AtomicAgentConfig["web"]["search"],
+  search: ForgeworksAIConfig["web"]["search"],
 ): string {
   if (name === "brave") return `no ${search.brave.apiKeyEnv} set`;
   if (name === "searxng") return "no `web.search.searxng.instanceUrl` set";
@@ -207,7 +207,7 @@ export function buildUnavailableMessage(input: {
       `To fix it: get a free Exa API key at ${EXA_GET_KEY_URL} and add it. ` +
         "In the desktop app, paste it into the key card in the chat or in Settings. " +
         `In the terminal, add \`${envVar}=...\` to the agent's .env file ` +
-        "(~/.atomic-agent/.env, or $ATOMIC_AGENT_STATE_DIR/.env) and restart the agent.",
+        "(~/.forgeworks-ai/.env, or $FORGEWORKS_STATE_DIR/.env) and restart the agent.",
     );
   } else {
     lines.push(

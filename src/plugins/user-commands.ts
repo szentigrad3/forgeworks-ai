@@ -13,11 +13,11 @@ import { projectCommandKey } from "./project-command-trust.js";
  * Gemini CLI `.gemini/commands`, Kilo `.kilo/commands`.
  *
  * Folders, first match wins on a name:
- * 1. `<project>/.atomic-agent/commands/`, then `<project>/.claude/commands/`
+ * 1. `<project>/.forgeworks-ai/commands/`, then `<project>/.claude/commands/`
  *    (each file only once the operator trusted its exact text, ATO-2531:
  *    a new or edited file stays hidden until the folder trust question
  *    asks about it; an untrusted file does not hide a profile command);
- * 2. `<stateDir>/commands/` (the profile, `~/.atomic-agent/commands/`);
+ * 2. `<stateDir>/commands/` (the profile, `~/.forgeworks-ai/commands/`);
  * 3. `~/.claude/commands/`, Claude Code's own user commands (ATO-2441),
  *    read where they are so a person moving over keeps them.
  * Plugin commands come after all three. `team/review.md` becomes `/team:review`.
@@ -84,7 +84,7 @@ export interface UserCommandProblem {
 /** The reason a project command file that waits for the trust question is reported with (ATO-2531). */
 export const NOT_TRUSTED_REASON = "not trusted yet";
 
-export const PROJECT_COMMAND_DIRS: readonly string[] = [".atomic-agent/commands", ".claude/commands"];
+export const PROJECT_COMMAND_DIRS: readonly string[] = [".forgeworks-ai/commands", ".claude/commands"];
 export const PROFILE_COMMAND_DIR = "commands";
 
 const MAX_COMMAND_BYTES = 128 * 1024;
@@ -227,7 +227,7 @@ function projectCommandDirs(workingDir: string, profile: string): string[] {
 /**
  * Every project command file the folder ships, as trust keys, for the
  * folder trust question (runtime/project-trust.ts). All valid files, not
- * only the first per name: a declined `.atomic-agent/commands/x.md` would
+ * only the first per name: a declined `.forgeworks-ai/commands/x.md` would
  * otherwise let an unasked `.claude/commands/x.md` take its name.
  */
 export function listProjectCommandTrustKeys(workingDir: string, stateDir: string): string[] {

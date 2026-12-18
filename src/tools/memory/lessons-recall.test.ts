@@ -21,7 +21,7 @@ describe("memory.lessons.recall", () => {
   let store: LessonStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tool-lessons-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tool-lessons-"));
     store = new LessonStore({ dbFile: join(tmp, "memory.sqlite") });
   });
 

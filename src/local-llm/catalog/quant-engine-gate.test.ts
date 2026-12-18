@@ -20,7 +20,7 @@ describe("quantWarning", () => {
       // The desktop parses these first words (desktop/main/quant-warning.ts).
       expect(text).toMatch(/^Ternary Bonsai 27B is quantized as Q2_0, which needs an engine based on llama\.cpp b11556 or newer/);
       expect(text).toContain(`the installed engine is ${tag}`);
-      expect(text).toContain("Update Atomic Agent (atomic-agent update)");
+      expect(text).toContain("Update Forgeworks AI (forgeworks-ai update)");
     }
   });
 

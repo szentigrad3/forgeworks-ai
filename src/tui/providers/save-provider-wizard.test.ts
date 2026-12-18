@@ -29,14 +29,14 @@ describe("saveProviderWizardToConfig", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "provider-wizard-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     for (const key of ENV_KEYS) delete process.env[key];
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     for (const key of ENV_KEYS) delete process.env[key];
     resetConfigCache();
   });
@@ -157,7 +157,7 @@ describe("saveProviderWizardToConfig", () => {
       delete process.env[envVar];
     });
 
-    expect(envVar).toMatch(/^ATOMIC_AGENT_KEY_[A-Z0-9_]+$/);
+    expect(envVar).toMatch(/^FORGEWORKS_KEY_[A-Z0-9_]+$/);
     expect(built.entry.apiKeyEnvVar).toBe(envVar);
     expect(process.env[envVar]).toBe("lan-key");
     expect(process.env.OPENAI_COMPAT_API_KEY).toBe("sk-real-cloud-key");

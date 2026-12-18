@@ -38,9 +38,9 @@ function defaultChatModelForKind(kind: ProvidersWizardKind): string {
   return OPENROUTER_DEFAULT_CHAT_MODEL;
 }
 
-/** `.env` variable for the key of a server on another computer: `custom-192-168-1-20-8080` -> `ATOMIC_AGENT_KEY_CUSTOM_192_168_1_20_8080`. */
+/** `.env` variable for the key of a server on another computer: `custom-192-168-1-20-8080` -> `FORGEWORKS_KEY_CUSTOM_192_168_1_20_8080`. */
 export function networkComputerKeyEnvVar(providerId: string): string {
-  return `ATOMIC_AGENT_KEY_${providerId.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`;
+  return `FORGEWORKS_KEY_${providerId.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`;
 }
 
 export interface WizardSaveEntry {

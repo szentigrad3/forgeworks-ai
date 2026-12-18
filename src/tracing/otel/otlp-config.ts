@@ -43,7 +43,7 @@ export interface OtlpExportSettings {
 export type OtelEnv = Readonly<Record<string, string | undefined>>;
 
 const TRACES_PATH = "/v1/traces";
-const DEFAULT_SERVICE_NAME = "atomic-agent";
+const DEFAULT_SERVICE_NAME = "forgeworks-ai";
 
 /**
  * Parse an OpenTelemetry `key=value,key2=value2` list (the format of

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseRunArgs, RUN_HELP } from "./run-agent.js";
 
-/** ATO-2307: the headless flags of `atomic-agent run`. */
+/** ATO-2307: the headless flags of `forgeworks-ai run`. */
 describe("run headless flags", () => {
   it("defaults to the text chat with nothing pinned or resumed", () => {
     expect(parseRunArgs([])).toMatchObject({

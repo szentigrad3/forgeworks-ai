@@ -23,7 +23,7 @@ import type { TuiAction } from "../tui-action.js";
 import { createInitialTuiState } from "../tui-state.js";
 import { CloudProviderOnboarding } from "./cloud-provider-onboarding.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 const strip = (s: string): string => s.replace(/\[[0-9;]*m/g, "");
 const delay = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));

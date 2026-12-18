@@ -2,7 +2,7 @@
  * `/model` over Telegram, end to end through `handleInboundText`.
  *
  * Nothing here is mocked: the command writes the real user config in an
- * isolated `ATOMIC_AGENT_STATE_DIR`, which is the point — the whole
+ * isolated `FORGEWORKS_STATE_DIR`, which is the point — the whole
  * feature is "the chat writes the same state the TUI writes", so a test
  * against a stubbed config writer would prove nothing about that.
  *
@@ -51,7 +51,7 @@ const API_KEY_ENV = [
   "GEMINI_API_KEY",
   "OPENAI_COMPAT_API_KEY",
   "OPENAI_API_KEY",
-  "ATOMIC_AGENT_OPENAI_API_KEY",
+  "FORGEWORKS_OPENAI_API_KEY",
   // The preset entry below declares this one; see the `groq` fixture.
   "GROQ_API_KEY",
   // Declared by the LM Studio entry in the local-server case.
@@ -200,7 +200,7 @@ describe("/model over Telegram", () => {
     for (const name of API_KEY_ENV) delete process.env[name];
 
     stateDir = mkdtempSync(join(tmpdir(), "atomic-tg-model-state-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     writeLlmConfig(stateDir);
 
@@ -231,7 +231,7 @@ describe("/model over Telegram", () => {
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     for (const [name, value] of savedEnv) {
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;

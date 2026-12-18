@@ -16,8 +16,8 @@ import { offerActivation } from "./login-activation.js";
 import type { LoginCommandDeps } from "./login-command.js";
 
 /**
- * ATO-462 — `atag login copilot` / `atag logout copilot` /
- * `atag login status copilot`: the EXPERIMENTAL GitHub Copilot sign-in,
+ * ATO-462 — `fai login copilot` / `fai logout copilot` /
+ * `fai login status copilot`: the EXPERIMENTAL GitHub Copilot sign-in,
  * on the ATO-1448 sign-in framework. Nadya's decision (18.11): Copilot
  * only, not Claude, not Grok.
  *
@@ -31,7 +31,7 @@ import type { LoginCommandDeps } from "./login-command.js";
  * config.json when there is none. Nothing printed here contains a token.
  */
 
-/** The entry `atag login copilot` adds when none exists. */
+/** The entry `fai login copilot` adds when none exists. */
 export const COPILOT_PROVIDER_ID = "copilot-sub";
 
 export interface CopilotLoginDeps {
@@ -172,7 +172,7 @@ export async function copilotLoginStatus(
     write(
       signedIn
         ? "GitHub Copilot (experimental)  signed in to GitHub.\n"
-        : "GitHub Copilot (experimental)  not signed in. Run: atomic-agent login copilot\n",
+        : "GitHub Copilot (experimental)  not signed in. Run: forgeworks-ai login copilot\n",
     );
   }
   return signedIn ? 0 : 1;

@@ -14,8 +14,8 @@ import { assistantToolCallTurn, toolResultTurn, userTurn } from "../session/conv
 import { PROJECT_RULES_SECTION_LABEL, contextUsageFromPrompt } from "../session/context-usage.js";
 import type { PathRule, SessionWorkspace } from "../session/workspace-context.js";
 
-const sqlRule: PathRule = { path: ".atomic-agent/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE: use snake_case table names." };
-const cssRule: PathRule = { path: "~/.atomic-agent/rules/css.md", patterns: ["*.css"], body: "CSS RULE: no !important." };
+const sqlRule: PathRule = { path: ".forgeworks-ai/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE: use snake_case table names." };
+const cssRule: PathRule = { path: "~/.forgeworks-ai/rules/css.md", patterns: ["*.css"], body: "CSS RULE: no !important." };
 const call = (tool: string, args: Record<string, unknown>, at: number) => assistantToolCallTurn({ tool, args, at });
 const CAPS = { platform: "darwin", arch: "arm64", browserChannel: "chrome", workingDir: "/work",
   hasClipboard: false, hasWmctrl: false, hasNotifications: false } as const;
@@ -100,7 +100,7 @@ describe("path rules in a local prompt (ATO-2443)", () => {
     const after = buildPrompt(input);
     expect(after.stablePrefix).toBe(before.stablePrefix);
     expect(after.stablePrefix).not.toContain("SQL RULE");
-    expect(after.tail).toContain("### project-rules\nSource: .atomic-agent/rules/sql.md");
+    expect(after.tail).toContain("### project-rules\nSource: .forgeworks-ai/rules/sql.md");
     expect(after.tail.indexOf("### project-rules")).toBeGreaterThan(after.tail.indexOf("### conversation"));
     expect(after.messages.tail).toContain("SQL RULE");
     expect(after.text.split("SQL RULE")).toHaveLength(2);

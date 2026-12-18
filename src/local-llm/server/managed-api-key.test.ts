@@ -385,7 +385,7 @@ describe("managed llama-server api key (#582)", () => {
 
     it("keeps the operator's env key for any URL, as before", () => {
       ensureManagedApiKey(dataDir);
-      const env = { ATOMIC_AGENT_LLAMA_API_KEY: "operator-key" };
+      const env = { FORGEWORKS_LLAMA_API_KEY: "operator-key" };
       expect(apiKeyForUrl("http://192.168.1.5:8080", config("operator-key"), env)).toBe(
         "operator-key",
       );

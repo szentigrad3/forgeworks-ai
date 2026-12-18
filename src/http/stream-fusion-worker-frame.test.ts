@@ -30,7 +30,7 @@ describe("fusion_worker over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "parent-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
 
   it("forwards a worker's tool line as a named extension frame", () => {

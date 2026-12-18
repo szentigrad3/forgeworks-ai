@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { getConfig } from "../../config/index.js";
 import { decideCompactPrompt } from "../../prompt/compact-prompt.js";
 import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
@@ -29,7 +29,7 @@ import {
 type RuntimeInferenceOptions = Pick<CreateAgentRuntimeOptions, "overrides">;
 
 export async function prepareRuntimeLocalProfile(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   options: RuntimeInferenceOptions,
   logger: StructuredLogger,
 ) {
@@ -205,7 +205,7 @@ export async function prepareRuntimeLocalProfile(
 export type RuntimeLocalProfile = Awaited<ReturnType<typeof prepareRuntimeLocalProfile>>;
 
 export async function connectRuntimeLocalProfile(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   options: RuntimeInferenceOptions,
   logger: StructuredLogger,
   local: RuntimeLocalProfile,
@@ -333,13 +333,13 @@ export type RuntimeConnectedLocalProfile = Awaited<ReturnType<typeof connectRunt
 /**
  * Log hint when managed mode llama-server is down.
  * Invariant: the agent runtime never spawns llama-server — use
- * `atomic-agent models start`. Exported for unit tests.
+ * `forgeworks-ai models start`. Exported for unit tests.
  */
 export function managedLocalLlmHealthFailureHint(port: number): string {
   const url = `http://127.0.0.1:${port}`;
   return (
-    `managed llama-server not reachable at ${url} → run \`atomic-agent models start\` or, if backend/model missing, ` +
-    `\`atomic-agent models update\` + \`atomic-agent models pull <id>\``
+    `managed llama-server not reachable at ${url} → run \`forgeworks-ai models start\` or, if backend/model missing, ` +
+    `\`forgeworks-ai models update\` + \`forgeworks-ai models pull <id>\``
   );
 }
 

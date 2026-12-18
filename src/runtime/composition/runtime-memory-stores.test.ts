@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadConfig, resetConfigCache } from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import { AgentMetrics, METRIC_NAMES } from "../../tracing/agent-metrics.js";
 import { MetricsCollector, type MetricSample } from "../../tracing/metrics-collector.js";
 import * as health from "../../llm/llama-server-health.js";
@@ -17,7 +17,7 @@ import { createRuntimeMemoryStores, probeCoreEmbedding, startEmbeddingBackfill, 
 import type { CoreEmbeddingStatus } from "../../local-llm/core/core-embedding.js";
 
 let dir: string;
-let config: AtomicAgentConfig;
+let config: ForgeworksAIConfig;
 let stores: RuntimeMemoryStores | undefined;
 let previous: Map<string, string | undefined>;
 const samples: MetricSample[] = [];
@@ -27,9 +27,9 @@ const unexpected = (): never => { throw new Error("No network or model invocatio
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "atomic-memory-stores-"));
   previous = new Map();
-  for (const key of Object.keys(process.env)) if (key.startsWith("ATOMIC_AGENT_")) { previous.set(key, process.env[key]); delete process.env[key]; }
-  if (!previous.has("ATOMIC_AGENT_STATE_DIR")) previous.set("ATOMIC_AGENT_STATE_DIR", undefined);
-  process.env.ATOMIC_AGENT_STATE_DIR = dir;
+  for (const key of Object.keys(process.env)) if (key.startsWith("FORGEWORKS_")) { previous.set(key, process.env[key]); delete process.env[key]; }
+  if (!previous.has("FORGEWORKS_STATE_DIR")) previous.set("FORGEWORKS_STATE_DIR", undefined);
+  process.env.FORGEWORKS_STATE_DIR = dir;
   resetConfigCache(); config = loadConfig();
   config.paths.memoryDbFile = join(dir, "memory.sqlite");
   config.memory.embeddings.enabled = false;

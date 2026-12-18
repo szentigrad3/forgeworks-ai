@@ -29,7 +29,7 @@ describe("memory.sessions.search", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tool-sessions-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tool-sessions-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

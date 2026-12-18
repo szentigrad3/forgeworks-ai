@@ -48,7 +48,7 @@ describe("LocalModelsOrchestrator: models newer than the engine", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-too-old-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     vi.mocked(localLlm.startChatAndEmbeddingDaemons).mockReset();
     vi.mocked(localLlm.resolveManagedDevice).mockReset().mockResolvedValue(undefined);
@@ -58,7 +58,7 @@ describe("LocalModelsOrchestrator: models newer than the engine", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -68,7 +68,7 @@ describe("LocalModelsOrchestrator: models newer than the engine", () => {
     mkdirSync(dirname(log), { recursive: true });
     writeFileSync(log, text);
   }
-  const QWEN4_RUN = "[atomic-agent] launch: model qwen-3.5-4b (qwen35, 32 layers, trained context 262144)\n"
+  const QWEN4_RUN = "[forgeworks-ai] launch: model qwen-3.5-4b (qwen35, 32 layers, trained context 262144)\n"
     + "llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'\n";
 
   it("puts the update sentence in front of a failed start whose own log names an unknown pre-tokenizer", async () => {

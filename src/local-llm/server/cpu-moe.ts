@@ -218,4 +218,4 @@ export function cpuMoeRetryOptions<T extends { cpuMoe?: CpuMoePreference; signal
 }
 
 export const CPU_MOE_RETRY_NOTE =
-  "[atomic-agent] launch: cpu-moe: the load with experts on the CPU failed; retrying once without --n-cpu-moe\n";
+  "[forgeworks-ai] launch: cpu-moe: the load with experts on the CPU failed; retrying once without --n-cpu-moe\n";

@@ -11,7 +11,7 @@ export const LOCAL_ENGINE_DOWN_CODE = "local_engine_down";
 export const LOCAL_ENGINE_DOWN_MESSAGE = "The local model isn't running.";
 
 /** What a terminal adds under it: the command that starts the model. */
-export const LOCAL_ENGINE_START_HINT = "Start it with: atomic-agent models start";
+export const LOCAL_ENGINE_START_HINT = "Start it with: forgeworks-ai models start";
 
 /**
  * A refused connection to the managed local link, with the model process

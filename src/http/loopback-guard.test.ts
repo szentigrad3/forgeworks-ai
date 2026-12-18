@@ -67,8 +67,8 @@ describe("checkLoopbackRequest (ATO-1495)", () => {
     expect(checkLoopbackRequest(fakeReq("GET", { host, origin: "http://localhost:3000" }), opts)).toBeNull();
   });
 
-  it("ignores ATOMIC_AGENT_ALLOWED_ORIGINS: only /mcp reads it (ATO-2475)", () => {
-    vi.stubEnv("ATOMIC_AGENT_ALLOWED_ORIGINS", "https://app.example, chrome-extension://*, *");
+  it("ignores FORGEWORKS_ALLOWED_ORIGINS: only /mcp reads it (ATO-2475)", () => {
+    vi.stubEnv("FORGEWORKS_ALLOWED_ORIGINS", "https://app.example, chrome-extension://*, *");
     const host = "127.0.0.1:8787";
     for (const origin of ["https://app.example", "chrome-extension://abc", "https://evil.example"]) {
       expect(checkLoopbackRequest(fakeReq("GET", { host, origin }), opts)?.code, origin).toBe("origin_not_allowed");
@@ -98,8 +98,8 @@ describe("serve without an API key (ATO-1495)", () => {
     harness = null;
   });
 
-  it("an origin listed in ATOMIC_AGENT_ALLOWED_ORIGINS still gets 403 on a keyless server (ATO-2475)", async () => {
-    vi.stubEnv("ATOMIC_AGENT_ALLOWED_ORIGINS", "https://app.example, *");
+  it("an origin listed in FORGEWORKS_ALLOWED_ORIGINS still gets 403 on a keyless server (ATO-2475)", async () => {
+    vi.stubEnv("FORGEWORKS_ALLOWED_ORIGINS", "https://app.example, *");
     harness = await startTestHarness();
     const { baseUrl } = harness;
     const host = new URL(baseUrl).host;

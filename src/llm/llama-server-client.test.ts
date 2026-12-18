@@ -1553,7 +1553,7 @@ describe("LlamaServerClient.completeStream deadlines", () => {
     expect(err.timedOut).toBe(true);
     expect(err.message).toContain("sent no first token within 10000ms");
     expect(err.message).toContain("queued behind other requests");
-    expect(err.message).toContain("ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS");
+    expect(err.message).toContain("FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS");
     expect(err.message).not.toContain("raise localModels.requestTimeoutMs");
   });
 
@@ -1646,7 +1646,7 @@ describe("LlamaServerClient.completeStream deadlines", () => {
     // It streamed healthily right up to the cap.
     expect(deltas.length).toBeGreaterThanOrEqual(5);
     expect(err.message).toContain("streamTotalTimeoutMs (5000ms)");
-    expect(err.message).toContain("ATOMIC_AGENT_LLAMA_STREAM_TOTAL_TIMEOUT_MS");
+    expect(err.message).toContain("FORGEWORKS_LLAMA_STREAM_TOTAL_TIMEOUT_MS");
     // Not a stall, and the user must not be sent looking for one.
     expect(err.message).not.toContain("sent no data for");
     expect(err.message).not.toContain("sent no first token");
@@ -2558,7 +2558,7 @@ describe("LlamaServerClient.applyTemplate (F31)", () => {
 
 describe("LlamaServerClient auth header (#582)", () => {
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_LLAMA_API_KEY;
+    delete process.env.FORGEWORKS_LLAMA_API_KEY;
     resetConfigCache();
   });
 
@@ -2581,14 +2581,14 @@ describe("LlamaServerClient auth header (#582)", () => {
     const auth: Array<string | null> = [];
     const client = clientCapturing(auth);
     await client.complete({ prompt: "p" });
-    process.env.ATOMIC_AGENT_LLAMA_API_KEY = "daemon-key";
+    process.env.FORGEWORKS_LLAMA_API_KEY = "daemon-key";
     resetConfigCache();
     await client.complete({ prompt: "p" });
     expect(auth).toEqual([null, "Bearer daemon-key"]);
   });
 
   it("a key passed to the constructor wins", async () => {
-    process.env.ATOMIC_AGENT_LLAMA_API_KEY = "daemon-key";
+    process.env.FORGEWORKS_LLAMA_API_KEY = "daemon-key";
     resetConfigCache();
     const auth: Array<string | null> = [];
     await clientCapturing(auth, "fixed-key").complete({ prompt: "p" });
@@ -2659,7 +2659,7 @@ describe("LlamaServerClient on a 401 re-reads the key once (ATO-837)", () => {
     expect(err).toBeInstanceOf(LlamaServerError);
     expect((err as LlamaServerError).status).toBe(401);
     expect((err as LlamaServerError).message).toContain("refused the agent's key");
-    expect((err as LlamaServerError).message).toContain("atomic-agent models start");
+    expect((err as LlamaServerError).message).toContain("forgeworks-ai models start");
     expect(asks).toBe(1);
     expect(auth).toEqual(["Bearer stale-key", "Bearer fresh-key"]);
   });
@@ -2687,16 +2687,16 @@ describe("keyRefusedError words a 401 by whether the agent sent a key (ATO-313)"
     const err = keyRefusedError(refused, false);
     expect(err.status).toBe(401);
     expect(err.message).toContain("needs an API key and the agent has none");
-    expect(err.message).toContain("ATOMIC_AGENT_LLAMA_API_KEY");
+    expect(err.message).toContain("FORGEWORKS_LLAMA_API_KEY");
     expect(err.message).not.toContain("refused the agent's key");
-    expect(err.message).not.toContain("atomic-agent models start");
+    expect(err.message).not.toContain("forgeworks-ai models start");
   });
 
   it("keeps the restart advice when a key was sent and refused", () => {
     const err = keyRefusedError(refused);
     expect(err.status).toBe(401);
     expect(err.message).toContain("refused the agent's key");
-    expect(err.message).toContain("atomic-agent models start");
+    expect(err.message).toContain("forgeworks-ai models start");
   });
 
   it("keeps the server's own words and its error as the cause", () => {

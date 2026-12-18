@@ -33,7 +33,7 @@ import {
  * memory never write a file, and neither do file readers, whose source
  * already is a file.
  *
- * Where: `<tmp>/atomic-agent-tool-outputs/<session>/`. The temp folder is
+ * Where: `<tmp>/forgeworks-ai-tool-outputs/<session>/`. The temp folder is
  * already in every session's read scope, and the session's own folder is
  * added to a worker's (`read-scope.ts`), so the model can open the path
  * it is given. Folders are created owner-only. Bounded per file and per
@@ -76,7 +76,7 @@ export const STALE_SPILL_MS = 7 * 24 * 60 * 60 * 1000;
 /** `details` key carrying the saved file's absolute path. */
 export const FULL_OUTPUT_PATH_DETAIL = "fullOutputPath";
 
-const BASE_NAME = "atomic-agent-tool-outputs";
+const BASE_NAME = "forgeworks-ai-tool-outputs";
 
 /** Base folder for every session's spill folders. Read per call so `TMPDIR` is honoured. */
 export function toolOutputBaseDir(): string {

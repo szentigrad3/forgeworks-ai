@@ -52,7 +52,7 @@ describe("hook files", () => {
     installPluginFromDir(stateDir, writeClaudePlugin(join(base, "src"), { name: "guard", hooks: true }));
     const off = loadPluginHooks(stateDir);
     expect(off.config).toEqual({});
-    expect(off.diagnostics.join("\n")).toMatch(/plugin guard: hooks not run.*atomic-agent plugin allow-code guard/);
+    expect(off.diagnostics.join("\n")).toMatch(/plugin guard: hooks not run.*forgeworks-ai plugin allow-code guard/);
 
     updatePluginRecord(stateDir, "guard", (rec) => ({ ...rec, runsCodeAccepted: true }));
     resetPluginCache();

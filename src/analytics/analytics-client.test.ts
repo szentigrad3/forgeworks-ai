@@ -90,8 +90,8 @@ describe("AnalyticsClient", () => {
     expect(props).not.toHaveProperty("desktop_version");
   });
 
-  it("reads the surface from ATOMIC_AGENT_SURFACE when no dimensions are given (ATO-1603)", () => {
-    vi.stubEnv("ATOMIC_AGENT_SURFACE", "desktop");
+  it("reads the surface from FORGEWORKS_SURFACE when no dimensions are given (ATO-1603)", () => {
+    vi.stubEnv("FORGEWORKS_SURFACE", "desktop");
     try {
       const posthog = fakePosthog();
       const client = new AnalyticsClient({
@@ -171,14 +171,14 @@ describe("AnalyticsClient", () => {
     expect(client).toBeNull();
   });
 
-  it("createAnalyticsClient returns null under ATOMIC_AGENT_ANALYTICS=off", () => {
+  it("createAnalyticsClient returns null under FORGEWORKS_ANALYTICS=off", () => {
     const client = createAnalyticsClient({
       enabled: true,
       installId: "x",
       platform: "darwin",
       version: "1.0.0",
       posthog: fakePosthog(),
-      env: { ATOMIC_AGENT_ANALYTICS: "off" },
+      env: { FORGEWORKS_ANALYTICS: "off" },
     });
     expect(client).toBeNull();
   });

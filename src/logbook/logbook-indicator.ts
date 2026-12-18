@@ -5,7 +5,7 @@ import { ensureLogbookDir, logbookDir } from "./logbook-settings.js";
 
 /**
  * The visible-mark signal (ATO-2534). A process whose own frontend is
- * not the TUI (the desktop's `atag serve`) captures only while that
+ * not the TUI (the desktop's `fai serve`) captures only while that
  * frontend says it is showing the `● Logbook` chip or the menu bar
  * icon. The frontend says so with `POST /api/logbook/indicator`, every
  * few seconds while the mark is on screen; the route writes this file

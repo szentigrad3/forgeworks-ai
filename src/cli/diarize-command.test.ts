@@ -49,7 +49,7 @@ function fakeNet(): DiarizeInstallDeps {
   };
 }
 
-describe("atomic-agent diarize (ATO-2514)", () => {
+describe("forgeworks-ai diarize (ATO-2514)", () => {
   it("status says it is not installed and what the first use downloads", async () => {
     const r = await cmd(["status", "--json"]);
     expect(r.code).toBe(0);

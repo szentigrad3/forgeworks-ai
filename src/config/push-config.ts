@@ -10,7 +10,7 @@ import { parseBool, parseNonEmptyString } from "./config-primitives.js";
  * the defaults, which send nothing.
  *
  * **The topic is the secret.** On the public `ntfy.sh` anyone who knows
- * a topic name can read and post to it, so `atomic-agent push on` mints
+ * a topic name can read and post to it, so `forgeworks-ai push on` mints
  * a random one (`generatePushTopic`) rather than asking for a word. The
  * optional access token for a self-hosted or reserved topic is not
  * stored here: it lives in `<stateDir>/.env` under `tokenEnv`, like

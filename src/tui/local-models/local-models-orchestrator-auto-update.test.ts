@@ -55,7 +55,7 @@ describe("LocalModelsOrchestrator backend auto-update", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-au-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     vi.mocked(localLlm.getDaemonStatus).mockReset();
     vi.mocked(localLlm.getEmbeddingDaemonStatus).mockReset();
@@ -81,7 +81,7 @@ describe("LocalModelsOrchestrator backend auto-update", () => {
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

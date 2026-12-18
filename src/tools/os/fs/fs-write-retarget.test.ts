@@ -83,7 +83,7 @@ describe("os.fs.write retarget", () => {
     // workspace → home. One prompt covers one rung; the second prompt
     // is the operator confirming the rung they just moved to.
     const prompts: ApprovalRequest[] = [];
-    const outside = join(homedir(), ".atomic-agent-retarget-test", "out.txt");
+    const outside = join(homedir(), ".forgeworks-ai-retarget-test", "out.txt");
     const gate = new ApprovalGate({
       emit: (req) => {
         prompts.push(req);
@@ -110,7 +110,7 @@ describe("os.fs.write retarget", () => {
       expect(prompts[1]?.category).toBe("fs_write_home");
       expect(prompts[1]?.reason).toContain(outside);
     } finally {
-      await rm(join(homedir(), ".atomic-agent-retarget-test"), {
+      await rm(join(homedir(), ".forgeworks-ai-retarget-test"), {
         recursive: true,
         force: true,
       });
@@ -151,7 +151,7 @@ describe("os.fs.write retarget", () => {
           // Alternating rungs keeps every hop asking again.
           pathOverride:
             hop++ % 2 === 0
-              ? join(homedir(), ".atomic-agent-retarget-loop", `${hop}.txt`)
+              ? join(homedir(), ".forgeworks-ai-retarget-loop", `${hop}.txt`)
               : join(dir, `${hop}.txt`),
         }),
     });
@@ -164,7 +164,7 @@ describe("os.fs.write retarget", () => {
         tool.run({ path: "out.txt", content: "x" }, ctx()),
       ).rejects.toThrow(/redirected more than/);
     } finally {
-      await rm(join(homedir(), ".atomic-agent-retarget-loop"), {
+      await rm(join(homedir(), ".forgeworks-ai-retarget-loop"), {
         recursive: true,
         force: true,
       });

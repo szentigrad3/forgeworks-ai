@@ -47,8 +47,8 @@ describe("readKeyLine (ATO-2538)", () => {
 });
 
 describe("serve --api-key-stdin (ATO-2538)", () => {
-  it("takes the key from stdin, never from ATOMIC_AGENT_API_KEY", async () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "key-from-the-environment");
+  it("takes the key from stdin, never from FORGEWORKS_API_KEY", async () => {
+    vi.stubEnv("FORGEWORKS_API_KEY", "key-from-the-environment");
     const parsed = parsedOk(["--api-key-stdin"]);
     expect(parsed.apiKeyStdin).toBe(true);
     expect(parsed.apiKey).toBeNull();
@@ -59,7 +59,7 @@ describe("serve --api-key-stdin (ATO-2538)", () => {
   });
 
   it("without the flag, stdin is not read", async () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_API_KEY", "");
     const stdin = new PassThrough();
     await expect(givenServeApiKey(parsedOk(["--api-key", "flag-key"]), stdin, 1_000)).resolves.toEqual({ key: "flag-key" });
     expect(stdin.listenerCount("data")).toBe(0);
@@ -82,7 +82,7 @@ describe("serve --api-key-stdin (ATO-2538)", () => {
   });
 
   it("parses on a network host and with --a2a, whose key checks wait for stdin", () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_API_KEY", "");
     expect(parsedOk(["--api-key-stdin", "--host", "0.0.0.0"]).host).toBe("0.0.0.0");
     expect(parsedOk(["--api-key-stdin", "--a2a"]).a2a).toBe(true);
   });

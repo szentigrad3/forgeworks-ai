@@ -10,7 +10,7 @@
  *
  * The sweep runs at every `serve` boot, so each new server tidies up
  * after the generation before it, and is reachable by hand as
- * `atomic-agent serve --reap`.
+ * `forgeworks-ai serve --reap`.
  *
  * Its whole design problem is that it must never touch a server that is
  * still useful to somebody, and "has no parent" is NOT that test. A
@@ -54,20 +54,20 @@ export interface ServeRecord {
   readonly startedAt: string;
   /**
    * ATO-2308: the serve key has at least MIN_NETWORK_KEY_LENGTH characters.
-   * `atag pair --remote` puts serve on the internet only when this is true.
+   * `fai pair --remote` puts serve on the internet only when this is true.
    * Absent in records from older servers.
    */
   readonly strongKey?: boolean;
   /**
-   * ATO-2447: started by `atag launch` for one CLI run (LAUNCH_SERVE_ENV),
+   * ATO-2447: started by `fai launch` for one CLI run (LAUNCH_SERVE_ENV),
    * so it stops with that run; another launch must not reuse it. Absent
    * in records from older servers.
    */
   readonly launched?: boolean;
 }
 
-/** Set by `atag launch` on the serve it starts; serve records it as `launched`. */
-export const LAUNCH_SERVE_ENV = "ATOMIC_AGENT_LAUNCH_SERVE";
+/** Set by `fai launch` on the serve it starts; serve records it as `launched`. */
+export const LAUNCH_SERVE_ENV = "FORGEWORKS_LAUNCH_SERVE";
 
 export type ReapVerdict =
   /** The record named a dead pid, or a port that is nobody we know. Dropped. */
@@ -171,7 +171,7 @@ export interface ReapOptions {
  *    it lives. It also works where orphans reparent to a subreaper
  *    rather than to init, as under `systemd --user` or a container init;
  *  - the pid is alive, and `GET /health` on the recorded port answers
- *    `runtime: "atomic-agent"` reporting *the pid we recorded* — the
+ *    `runtime: "forgeworks-ai"` reporting *the pid we recorded* — the
  *    identity check, and what makes pid reuse harmless;
  *  - that answer agrees it has been reparented away from `bootPpid`;
  *  - it reports no turn in flight.
@@ -228,7 +228,7 @@ export async function reapOrphanedServes(opts: ReapOptions): Promise<readonly Re
       continue;
     }
     const health = probed.health;
-    if (health.runtime !== "atomic-agent" || health.pid !== record.pid) {
+    if (health.runtime !== "forgeworks-ai" || health.pid !== record.pid) {
       drop();
       verdict("stale");
       continue;

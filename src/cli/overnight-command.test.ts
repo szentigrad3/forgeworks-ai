@@ -29,7 +29,7 @@ describe("overnightCommand", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-overnight-state-"));
     workDir = mkdtempSync(join(tmpdir(), "atomic-overnight-work-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     out = [];
     err = [];
@@ -46,14 +46,14 @@ describe("overnightCommand", () => {
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
 
   it("prints help", async () => {
     expect(await overnightCommand(["--help"])).toBe(0);
-    expect(out.join("")).toContain('atomic-agent overnight "<task>"');
+    expect(out.join("")).toContain('forgeworks-ai overnight "<task>"');
     expect(out.join("")).not.toContain("--task-id");
     expect(out.join("")).toContain("Fusion cloud-worker spend does not count against this cap");
   });
@@ -102,7 +102,7 @@ describe("overnightCommand", () => {
     expect(existsSync(logPath)).toBe(true);
     const printed = out.join("");
     expect(printed).toContain("t-fixed");
-    expect(printed).toContain("atomic-agent task show t-fixed");
+    expect(printed).toContain("forgeworks-ai task show t-fixed");
     expect(printed).toContain(logPath);
   });
 

@@ -151,7 +151,7 @@ describe("waitForOwnDaemon", () => {
           return "down";
         },
         readLog: () =>
-          "[atomic-agent] launch: model x\nstart: couldn't bind HTTP server socket, hostname: 127.0.0.1\n",
+          "[forgeworks-ai] launch: model x\nstart: couldn't bind HTTP server socket, hostname: 127.0.0.1\n",
       }),
     );
     setTimeout(() => child.emit("exit", 1, null), 30);
@@ -194,14 +194,14 @@ describe("waitForOwnDaemon", () => {
         child,
         port: await deadPort(),
         readLog: () =>
-          "[atomic-agent] launch: model qwen4\n"
+          "[forgeworks-ai] launch: model qwen4\n"
           + "llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'\n",
       }),
     );
     setTimeout(() => child.emit("exit", 1, null), 30);
     const err = await wait.catch((e: unknown) => e);
     expect((err as Error).message).toMatch(
-      /^health: This model is newer than the bundled engine\. Update Atomic Agent \(atomic-agent update\), then start it again\. llama-server exited \(code 1\)/,
+      /^health: This model is newer than the bundled engine\. Update Forgeworks AI \(forgeworks-ai update\), then start it again\. llama-server exited \(code 1\)/,
     );
   });
 

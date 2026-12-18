@@ -29,16 +29,16 @@ const CUSTOM = {
 
 describe("model sampling store (ATO-2482)", () => {
   let stateDir: string;
-  const previous = process.env.ATOMIC_AGENT_STATE_DIR;
+  const previous = process.env.FORGEWORKS_STATE_DIR;
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-sampling-store-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    if (previous === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-    else process.env.ATOMIC_AGENT_STATE_DIR = previous;
+    if (previous === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+    else process.env.FORGEWORKS_STATE_DIR = previous;
     resetConfigCache();
   });
 

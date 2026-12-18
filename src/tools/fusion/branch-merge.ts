@@ -11,7 +11,7 @@
  *    `git merge-file`; a clean text merge is written, anything else
  *    (overlapping edits, binary, an edit against a removal) is a
  *    conflict: the folder's file is left exactly as it is, both sides
- *    are saved under `.atomic-agent/fusion-merge/`, and the planner
+ *    are saved under `.forgeworks-ai/fusion-merge/`, and the planner
  *    gets a merge task for them;
  *  - a declared input (`contract.inputs`, F51) the task removed or cut
  *    to under half its lines is refused at the door, whatever the

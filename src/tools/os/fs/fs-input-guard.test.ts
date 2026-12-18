@@ -420,7 +420,7 @@ describe("os.fs.write refuses to replace an input the request names (F51)", () =
       "worker-03",
       "workspace",
       "checkouts",
-      "atomic-agent",
+      "forgeworks-ai",
       "artifacts",
       "reports",
       "quarterly",

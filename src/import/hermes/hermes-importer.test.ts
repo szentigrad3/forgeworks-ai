@@ -350,7 +350,7 @@ describe("HermesImporter", () => {
       ...imported,
       turns: [
         ...imported.turns,
-        assistantReplyTurn("continued in atomic-agent", 5),
+        assistantReplyTurn("continued in forgeworks-ai", 5),
       ],
     });
 
@@ -378,7 +378,7 @@ describe("HermesImporter", () => {
     const second = buildImporter().run(opts);
     expect(second.items[0]).toMatchObject({ status: "conflict" });
     expect(sessionStore.load("hermes:s-1")?.turns[1]).toMatchObject({
-      text: "continued in atomic-agent",
+      text: "continued in forgeworks-ai",
     });
   });
 

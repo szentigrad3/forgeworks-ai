@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import type { AgentMetrics } from "../../tracing/agent-metrics.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
 import { ProfileStore, type ProfileStoreOptions } from "../../memory/profile-store.js";
@@ -36,7 +36,7 @@ export interface RuntimeMemoryStores {
 
 /** Sequential recipe: derived stores are not constructed before the awaited embedding probe/attachment. */
 export async function createRuntimeMemoryStores(args: {
-  config: Pick<AtomicAgentConfig, "paths" | "memory" | "localModels">;
+  config: Pick<ForgeworksAIConfig, "paths" | "memory" | "localModels">;
   metrics: AgentMetrics;
   onProfileEvicted: NonNullable<ProfileStoreOptions["onEvicted"]>;
   /** Receives the backfill's start and end lines, and the note that the embedding model is
@@ -163,7 +163,7 @@ export interface AttachedMemoryEmbeddings {
  */
 export async function attachConfiguredEmbeddings(args: {
   notesStore: Pick<MemoryStore, "attachEmbeddings" | "getDatabaseHandleForEmbeddings">;
-  config: Pick<AtomicAgentConfig, "paths" | "memory" | "localModels">;
+  config: Pick<ForgeworksAIConfig, "paths" | "memory" | "localModels">;
   metrics: AgentMetrics;
   logger?: Pick<StructuredLogger, "info">;
 }): Promise<AttachedMemoryEmbeddings> {

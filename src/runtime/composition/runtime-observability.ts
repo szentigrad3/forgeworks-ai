@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
 import { StructuredLogger, type LogSink } from "../../tracing/structured-logger.js";
 import { MetricsCollector, type MetricSink } from "../../tracing/metrics-collector.js";
@@ -41,7 +41,7 @@ import { createRuntimeAppSession } from "./runtime-app-session.js";
 import { SENTRY_RATE_LIMIT_FILE } from "../../error-reporting/index.js";
 
 export function createRuntimeObservability(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   options: Pick<CreateAgentRuntimeOptions, "handlers" | "analyticsSurface" | "interactiveLaunch">,
 ) {
 
@@ -77,7 +77,7 @@ export function createRuntimeObservability(
   );
   // `surface` picks the "sent" flag: desktop and terminal share the state
   // file but each reports its own `app_installed` once (ATO-1227).
-  // `installPage` (which atomicagent.io article the install came from) is
+  // `installPage` (which forgeworks.ai article the install came from) is
   // read on every attempt, so a retry after a failed delivery sees the
   // marker as it is now. Sent on `app_installed` only.
   const appInstalledContext = () => {
@@ -100,7 +100,7 @@ export function createRuntimeObservability(
   // is picked up on the next event.
   //
   // Anonymous error reporting (Sentry) shares the opt-out flag
-  // (`config.analytics.enabled`, or `ATOMIC_AGENT_ANALYTICS=off` for the
+  // (`config.analytics.enabled`, or `FORGEWORKS_ANALYTICS=off` for the
   // process) and the anonymous install id with product analytics. Strict
   // allowlist: only error type / category / safe scalar codes /
   // path-stripped stack frames ever leave the machine — never message

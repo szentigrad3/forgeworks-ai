@@ -27,7 +27,7 @@ const FIRST_FRAME_MAX_BYTES = 20 * 1024 * 1024;
 /** A cloud model's progress is a time-based guess; one line this often is enough. */
 const PROGRESS_EVERY_MS = 20_000;
 
-const NO_LOCAL = "Local video models are not available in Atomic Agent yet. Without `model`, the clip is made in the cloud with the OpenRouter key.";
+const NO_LOCAL = "Local video models are not available in Forgeworks AI yet. Without `model`, the clip is made in the cloud with the OpenRouter key.";
 const NO_KEY = "Video generation needs an OpenRouter API key. Add one in the provider settings and try again.";
 
 /** One progress line for the running tool card. */

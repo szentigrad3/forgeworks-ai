@@ -489,7 +489,7 @@ describe("embedding models that run in Atomic Core's module", () => {
     const dataDir = dataDirWithGemma();
     await expect(
       startEmbeddingDaemon({ dataDir, modelId: "embeddinggemma-2", port: 19092, ...(engine ? { engine } : {}) }),
-    ).rejects.toThrow("EmbeddingGemma 2 runs on the Atomic Core engine; switch with `atomic-agent models engine atomic-core`");
+    ).rejects.toThrow("EmbeddingGemma 2 runs on the Atomic Core engine; switch with `forgeworks-ai models engine atomic-core`");
     expect(spawnMock).not.toHaveBeenCalled();
     expect(startCoreEmbeddingMock).not.toHaveBeenCalled();
   });
@@ -1040,9 +1040,9 @@ describe("--swa-full (F12)", () => {
       const launch = readLaunchRecord(dataDir, 5001);
       expect(launch).toMatchObject({ swaFull: true, prefixReuse: "partial", modelId: "gemma-4-31b" });
       const log = readFileSync(resolveLogFilePath(dataDir), "utf-8");
-      expect(log).toContain("[atomic-agent] launch: model gemma-4-31b (gemma4, 60 layers, trained context 262144)");
-      expect(log).toContain("[atomic-agent] launch: swa-full: on (configured)");
-      expect(log).toContain("[atomic-agent] launch: prefix reuse partial");
+      expect(log).toContain("[forgeworks-ai] launch: model gemma-4-31b (gemma4, 60 layers, trained context 262144)");
+      expect(log).toContain("[forgeworks-ai] launch: swa-full: on (configured)");
+      expect(log).toContain("[forgeworks-ai] launch: prefix reuse partial");
     } finally {
       rmSync(dataDir, { recursive: true, force: true });
     }
@@ -1134,7 +1134,7 @@ describe("managed launch requires an api key (#582)", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     spawnMock.mockReset();
-    delete process.env.ATOMIC_AGENT_LLAMA_API_KEY;
+    delete process.env.FORGEWORKS_LLAMA_API_KEY;
     resetConfigCache();
   });
 
@@ -1225,10 +1225,10 @@ describe("managed launch requires an api key (#582)", () => {
     }
   });
 
-  it("startDaemon uses ATOMIC_AGENT_LLAMA_API_KEY as the server key when set", async () => {
+  it("startDaemon uses FORGEWORKS_LLAMA_API_KEY as the server key when set", async () => {
     const dataDir = mkdtempSync(`${tmpdir()}/atomic-daemon-userkey-`);
     try {
-      process.env.ATOMIC_AGENT_LLAMA_API_KEY = "operator-key";
+      process.env.FORGEWORKS_LLAMA_API_KEY = "operator-key";
       resetConfigCache();
       stageBackend(dataDir);
       const probeAuth: Array<string | null> = [];
@@ -1381,7 +1381,7 @@ describe("startDaemon on a 16 GB Mac (backlog 39, 42)", () => {
       expect(spawnedArg("--ctx-size")).toBe("149504");
       const log = readFileSync(resolveLogFilePath(dataDir), "utf-8");
       expect(log).toContain(
-        "[atomic-agent] launch: --ctx-size 149504 fitted from the model's KV layout, held to 16 GB of unified memory",
+        "[forgeworks-ai] launch: --ctx-size 149504 fitted from the model's KV layout, held to 16 GB of unified memory",
       );
       expect(log).toContain("(262144 would fit the GPU's free figure)");
     } finally {
@@ -1703,7 +1703,7 @@ describe("startDaemon on a 16 GB Mac (backlog 39, 42)", () => {
       expect(spawnMock.mock.calls[0]![1] as string[]).toContain("--swa-full");
       expect(result.prefixReuse).toBe("partial");
       expect(readFileSync(resolveLogFilePath(dataDir), "utf-8")).toContain(
-        "[atomic-agent] launch: swa-full: on (auto)",
+        "[forgeworks-ai] launch: swa-full: on (auto)",
       );
     } finally {
       rmSync(dataDir, { recursive: true, force: true });

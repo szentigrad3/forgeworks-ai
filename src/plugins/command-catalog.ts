@@ -48,12 +48,12 @@ export interface CommandCatalog {
 
 /**
  * `~/.claude/commands`, Claude Code's user commands, read as a compatible
- * folder. `ATOMIC_AGENT_CLAUDE_COMMANDS_DIR` points it elsewhere, and set
+ * folder. `FORGEWORKS_CLAUDE_COMMANDS_DIR` points it elsewhere, and set
  * to an empty value it is not read at all (tests set it, like the shared
  * skills folder).
  */
 export function defaultClaudeCommandsDir(env: NodeJS.ProcessEnv = process.env, home: string = homedir()): string | undefined {
-  const override = env.ATOMIC_AGENT_CLAUDE_COMMANDS_DIR;
+  const override = env.FORGEWORKS_CLAUDE_COMMANDS_DIR;
   if (override !== undefined) return override.trim() ? override : undefined;
   return join(home, ".claude", "commands");
 }

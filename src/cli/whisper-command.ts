@@ -13,7 +13,7 @@ import {
 import { managedWhisperBinary, WHISPER_RELEASE, whisperAssetFor } from "../tools/audio/whisper-release.js";
 
 /**
- * `atomic-agent whisper status|install|default` (ATO-702, decision 75):
+ * `forgeworks-ai whisper status|install|default` (ATO-702, decision 75):
  * the speech-to-text pieces `audio.transcribe` and the desktop's
  * dictation use, from one place. `install` fetches what is missing (the
  * pinned whisper.cpp build on Windows/Linux, the speech model) through
@@ -23,7 +23,7 @@ import { managedWhisperBinary, WHISPER_RELEASE, whisperAssetFor } from "../tools
  * on), so it does not ask again.
  */
 const HELP = [
-  "Usage: atomic-agent whisper <status|install|default> [options]",
+  "Usage: forgeworks-ai whisper <status|install|default> [options]",
   "",
   "  status [--json]                 What is installed: whisper.cpp, the speech models, the default",
   "  install [--model <id>] [--json] Download what is missing (whisper.cpp on Windows/Linux, the model)",

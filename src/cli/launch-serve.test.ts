@@ -23,7 +23,7 @@ describe("launch serve reuse (ATO-2172)", () => {
     const serve = await findReusableServe("/state", "/work", {
       records: () => [record()],
       isAlive: () => true,
-      fetch: healthFetch({ runtime: "atomic-agent", pid: 4242, workingDir: "/work" }),
+      fetch: healthFetch({ runtime: "forgeworks-ai", pid: 4242, workingDir: "/work" }),
     });
     expect(serve).toEqual({ baseUrl: "http://127.0.0.1:41234", port: 41234, started: false });
   });
@@ -32,7 +32,7 @@ describe("launch serve reuse (ATO-2172)", () => {
     const serve = await findReusableServe("/state", "/work", {
       records: () => [record()],
       isAlive: () => true,
-      fetch: healthFetch({ runtime: "atomic-agent", pid: 4242, workingDir: "/elsewhere" }),
+      fetch: healthFetch({ runtime: "forgeworks-ai", pid: 4242, workingDir: "/elsewhere" }),
     });
     expect(serve).toBeNull();
   });
@@ -41,7 +41,7 @@ describe("launch serve reuse (ATO-2172)", () => {
     const serve = await findReusableServe("/state", "/work", {
       records: () => [record()],
       isAlive: () => true,
-      fetch: healthFetch({ runtime: "atomic-agent", pid: 9999, workingDir: "/work" }),
+      fetch: healthFetch({ runtime: "forgeworks-ai", pid: 9999, workingDir: "/work" }),
     });
     expect(serve).toBeNull();
   });
@@ -61,11 +61,11 @@ describe("launch serve reuse (ATO-2172)", () => {
     expect(probed).toBe(0);
   });
 
-  it("never reuses a serve another atag launch started, in any folder or none (ATO-2447)", async () => {
+  it("never reuses a serve another fai launch started, in any folder or none (ATO-2447)", async () => {
     const deps = {
       records: () => [record({ launched: true })],
       isAlive: () => true,
-      fetch: healthFetch({ runtime: "atomic-agent", pid: 4242, workingDir: "/work" }),
+      fetch: healthFetch({ runtime: "forgeworks-ai", pid: 4242, workingDir: "/work" }),
     };
     expect(await findReusableServe("/state", null, deps)).toBeNull();
     expect(await findReusableServe("/state", "/work", deps)).toBeNull();

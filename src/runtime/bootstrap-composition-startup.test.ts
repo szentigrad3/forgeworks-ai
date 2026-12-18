@@ -41,7 +41,7 @@ let browser: BrowserBackend;
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "atomic-startup-composition-"));
-  mkdirSync(join(dir, "work", ".atomic-agent/skills"), { recursive: true });
+  mkdirSync(join(dir, "work", ".forgeworks-ai/skills"), { recursive: true });
   const config = structuredClone(USER_CONFIG_DEFAULTS);
   config.analytics.enabled = false; config.telegram.enabled = false; config.discord.enabled = false; config.swarm.units = [];
   config.mcp.servers = [{ name: "fixture-disabled", enabled: false, transport: { kind: "stdio", command: "must-not-spawn" } }]; config.web.search.provider = "duckduckgo"; config.web.search.persistCache = false;
@@ -50,8 +50,8 @@ beforeEach(() => {
   config.memory.lessons.enabled = true; config.vision.enabled = false;
   writeUserConfigFileSync(join(dir, "config.json"), config);
   previous = new Map();
-  for (const key of Object.keys(process.env)) if (key.startsWith("ATOMIC_AGENT_") || key === "TELEGRAM_BOT_TOKEN" || key === "DISCORD_BOT_TOKEN" || key === "GITHUB_TOKEN") { previous.set(key, process.env[key]); delete process.env[key]; }
-  for (const [key, value] of Object.entries({ ATOMIC_AGENT_STATE_DIR: dir, ATOMIC_AGENT_GRAMMARS_DIR: join(process.cwd(), "grammars"), ATOMIC_AGENT_BROWSER_ENABLED: "false", ATOMIC_AGENT_TASKS_ENABLED: "true", ATOMIC_AGENT_TASKS_RUN_ON_CREATE: "false", ATOMIC_AGENT_TASKS_SCHEDULER_ENABLED: "true", ATOMIC_AGENT_TASKS_SCHEDULER_TICK_MS: "3600000" })) { if (!previous.has(key)) previous.set(key, process.env[key]); process.env[key] = value; }
+  for (const key of Object.keys(process.env)) if (key.startsWith("FORGEWORKS_") || key === "TELEGRAM_BOT_TOKEN" || key === "DISCORD_BOT_TOKEN" || key === "GITHUB_TOKEN") { previous.set(key, process.env[key]); delete process.env[key]; }
+  for (const [key, value] of Object.entries({ FORGEWORKS_STATE_DIR: dir, FORGEWORKS_GRAMMARS_DIR: join(process.cwd(), "grammars"), FORGEWORKS_BROWSER_ENABLED: "false", FORGEWORKS_TASKS_ENABLED: "true", FORGEWORKS_TASKS_RUN_ON_CREATE: "false", FORGEWORKS_TASKS_SCHEDULER_ENABLED: "true", FORGEWORKS_TASKS_SCHEDULER_TICK_MS: "3600000" })) { if (!previous.has(key)) previous.set(key, process.env[key]); process.env[key] = value; }
   resetConfigCache();
   runtime = undefined; acquiredMemory = undefined; acquiredSessions = undefined; acquiredShell = undefined;
   acquiredManager = undefined; acquiredTelemetry = undefined; acquiredProviders = undefined; events = [];

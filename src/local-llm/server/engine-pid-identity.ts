@@ -10,7 +10,7 @@ import { readExecutablePath, runCommand, type RunCommand } from "./port-holder.j
  * crash, and Windows hands a freed pid to a new process within seconds.
  * A stop that only checked "is the pid alive" could then run
  * `taskkill /T /F` on whatever got the number: the desktop window, whose
- * tree holds the agent, or `atag serve` itself (Sentry AgentExited
+ * tree holds the agent, or `fai serve` itself (Sentry AgentExited
  * CLI-H0: exit 1, no output, mostly Windows). So before any signal the
  * pid must be neither this process nor its parent, and its image must be
  * a llama-server: the binary of the llama-server engine and the one
@@ -100,7 +100,7 @@ export function noteSkippedStop(
   try {
     appendFileSync(
       logPath,
-      `\n[atomic-agent] stop: recorded pid ${pid} ${what}; not signalled, pid file dropped\n`,
+      `\n[forgeworks-ai] stop: recorded pid ${pid} ${what}; not signalled, pid file dropped\n`,
     );
   } catch {
     /* no note: the stop itself is unchanged */

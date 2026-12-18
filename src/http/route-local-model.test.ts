@@ -150,7 +150,7 @@ describe("local model routes (ATO-2447)", () => {
     expect(res.status).toBe(404);
     const body = (await res.json()) as { error: { code: string; message: string } };
     expect(body.error.code).toBe("endpoint_unsupported");
-    expect(body.error.message).toContain("atag models update");
+    expect(body.error.message).toContain("fai models update");
   });
 
   it("a model that is not running is 502 with how to start it, Anthropic-shaped on /messages", async () => {
@@ -160,7 +160,7 @@ describe("local model routes (ATO-2447)", () => {
     expect(res.status).toBe(502);
     const body = (await res.json()) as { type: string; error: { message: string } };
     expect(body.type).toBe("error");
-    expect(body.error.message).toContain("atag models start");
+    expect(body.error.message).toContain("fai models start");
   });
 
   it("takes a body past the 1 MiB cap of the agent routes", async () => {

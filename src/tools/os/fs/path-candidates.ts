@@ -11,7 +11,7 @@ export { candidateRoots, type CandidateRoot } from "./path-candidate-roots.js";
  * Where a missing file or folder might really be.
  *
  * A local model asked to work with `backlinks_demo` read
- * `~/Desktop/Atomic Agent/backlinks_demo`, got ENOENT and sent the same
+ * `~/Desktop/Forgeworks AI/backlinks_demo`, got ENOENT and sent the same
  * path three more times until the no-progress detector stopped it; the
  * folder was at `~/Desktop/backlinks_demo` (ATO-413). This search looks
  * for the last segment of the missing path, by exact name ignoring case

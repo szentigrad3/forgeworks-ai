@@ -36,10 +36,10 @@ describe("sidecar start_session — local probe gating", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-sidecar-gate-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-sidecar-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    previousStateDir = process.env.FORGEWORKS_STATE_DIR;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
 
     urls = [];
@@ -75,11 +75,11 @@ describe("sidecar start_session — local probe gating", () => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
     if (previousStateDir === undefined) {
-      delete process.env.ATOMIC_AGENT_STATE_DIR;
+      delete process.env.FORGEWORKS_STATE_DIR;
     } else {
-      process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+      process.env.FORGEWORKS_STATE_DIR = previousStateDir;
     }
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
   });
 

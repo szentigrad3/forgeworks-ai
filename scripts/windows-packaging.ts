@@ -5,35 +5,35 @@
  * `.github/workflows/windows-packages.yml` ships them when a release is
  * published. No I/O here, so `windows-packaging.test.ts` can cover it.
  *
- *   scoop bucket add atomicbot https://github.com/AtomicBot-ai/scoop-bucket
- *   scoop install atomicbot/atomic-agent          # CLI: atomic-agent and atag
- *   winget install AtomicBot.AtomicAgent          # desktop app
- *   winget install AtomicBot.AtomicAgent.CLI      # CLI: atomic-agent
+ *   scoop bucket add szentigrad3 https://github.com/szentigrad3/scoop-bucket
+ *   scoop install szentigrad3/forgeworks-ai          # CLI: forgeworks-ai and fai
+ *   winget install szentigrad3.ForgeworksAI          # desktop app
+ *   winget install szentigrad3.ForgeworksAI.CLI      # CLI: forgeworks-ai
  *
- * Both CLI packages unpack the release's `atomic-agent-win32-x64.zip` (the
+ * Both CLI packages unpack the release's `forgeworks-ai-win32-x64.zip` (the
  * archive install.ps1 fetches) as a whole, because the runtime resolves
  * grammars\, vendor\, starter-skills\ and node_modules\ next to
  * `process.execPath`. For the same reason the winget CLI package sets
  * `ArchiveBinariesDependOnPath`: winget then puts the unpacked folder on PATH
  * instead of a symlink to the exe in its Links folder, which would leave the
  * exe looking for those folders beside the link. Scoop's shims start the real
- * exe, so Scoop can add the `atag` alias; winget cannot without a symlink.
+ * exe, so Scoop can add the `fai` alias; winget cannot without a symlink.
  *
  * The desktop app is in winget only: its NSIS installer is what winget runs
  * natively, while Scoop would have to unpack the installer by hand and fight
  * the app's own updater.
  */
 
-export const GITHUB_REPO = "AtomicBot-ai/atomic-agent";
-export const SCOOP_BUCKET_REPO = "AtomicBot-ai/scoop-bucket";
-export const SCOOP_MANIFEST_PATH = "bucket/atomic-agent.json";
-export const WINGET_DESKTOP_ID = "AtomicBot.AtomicAgent";
-export const WINGET_CLI_ID = "AtomicBot.AtomicAgent.CLI";
+export const GITHUB_REPO = "szentigrad3/forgeworks-ai";
+export const SCOOP_BUCKET_REPO = "szentigrad3/scoop-bucket";
+export const SCOOP_MANIFEST_PATH = "bucket/forgeworks-ai.json";
+export const WINGET_DESKTOP_ID = "szentigrad3.ForgeworksAI";
+export const WINGET_CLI_ID = "szentigrad3.ForgeworksAI.CLI";
 export const WINGET_MANIFEST_VERSION = "1.6.0";
-export const CLI_ZIP = "atomic-agent-win32-x64.zip";
+export const CLI_ZIP = "forgeworks-ai-win32-x64.zip";
 
-const HOMEPAGE = "https://atomicagent.io";
-const PUBLISHER = "Atomic Bot";
+const HOMEPAGE = "https://forgeworks.ai";
+const PUBLISHER = "szentigrad3";
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
@@ -61,7 +61,7 @@ export function releaseUrl(tag: string, file: string): string {
 
 /** The desktop's NSIS installer (desktop/electron-builder.cjs, `win.artifactName`). */
 export function desktopInstaller(version: string, arch: WinArch): string {
-  return `Atomic-Agent-Setup-${version}-${arch}.exe`;
+  return `ForgeworksAI-Setup-${version}-${arch}.exe`;
 }
 
 /** The hash of one `shasum -a 256` line (`<hash>  <name>`). */
@@ -100,17 +100,17 @@ export function renderScoopManifest(version: string, zipSha256: string): string 
   checkVersion(version);
   const manifest = {
     version,
-    description: "Local-first AI agent for the terminal (Atomic Agent CLI)",
+    description: "Local-first AI agent for the terminal (Forgeworks AI CLI)",
     homepage: HOMEPAGE,
     license: "MIT",
-    notes: "Run atag (or atomic-agent). Data lives in ~\\.atomic-agent, shared with the desktop app.",
+    notes: "Run fai (or forgeworks-ai). Data lives in ~\\.forgeworks-ai, shared with the desktop app.",
     architecture: {
       "64bit": {
         url: releaseUrl(`v${version}`, CLI_ZIP),
         hash: checkHash(zipSha256, CLI_ZIP),
       },
     },
-    bin: ["atomic-agent.exe", ["atomic-agent.exe", "atag"]],
+    bin: ["forgeworks-ai.exe", ["forgeworks-ai.exe", "fai"]],
     checkver: {
       url: `https://github.com/${GITHUB_REPO}/releases.atom`,
       regex: "releases/tag/v([\\d.]+)\"",
@@ -244,18 +244,18 @@ export function renderWingetCli(version: string, zipSha256: string): WingetFile[
       "InstallerType: zip",
       "NestedInstallerType: portable",
       "NestedInstallerFiles:",
-      "- RelativeFilePath: atomic-agent.exe",
+      "- RelativeFilePath: forgeworks-ai.exe",
       // PATH, not a symlink: the exe finds its folders next to itself.
       "ArchiveBinariesDependOnPath: true",
       "Commands:",
-      "- atomic-agent",
+      "- forgeworks-ai",
       "UpgradeBehavior: install",
     ],
     [{ arch: "x64", url: releaseUrl(tag, CLI_ZIP), sha256: zipSha256 }],
   );
   const locale = localeFile(WINGET_CLI_ID, version, {
-    name: "Atomic Agent CLI",
-    moniker: "atomic-agent",
+    name: "Forgeworks AI CLI",
+    moniker: "forgeworks-ai",
     short: "Local-first AI agent for the terminal",
     tag,
   });
@@ -290,8 +290,8 @@ export function renderWingetDesktop(
     installers,
   );
   const locale = localeFile(WINGET_DESKTOP_ID, version, {
-    name: "Atomic Agent",
-    moniker: "atomic-agent-desktop",
+    name: "Forgeworks AI",
+    moniker: "forgeworks-ai-desktop",
     short: "Local-first AI agent desktop app",
     tag,
   });

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * `install_page`: which atomicagent.io article an install came from, sent
+ * `install_page`: which forgeworks.ai article an install came from, sent
  * on `app_installed` only. The one path-like value analytics sends, and a
  * narrow exception to ATO-419 approved by the product owner: it is always
  * one of our own public article paths (`/blog/<slug>/` or
@@ -10,17 +10,17 @@ import { join } from "node:path";
  * operator typed. Anything else is dropped. Keep the rule in
  * `scripts/install.sh` and `scripts/install.ps1` in step with this one.
  */
-export const INSTALL_PAGE_ENV = "ATOMIC_AGENT_INSTALL_PAGE";
+export const INSTALL_PAGE_ENV = "FORGEWORKS_INSTALL_PAGE";
 /** Marker file written by the install scripts in the state dir. */
 export const INSTALL_PAGE_FILE = "install-page";
 
-const SITE_ORIGIN = "https://atomicagent.io";
+const SITE_ORIGIN = "https://forgeworks.ai";
 const INSTALL_PAGE_PATTERN = /^\/(blog|compare)\/[a-z0-9-]{1,80}\/$/;
 
 /**
  * Normalise a candidate to an article path, else `undefined`: strip a BOM
  * and whitespace, lowercase, drop `?query` / `#hash`, drop an optional
- * `https://atomicagent.io` origin, add the trailing slash, then require
+ * `https://forgeworks.ai` origin, add the trailing slash, then require
  * exactly `/blog/<slug>/` or `/compare/<slug>/` with a slug of 1-80
  * characters from `a-z`, `0-9` and `-`.
  */

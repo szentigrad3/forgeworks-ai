@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ResolvedLlmConfig } from "../../llm/provider/registry/provider-types.js";
 import type { RiskReviewer } from "../../approval/risk-review.js";
 import { installRiskReviewer, resolveRiskReviewProvider } from "./runtime-risk-review.js";
 
-function cfg(agent: { smartApproval?: boolean; smartApprovalModel?: string | null }): AtomicAgentConfig {
+function cfg(agent: { smartApproval?: boolean; smartApprovalModel?: string | null }): ForgeworksAIConfig {
   return {
     agent: { smartApproval: false, smartApprovalModel: null, ...agent },
     localModels: { useServerTemplate: "auto" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 const llm = {

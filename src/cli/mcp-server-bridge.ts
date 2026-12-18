@@ -1,5 +1,5 @@
 /**
- * The MCP protocol side of `atomic-agent mcp-server` (ATO-549): lists
+ * The MCP protocol side of `forgeworks-ai mcp-server` (ATO-549): lists
  * the selected tools and runs a call through the same `ToolRegistry`
  * the agent uses, so secret masking and untrusted-output framing apply
  * here too. Transport-free: the command connects stdio, tests connect
@@ -26,8 +26,8 @@ export const MCP_SERVE_SESSION_ID = "mcp-server";
  * other side reads it, so it says what to do instead.
  */
 export const MCP_SERVE_REFUSAL =
-  "this action needs an approval, and an MCP client cannot show the Atomic Agent approval prompt. " +
-  "Ask the user to run it themselves, or to allow it with a saved rule or a higher approval level in Atomic Agent";
+  "this action needs an approval, and an MCP client cannot show the Forgeworks AI approval prompt. " +
+  "Ask the user to run it themselves, or to allow it with a saved rule or a higher approval level in Forgeworks AI";
 
 export interface McpServeBridgeOptions {
   toolSet: McpServeToolSet;
@@ -43,7 +43,7 @@ export function createMcpServeServer(options: McpServeBridgeOptions): McpServer 
   const sessionId = options.sessionId ?? MCP_SERVE_SESSION_ID;
   const orgPolicy = options.orgPolicy ?? activePolicy;
   const server = new McpServer(
-    { name: "atomic-agent", version: options.version },
+    { name: "forgeworks-ai", version: options.version },
     { capabilities: { tools: {} } },
   );
   let step = 0;

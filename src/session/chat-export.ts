@@ -121,7 +121,7 @@ export function renderChatMarkdown(state: SessionState, options: ChatExportOptio
   const includeTools = options.includeTools !== false;
   const out: string[] = [];
   out.push(`# ${chatExportTitle(state).replace(/\r?\n/g, " ")}`, "");
-  const meta = [`Exported from Atomic Agent on ${stamp(options.now ?? Date.now())}`];
+  const meta = [`Exported from Forgeworks AI on ${stamp(options.now ?? Date.now())}`];
   const started = stamp(state.createdAt);
   if (started) meta.push(`chat started ${started}`);
   out.push(`_${meta.join(", ")}._`, "");
@@ -130,7 +130,7 @@ export function renderChatMarkdown(state: SessionState, options: ChatExportOptio
   let toolLines: string[] = [];
   const agentHeading = (): void => {
     if (speaker !== "agent") {
-      out.push("## Atomic Agent", "");
+      out.push("## Forgeworks AI", "");
       speaker = "agent";
     }
   };

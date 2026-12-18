@@ -79,7 +79,7 @@ export function describeMissingLocalGguf(path: string): string {
 
 /** Message for a file inside the managed store (see `resolveLocalGgufFile`). */
 export const MANAGED_GGUF_PATH_ERROR =
-  "That file belongs to a model Atomic Agent already manages; pick it from the list instead.";
+  "That file belongs to a model Forgeworks AI already manages; pick it from the list instead.";
 
 function realOrResolved(path: string): string {
   try {

@@ -54,7 +54,7 @@ const FAMILY_ALIASES: ReadonlyMap<string, string> = new Map([
 /**
  * The slice of the app config that decides which built-in tools are
  * actually registered at runtime. Structurally satisfied by
- * `AtomicAgentConfig`, narrow enough for tests to construct by hand.
+ * `ForgeworksAIConfig`, narrow enough for tests to construct by hand.
  */
 export interface ToolGateSourceConfig {
   readonly browser: { readonly enabled: boolean };

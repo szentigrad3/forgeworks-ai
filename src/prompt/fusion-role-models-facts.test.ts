@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import { resolveFusionMachineFacts } from "./fusion-machine-facts.js";
 
 // Two roles on one OpenRouter entry, a model each (`roleModels`): the
 // planner must see both names, or it cannot put either in a task's `model`.
-function config(): AtomicAgentConfig {
+function config(): ForgeworksAIConfig {
   return {
     localModels: {
       mode: "managed",
@@ -25,7 +25,7 @@ function config(): AtomicAgentConfig {
         },
       },
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 describe("### fusion roles line: roles sharing one provider", () => {

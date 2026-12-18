@@ -1,5 +1,5 @@
 /**
- * ATO-2737: what bare `atag launch` (no agent named) does.
+ * ATO-2737: what bare `fai launch` (no agent named) does.
  *
  * Before, it printed "missing agent name" plus the whole help and exited
  * 2. Now it lists the coding CLIs it can start, each marked installed or
@@ -33,7 +33,7 @@ export function formatLaunchChoices(choices: readonly LaunchChoice[]): string {
     const state = c.installed ? "installed" : `not installed (${c.integration.installHint})`;
     return `  ${index + 1}. ${c.integration.id.padEnd(idWidth)}  ${c.integration.displayName.padEnd(nameWidth)}  ${state}`;
   });
-  return `Coding CLIs atag launch can start:\n${lines.join("\n")}\n`;
+  return `Coding CLIs fai launch can start:\n${lines.join("\n")}\n`;
 }
 
 /**
@@ -74,7 +74,7 @@ export async function pickLaunchIntegration(
   const isTTY = deps.isTTY ?? (() => process.stdin.isTTY === true && process.stdout.isTTY === true);
   deps.write(formatLaunchChoices(choices));
   if (!isTTY()) {
-    deps.write("Start one with: atag launch <name>, e.g. atag launch claude\n");
+    deps.write("Start one with: fai launch <name>, e.g. fai launch claude\n");
     return { kind: "done", code: 0 };
   }
   const answer = await (deps.ask ?? defaultAsk)(`Which one? [1-${choices.length} or a name, Enter to cancel] `);

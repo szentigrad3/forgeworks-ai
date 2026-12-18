@@ -105,7 +105,7 @@ describe("classifyLocalServerError: 404/405 on the llama.cpp route (ATO-708)", (
       `${LOCAL_SERVER_NOT_FOUND_MESSAGE} ${LOCAL_SERVER_NOT_FOUND_ADVICE}`,
       LOCAL_SERVER_RECHECK_HINT,
     ]);
-    expect(LOCAL_SERVER_RECHECK_HINT).toBe("Recheck the address with: atomic-agent models check");
+    expect(LOCAL_SERVER_RECHECK_HINT).toBe("Recheck the address with: forgeworks-ai models check");
   });
 });
 
@@ -357,6 +357,6 @@ describe("classifyLocalServerError: the managed port held by another program (AT
 
   it("the advice names the real port setting and no command", () => {
     expect(LOCAL_PORT_TAKEN_ADVICE).toContain("localModels.managed.port");
-    expect(LOCAL_PORT_TAKEN_ADVICE).not.toContain("atomic-agent");
+    expect(LOCAL_PORT_TAKEN_ADVICE).not.toContain("forgeworks-ai");
   });
 });

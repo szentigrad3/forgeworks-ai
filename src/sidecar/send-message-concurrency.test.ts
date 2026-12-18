@@ -60,9 +60,9 @@ describe("sidecar send_message concurrency", () => {
   beforeEach(async () => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-sidecar-state-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-sidecar-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
   });
 
@@ -72,8 +72,8 @@ describe("sidecar send_message concurrency", () => {
     }
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
   });
 

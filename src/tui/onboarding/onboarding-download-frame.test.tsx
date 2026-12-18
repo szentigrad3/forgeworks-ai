@@ -20,7 +20,7 @@ import {
   SURFACE_PADDING_TOP,
 } from "./onboarding-surface-layout.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 const strip = (s: string): string => s.replace(/\[[0-9;]*m/g, "");
 
 /**

@@ -5,12 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApprovalGate } from "../../approval/approval-gate.js";
 import { ApprovalDeniedError } from "../../approval/dangerous-tool.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ToolContext } from "../tool-registry.js";
 import { buildVerifyRunTool, describeVerifyRun } from "./verify-run.js";
 import { parseVerifyRunArgs } from "./verify-run-args.js";
 
-const CONFIG: Pick<AtomicAgentConfig, "browser"> = {
+const CONFIG: Pick<ForgeworksAIConfig, "browser"> = {
   browser: {
     enabled: true,
     channel: "chrome",

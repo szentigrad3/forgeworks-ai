@@ -126,7 +126,7 @@ export function loadPluginHooks(stateDir: string, loaded: LoadedPlugins = loadEn
   for (const { record, bundle } of loaded.plugins) {
     if (!bundle.hooksFile && !bundle.manifest.hooksInline) continue;
     if (!pluginCodeAllowed(record)) {
-      diagnostics.push(`plugin ${record.name}: hooks not run, the plugin is not allowed to run code on this computer (allow it with \`atomic-agent plugin allow-code ${record.name}\`)`);
+      diagnostics.push(`plugin ${record.name}: hooks not run, the plugin is not allowed to run code on this computer (allow it with \`forgeworks-ai plugin allow-code ${record.name}\`)`);
       continue;
     }
     const source: HookSource = { kind: "plugin", plugin: record.name, root: bundle.root, data: pluginDataDir(stateDir, record.name) };

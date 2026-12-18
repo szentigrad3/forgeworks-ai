@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import type { AtomicAgentConfig, SwarmUnitConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig, SwarmUnitConfig } from "../../config/index.js";
 import {
   readUserConfigFileSync,
   resetConfigCache,
@@ -63,7 +63,7 @@ function makeBotFactory(): {
 function makeConfig(
   stateDir: string,
   units: SwarmUnitConfig[] = [],
-): AtomicAgentConfig {
+): ForgeworksAIConfig {
   return {
     paths: { stateDir },
     telegram: {
@@ -74,7 +74,7 @@ function makeConfig(
     },
     discord: { enabled: false, ownerUserId: null },
     swarm: { units },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 const runtime = {

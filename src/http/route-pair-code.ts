@@ -12,7 +12,7 @@ import { getHeader, readRawBody, type HttpHandler } from "./request-context.js";
  * instead of scanning. For the iPhone home-screen app first: it keeps
  * its own cookies apart from Safari, so a phone paired in Safari opens
  * it signed out, and the panel sends it here ("Connect this app").
- * The code is shown next to the QR (`atag pair`, the desktop's Connect
+ * The code is shown next to the QR (`fai pair`, the desktop's Connect
  * phone card) and redeems the same one-time pairing.
  *
  * Open (no key), like `/pair/{token}`: the code is the credential. A form
@@ -25,7 +25,7 @@ function codeForm(note: string): string {
   const err = note ? `<p class="err">${note}</p>` : "";
   return page(
     "Connect this app",
-    "<p>On your computer, open Connect phone in Atomic Agent Settings (or run <code>atag pair</code>) and type the code shown under the QR.</p>"
+    "<p>On your computer, open Connect phone in Forgeworks AI Settings (or run <code>fai pair</code>) and type the code shown under the QR.</p>"
       + "<p>An app added to the iPhone home screen keeps its own sign-in, apart from Safari, so it needs its own code.</p>"
       + err
       + '<form method="post" action="/panel/pair">'

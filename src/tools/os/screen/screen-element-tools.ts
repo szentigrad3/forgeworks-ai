@@ -511,7 +511,7 @@ function refusedResult(
   return result(
     tool,
     "error",
-    `${tool} refused (${what}): ${why}. Screen control never presses into a web browser, Atomic Agent itself, ` +
+    `${tool} refused (${what}): ${why}. Screen control never presses into a web browser, Forgeworks AI itself, ` +
       "system settings, the keychain or a password manager, and never sets text in a terminal or code editor, at any " +
       "approval level. Do not retry through screen control; use the tool named above, or tell the user to do this step themselves.",
     { ...details, retryable: false, reason: "protected-app" },

@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig, WebhookConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig, WebhookConfig } from "../../config/index.js";
 import { WebhookSessionStore } from "../../http/webhook-session-store.js";
 import { StructuredLogger } from "../../tracing/structured-logger.js";
 import { createRuntimeMailTrigger } from "./runtime-mail-trigger.js";
@@ -22,7 +22,7 @@ function setup(webhooks: Record<string, WebhookConfig>, tasksEnabled = true) {
     webhooks,
     paths: { stateDir },
     tasks: { enabled: tasksEnabled, maxAttempts: 3 },
-  } as unknown as Pick<AtomicAgentConfig, "webhooks" | "paths" | "tasks">;
+  } as unknown as Pick<ForgeworksAIConfig, "webhooks" | "paths" | "tasks">;
   let inbox: Array<Record<string, unknown>> = [];
   const sidecar = createRuntimeMailTrigger({
     config,

@@ -45,7 +45,7 @@ export interface HandoffSession {
 /**
  * Turn another agent's transcript into a native session that continues
  * it. It is a NEW session (fresh `s-` id), not the import row: an
- * earlier `atag import` of the same transcript stays as it was, and
+ * earlier `fai import` of the same transcript stays as it was, and
  * handing the same session off twice gives two independent threads.
  *
  * A transcript cut off by a usage limit often ends on a tool call whose

@@ -56,9 +56,9 @@ describe("isLoopbackHost", () => {
 describe("offline switch", () => {
   it("is off by default and on from the env", () => {
     expect(isOfflineNetwork({})).toBe(false);
-    expect(isOfflineRequestedByEnv({ ATOMIC_AGENT_OFFLINE: "1" })).toBe(true);
-    expect(isOfflineRequestedByEnv({ ATOMIC_AGENT_OFFLINE: "off" })).toBe(false);
-    expect(isOfflineNetwork({ ATOMIC_AGENT_OFFLINE: "true" })).toBe(true);
+    expect(isOfflineRequestedByEnv({ FORGEWORKS_OFFLINE: "1" })).toBe(true);
+    expect(isOfflineRequestedByEnv({ FORGEWORKS_OFFLINE: "off" })).toBe(false);
+    expect(isOfflineNetwork({ FORGEWORKS_OFFLINE: "true" })).toBe(true);
   });
 
   it("refuses remote targets only while on, and counts refusals", () => {

@@ -19,7 +19,7 @@ import { setFallbackAppendLocalInConfig } from "../config/llm-provider-commands.
  *
  * Shared by the TUI (startup modal) and the HTTP routes the desktop reads
  * (`GET` / `POST /api/fallback/local-question`). Both run on the same
- * `~/.atomic-agent`, so an answer in one is never asked again in the other.
+ * `~/.forgeworks-ai`, so an answer in one is never asked again in the other.
  * The answer lives in the state dir, not in `config.json`: it is a record
  * of a question shown, not a setting.
  */

@@ -20,7 +20,7 @@ import {
 } from "../import/index.js";
 
 /**
- * The Pi-family subcommands of `atomic-agent import` — Pi and its hard
+ * The Pi-family subcommands of `forgeworks-ai import` — Pi and its hard
  * fork Oh-My-Pi. They live outside `import-command.ts` because that
  * file is already past the layout cap; the dispatcher and shared HELP
  * stay there. The small console helpers at the bottom are duplicated

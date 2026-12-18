@@ -93,7 +93,7 @@ describe("parseAgentProfilesConfig (ATO-1667)", () => {
       parseAgentProfilesConfig({ dup: { prompt: "first" }, DUP: { prompt: "second" } }, FIELD),
     ).toEqual({ dup: { prompt: "first" } });
     expect(notices).toEqual([
-      `[atomic-agent] ${FIELD}.DUP: duplicate profile name: dup; this profile is skipped and kept in the file as written`,
+      `[forgeworks-ai] ${FIELD}.DUP: duplicate profile name: dup; this profile is skipped and kept in the file as written`,
     ]);
   });
 

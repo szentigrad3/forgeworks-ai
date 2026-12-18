@@ -161,7 +161,7 @@ describe("createApiKeyCommandSource", () => {
   });
 
   it("names a missing binary without running anything else", async () => {
-    const source = createApiKeyCommandSource(["atomic-agent-no-such-binary-xyz"], { label: "p" });
+    const source = createApiKeyCommandSource(["forgeworks-ai-no-such-binary-xyz"], { label: "p" });
     await expect(source.get()).rejects.toThrow(/command not found/);
   });
 });

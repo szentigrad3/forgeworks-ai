@@ -1,6 +1,6 @@
 /**
  * What the Linear setup wizard writes (ATO-2464), shared by
- * `atag connect linear` and the desktop's Connections tab.
+ * `fai connect linear` and the desktop's Connections tab.
  *
  * Secrets go through the agent's validated credential path
  * (`saveSecret`: `.env` by default, the OS keychain when the user chose
@@ -84,7 +84,7 @@ export async function findLinearUserByEmail(
   email: string,
 ): Promise<{ id: string; name: string } | null> {
   const data = (await api.query(
-    "query AtomicAgentUserByEmail($email: String!) { users(filter: { email: { eq: $email } }) { nodes { id name } } }",
+    "query ForgeworksAIUserByEmail($email: String!) { users(filter: { email: { eq: $email } }) { nodes { id name } } }",
     { email: email.trim() },
   )) as { users?: { nodes?: Array<{ id?: unknown; name?: unknown }> } };
   const user = data.users?.nodes?.[0];

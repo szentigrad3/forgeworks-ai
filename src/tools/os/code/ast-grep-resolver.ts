@@ -8,7 +8,7 @@ import { delimiter, join } from "node:path";
  * @ast-grep/cli`, `cargo install ast-grep`, `pip install ast-grep-cli`).
  *
  * Lookup order:
- *   1. `ATOMIC_AGENT_AST_GREP_PATH` — explicit path (tests, odd layouts).
+ *   1. `FORGEWORKS_AST_GREP_PATH` — explicit path (tests, odd layouts).
  *   2. `ast-grep` on `PATH`. On Windows only `ast-grep.exe` is taken;
  *      an npm `.cmd` shim is followed to the native `.exe` it wraps.
  *
@@ -26,7 +26,7 @@ export interface AstGrepResolverOptions {
 }
 
 export const AST_GREP_MISSING_HINT =
-  "the ast-grep CLI was not found. Ask the user to install it (macOS: `brew install ast-grep`; any OS with Node: `npm install -g @ast-grep/cli`; or `cargo install ast-grep` / `pip install ast-grep-cli`), or set ATOMIC_AGENT_AST_GREP_PATH to the binary. Until then use os.fs.grep for a text search.";
+  "the ast-grep CLI was not found. Ask the user to install it (macOS: `brew install ast-grep`; any OS with Node: `npm install -g @ast-grep/cli`; or `cargo install ast-grep` / `pip install ast-grep-cli`), or set FORGEWORKS_AST_GREP_PATH to the binary. Until then use os.fs.grep for a text search.";
 
 export function resolveAstGrepPath(
   options: AstGrepResolverOptions = {},
@@ -35,7 +35,7 @@ export function resolveAstGrepPath(
   const platform = options.platform ?? process.platform;
   const fileExists = options.fileExists ?? defaultFileExists;
 
-  const override = env.ATOMIC_AGENT_AST_GREP_PATH;
+  const override = env.FORGEWORKS_AST_GREP_PATH;
   if (typeof override === "string" && override.length > 0 && fileExists(override)) {
     return override;
   }

@@ -100,7 +100,7 @@ export function parseRecipeLink(raw: string): RecipeParseResult {
   }
   for (const [key, list] of values) {
     const max = LINK_KEYS[key];
-    if (max === undefined) return { ok: false, error: `The link has a parameter Atomic Agent does not take here ("${key}").` };
+    if (max === undefined) return { ok: false, error: `The link has a parameter Forgeworks AI does not take here ("${key}").` };
     if (list.length > max) return { ok: false, error: max === 1 ? `The parameter "${key}" is given more than once.` : `The parameter "${key}" is given more than ${max} times.` };
   }
   const one = (key: string): string | undefined => values.get(key)?.[0];

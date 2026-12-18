@@ -14,7 +14,7 @@ import {
 /**
  * ATO-1073: what of the state dir goes into a shared setup, picked by an
  * allow-list the way Hermes exports its default profile, so a file that
- * happens to sit in `~/.atomic-agent` (chats, memory, logs, caches, the
+ * happens to sit in `~/.forgeworks-ai` (chats, memory, logs, caches, the
  * `.env` with keys, MCP OAuth tokens, installs) can never be swept in.
  *
  * Read from the state dir:

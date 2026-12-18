@@ -291,7 +291,7 @@ export async function runLocalModelsPull(args: string[]): Promise<number> {
   if (flags.has("--background")) {
     const draftId = pullDraftFor(m, flags, dataDir);
     if (draftId) {
-      process.stderr.write(`its draft model downloads separately: atomic-agent models pull ${draftId} --background\n`);
+      process.stderr.write(`its draft model downloads separately: forgeworks-ai models pull ${draftId} --background\n`);
     }
     return startBackgroundPull({ kind: "chat", modelId: m.id, mode, notify });
   }
@@ -477,10 +477,10 @@ function startBackgroundPull(input: {
   process.stdout.write(
     `${job.transferredBytes > 0 ? "resuming" : "downloading"} ${job.label} in the background (pid ${job.pid})\n` +
       ping +
-      `  progress: atomic-agent models downloads\n` +
-      `  follow:   atomic-agent models pull${input.kind === "embedding" ? "-embedding" : ""} ${input.modelId}\n` +
-      `  pause:    atomic-agent models downloads pause ${input.modelId}\n` +
-      `  cancel:   atomic-agent models downloads cancel ${input.modelId}\n` +
+      `  progress: forgeworks-ai models downloads\n` +
+      `  follow:   forgeworks-ai models pull${input.kind === "embedding" ? "-embedding" : ""} ${input.modelId}\n` +
+      `  pause:    forgeworks-ai models downloads pause ${input.modelId}\n` +
+      `  cancel:   forgeworks-ai models downloads cancel ${input.modelId}\n` +
       `  log:      ${logPath}\n` +
       `the download keeps running after this terminal closes.\n`,
   );
@@ -519,7 +519,7 @@ export async function runLocalModelsUse(
   const fresh = getConfig();
   if (st0.running && prevModel !== idArg) {
     process.stderr.write(
-      "note: daemon is running with old model. Run `atomic-agent models stop && atomic-agent models start` to apply.\n",
+      "note: daemon is running with old model. Run `forgeworks-ai models stop && forgeworks-ai models start` to apply.\n",
     );
   }
   process.stdout.write(
@@ -590,12 +590,12 @@ export async function runLocalModelsStatus(): Promise<number> {
   if (contextLine) process.stdout.write(contextLine);
   if (st.authMismatch) {
     process.stdout.write(
-      "note:           a model server answers on this port but rejects the running model's key, so every request would fail. Run 'atomic-agent models stop', then 'models start'.\n",
+      "note:           a model server answers on this port but rejects the running model's key, so every request would fail. Run 'forgeworks-ai models stop', then 'models start'.\n",
     );
   }
   if (st.coreOrphaned) {
     process.stdout.write(
-      "note:           Atomic Chat's engine stopped unexpectedly; this model is still running without it. 'atomic-agent models stop' or 'models start' restarts the engine and cleans it up.\n",
+      "note:           Atomic Chat's engine stopped unexpectedly; this model is still running without it. 'forgeworks-ai models stop' or 'models start' restarts the engine and cleans it up.\n",
     );
   }
   // `health: ok` is a socket answering, not a model working. A server
@@ -664,7 +664,7 @@ async function runLocalModelsStartNow(
   const mid = cfg.localModels.managed.modelId;
   if (!mid || !isKnownLocalModelId(mid)) {
     process.stderr.write(
-      "pick a model first: atomic-agent models pull <id> && atomic-agent models use <id>\n",
+      "pick a model first: forgeworks-ai models pull <id> && forgeworks-ai models use <id>\n",
     );
     return 1;
   }
@@ -721,7 +721,7 @@ async function runLocalModelsStartNow(
         // left to fall back to — nothing can be started.
         process.stderr.write(
           `backend auto-update failed and no usable backend remains: ${auto.error}\n` +
-            `run 'atomic-agent models update' once connectivity is back.\n`,
+            `run 'forgeworks-ai models update' once connectivity is back.\n`,
         );
         return 1;
       } else {
@@ -784,7 +784,7 @@ async function runLocalModelsStartNow(
     if (!embReady) {
       process.stderr.write(
         `note: embedding model ${embCfg.modelId} not downloaded — skipping embedding daemon\n` +
-          `      run 'atomic-agent models pull-embedding ${embCfg.modelId}' to enable hybrid recall.\n`,
+          `      run 'forgeworks-ai models pull-embedding ${embCfg.modelId}' to enable hybrid recall.\n`,
       );
     } else {
       const emb = await getEmbeddingDaemonStatus(dataDir, embCfg.port);
@@ -1293,7 +1293,7 @@ export async function runLocalModelsDevices(): Promise<number> {
   const dataDir = cfg.paths.localModelsDataDir;
   if (!isBackendDownloaded(dataDir, getConfig().localModels.managed.engine)) {
     process.stderr.write(
-      "backend not downloaded; run 'atomic-agent models update' first\n",
+      "backend not downloaded; run 'forgeworks-ai models update' first\n",
     );
     return 1;
   }
@@ -1348,7 +1348,7 @@ export async function runLocalModelsUseDevice(
   const value = arg?.trim();
   if (!value) {
     process.stderr.write(
-      "usage: atomic-agent models use-device <auto|cpu|Vulkan0>\n",
+      "usage: forgeworks-ai models use-device <auto|cpu|Vulkan0>\n",
     );
     return 1;
   }
@@ -1356,7 +1356,7 @@ export async function runLocalModelsUseDevice(
     process.stderr.write(
       `invalid device ${JSON.stringify(value)}. Expected 'auto', 'cpu', or a device id ` +
         "(e.g. Vulkan0, or a comma-separated list like Vulkan0,Vulkan1 — " +
-        "see 'atomic-agent models devices').\n",
+        "see 'forgeworks-ai models devices').\n",
     );
     return 1;
   }
@@ -1373,7 +1373,7 @@ export async function runLocalModelsUseDevice(
   writeUserConfigFileSync(path, next);
   resetConfigCache();
   process.stdout.write(
-    `device set to ${value}. run 'atomic-agent models start' (or restart) to apply.\n`,
+    `device set to ${value}. run 'forgeworks-ai models start' (or restart) to apply.\n`,
   );
   return 0;
 }
@@ -1468,11 +1468,11 @@ export async function runLocalModelsPullEmbedding(
  * Memory-v2 phase 1B. Enable/disable the embedding daemon and select
  * its model. Writes through to `<stateDir>/config.json` so the choice
  * survives restarts. Does not start/stop the daemon — operator runs
- * `atomic-agent models start` afterwards.
+ * `forgeworks-ai models start` afterwards.
  *
  * Usage:
- *   atomic-agent models use-embedding <id>      # enable + select
- *   atomic-agent models use-embedding --disable # turn off
+ *   forgeworks-ai models use-embedding <id>      # enable + select
+ *   forgeworks-ai models use-embedding --disable # turn off
  */
 export async function runLocalModelsUseEmbedding(
   arg: string | undefined,
@@ -1495,7 +1495,7 @@ export async function runLocalModelsUseEmbedding(
     writeUserConfigFileSync(cfg.paths.userConfigFile, next);
     resetConfigCache();
     process.stdout.write(
-      "embedding daemon disabled. run 'atomic-agent models start' to apply.\n",
+      "embedding daemon disabled. run 'forgeworks-ai models start' to apply.\n",
     );
     return 0;
   }
@@ -1522,7 +1522,7 @@ export async function runLocalModelsUseEmbedding(
   writeUserConfigFileSync(cfg.paths.userConfigFile, next);
   resetConfigCache();
   process.stdout.write(
-    `embedding model set to ${arg}. run 'atomic-agent models start' to apply.\n`,
+    `embedding model set to ${arg}. run 'forgeworks-ai models start' to apply.\n`,
   );
   return 0;
 }
@@ -1565,7 +1565,7 @@ export async function runLocalModelsUpdate(signal?: AbortSignal): Promise<number
   const cfg = getConfig();
   if (cfg.localModels.mode !== "managed") {
     process.stderr.write(
-      "switch to managed mode first (atomic-agent models use <id>)\n",
+      "switch to managed mode first (forgeworks-ai models use <id>)\n",
     );
     return 1;
   }
@@ -1630,7 +1630,7 @@ export async function runLocalModelsUpdate(signal?: AbortSignal): Promise<number
       return 0;
     }
     process.stdout.write(
-      "done. run 'atomic-agent models start' to use the new backend.\n",
+      "done. run 'forgeworks-ai models start' to use the new backend.\n",
     );
     return 0;
   } catch (e) {
@@ -1649,7 +1649,7 @@ export async function runLocalModelsUpdate(signal?: AbortSignal): Promise<number
     // desktop's install step leaves a working engine.
     try {
       if (await fallBackFromCore(dataDir, failure, signal)) {
-        process.stdout.write("done. run 'atomic-agent models start' to use the new backend.\n");
+        process.stdout.write("done. run 'forgeworks-ai models start' to use the new backend.\n");
         return 0;
       }
     } catch (fallbackErr) {
@@ -1683,7 +1683,7 @@ export async function runLocalModelsRemove(
     const st = await getDaemonStatus(dataDir, cfg.localModels.managed.port);
     if (st.running) {
       process.stderr.write(
-        "cannot remove active model while daemon is running. Run 'atomic-agent models stop' first\n",
+        "cannot remove active model while daemon is running. Run 'forgeworks-ai models stop' first\n",
       );
       return 1;
     }

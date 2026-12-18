@@ -9,7 +9,7 @@
  */
 import { resolve, relative, isAbsolute } from "node:path";
 
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import type { ProbeSample } from "./page-probe-script.js";
 import { runCommandKind } from "./run-command-kind.js";
 import { type BrowserLauncher, defaultBrowserLauncher, type PageRunOutcome, runPageKind } from "./run-page-kind.js";
@@ -50,7 +50,7 @@ export interface VerifyRunResult {
 export interface VerifyRunContext {
   readonly workingDir: string;
   /** Browser settings for page runs; `getConfig().browser` when omitted. */
-  readonly config?: Pick<AtomicAgentConfig, "browser">;
+  readonly config?: Pick<ForgeworksAIConfig, "browser">;
   readonly signal?: AbortSignal;
   /** Test seams. */
   readonly launchBrowser?: BrowserLauncher;

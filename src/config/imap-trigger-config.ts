@@ -16,7 +16,7 @@ import { ConfigValidationError } from "./config-validation-error.js";
  *    `"xoauth2"` (an OAuth access token the operator obtained
  *    elsewhere; this block never runs an OAuth flow).
  *  - `passwordEnv` — the environment variable holding the password or
- *    token (from `~/.atomic-agent/.env` or the shell). `password` may
+ *    token (from `~/.forgeworks-ai/.env` or the shell). `password` may
  *    hold it inline instead; the variable wins when both are set.
  *  - `mailbox` — the folder watched, `INBOX` by default.
  *  - `idle` — keep one connection open and wait for new mail with IMAP

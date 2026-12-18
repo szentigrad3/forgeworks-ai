@@ -13,11 +13,11 @@ import { describeToolCall } from "../tools/describe-tool-call.js";
 
 const HELP =
   [
-    "atomic-agent export — save one chat as Markdown, HTML, Word or PDF (ATO-1054)",
+    "forgeworks-ai export — save one chat as Markdown, HTML, Word or PDF (ATO-1054)",
     "",
     "Usage:",
-    "  atomic-agent export <sessionId> [--format md|html|docx|pdf] [--out <file>] [--no-tools]",
-    "  atomic-agent export --last      [--format md|html|docx|pdf] [--out <file>] [--no-tools]",
+    "  forgeworks-ai export <sessionId> [--format md|html|docx|pdf] [--out <file>] [--no-tools]",
+    "  forgeworks-ai export --last      [--format md|html|docx|pdf] [--out <file>] [--no-tools]",
     "",
     "Markdown and HTML go to stdout unless --out is given. Word (docx) and",
     "PDF are written to --out, or to a file named after the chat in the",
@@ -28,9 +28,9 @@ const HELP =
     "TUI, `/export` saves the open chat. Session ids: `/session` in the TUI.",
     "",
     "Examples:",
-    "  atomic-agent export --last > chat.md",
-    "  atomic-agent export s-1234 --format docx --out ~/Documents/chat.docx",
-    "  atomic-agent export --last --format pdf",
+    "  forgeworks-ai export --last > chat.md",
+    "  forgeworks-ai export s-1234 --format docx --out ~/Documents/chat.docx",
+    "  forgeworks-ai export --last --format pdf",
   ].join("\n") + "\n";
 
 /** Exit codes follow the dispatcher's split: 0 ok, 1 failed, 2 usage. */

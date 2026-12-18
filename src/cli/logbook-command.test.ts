@@ -35,7 +35,7 @@ function harness(platform: NodeJS.Platform = "darwin", tty: { isTty: boolean; an
   return { stateDir, run, asked, out: () => out, err: () => err, reset: () => { out = ""; err = ""; } };
 }
 
-describe("atomic-agent logbook", () => {
+describe("forgeworks-ai logbook", () => {
   it("is off until start, and start says what it keeps and how to stop", async () => {
     const h = harness();
     expect(readLogbookSettings(h.stateDir).enabled).toBe(false);
@@ -107,7 +107,7 @@ describe("atomic-agent logbook", () => {
     appendLogbookEntry(h.stateDir, { at: new Date(2026, 10, 27, 9, 0).toISOString(), app: "Mail", bundleId: null, text: "a" });
     expect(await h.run("clear", "--all")).toBe(1);
     expect(h.asked).toEqual([]);
-    expect(h.err()).toContain("atomic-agent logbook clear --all --yes");
+    expect(h.err()).toContain("forgeworks-ai logbook clear --all --yes");
     expect(listLogbookDays(h.stateDir)).toEqual(["2026-11-27"]);
     expect(await h.run("clear", "--all", "--yes")).toBe(0);
     expect(h.asked).toEqual([]);

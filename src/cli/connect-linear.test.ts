@@ -36,7 +36,7 @@ function make(answers: string[], secrets: string[], over: Partial<ConnectLinearD
   return { deps, out, asked, saved, writeConfig };
 }
 
-describe("atag connect linear (ATO-2464)", () => {
+describe("fai connect linear (ATO-2464)", () => {
   it("defaults to polling: saves only the API key and the key's user as owner", async () => {
     const { deps, saved, writeConfig, out } = make(["", "", ""], ["lin_api_abc"]);
     expect(await connectLinear([], deps)).toBe(0);
@@ -81,7 +81,7 @@ describe("atag connect linear (ATO-2464)", () => {
       waitForCode,
       exchange,
       makeApi: () => ({
-        viewer: async () => ({ id: "app-user", name: "Atomic Agent" }),
+        viewer: async () => ({ id: "app-user", name: "Forgeworks AI" }),
         query: async () => ({ users: { nodes: [owner] } }),
       }),
     });

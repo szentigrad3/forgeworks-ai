@@ -72,7 +72,7 @@ describe("formatAgentErrorForChat", () => {
     expect(text).toContain(
       "llama-server is not reachable at http://127.0.0.1:19091",
     );
-    expect(text).toContain("atomic-agent models start");
+    expect(text).toContain("forgeworks-ai models start");
   });
 
   it("keeps every hint away from a cloud `fetch failed` — nothing was in flight", () => {
@@ -348,8 +348,8 @@ describe("formatAgentErrorForChat", () => {
         TRANSPORT,
         "Details: terminated",
         "llama-server is not reachable at http://127.0.0.1:19091",
-        "  start it with:       atomic-agent models start",
-        "  or point elsewhere:  atomic-agent config set localModels.url <url>",
+        "  start it with:       forgeworks-ai models start",
+        "  or point elsewhere:  forgeworks-ai config set localModels.url <url>",
       ].join("\n"),
     );
   });
@@ -387,8 +387,8 @@ describe("formatAgentErrorForChat", () => {
           TRANSPORT,
           `Details: llama-server returned http ${status}`,
           `http://127.0.0.1:8090 answered ${status}: this is not llama-server, or no model is loaded there`,
-          "  recheck it:          atomic-agent models check",
-          "  check the address:   atomic-agent config set localModels.url <url>",
+          "  recheck it:          forgeworks-ai models check",
+          "  check the address:   forgeworks-ai config set localModels.url <url>",
           "  or in the TUI:       LLM tab › External llama.cpp",
         ].join("\n"),
       );
@@ -402,7 +402,7 @@ describe("formatAgentErrorForChat", () => {
       { activeProviderIsLocal: true, llamaUrl: "http://127.0.0.1:8090" },
     );
     expect(text).toContain("llama-server is not reachable at http://127.0.0.1:8090");
-    expect(text).toContain("atomic-agent models start");
+    expect(text).toContain("forgeworks-ai models start");
   });
 
   it("keeps the hint away from non-transport failures", () => {
@@ -458,7 +458,7 @@ describe("formatAgentErrorForChat — llama failures through the real pipeline",
   let workingDir: string;
 
   beforeEach(() => {
-    workingDir = mkdtempSync(join(tmpdir(), "atomic-agent-chat-error-"));
+    workingDir = mkdtempSync(join(tmpdir(), "forgeworks-ai-chat-error-"));
   });
 
   afterEach(() => {
@@ -545,7 +545,7 @@ describe("formatAgentErrorForChat — llama failures through the real pipeline",
 describe("formatLocalEngineDownForChat (ATO-772)", () => {
   it("says the local model is not running and gives the start command", () => {
     expect(formatLocalEngineDownForChat()).toBe(
-      "Turn failed. The local model isn't running.\n  Start it with: atomic-agent models start",
+      "Turn failed. The local model isn't running.\n  Start it with: forgeworks-ai models start",
     );
   });
 });

@@ -23,7 +23,7 @@ const RELEASED = {
 describe("ACP registry manifest", () => {
   it("lists one binary target per released archive, pinned to the release and its sha256", () => {
     const manifest = buildAcpManifest({ version: "v0.7.0", sha256: RELEASED });
-    expect(manifest.id).toBe("atomic-agent");
+    expect(manifest.id).toBe("forgeworks-ai");
     expect(manifest.version).toBe("0.7.0");
     expect(manifest.license).toBe("MIT");
     expect(Object.keys(manifest.distribution.binary).sort()).toEqual([
@@ -33,15 +33,15 @@ describe("ACP registry manifest", () => {
       "windows-x86_64",
     ]);
     expect(manifest.distribution.binary["darwin-aarch64"]).toEqual({
-      archive: "https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.7.0/atomic-agent-darwin-arm64.tar.gz",
+      archive: "https://github.com/szentigrad3/forgeworks-ai/releases/download/v0.7.0/forgeworks-ai-darwin-arm64.tar.gz",
       sha256: HASH,
-      cmd: "./darwin-arm64/atomic-agent",
+      cmd: "./darwin-arm64/forgeworks-ai",
       args: [...ACP_ARGS],
     });
     expect(manifest.distribution.binary["windows-x86_64"]).toMatchObject({
-      archive: "https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.7.0/atomic-agent-win32-x64.zip",
+      archive: "https://github.com/szentigrad3/forgeworks-ai/releases/download/v0.7.0/forgeworks-ai-win32-x64.zip",
       sha256: HASH,
-      cmd: "./atomic-agent.exe",
+      cmd: "./forgeworks-ai.exe",
     });
     expect(validateAcpManifest(manifest)).toEqual([]);
     expect(renderAcpManifest(manifest).endsWith("}\n")).toBe(true);
@@ -50,11 +50,11 @@ describe("ACP registry manifest", () => {
   it("finds the executable where package-bundle.ts puts it in each archive", () => {
     const commands = Object.fromEntries(BUNDLE_TARGETS.map((t) => [t.slug, archiveCommand(t)]));
     expect(commands).toEqual({
-      "darwin-arm64": "./darwin-arm64/atomic-agent",
-      "darwin-x64": "./darwin-x64/atomic-agent",
-      "linux-x64": "./linux-x64/atomic-agent",
-      "linux-arm64": "./linux-arm64/atomic-agent",
-      "win32-x64": "./atomic-agent.exe",
+      "darwin-arm64": "./darwin-arm64/forgeworks-ai",
+      "darwin-x64": "./darwin-x64/forgeworks-ai",
+      "linux-x64": "./linux-x64/forgeworks-ai",
+      "linux-arm64": "./linux-arm64/forgeworks-ai",
+      "win32-x64": "./forgeworks-ai.exe",
     });
   });
 
@@ -85,12 +85,12 @@ describe("registry checks on agent.json", () => {
 
     const latest = good();
     latest.distribution.binary["linux-x86_64"].archive =
-      "https://github.com/AtomicBot-ai/atomic-agent/releases/latest/download/atomic-agent-linux-x64.tar.gz";
+      "https://github.com/szentigrad3/forgeworks-ai/releases/latest/download/forgeworks-ai-linux-x64.tar.gz";
     expect(validateAcpManifest(latest).join("\n")).toMatch(/latest/);
 
     const installer = good();
     installer.distribution.binary["linux-x86_64"].archive =
-      "https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.7.0/atomic-agent_0.7.0_amd64.deb";
+      "https://github.com/szentigrad3/forgeworks-ai/releases/download/v0.7.0/forgeworks-ai_0.7.0_amd64.deb";
     expect(validateAcpManifest(installer).join("\n")).toMatch(/installer/);
 
     const badPlatform = good();
@@ -102,7 +102,7 @@ describe("registry checks on agent.json", () => {
     expect(validateAcpManifest(badHash).join("\n")).toMatch(/64 hex/);
 
     const extra = good();
-    extra.homepage = "https://atomicagent.io";
+    extra.homepage = "https://forgeworks.ai";
     expect(validateAcpManifest(extra).join("\n")).toMatch(/unknown field "homepage"/);
 
     const noDistribution = good();

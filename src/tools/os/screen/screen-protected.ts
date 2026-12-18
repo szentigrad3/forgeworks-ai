@@ -7,7 +7,7 @@ import type { KeyChord } from "./screen-keys.js";
  * itself (`screen-jxa.ts` refuses if a different app is there by then).
  * The same split Claude's own computer use makes:
  *
- * - `blocked`: no input at all. Atomic Agent itself and the app that
+ * - `blocked`: no input at all. Forgeworks AI itself and the app that
  *   launched the agent (its TUI takes mouse input and slash commands, so
  *   a click or "/mode bypass" + return there would raise its approval
  *   level), settings, credentials, the login and security prompts, and
@@ -32,7 +32,7 @@ export type ScreenInputKind = "click" | "type" | "key";
 
 /** No input of any kind (plus the host app, see `hostBundleIds`). */
 export const BLOCKED_BUNDLE_IDS: readonly string[] = [
-  // Atomic Agent itself.
+  // Forgeworks AI itself.
   "io.atomicagent.desktop",
   // Permissions, credentials, the login and security prompts.
   "com.apple.systempreferences",

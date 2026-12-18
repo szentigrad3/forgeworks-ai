@@ -6,8 +6,8 @@ import {
 import type { SessionState } from "../../session/session-state.js";
 
 /**
- * `atag handoff --to claude|codex` (ATO-1158): the reverse of
- * `--from`. An Atomic Agent chat becomes a Markdown brief another agent
+ * `fai handoff --to claude|codex` (ATO-1158): the reverse of
+ * `--from`. An Forgeworks AI chat becomes a Markdown brief another agent
  * can pick up: the task, what was decided, what is still open, and which
  * files were changed.
  *
@@ -132,12 +132,12 @@ export function buildHandoffBrief(input: HandoffBriefInput): string {
   const label = HANDOFF_TARGET_LABEL[to];
 
   const lines: string[] = [
-    `# Handoff: ${title.length > 0 ? title : "Atomic Agent chat"}`,
+    `# Handoff: ${title.length > 0 ? title : "Forgeworks AI chat"}`,
     "",
-    `Continued from an Atomic Agent chat for ${label}.`,
+    `Continued from an Forgeworks AI chat for ${label}.`,
     "",
     `- Folder: \`${session.workingDir}\``,
-    `- Atomic Agent chat: \`${session.id}\``,
+    `- Forgeworks AI chat: \`${session.id}\``,
     `- Written: ${(input.now ?? new Date()).toISOString()}`,
     "",
     "## Task",

@@ -17,7 +17,7 @@ describe("findUrlData", () => {
     expect(findUrlData("https://www.google.com/search?q=best+local+llm+for+coding+2026")).toBeNull();
     expect(findUrlData("https://duckduckgo.com/html/?q=how%20to%20install%20node%2025%20on%20macos")).toBeNull();
     expect(findUrlData("https://en.wikipedia.org/wiki/Large_language_model#History")).toBeNull();
-    expect(findUrlData("https://github.com/AtomicBot-ai/atomic-agent/pulls?q=is%3Apr+is%3Aopen+author%3Asosidudku1")).toBeNull();
+    expect(findUrlData("https://github.com/szentigrad3/forgeworks-ai/pulls?q=is%3Apr+is%3Aopen+author%3Asosidudku1")).toBeNull();
     expect(
       findUrlData("https://www.amazon.com/Logitech-Wireless-Keyboard-Mouse-Combo/dp/B07W6JN8V8/ref=sr_1_3?keywords=keyboard&qid=1700000000&sr=8-3"),
     ).toBeNull();
@@ -80,7 +80,7 @@ describe("findUrlData", () => {
     expect(
       findUrlData("https://internal-my-loadbalancer-1234567890.us-east-2.elb.amazonaws.com/health"),
     ).toBeNull();
-    expect(findUrlData("https://atomic-agent-git-feature-branch-name-atomicbot.vercel.app/")).toBeNull();
+    expect(findUrlData("https://forgeworks-ai-git-feature-branch-name-atomicbot.vercel.app/")).toBeNull();
     expect(findUrlData("https://news.bbc.co.uk/sport")).toBeNull();
     expect(findUrlData("http://192.168.1.10:8080/status")).toBeNull();
   });

@@ -51,7 +51,7 @@ export interface CodexRunOptions {
 }
 
 /**
- * Orchestrates a one-shot Codex -> atomic-agent import. Same contract as
+ * Orchestrates a one-shot Codex -> forgeworks-ai import. Same contract as
  * the other importers: each option contributes independently, unchanged
  * destinations skip on re-run, differing ones require `overwrite`.
  */

@@ -55,7 +55,7 @@ export interface HttpServerOptions {
   host: string;
   port: number;
   /**
-   * The bearer key every authenticated route requires. `atomic-agent
+   * The bearer key every authenticated route requires. `forgeworks-ai
    * serve` always passes one (its own, generated on the first run, when
    * the operator gives none). `null` turns the check off and is accepted
    * only together with `unauthenticated: true`.
@@ -77,7 +77,7 @@ export interface HttpServerOptions {
   elicitations?: McpElicitationBroker;
   /** ATO-583: named tokens with roles, read per request (`createHttpTokenSource`). */
   namedTokens?: () => readonly StoredHttpToken[];
-  /** ATO-2308: phones paired by QR (`atag pair`), signed in with a cookie as members. */
+  /** ATO-2308: phones paired by QR (`fai pair`), signed in with a cookie as members. */
   deviceSessions?: DeviceSessions;
 }
 

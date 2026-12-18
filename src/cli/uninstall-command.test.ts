@@ -14,12 +14,12 @@ function makePlan(
 ): ResolvedUninstallPlan {
   const targets = [
     {
-      path: "/Users/op/.atomic-agent",
+      path: "/Users/op/.forgeworks-ai",
       label: "config, memory, sessions",
       group: "data" as const,
     },
     {
-      path: "/Users/op/.local/bin/atomic-agent",
+      path: "/Users/op/.local/bin/forgeworks-ai",
       label: "the binary",
       group: "program" as const,
     },
@@ -32,12 +32,12 @@ function makePlan(
     },
     devCheckout: false,
     installDir: "/Users/op/.local/bin",
-    desktop: noDesktopSharing("/Users/op/.atomic-agent"),
+    desktop: noDesktopSharing("/Users/op/.forgeworks-ai"),
     ...overrides,
   };
 }
 
-describe("atomic-agent uninstall", () => {
+describe("forgeworks-ai uninstall", () => {
   let out: string[];
   let err: string[];
   let deps: UninstallCommandDeps;
@@ -58,7 +58,7 @@ describe("atomic-agent uninstall", () => {
       resolvePlan:
         resolvePlan as unknown as UninstallCommandDeps["resolvePlan"],
       run: run as unknown as UninstallCommandDeps["run"],
-      getStateDir: () => "/Users/op/.atomic-agent",
+      getStateDir: () => "/Users/op/.forgeworks-ai",
       isTTY: () => true,
       ask,
       write: (text) => void out.push(text),
@@ -71,7 +71,7 @@ describe("atomic-agent uninstall", () => {
 
   it("prints the plan with sizes before asking anything", async () => {
     await uninstallCommand([], deps);
-    expect(stdout()).toContain("/Users/op/.atomic-agent");
+    expect(stdout()).toContain("/Users/op/.forgeworks-ai");
     expect(stdout()).toContain("1 KB");
     expect(stdout()).toContain("total: 2 KB");
   });
@@ -211,7 +211,7 @@ describe("atomic-agent uninstall", () => {
       makePlan({
         targets: [
           {
-            path: "/Users/op/.atomic-agent",
+            path: "/Users/op/.forgeworks-ai",
             label: "state",
             group: "data",
           },

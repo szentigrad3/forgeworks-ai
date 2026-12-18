@@ -10,7 +10,7 @@ import { runModelsShare, setModelShareEnabled } from "./models-share-command.js"
 import { modelShareNotice } from "./serve-model-share-notice.js";
 
 /**
- * ATO-2483: `atomic-agent models share` against a real state dir.
+ * ATO-2483: `forgeworks-ai models share` against a real state dir.
  *
  * - The printed addresses follow the saved share port and mode, as
  *   `GET /api/model-share` does: no LAN address in local mode.
@@ -23,7 +23,7 @@ describe("models share, run", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "models-share-run-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdout = "";
     vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
@@ -35,7 +35,7 @@ describe("models share, run", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -117,7 +117,7 @@ describe("models share, run", () => {
   it("serve on the network in local mode says at start that other devices get 404, and how to let them in", () => {
     const text = modelShareNotice(true, false, "local");
     expect(text).toContain("this computer only");
-    expect(text).toContain("atomic-agent models share --network");
+    expect(text).toContain("forgeworks-ai models share --network");
     expect(text).not.toContain("plain http");
     expect(modelShareNotice(true, false, "network")).toContain("plain http");
     expect(modelShareNotice(true, true, "local")).not.toContain("this computer only");

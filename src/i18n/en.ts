@@ -45,7 +45,7 @@ export const en = {
   "onboarding.intro.pressAnyKey": "[ press any key to continue ]",
 
   // Onboarding: where the model runs. The explainer is hand-wrapped.
-  "onboarding.choose.explainer1": "atomic-agent can drive models three ways. Nothing here is permanent — you",
+  "onboarding.choose.explainer1": "forgeworks-ai can drive models three ways. Nothing here is permanent — you",
   "onboarding.choose.explainer2": "can add the others at any time from the menu.",
   "onboarding.choose.local.label": "Local models",
   "onboarding.choose.local.detail1": "Runs on this machine. Private, no key, free per token.",

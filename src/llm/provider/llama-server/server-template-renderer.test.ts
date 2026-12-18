@@ -20,7 +20,7 @@ function llama3Template(
 }
 
 const parts = {
-  system: "### system\nYou are atomic-agent.",
+  system: "### system\nYou are forgeworks-ai.",
   user: "### conversation\nuser: hi\n### respond\nRespond now.\n",
   prefixHash: "h1",
 };
@@ -35,7 +35,7 @@ describe("ServerTemplateRenderer", () => {
       "plain-instruct/llama-3",
     );
     expect(first).toBe(
-      "<|start_header_id|>system<|end_header_id|>\n\n### system\nYou are atomic-agent.<|eot_id|>" +
+      "<|start_header_id|>system<|end_header_id|>\n\n### system\nYou are forgeworks-ai.<|eot_id|>" +
         "<|start_header_id|>user<|end_header_id|>\n\n" +
         parts.user +
         "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",

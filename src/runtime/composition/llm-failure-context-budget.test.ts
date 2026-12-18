@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { ModelError } from "../../llm/index.js";
 import type { BuiltPrompt } from "../../prompt/build-prompt-types.js";
 import { describeLlmFailure } from "./llm-failure-context.js";
@@ -12,7 +12,7 @@ import { promptBudgetOf } from "./prompt-budget.js";
  */
 
 const noConfig = {
-  readConfig: (): AtomicAgentConfig => {
+  readConfig: (): ForgeworksAIConfig => {
     throw new Error("no config in this test");
   },
   readDaemonPidState: () => "no_pid" as const,

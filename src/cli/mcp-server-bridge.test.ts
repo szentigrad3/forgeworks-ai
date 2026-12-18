@@ -40,7 +40,7 @@ function text(result: Awaited<ReturnType<Client["callTool"]>>): string {
   return (result.content as Array<{ type: string; text: string }>).map((c) => c.text).join("\n");
 }
 
-describe("atomic-agent mcp-server over MCP (ATO-549)", () => {
+describe("forgeworks-ai mcp-server over MCP (ATO-549)", () => {
   let tmp: string;
   let notes: MemoryStore;
   let asked: ApprovalRequest[];
@@ -66,7 +66,7 @@ describe("atomic-agent mcp-server over MCP (ATO-549)", () => {
   }
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-mcp-serve-bridge-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-mcp-serve-bridge-"));
     notes = new MemoryStore({ dbFile: join(tmp, "memory.sqlite"), maxEntries: 100 });
     asked = [];
     approvals = new ApprovalGate({ emit: (r) => asked.push(r), level: 1 });

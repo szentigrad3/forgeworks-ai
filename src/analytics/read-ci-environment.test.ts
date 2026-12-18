@@ -63,7 +63,7 @@ describe("AnalyticsClient automation tag (ATO-272)", () => {
   it("the kill switch still wins over the CI tag", () => {
     const client = createAnalyticsClient({
       enabled: true, installId: "x", platform: "linux", version: "1.0.0",
-      posthog: posthog(), env: { CI: "true", ATOMIC_AGENT_ANALYTICS: "off" },
+      posthog: posthog(), env: { CI: "true", FORGEWORKS_ANALYTICS: "off" },
     });
     expect(client).toBeNull();
   });

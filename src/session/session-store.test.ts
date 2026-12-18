@@ -12,7 +12,7 @@ describe("SessionStore", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-sess-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-sess-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

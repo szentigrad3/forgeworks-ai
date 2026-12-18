@@ -25,22 +25,22 @@ import { appListAddRefusal, MORE_HELP_LINES, standupScheduleCommand, titleOnlyCo
 import { askYesNo, confirmClearAll } from "./logbook-clear-confirm.js";
 
 /**
- * `atomic-agent logbook ...` (ATO-2363): the switch and the reader for
+ * `forgeworks-ai logbook ...` (ATO-2363): the switch and the reader for
  * the day journal. Writes only `<stateDir>/logbook/`; the capture loop
- * in a running Atomic Agent (TUI or desktop) picks a change up within
+ * in a running Forgeworks AI (TUI or desktop) picks a change up within
  * one scheduler tick. Precedents: OpenClaw's logbook plugin (state in
  * `<state-dir>/logbook/`) and Screenpipe; here the describing model is
  * always a local one.
  */
 const HELP = [
-  "atomic-agent logbook: a day journal from screenshots, described by a local model",
+  "forgeworks-ai logbook: a day journal from screenshots, described by a local model",
   "",
-  "While it is on and the Atomic Agent terminal or desktop app is open (it shows ● logbook),",
+  "While it is on and the Forgeworks AI terminal or desktop app is open (it shows ● logbook),",
   "it takes a screenshot every few minutes,",
   "has a vision model on THIS computer write one or two sentences about it, and",
   "deletes the picture right away. Only the sentences are kept, in",
   "<stateDir>/logbook/<day>.jsonl. Password managers, login prompts, system settings",
-  "and Atomic Agent itself are never captured. No local vision model, no capture:",
+  "and Forgeworks AI itself are never captured. No local vision model, no capture:",
   "screenshots never go to a cloud model. macOS, Windows and Linux (X11). Off by default.",
   "",
   "Subcommands:",
@@ -96,13 +96,13 @@ export async function logbookCommand(args: string[], deps: LogbookCommandDeps = 
       case "start":
         return start(env, rest);
       case "stop":
-        return update(env, (s) => ({ ...s, enabled: false, pausedUntil: null }), "Logbook stopped. Notes are kept; delete them with `atomic-agent logbook clear --all`.");
+        return update(env, (s) => ({ ...s, enabled: false, pausedUntil: null }), "Logbook stopped. Notes are kept; delete them with `forgeworks-ai logbook clear --all`.");
       case "pause": {
         const minutes = rest[0] === undefined ? 60 : Number(rest[0]);
         if (!Number.isFinite(minutes) || minutes <= 0 || minutes > 24 * 60) throw new UsageError("pause takes minutes, 1 to 1440");
         if (!readLogbookSettings(env.stateDir).enabled) throw new UsageError("the logbook is off; nothing to pause");
         const until = env.now().getTime() + Math.round(minutes) * 60_000;
-        return update(env, (s) => ({ ...s, pausedUntil: until }), `Logbook paused until ${clock(new Date(until))}. Resume: atomic-agent logbook resume`);
+        return update(env, (s) => ({ ...s, pausedUntil: until }), `Logbook paused until ${clock(new Date(until))}. Resume: forgeworks-ai logbook resume`);
       }
       case "resume":
         return update(env, (s) => ({ ...s, pausedUntil: null }), "Logbook resumed.");
@@ -176,11 +176,11 @@ function start(env: Env, args: readonly string[]): number {
   writeLogbookSettings(env.stateDir, next);
   env.write(
     [
-      `Logbook on: a screenshot every ${next.intervalMinutes} min while the Atomic Agent terminal or desktop app is open (it shows ● logbook).`,
+      `Logbook on: a screenshot every ${next.intervalMinutes} min while the Forgeworks AI terminal or desktop app is open (it shows ● logbook).`,
       "Each one is described by a local vision model and deleted right after; screenshots never go to a cloud model.",
       `Notes are kept ${next.retentionDays} days in ${logbookDir(env.stateDir)}.`,
-      "It needs a local model that can see images; `atomic-agent logbook status` says if one was found.",
-      "Stop: atomic-agent logbook stop. Pause: atomic-agent logbook pause 30.",
+      "It needs a local model that can see images; `forgeworks-ai logbook status` says if one was found.",
+      "Stop: forgeworks-ai logbook stop. Pause: forgeworks-ai logbook pause 30.",
     ].join("\n") + "\n",
   );
   return 0;
@@ -206,7 +206,7 @@ function status(env: Env, json: boolean): number {
     const when = new Date(last.lastAttemptAt).toLocaleString();
     lines.push(`Last try: ${when}, ${last.lastOutcome ?? "unknown"}${last.lastReason ? `: ${last.lastReason}` : ""}${last.provider ? ` (model on ${last.provider})` : ""}`);
   } else if (settings.enabled) {
-    lines.push("No capture yet: it runs only while the Atomic Agent terminal or desktop app is open and shows ● logbook. A bare `serve` does not capture.");
+    lines.push("No capture yet: it runs only while the Forgeworks AI terminal or desktop app is open and shows ● logbook. A bare `serve` does not capture.");
   }
   if (settings.excludeApps.length > 0) lines.push(`Never captured, by you: ${settings.excludeApps.join(", ")}`);
   env.write(`${lines.join("\n")}\n`);

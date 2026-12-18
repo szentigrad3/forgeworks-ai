@@ -118,6 +118,6 @@ describe("resolveDraftLaunch (ATO-2424)", () => {
 
   it("auto with the paired draft not on disk says how to fetch it", () => {
     const d = resolveDraftLaunch({ ...base(), preference: "auto", readHelp: () => HELP });
-    expect(d).toEqual({ args: [], reason: "draft: off (draft model gemma-4-e4b is not downloaded; run 'atomic-agent models pull gemma-4-e4b')" });
+    expect(d).toEqual({ args: [], reason: "draft: off (draft model gemma-4-e4b is not downloaded; run 'forgeworks-ai models pull gemma-4-e4b')" });
   });
 });

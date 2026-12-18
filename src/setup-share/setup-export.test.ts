@@ -27,11 +27,11 @@ describe("exportSetup", () => {
     const { manifest } = await exportSetup({ stateDir, outFile: out, starterSkills, now: new Date(0) });
     const entries = await readTar(out);
     expect([...entries.keys()].sort()).toEqual([
-      "atomic-agent-setup/agents/reviewer.md",
-      "atomic-agent-setup/config.json",
-      "atomic-agent-setup/manifest.json",
-      "atomic-agent-setup/skills/triage/SKILL.md",
-      "atomic-agent-setup/skills/triage/scripts/run.sh",
+      "forgeworks-ai-setup/agents/reviewer.md",
+      "forgeworks-ai-setup/config.json",
+      "forgeworks-ai-setup/manifest.json",
+      "forgeworks-ai-setup/skills/triage/SKILL.md",
+      "forgeworks-ai-setup/skills/triage/scripts/run.sh",
     ]);
     expect(manifest.contents).toEqual({
       skills: ["triage"],
@@ -66,9 +66,9 @@ describe("exportSetup", () => {
     const out = join(root, "setup.tar.gz");
     const { manifest } = await exportSetup({ stateDir, outFile: out, starterSkills });
     const entries = await readTar(out);
-    expect(entries.has("atomic-agent-setup/skills/triage/scripts/call.py")).toBe(false);
-    expect(entries.has("atomic-agent-setup/agents/leaky.md")).toBe(false);
-    expect(entries.has("atomic-agent-setup/skills/triage/scripts/run.sh")).toBe(true);
+    expect(entries.has("forgeworks-ai-setup/skills/triage/scripts/call.py")).toBe(false);
+    expect(entries.has("forgeworks-ai-setup/agents/leaky.md")).toBe(false);
+    expect(entries.has("forgeworks-ai-setup/skills/triage/scripts/run.sh")).toBe(true);
     expect([...entries.values()].join("\n")).not.toContain(key);
     expect(manifest.leftOut).toEqual(expect.arrayContaining([
       "skills/triage/scripts/call.py (looks like it contains a key)",
@@ -81,9 +81,9 @@ describe("exportSetup", () => {
     const out = join(root, "with-memory.tar.gz");
     const { manifest } = await exportSetup({ stateDir, outFile: out, starterSkills, includeMemory: true });
     const entries = await readTar(out);
-    expect(entries.get("atomic-agent-setup/memory.sqlite")).toBe("memory-bytes");
+    expect(entries.get("forgeworks-ai-setup/memory.sqlite")).toBe("memory-bytes");
     expect(manifest.contents.memory).toBe(true);
-    expect(entries.has("atomic-agent-setup/sessions.sqlite")).toBe(false);
+    expect(entries.has("forgeworks-ai-setup/sessions.sqlite")).toBe(false);
   });
 
   it("refuses to write the bundle inside the data folder", async () => {

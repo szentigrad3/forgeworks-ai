@@ -94,20 +94,20 @@ describe("a scheduled task's run across a stop and a start", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-runtime-task-life-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-cwd-task-life-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
-    delete process.env.ATOMIC_AGENT_TASKS_SCHEDULER_TICK_MS;
-    delete process.env.ATOMIC_AGENT_TASKS_SCHEDULER_ENABLED;
-    delete process.env.ATOMIC_AGENT_TASKS_RUN_ON_CREATE;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_TASKS_SCHEDULER_TICK_MS;
+    delete process.env.FORGEWORKS_TASKS_SCHEDULER_ENABLED;
+    delete process.env.FORGEWORKS_TASKS_RUN_ON_CREATE;
     resetConfigCache();
   });
 
@@ -140,8 +140,8 @@ describe("a scheduled task's run across a stop and a start", () => {
 
   it("stops the scheduler's task turn at shutdown and rearms the recurring task", async () => {
     // The ticker picks the task up; nothing else runs it.
-    process.env.ATOMIC_AGENT_TASKS_SCHEDULER_TICK_MS = "20";
-    process.env.ATOMIC_AGENT_TASKS_RUN_ON_CREATE = "false";
+    process.env.FORGEWORKS_TASKS_SCHEDULER_TICK_MS = "20";
+    process.env.FORGEWORKS_TASKS_RUN_ON_CREATE = "false";
     resetConfigCache();
     const model = silentModel();
     const runtime = await boot(model.llamaComplete);
@@ -247,7 +247,7 @@ describe("a scheduled task's run across a stop and a start", () => {
   });
 
   it("takes back, at boot, a task whose agent is gone however recently it started, and leaves a live agent's", async () => {
-    process.env.ATOMIC_AGENT_TASKS_SCHEDULER_ENABLED = "false";
+    process.env.FORGEWORKS_TASKS_SCHEDULER_ENABLED = "false";
     resetConfigCache();
     const dbFile = join(stateDir, "tasks.sqlite");
     // A process that has exited; its pid is free.

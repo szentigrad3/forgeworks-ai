@@ -284,10 +284,10 @@ export function buildHermesPluginMcpServer(
 /**
  * Locate the packaged shim. npm / `node dist`: `<pkg>/assets/...` three
  * levels above this module; SEA bundle: `assets/...` next to the binary.
- * `ATOMIC_AGENT_HERMES_SHIM` overrides (tests, dev checkouts).
+ * `FORGEWORKS_HERMES_SHIM` overrides (tests, dev checkouts).
  */
 export function resolvePackagedHermesShim(): string | null {
-  const env = process.env.ATOMIC_AGENT_HERMES_SHIM?.trim();
+  const env = process.env.FORGEWORKS_HERMES_SHIM?.trim();
   if (env && existsSync(env)) return env;
   const moduleDir = dirname(fileURLToPath(import.meta.url));
   const candidates = [
@@ -319,7 +319,7 @@ export function installHermesShim(
 ): string {
   if (!sourcePath) {
     throw new Error(
-      `bundled ${HERMES_SHIM_FILENAME} not found (set ATOMIC_AGENT_HERMES_SHIM)`,
+      `bundled ${HERMES_SHIM_FILENAME} not found (set FORGEWORKS_HERMES_SHIM)`,
     );
   }
   const dest = hermesShimInstallPath(stateDir);

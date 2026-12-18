@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import {
   answerAppendLocalQuestion,
   inspectAppendLocalQuestion,
@@ -8,7 +8,7 @@ import {
 
 export interface AppendLocalQuestionDeps {
   /** Read lazily, so building the orchestrator touches nothing. */
-  config(): AtomicAgentConfig;
+  config(): ForgeworksAIConfig;
   emit(action: unknown): void;
   /** Re-mirror the Fallback pane after "Turn off". */
   refreshFallback(): void;

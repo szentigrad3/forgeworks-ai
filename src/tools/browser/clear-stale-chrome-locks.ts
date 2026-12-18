@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
  * Safe policy: only remove lock files when the owner PID is missing or not
  * a Chromium/Chrome process. Never touch locks held by a living browser.
  *
- * Related: https://github.com/AtomicBot-ai/atomic-agent/issues/22
+ * Related: https://github.com/szentigrad3/forgeworks-ai/issues/22
  */
 
 /** File basenames Chromium uses as single-instance / CDP rendezvous markers. */

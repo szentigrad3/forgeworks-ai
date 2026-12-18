@@ -66,7 +66,7 @@ export class ChatgptSignInRequiredError extends Error {
 
   constructor(reason: string, options?: { cause?: unknown }) {
     super(
-      "Sign in again: the ChatGPT sign-in (experimental) is missing or has expired. Run `atag login chatgpt`.",
+      "Sign in again: the ChatGPT sign-in (experimental) is missing or has expired. Run `fai login chatgpt`.",
     );
     this.name = "ChatgptSignInRequiredError";
     this.reason = reason;

@@ -6,16 +6,16 @@ describe("selfInvocation", () => {
   it("re-runs a SEA binary as itself, with no script path", () => {
     expect(
       selfInvocation({
-        execPath: "/usr/local/bin/atomic-agent",
+        execPath: "/usr/local/bin/forgeworks-ai",
         argv: [
-          "/usr/local/bin/atomic-agent",
-          "/usr/local/bin/atomic-agent",
+          "/usr/local/bin/forgeworks-ai",
+          "/usr/local/bin/forgeworks-ai",
           "models",
           "pull",
         ],
         isSea: true,
       }),
-    ).toEqual({ cmd: "/usr/local/bin/atomic-agent", args: [] });
+    ).toEqual({ cmd: "/usr/local/bin/forgeworks-ai", args: [] });
   });
 
   it("re-runs a node script through node with the script path", () => {

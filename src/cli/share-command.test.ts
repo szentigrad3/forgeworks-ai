@@ -139,7 +139,7 @@ describe("shareCommand", () => {
     const h = harness({ upload, ask });
     expect(await shareCommand(["--gist"], h.deps)).toBe(0);
     expect(ask).toHaveBeenCalledTimes(1);
-    expect(upload).toHaveBeenCalledWith("/state/shared-chats/chat-s-abc123.md", "Atomic Agent chat: Cart bug");
+    expect(upload).toHaveBeenCalledWith("/state/shared-chats/chat-s-abc123.md", "Forgeworks AI chat: Cart bug");
     expect(h.written[0]!.content.startsWith("# Cart bug")).toBe(true);
     expect(h.out.join("")).toContain("https://gist.github.com/u/abc");
   });

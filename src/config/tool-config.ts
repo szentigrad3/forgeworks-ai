@@ -1,17 +1,37 @@
 import { parseBool, parseNonNegativeInt, parsePositiveInt } from "./config-primitives.js";
 import { parseStringArrayOrNull } from "./config-values.js";
 
+export interface RuntimeProjectSource {
+  path: string;
+  name?: string;
+  description?: string;
+}
+
 export interface RuntimeProjectsConfig {
   roots: string[];
+  sources: RuntimeProjectSource[];
+}
+
+export interface UserProjectSource {
+  /** Absolute path of the project directory. */
+  path: string;
+  /** Human-readable display name; defaults to the directory basename. */
+  name?: string;
+  /** Optional description of what the project is. */
+  description?: string;
 }
 
 export interface UserProjectsConfig {
+  /** Directories whose direct children are the user's projects. */
   roots: string[];
+  /** Registered project sources the agent knows about by name. */
+  sources: UserProjectSource[];
 }
 
 export function createProjectsDefaults(): UserProjectsConfig {
   return {
     roots: [],
+    sources: [],
   };
 }
 
@@ -19,13 +39,18 @@ export function parseProjectsConfig(
   raw: Record<string, unknown>,
   readDefaults: () => UserProjectsConfig,
 ): UserProjectsConfig {
-  return {
-    roots:
-      parseStringArrayOrNull(
-        raw.roots ?? readDefaults().roots,
-        "projects.roots",
-      ) ?? [],
-  };
+  const rawRoots = parseStringArrayOrNull(
+    raw.roots ?? readDefaults().roots,
+    "projects.roots",
+  );
+  const roots = rawRoots ?? [];
+  const rawSources = Array.isArray(raw.sources) ? raw.sources : [];
+  const sources = rawSources.map((s: Record<string, unknown>) => ({
+    path: typeof s.path === "string" ? s.path : "",
+    name: typeof s.name === "string" ? s.name : undefined,
+    description: typeof s.description === "string" ? s.description : undefined,
+  }));
+  return { roots, sources };
 }
 
 export interface RuntimeToolsConfig {

@@ -45,20 +45,20 @@ describe("complete runtime composition", () => {
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "atomic-runtime-assembly-"));
     workingDir = join(directory, "work");
-    await mkdir(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    for (const key of Object.keys(process.env)) if (key.startsWith("ATOMIC_AGENT_")) vi.stubEnv(key, undefined);
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(directory, "state"));
-    vi.stubEnv("ATOMIC_AGENT_GRAMMARS_DIR", join(process.cwd(), "grammars"));
+    await mkdir(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    for (const key of Object.keys(process.env)) if (key.startsWith("FORGEWORKS_")) vi.stubEnv(key, undefined);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(directory, "state"));
+    vi.stubEnv("FORGEWORKS_GRAMMARS_DIR", join(process.cwd(), "grammars"));
     const config = structuredClone(USER_CONFIG_DEFAULTS);
     config.analytics.enabled = false; config.telegram.enabled = false; config.discord.enabled = false;
     config.memory.embeddings.enabled = false; config.localModels.embeddings.enabled = false;
     config.memory.reflection.enabled = false; config.memory.evolution.enabled = false;
     config.memory.consolidation.enabled = false; config.agent.nameSessions = false;
     config.web.search.provider = "duckduckgo"; config.web.search.persistCache = false;
-    vi.stubEnv("ATOMIC_AGENT_TASKS_ENABLED", "true");
-    vi.stubEnv("ATOMIC_AGENT_TASKS_SCHEDULER_ENABLED", "true");
-    vi.stubEnv("ATOMIC_AGENT_TASKS_RUN_ON_CREATE", "false");
-    vi.stubEnv("ATOMIC_AGENT_TASKS_SCHEDULER_TICK_MS", "60000");
+    vi.stubEnv("FORGEWORKS_TASKS_ENABLED", "true");
+    vi.stubEnv("FORGEWORKS_TASKS_SCHEDULER_ENABLED", "true");
+    vi.stubEnv("FORGEWORKS_TASKS_RUN_ON_CREATE", "false");
+    vi.stubEnv("FORGEWORKS_TASKS_SCHEDULER_TICK_MS", "60000");
     config.mcp.servers = [];
     writeUserConfigFileSync(join(directory, "state", "config.json"), config);
     resetConfigCache();

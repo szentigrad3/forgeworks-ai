@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { LlmProvider } from "../provider/llm-provider.js";
 import { providerModelSeparator } from "../provider/provider-model-ref.js";
 import { registerBuiltInProviderKinds } from "../provider/registry/register-built-in-providers.js";
@@ -70,7 +70,7 @@ export interface BuiltSpecs {
  * reported and left out, so one bad name does not stop the others.
  */
 export async function buildSpecProviders(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   specs: readonly ModelSpec[],
 ): Promise<BuiltSpecs> {
   registerBuiltInProviderKinds();

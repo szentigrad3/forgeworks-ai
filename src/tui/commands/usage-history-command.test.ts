@@ -57,6 +57,6 @@ describe("/usage", () => {
     const said = run("", () => {
       throw new Error("EACCES: /secret/path");
     });
-    expect(said).toEqual(["Could not read the usage history just now. Try again, or run atomic-agent usage in a terminal."]);
+    expect(said).toEqual(["Could not read the usage history just now. Try again, or run forgeworks-ai usage in a terminal."]);
   });
 });

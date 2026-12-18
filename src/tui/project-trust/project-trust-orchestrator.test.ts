@@ -10,7 +10,7 @@ describe("ProjectTrustOrchestrator", () => {
   let base: string; let repo: string; let actions: Array<{ type: string; [key: string]: unknown }>; let refresh: ReturnType<typeof vi.fn<() => Promise<void>>>;
   beforeEach(() => {
     base = realpathSync(mkdtempSync(join(tmpdir(), "tui-project-trust-"))); repo = join(base, "repo");
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(base, "state")); resetConfigCache();
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(base, "state")); resetConfigCache();
     actions = []; refresh = vi.fn(async () => {});
   });
   afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(base, { recursive: true, force: true }); });
@@ -56,6 +56,6 @@ describe("ProjectTrustOrchestrator", () => {
     skill("alpha");
     const o = orchestrator(); o.check(); await o.answer("decline");
     expect(inspectProjectTrust(getConfig(), repo).declined.skills).toEqual(["alpha"]);
-    expect(actions.some(a => a.type === "runtime_info" && String(a.line).includes("atomic-agent skill project on --workspace"))).toBe(true);
+    expect(actions.some(a => a.type === "runtime_info" && String(a.line).includes("forgeworks-ai skill project on --workspace"))).toBe(true);
   });
 });

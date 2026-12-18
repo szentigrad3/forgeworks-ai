@@ -59,7 +59,7 @@ function recordFiles(): string[] {
 function healthyOrphan(over: Partial<ServeHealth> = {}): ProbeOutcome {
   return {
     kind: "health",
-    health: { runtime: "atomic-agent", pid: LIVE_PID, ppid: 1, busyTurns: 0, ...over },
+    health: { runtime: "forgeworks-ai", pid: LIVE_PID, ppid: 1, busyTurns: 0, ...over },
   };
 }
 

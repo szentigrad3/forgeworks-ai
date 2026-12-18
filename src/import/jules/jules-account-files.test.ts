@@ -107,7 +107,7 @@ describe("envNameRefusal", () => {
     expect(envNameRefusal("STRIPE_KEY")).toBeNull();
     expect(envNameRefusal("NODE_OPTIONS")).not.toBeNull();
     expect(envNameRefusal("DYLD_INSERT_LIBRARIES")).not.toBeNull();
-    expect(envNameRefusal("ATOMIC_AGENT_STATE_DIR")).not.toBeNull();
+    expect(envNameRefusal("FORGEWORKS_STATE_DIR")).not.toBeNull();
     expect(envNameRefusal("BAD-NAME")).not.toBeNull();
     expect(envNameRefusal("lowercase_name")).not.toBeNull();
   });

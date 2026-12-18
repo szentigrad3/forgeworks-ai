@@ -44,20 +44,20 @@ describe("isLegacyConhost", () => {
     ).toBe(true);
   });
 
-  it("ATOMIC_AGENT_CONHOST_GUARD=1 forces the guard on anywhere", () => {
+  it("FORGEWORKS_CONHOST_GUARD=1 forces the guard on anywhere", () => {
     expect(
       isLegacyConhost({
         platform: "darwin",
-        env: { ATOMIC_AGENT_CONHOST_GUARD: "1" },
+        env: { FORGEWORKS_CONHOST_GUARD: "1" },
       }),
     ).toBe(true);
   });
 
-  it("ATOMIC_AGENT_CONHOST_GUARD=0 forces the guard off on a conhost", () => {
+  it("FORGEWORKS_CONHOST_GUARD=0 forces the guard off on a conhost", () => {
     expect(
       isLegacyConhost({
         platform: "win32",
-        env: { ATOMIC_AGENT_CONHOST_GUARD: "0" },
+        env: { FORGEWORKS_CONHOST_GUARD: "0" },
       }),
     ).toBe(false);
   });
@@ -91,8 +91,8 @@ describe("mouseDefaultForHost", () => {
     expect(mouseDefaultForHost(false, { platform: "linux", env: {} })).toBe(false);
   });
 
-  it("follows ATOMIC_AGENT_CONHOST_GUARD=0 back to the configured value", () => {
-    expect(mouseDefaultForHost(true, { platform: "win32", env: { ATOMIC_AGENT_CONHOST_GUARD: "0" } })).toBe(true);
+  it("follows FORGEWORKS_CONHOST_GUARD=0 back to the configured value", () => {
+    expect(mouseDefaultForHost(true, { platform: "win32", env: { FORGEWORKS_CONHOST_GUARD: "0" } })).toBe(true);
   });
 });
 
@@ -104,7 +104,7 @@ describe("legacyConhostStartupHint", () => {
         "looks better in Windows Terminal (run `wt`). The mouse is off here " +
         "and works in Windows Terminal; `/mouse on` tries it anyway.",
     );
-    expect(hint).not.toContain("ATOMIC_AGENT_CONHOST_GUARD");
+    expect(hint).not.toContain("FORGEWORKS_CONHOST_GUARD");
     expect(hint).not.toContain("\u2014");
   });
 

@@ -27,14 +27,14 @@ export interface UninstallTarget {
 }
 
 export interface UninstallPlanInput {
-  /** `getConfig().paths.stateDir` — honours `ATOMIC_AGENT_STATE_DIR`. */
+  /** `getConfig().paths.stateDir` — honours `FORGEWORKS_STATE_DIR`. */
   readonly stateDir: string;
   /** `process.execPath`. A dev run points at `node` and installs nothing. */
   readonly execPath: string;
   readonly homeDir: string;
   readonly platform: NodeJS.Platform;
   /**
-   * Whether `<installDir>/atomic-agent` exists. Every `program` target is
+   * Whether `<installDir>/forgeworks-ai` exists. Every `program` target is
    * gated on it: the install dir is shared (`~/.local/bin` holds other
    * people's tools), so `node_modules` and `vendor` next to *our* binary
    * are ours to delete, and the same names next to somebody else's are
@@ -44,7 +44,7 @@ export interface UninstallPlanInput {
   /**
    * The Linux package that installed the binary, when one did
    * (`src/update/install-source.ts`). The package manager owns the program
-   * half then: removing `/usr/lib/atomic-agent` by hand would leave dpkg's
+   * half then: removing `/usr/lib/forgeworks-ai` by hand would leave dpkg's
    * or rpm's database naming files that are gone, so the plan lists data
    * only and the caller names the package manager's remove command.
    */
@@ -94,11 +94,11 @@ export function isInstalledBinary(
 ): boolean {
   const exe = pathFor(platform).basename(execPath).toLowerCase();
   if (exe.startsWith("node") || exe.startsWith("tsx")) return false;
-  return exe.startsWith("atomic-agent");
+  return exe.startsWith("forgeworks-ai");
 }
 
 /**
- * Everything `atomic-agent uninstall` would remove, in the order it is
+ * Everything `forgeworks-ai uninstall` would remove, in the order it is
  * shown and removed: data first, program second.
  *
  * Pure — no `fs`, no `process`. The caller stats the result to fill in
@@ -115,7 +115,7 @@ export function planUninstallTargets(
       group: "data",
     },
     {
-      path: path.resolve(input.homeDir, "Documents", "atomic-agent-debug"),
+      path: path.resolve(input.homeDir, "Documents", "forgeworks-ai-debug"),
       label: "debug bundles written by /dump",
       group: "data",
     },
@@ -135,7 +135,7 @@ export function planUninstallTargets(
   const installDir = installDirFor(input.execPath, input.platform);
   const exeSuffix = input.platform === "win32" ? ".exe" : "";
   targets.push({
-    path: path.resolve(installDir, `atomic-agent${exeSuffix}`),
+    path: path.resolve(installDir, `forgeworks-ai${exeSuffix}`),
     label: "the binary",
     group: "program",
   });
@@ -143,7 +143,7 @@ export function planUninstallTargets(
   // the binary, so the Windows name differs from the binary's suffix.
   const aliasSuffix = input.platform === "win32" ? ".cmd" : "";
   targets.push({
-    path: path.resolve(installDir, `atag${aliasSuffix}`),
+    path: path.resolve(installDir, `fai${aliasSuffix}`),
     label: "the short alias",
     group: "program",
   });

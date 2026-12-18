@@ -45,16 +45,16 @@ import {
 export const OS_SCREEN_CAPTURE_TOOL = "os.screen.capture";
 
 /** Folder under `os.tmpdir()` the screenshots are saved in, one subfolder per session. */
-export const SCREENSHOT_DIR = "atomic-agent-screens";
+export const SCREENSHOT_DIR = "forgeworks-ai-screens";
 
-/** `<tmp>/atomic-agent-screens/<session>`: outside the working folder, inside the read roots. */
+/** `<tmp>/forgeworks-ai-screens/<session>`: outside the working folder, inside the read roots. */
 export function screenshotDir(tmpDir: string, sessionId: string): string {
   const safe = sessionId.replace(/[^A-Za-z0-9._-]/g, "_") || "default";
   return join(tmpDir, SCREENSHOT_DIR, safe === "." || safe === ".." ? "default" : safe);
 }
 
 export const CAPTURE_NEEDS_OVERLAY_MESSAGE =
-  "Screen control is off (tools.screen.enabled), so screenshots are only taken to point at things in the Atomic Agent desktop app, and this chat is not in it. Nothing was captured: ask the user to describe what they see.";
+  "Screen control is off (tools.screen.enabled), so screenshots are only taken to point at things in the Forgeworks AI desktop app, and this chat is not in it. Nothing was captured: ask the user to describe what they see.";
 
 /** The whole message must reach the model: it says what to do next. */
 const SCREEN_RESULT_OPTIONS = { maxSummaryLength: 1_200, maxTailLines: 40 } as const;

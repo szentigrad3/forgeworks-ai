@@ -11,7 +11,7 @@
  * every exit path stop it quietly.
  */
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { formatCouncilReport, type CouncilProgress } from "../llm/toolcall-bench/index.js";
 import { runRuntimeCouncil, type CouncilServiceDeps } from "../runtime/council-service.js";
 import type { CouncilCommand } from "./commands/council-command.js";
@@ -19,7 +19,7 @@ import type { TuiAction } from "./tui-action.js";
 
 export interface TuiCouncilDeps {
   emit: (action: TuiAction) => void;
-  config: () => AtomicAgentConfig;
+  config: () => ForgeworksAIConfig;
   completePlain?: CouncilServiceDeps["completePlain"];
   /** Test seam: the council itself. */
   run?: typeof runRuntimeCouncil;

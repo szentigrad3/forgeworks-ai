@@ -68,7 +68,7 @@ describe("TaskRunner", () => {
   let session: SessionState;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-runner-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-runner-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({
       id: "s-1",

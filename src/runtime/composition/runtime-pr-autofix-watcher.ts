@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { GithubApi, PrAutofixWatcher, resolveGithubToken } from "../../github/index.js";
 import { isOfflineNetwork } from "../../llm/offline-network.js";
 import type { SchedulerSidecar } from "../../scheduler/index.js";
@@ -15,7 +15,7 @@ import type { StructuredLogger } from "../../tracing/structured-logger.js";
  * trigger hit, one attempt per round: the next poll is the retry.
  */
 export function createRuntimePrAutofixWatcher(args: {
-  config: Pick<AtomicAgentConfig, "paths" | "tasks">;
+  config: Pick<ForgeworksAIConfig, "paths" | "tasks">;
   taskRunner: Pick<TaskRunner, "create">;
   taskStore: Pick<TaskStore, "get">;
   logger: StructuredLogger;

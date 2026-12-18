@@ -72,7 +72,7 @@ describe("IdlePromptNotifier (ATO-2462)", () => {
 
   it("the stdin carries Claude Code's notification_type", () => {
     expect(idlePromptInput({ session_id: "s1" })).toMatchObject({
-      session_id: "s1", notification_type: "idle_prompt", message: "Atomic Agent is waiting for your input",
+      session_id: "s1", notification_type: "idle_prompt", message: "Forgeworks AI is waiting for your input",
     });
   });
 });

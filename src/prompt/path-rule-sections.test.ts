@@ -6,7 +6,7 @@ import { createEmptySessionState } from "../session/session-state.js";
 import { assistantToolCallTurn, toolResultTurn, userTurn } from "../session/conversation-turn.js";
 import type { PathRule, SessionWorkspace } from "../session/workspace-context.js";
 
-const sqlRule: PathRule = { path: ".atomic-agent/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE: use snake_case table names." };
+const sqlRule: PathRule = { path: ".forgeworks-ai/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE: use snake_case table names." };
 const docsRule: PathRule = { path: ".cursor/rules/docs.mdc", patterns: ["docs/**"], body: "DOCS RULE: write in plain English." };
 const call = (tool: string, args: Record<string, unknown>, at: number) => assistantToolCallTurn({ tool, args, at });
 
@@ -61,7 +61,7 @@ describe("path-scoped project rules (ATO-2247)", () => {
     const after = buildPrompt(input);
     expect(after.stablePrefix).toBe(before.stablePrefix);
     expect(after.stablePrefix).not.toContain("SQL RULE");
-    expect(after.text).toContain("### project-rule:.atomic-agent/rules/sql.md");
+    expect(after.text).toContain("### project-rule:.forgeworks-ai/rules/sql.md");
     expect(after.text).toContain("SQL RULE");
     // The rule is a journal entry after the read that triggered it.
     expect(after.text.indexOf("SQL RULE")).toBeGreaterThan(after.text.indexOf("create table"));

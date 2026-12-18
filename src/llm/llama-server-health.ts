@@ -283,8 +283,8 @@ export function formatLlamaUnreachableHint(url: string): string {
   const portNote = llamaDefaultPortNote(url);
   return [
     `llama-server is not reachable at ${url}`,
-    "  start it with:       atomic-agent models start",
-    `  or point elsewhere:  atomic-agent config set localModels.url <url>`,
+    "  start it with:       forgeworks-ai models start",
+    `  or point elsewhere:  forgeworks-ai config set localModels.url <url>`,
     ...(portNote ? [`  ${portNote}`] : []),
   ].join("\n");
 }
@@ -306,7 +306,7 @@ export function llamaWrongServerStatus(message: string): 404 | 405 | null {
 
 /**
  * The message for a llama-server URL that ANSWERED 404 or 405. Something
- * is listening there, so "start it with: atomic-agent models start" is
+ * is listening there, so "start it with: forgeworks-ai models start" is
  * wrong advice: either the address belongs to a different server, or a
  * llama-server is up with no model behind the route. The fix is the
  * address (or loading the model), never starting another server.
@@ -320,8 +320,8 @@ export function formatLlamaWrongServerHint(
   const portNote = llamaLegacyPortNote(url);
   return [
     `${url} answered ${status}: this is not llama-server, or no model is loaded there`,
-    "  recheck it:          atomic-agent models check",
-    "  check the address:   atomic-agent config set localModels.url <url>",
+    "  recheck it:          forgeworks-ai models check",
+    "  check the address:   forgeworks-ai config set localModels.url <url>",
     "  or in the TUI:       LLM tab › External llama.cpp",
     ...(portNote ? [`  ${portNote}`] : []),
   ].join("\n");

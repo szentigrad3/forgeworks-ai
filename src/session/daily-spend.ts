@@ -12,7 +12,7 @@ import type { CompletionPrice } from "./usage-meter.js";
  *
  * Kept in one small JSON file in the state directory, so the total
  * survives a restart and is shared by the terminal and the desktop app
- * (both run on `~/.atomic-agent`). Every write re-reads the file first,
+ * (both run on `~/.forgeworks-ai`). Every write re-reads the file first,
  * so two processes add to one total rather than overwrite each other;
  * two writes in the same millisecond can still lose one call, which is
  * acceptable for a soft ceiling.

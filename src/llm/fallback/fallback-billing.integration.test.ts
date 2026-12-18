@@ -194,7 +194,7 @@ function fieldRig(workingDir: string) {
     emit: (e) => trace.push(e),
     now: () => 1,
   });
-  // What the desktop reads: the turn's frames as `atag serve` writes them.
+  // What the desktop reads: the turn's frames as `fai serve` writes them.
   const frames: Frame[] = [];
   const sse = buildStreamEventHook(
     {
@@ -207,7 +207,7 @@ function fieldRig(workingDir: string) {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "s-billing" },
-      request: { model: "atomic-agent", extensionsEnabled: true },
+      request: { model: "forgeworks-ai", extensionsEnabled: true },
     } as never,
   );
   const events: AgentLoopEvent[] = [];

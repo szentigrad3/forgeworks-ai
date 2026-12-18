@@ -25,7 +25,7 @@ describe("guest read scope", () => {
     root = mkdtempSync(join(tmpdir(), "guest-read-scope-"));
     home = join(root, "home");
     work = join(home, "project");
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     mkdirSync(join(home, ".ssh"), { recursive: true });
     mkdirSync(join(work, "src"), { recursive: true });
     mkdirSync(stateDir, { recursive: true });
@@ -83,7 +83,7 @@ describe("guest read scope", () => {
   it("refuses secrets even when the working directory is the home folder", () => {
     for (const [tool, args] of [
       ["os.fs.read", { path: ".ssh/id_rsa" }],
-      ["os.fs.read", { path: ".atomic-agent/.env" }],
+      ["os.fs.read", { path: ".forgeworks-ai/.env" }],
       ["os.fs.list", { path: ".ssh" }],
       // Walking home would walk `.ssh` and the state directory.
       ["os.fs.grep", { pattern: "sk-" }],

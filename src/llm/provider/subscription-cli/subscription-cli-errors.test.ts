@@ -216,7 +216,7 @@ describe("mapCliFailure", () => {
     });
     expect(err.message).toBe(
       "\"claude\" exited with code 1: Error: unknown option '--bogus'" +
-        " Your Claude Code may be older than this version of Atomic Agent needs; update it with `claude update` and retry.",
+        " Your Claude Code may be older than this version of Forgeworks AI needs; update it with `claude update` and retry.",
     );
   });
 
@@ -342,7 +342,7 @@ describe("mapCliFailure next step for an exit the person can fix (ATO-1679)", ()
   const CODEX_HINT =
     "update it the way you installed it (for example `npm install -g @openai/codex@latest` or `brew upgrade codex`) and retry.";
   const GIT_BASH_HINT =
-    "Claude Code on Windows needs Git for Windows (git-bash). Install it from https://git-scm.com/downloads/win or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe, or update Claude Code to 2.1.120 or newer (`claude update`), which no longer needs it. Then restart Atomic Agent.";
+    "Claude Code on Windows needs Git for Windows (git-bash). Install it from https://git-scm.com/downloads/win or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe, or update Claude Code to 2.1.120 or newer (`claude update`), which no longer needs it. Then restart Forgeworks AI.";
 
   it("tells an old Claude Code on Windows to update when it refuses our flags", () => {
     const err = mapCliFailure({
@@ -354,7 +354,7 @@ describe("mapCliFailure next step for an exit the person can fix (ATO-1679)", ()
     expect((err as SubscriptionCliInvocationError).failureKind).toBe("exited");
     expect((err as SubscriptionCliInvocationError).exitCode).toBe(1);
     expect(err.message).toContain("exited with code 1: error: unknown option '--strict-mcp-config'");
-    expect(err.message).toContain("Your Claude Code may be older than this version of Atomic Agent needs");
+    expect(err.message).toContain("Your Claude Code may be older than this version of Forgeworks AI needs");
     expect(err.message.endsWith(CLAUDE_HINT)).toBe(true);
     expect(err.message).not.toContain("@openai/codex");
   });

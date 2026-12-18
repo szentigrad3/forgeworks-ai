@@ -54,7 +54,7 @@ export class GithubApi {
     this.base = (opts.baseUrl ?? GITHUB_API_BASE).replace(/\/$/, "");
     this.timeoutMs = opts.timeoutMs ?? 20_000;
     this.fetchImpl = opts.fetchImpl ?? globalThis.fetch;
-    this.userAgent = opts.userAgent ?? "atomic-agent";
+    this.userAgent = opts.userAgent ?? "forgeworks-ai";
   }
 
   /** Who the token belongs to, and what it may do. */

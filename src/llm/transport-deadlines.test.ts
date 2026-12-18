@@ -8,7 +8,7 @@ import {
   setGlobalDispatcher,
 } from "undici";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import {
   installTransportDeadlines,
   proxyConfigured,
@@ -23,9 +23,9 @@ import {
 const UNDICI_DEFAULT_MS = 300_000;
 
 function configWith(
-  local: Partial<AtomicAgentConfig["localModels"]>,
+  local: Partial<ForgeworksAIConfig["localModels"]>,
   providers: Array<{ requestTimeoutMs?: number }> = [],
-): AtomicAgentConfig {
+): ForgeworksAIConfig {
   return {
     localModels: {
       firstTokenTimeoutMs: 30 * 60_000,
@@ -34,7 +34,7 @@ function configWith(
       ...local,
     },
     llm: { providers },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 describe("transportDeadlinesFor", () => {
@@ -54,7 +54,7 @@ describe("transportDeadlinesFor", () => {
   });
 
   it("follows an operator who raised the local budgets", () => {
-    // `ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS=1800000` was set in the
+    // `FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS=1800000` was set in the
     // field and did nothing, because undici's 300 s sat under it.
     const { headersTimeout, bodyTimeout } = transportDeadlinesFor(
       configWith({ firstTokenTimeoutMs: 3 * 60 * 60_000, requestTimeoutMs: 1_800_000 }),

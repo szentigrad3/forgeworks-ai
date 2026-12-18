@@ -8,7 +8,7 @@
  * entry in the header ends up pointing at bytes that are no longer a
  * certificate. `signtool sign` refuses such a file with 0x800700C1
  * (ERROR_BAD_EXE_FORMAT), which is how v0.6.6 shipped an unsigned
- * atomic-agent.exe. Node's SEA guide says to strip the signature before
+ * forgeworks-ai.exe. Node's SEA guide says to strip the signature before
  * injecting (`signtool remove /s`); this does the same without needing the
  * Windows SDK on the build path.
  *

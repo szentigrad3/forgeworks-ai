@@ -1,7 +1,7 @@
 import { createServer } from "node:net";
 import { totalmem } from "node:os";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { resolveLlmProviderApiKey } from "../config/resolve-llm-api-key.js";
 import type { UserLlmProviderEntry } from "../config/llm-config.js";
 import { DEFAULT_AIMLAPI_BASE } from "../llm/provider/aimlapi/aimlapi-provider.js";
@@ -40,7 +40,7 @@ import type { DoctorFinding } from "./doctor-checks.js";
  */
 export interface EngineProbes {
   daemonStatus: (dataDir: string, port: number) => Promise<DaemonStatus>;
-  backendInstalled: (dataDir: string, engine: AtomicAgentConfig["localModels"]["managed"]["engine"]) => boolean;
+  backendInstalled: (dataDir: string, engine: ForgeworksAIConfig["localModels"]["managed"]["engine"]) => boolean;
   modelDownloaded: (dataDir: string, modelId: string) => boolean | null;
   minRamGb: (modelId: string) => number | null;
   totalRamGb: () => number;
@@ -72,7 +72,7 @@ export const REAL_ENGINE_PROBES: EngineProbes = {
   verifyKey: (target) => verifyProviderKey(target),
 };
 
-function activeProvider(cfg: AtomicAgentConfig): UserLlmProviderEntry | null {
+function activeProvider(cfg: ForgeworksAIConfig): UserLlmProviderEntry | null {
   const llm = cfg.llm;
   if (!llm) return null;
   return (llm.providers.find((p) => p.id === llm.activeTextProvider) as UserLlmProviderEntry | undefined) ?? null;
@@ -116,7 +116,7 @@ export function verifyTargetForEntry(entry: UserLlmProviderEntry): ProviderVerif
   };
 }
 
-async function checkLocalEngine(cfg: AtomicAgentConfig, probes: EngineProbes): Promise<DoctorFinding[]> {
+async function checkLocalEngine(cfg: ForgeworksAIConfig, probes: EngineProbes): Promise<DoctorFinding[]> {
   const lm = cfg.localModels;
   if (lm.mode === "external") {
     const ok = await probes.reachable(`${lm.url.replace(/\/+$/, "")}/health`);
@@ -127,14 +127,14 @@ async function checkLocalEngine(cfg: AtomicAgentConfig, probes: EngineProbes): P
   const installed = probes.backendInstalled(dir, lm.managed.engine);
   out.push(installed
     ? { check: "engine", status: "ok", message: "the local engine is installed" }
-    : { check: "engine", status: "fail", message: "the local engine is not installed; run `atag models update`" });
+    : { check: "engine", status: "fail", message: "the local engine is not installed; run `fai models update`" });
   const id = lm.managed.modelId;
   if (!id) {
-    out.push({ check: "model", status: "warn", message: "no local model chosen; `atag models list`, then `atag models use <id>`" });
+    out.push({ check: "model", status: "warn", message: "no local model chosen; `fai models list`, then `fai models use <id>`" });
   } else {
     const have = probes.modelDownloaded(dir, id);
-    if (have === false) out.push({ check: "model", status: "fail", message: `${id} is not downloaded; run \`atag models pull ${id}\`` });
-    else if (have === null) out.push({ check: "model", status: "warn", message: `${id} is your own model; doctor cannot tell whether its file is on disk (\`atag models status\`)` });
+    if (have === false) out.push({ check: "model", status: "fail", message: `${id} is not downloaded; run \`fai models pull ${id}\`` });
+    else if (have === null) out.push({ check: "model", status: "warn", message: `${id} is your own model; doctor cannot tell whether its file is on disk (\`fai models status\`)` });
     else out.push({ check: "model", status: "ok", message: `${id} is on disk` });
     const need = probes.minRamGb(id);
     const total = probes.totalRamGb();
@@ -146,7 +146,7 @@ async function checkLocalEngine(cfg: AtomicAgentConfig, probes: EngineProbes): P
   }
   const st = await probes.daemonStatus(dir, lm.managed.port);
   if (st.authMismatch) {
-    out.push({ check: "server", status: "fail", message: `a model server on port ${st.port} rejects this agent's key; run \`atag models stop\`, then \`atag models start\`` });
+    out.push({ check: "server", status: "fail", message: `a model server on port ${st.port} rejects this agent's key; run \`fai models stop\`, then \`fai models start\`` });
   } else if (st.running) {
     out.push({ check: "server", status: "ok", message: `model server ${st.healthy ? "running" : st.loading ? "loading" : "started, not answering yet"} on port ${st.port}` });
   } else if (!(await probes.portFree(lm.managed.port))) {
@@ -173,7 +173,7 @@ async function checkCloudKey(entry: UserLlmProviderEntry, probes: EngineProbes):
   }
 }
 
-export async function runEngineChecks(cfg: AtomicAgentConfig, probes: EngineProbes = REAL_ENGINE_PROBES): Promise<DoctorFinding[]> {
+export async function runEngineChecks(cfg: ForgeworksAIConfig, probes: EngineProbes = REAL_ENGINE_PROBES): Promise<DoctorFinding[]> {
   const active = activeProvider(cfg);
   // No registry, or the local entry: the chat runs on the local engine.
   if (!active || active.kind === "llama-server") return checkLocalEngine(cfg, probes);

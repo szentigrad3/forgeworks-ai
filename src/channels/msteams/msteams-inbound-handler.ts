@@ -43,7 +43,7 @@ export interface TeamsInboundContext {
 const SEEN_CAP = 500;
 
 const HELP_TEXT = [
-  "**Atomic Agent on Microsoft Teams**",
+  "**Forgeworks AI on Microsoft Teams**",
   "Chat with me directly, or @mention me in a channel, and I'll act on it. Every chat and every channel thread is its own conversation.",
   "- `/status`: this conversation's session id",
   "- `/new`: start a fresh session here (the current one is archived)",

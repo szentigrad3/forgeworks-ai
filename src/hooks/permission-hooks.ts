@@ -13,9 +13,9 @@ export function notificationTypeFor(request: Pick<ApprovalRequest, "category">):
 
 /** The Notification `message`, worded like Claude Code's ("Claude needs your permission to use Bash"). */
 export function notificationMessageFor(request: Pick<ApprovalRequest, "category" | "tool">): string {
-  if (request.category === "user_question") return "Atomic Agent has a question for you";
-  if (request.category === "browser_take_over") return "Atomic Agent needs you to take over the browser";
-  return `Atomic Agent needs your permission to use ${claudeToolName(request.tool) ?? request.tool}`;
+  if (request.category === "user_question") return "Forgeworks AI has a question for you";
+  if (request.category === "browser_take_over") return "Forgeworks AI needs you to take over the browser";
+  return `Forgeworks AI needs your permission to use ${claudeToolName(request.tool) ?? request.tool}`;
 }
 
 /**

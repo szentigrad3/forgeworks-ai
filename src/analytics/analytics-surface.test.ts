@@ -86,7 +86,7 @@ describe("surface on every event (ATO-1603)", () => {
   });
 
   it("every catalog event carries a surface even from a client built without dimensions", () => {
-    vi.stubEnv("ATOMIC_AGENT_SURFACE", "");
+    vi.stubEnv("FORGEWORKS_SURFACE", "");
     const posthog = fakePosthog();
     const client = clientFor(posthog);
     for (const event of EVENT_NAMES) client.capture(event);

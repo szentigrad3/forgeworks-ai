@@ -2454,10 +2454,10 @@ describe("### request pins the operator's request once its carrier is dropped (F
 });
 
 describe("buildPrompt profile vote filter", () => {
-  const stateDir = process.env.ATOMIC_AGENT_STATE_DIR;
+  const stateDir = process.env.FORGEWORKS_STATE_DIR;
   afterEach(() => {
-    if (stateDir === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-    else process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    if (stateDir === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+    else process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
@@ -2501,7 +2501,7 @@ describe("buildPrompt profile vote filter", () => {
         memory: { voting: { profileFilterThreshold: threshold } },
       }),
     );
-    process.env.ATOMIC_AGENT_STATE_DIR = dir;
+    process.env.FORGEWORKS_STATE_DIR = dir;
     resetConfigCache();
   }
 

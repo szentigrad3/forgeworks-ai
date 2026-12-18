@@ -37,7 +37,7 @@ export function handleRuns(
 ): number {
   const id = args.find((arg) => !arg.startsWith("--"));
   if (!id) {
-    process.stderr.write("usage: atomic-agent task runs <id> [--limit N]\n");
+    process.stderr.write("usage: forgeworks-ai task runs <id> [--limit N]\n");
     return 1;
   }
   const limitIdx = args.indexOf("--limit");
@@ -73,7 +73,7 @@ function transition(
 ): number {
   const id = args[0];
   if (!id) {
-    process.stderr.write(`usage: atomic-agent task ${verb} <id>\n`);
+    process.stderr.write(`usage: forgeworks-ai task ${verb} <id>\n`);
     return 1;
   }
   const store = openTaskStore();

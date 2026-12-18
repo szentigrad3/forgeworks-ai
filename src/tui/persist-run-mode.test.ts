@@ -22,7 +22,7 @@ describe("setRunModeInConfig", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-run-mode-persist-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
@@ -45,7 +45,7 @@ describe("setRunModeInConfig", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 

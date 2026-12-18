@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { withFileLock } from "./device-file-lock.js";
 
-/** ATO-2308: serve and `atag pair` both change http-devices.json under this lock. */
+/** ATO-2308: serve and `fai pair` both change http-devices.json under this lock. */
 let dir: string;
 let file: string;
 beforeEach(() => {

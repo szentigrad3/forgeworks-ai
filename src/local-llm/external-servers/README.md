@@ -3,7 +3,7 @@
 Status: current
 Owner: src/local-llm/external-servers/
 
-Ollama, LM Studio and the Llama app run their own servers; this engine does not own their processes, ports or files. This folder is how Atomic Agent acts on them when a person asks, from `atomic-agent local-servers <action>` ([cli](../../cli/local-servers-actions.ts)), the TUI's `/servers` and the desktop's Settings › Local. Finding them is [detect-local-servers.ts](../../llm/provider/presets/detect-local-servers.ts).
+Ollama, LM Studio and the Llama app run their own servers; this engine does not own their processes, ports or files. This folder is how Forgeworks AI acts on them when a person asks, from `forgeworks-ai local-servers <action>` ([cli](../../cli/local-servers-actions.ts)), the TUI's `/servers` and the desktop's Settings › Local. Finding them is [detect-local-servers.ts](../../llm/provider/presets/detect-local-servers.ts).
 
 - [external-server-paths.ts](external-server-paths.ts): where each app keeps its binary and models on macOS, Windows and Linux (`ollama.exe` under `%LOCALAPPDATA%\Programs\Ollama`, `lms` under `~/.lmstudio/bin`, `OLLAMA_MODELS`, LM Studio's `downloadsFolder`). Pure: the host (platform, home, env) is passed in, so every platform is testable anywhere.
 - [ollama-control.ts](ollama-control.ts): Ollama's HTTP API on 127.0.0.1:11434: load (`/api/generate`), unload (`keep_alive: 0`), pull (NDJSON progress, done only on `success`), delete, and the weights blob from `/api/show`.

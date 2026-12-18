@@ -8,21 +8,21 @@ import {
 } from "../http/http-token-store.js";
 
 /**
- * ATO-583 — `atag http tokens list|add|remove`: named API tokens for
- * `atag serve`, each with a role (OpenClaw operator scopes, AnythingLLM
+ * ATO-583 — `fai http tokens list|add|remove`: named API tokens for
+ * `fai serve`, each with a role (OpenClaw operator scopes, AnythingLLM
  * roles). The serve key stays admin; a named token gets its role's scopes.
  */
 export const HTTP_HELP = [
-  "Usage: atomic-agent http tokens <list|add|remove> [options]",
+  "Usage: forgeworks-ai http tokens <list|add|remove> [options]",
   "",
-  "Named API tokens for `atag serve`, each with a role:",
+  "Named API tokens for `fai serve`, each with a role:",
   ...HTTP_ROLES.map((role) => `  ${role.padEnd(7)} ${ROLE_SCOPES[role].join(" + ")}`),
   "",
   "  http tokens list                        Names, roles and creation dates (never the tokens)",
   "  http tokens add <name> --role <role>    Make a token and print it once; only its hash is stored",
   "  http tokens remove <name>               Revoke a token; serve stops accepting it at once",
   "",
-  "The serve API key (--api-key / ATOMIC_AGENT_API_KEY) is always admin. Named tokens",
+  "The serve API key (--api-key / FORGEWORKS_API_KEY) is always admin. Named tokens",
   "apply only while serve has an API key; without one serve listens on this machine",
   "only and asks for no token. A token without the scope a route needs gets 403.",
   "Tokens live in <stateDir>/http-tokens.json (owner-only).",
@@ -58,7 +58,7 @@ export async function httpCommand(args: string[], deps: HttpCommandDeps = {}): P
       return 1;
     }
     if (read.tokens.length === 0) {
-      write("No named tokens. Add one with: atag http tokens add <name> --role member\n");
+      write("No named tokens. Add one with: fai http tokens add <name> --role member\n");
       return 0;
     }
     for (const t of read.tokens) {

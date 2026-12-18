@@ -140,7 +140,7 @@ describe("formatAgentEvent llama hint", () => {
     expect(line).toContain(
       "llama-server is not reachable at http://127.0.0.1:8080",
     );
-    expect(line).toContain("atomic-agent models start");
+    expect(line).toContain("forgeworks-ai models start");
     expect(line).toContain("config set localModels.url");
   });
 
@@ -206,7 +206,7 @@ describe("formatAgentEvent llama hint", () => {
       { llamaHint: HINT, hintShown: { value: false } },
     );
     expect(line).toBe(
-      "» loop failed [transport]: The local model isn't running.\n    Start it with: atomic-agent models start",
+      "» loop failed [transport]: The local model isn't running.\n    Start it with: forgeworks-ai models start",
     );
   });
 });
@@ -253,7 +253,7 @@ describe("formatAgentEvent when llama-server answered 404/405 (ATO-870)", () => 
       ctx(),
     );
     expect(line).toContain("llama-server is not reachable");
-    expect(line).toContain("atomic-agent models start");
+    expect(line).toContain("forgeworks-ai models start");
   });
 
   it("stays out of the way for a 404 on a cloud route", () => {
@@ -325,7 +325,7 @@ describe("formatLlamaUnreachableHint", () => {
   it("names the URL, the start command and the config key", () => {
     const hint = formatLlamaUnreachableHint("http://10.0.0.4:9090");
     expect(hint).toContain("http://10.0.0.4:9090");
-    expect(hint).toContain("atomic-agent models start");
+    expect(hint).toContain("forgeworks-ai models start");
     expect(hint).toContain("localModels.url");
     expect(hint).not.toContain("9931");
   });
@@ -435,10 +435,10 @@ describe("runAgentCommand exit codes", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-run-state-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-cli-run-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
     writeFileSync(join(workingDir, "note.txt"), "hello\n", "utf8");
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
     model.emits = "";
     model.script = [];
@@ -457,8 +457,8 @@ describe("runAgentCommand exit codes", () => {
     });
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

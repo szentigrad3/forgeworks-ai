@@ -326,13 +326,13 @@ describe("splitCommandSegments", () => {
 
 describe("dangerous.plugin_code_consent", () => {
   it.each([
-    "atomic-agent plugin allow-code demo",
-    "atag plugin allow-code demo",
-    "npx atomic-agent plugin allow-code demo",
+    "forgeworks-ai plugin allow-code demo",
+    "fai plugin allow-code demo",
+    "npx forgeworks-ai plugin allow-code demo",
     "node dist/index.js plugin allow-code demo",
-    "atomic-agent plugin install ./demo --accept-code --acknowledge-risk --yes",
-    "atomic-agent plugin update demo --accept-code",
-    "cd x && atomic-agent plugin allow-code demo",
+    "forgeworks-ai plugin install ./demo --accept-code --acknowledge-risk --yes",
+    "forgeworks-ai plugin update demo --accept-code",
+    "cd x && forgeworks-ai plugin allow-code demo",
   ])("%s requires approval as dangerous", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -341,10 +341,10 @@ describe("dangerous.plugin_code_consent", () => {
   });
 
   it.each([
-    "atomic-agent plugin list",
-    "atomic-agent plugin deny-code demo",
-    "atomic-agent plugin install ./demo",
-    "atomic-agent plugin update demo",
+    "forgeworks-ai plugin list",
+    "forgeworks-ai plugin deny-code demo",
+    "forgeworks-ai plugin install ./demo",
+    "forgeworks-ai plugin update demo",
   ])("%s stays on the ordinary path", (line) => {
     expectNotDangerous(line);
   });
@@ -352,14 +352,14 @@ describe("dangerous.plugin_code_consent", () => {
 
 describe("dangerous.secrets_value_access", () => {
   it.each([
-    "atomic-agent config secrets get OPENAI_API_KEY",
-    "atag config secrets get OPENAI_API_KEY",
-    "npx atomic-agent config secrets get OPENAI_API_KEY",
+    "forgeworks-ai config secrets get OPENAI_API_KEY",
+    "fai config secrets get OPENAI_API_KEY",
+    "npx forgeworks-ai config secrets get OPENAI_API_KEY",
     "node dist/index.js config secrets get OPENAI_API_KEY",
-    "atag config secrets get OPENAI_API_KEY | base64",
-    "cd x && atomic-agent config secrets get OPENAI_API_KEY",
-    "echo sk-x | atomic-agent config secrets set OPENAI_API_KEY",
-    "atomic-agent config secrets unset OPENAI_API_KEY",
+    "fai config secrets get OPENAI_API_KEY | base64",
+    "cd x && forgeworks-ai config secrets get OPENAI_API_KEY",
+    "echo sk-x | forgeworks-ai config secrets set OPENAI_API_KEY",
+    "forgeworks-ai config secrets unset OPENAI_API_KEY",
   ])("%s requires approval as dangerous", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -368,9 +368,9 @@ describe("dangerous.secrets_value_access", () => {
   });
 
   it.each([
-    "atomic-agent config secrets",
-    "atomic-agent config secrets status --json",
-    "atomic-agent config get model",
+    "forgeworks-ai config secrets",
+    "forgeworks-ai config secrets status --json",
+    "forgeworks-ai config get model",
   ])("%s stays on the ordinary path", (line) => {
     expectNotDangerous(line);
   });
@@ -378,25 +378,25 @@ describe("dangerous.secrets_value_access", () => {
 
 describe("dangerous.secrets_store_move (ATO-1647)", () => {
   it.each([
-    "atomic-agent config secrets env",
-    "atag config secrets env",
-    "npx atomic-agent config secrets env",
-    "npx -y atomic-agent config secrets env",
+    "forgeworks-ai config secrets env",
+    "fai config secrets env",
+    "npx forgeworks-ai config secrets env",
+    "npx -y forgeworks-ai config secrets env",
     "node dist/index.js config secrets env",
     "node ./dist/cli/index.js config secrets env",
-    "/usr/local/bin/atomic-agent config secrets env",
-    "atomic-agent --verbose config secrets env",
-    "atomic-agent config --verbose secrets --quiet env",
-    "atomic-agent config secrets ENV",
-    "cd x && atomic-agent config secrets env",
-    "ls; atomic-agent config secrets env",
-    "atomic-agent config secrets env | cat",
-    "atomic-agent config secrets env > /dev/null 2>&1",
-    "true || atomic-agent config secrets env",
-    "(atomic-agent config secrets env)",
-    "atomic-agent config secrets keychain",
-    "atomic-agent config secrets $SUB",
-    "atomic-agent config secrets $(echo env)",
+    "/usr/local/bin/forgeworks-ai config secrets env",
+    "forgeworks-ai --verbose config secrets env",
+    "forgeworks-ai config --verbose secrets --quiet env",
+    "forgeworks-ai config secrets ENV",
+    "cd x && forgeworks-ai config secrets env",
+    "ls; forgeworks-ai config secrets env",
+    "forgeworks-ai config secrets env | cat",
+    "forgeworks-ai config secrets env > /dev/null 2>&1",
+    "true || forgeworks-ai config secrets env",
+    "(forgeworks-ai config secrets env)",
+    "forgeworks-ai config secrets keychain",
+    "forgeworks-ai config secrets $SUB",
+    "forgeworks-ai config secrets $(echo env)",
   ])("%s requires approval as dangerous", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -405,12 +405,12 @@ describe("dangerous.secrets_store_move (ATO-1647)", () => {
   });
 
   it("the direct-exec argv form asks too", () => {
-    expect(guardArgv("atomic-agent", ["config", "secrets", "env"])).toMatchObject({
+    expect(guardArgv("forgeworks-ai", ["config", "secrets", "env"])).toMatchObject({
       action: "approval_required",
       rule: "dangerous.secrets_store_move",
     });
     expect(
-      guardArgv("npx", ["atomic-agent", "config", "secrets", "env"]),
+      guardArgv("npx", ["forgeworks-ai", "config", "secrets", "env"]),
     ).toMatchObject({
       action: "approval_required",
       rule: "dangerous.secrets_store_move",
@@ -419,25 +419,25 @@ describe("dangerous.secrets_store_move (ATO-1647)", () => {
 
   it.each([
     // xargs or find -exec supplies the subcommand (review round 1).
-    "echo env | xargs atag config secrets",
-    "echo get OPENAI_API_KEY | xargs atag config secrets",
-    "echo env | xargs -n1 atag config secrets",
-    "echo env | /usr/bin/xargs atomic-agent config secrets --quiet",
-    "echo env | xargs -I{} atag config secrets {}",
-    "echo env | xargs -I {} atag config secrets {}",
-    "echo env | xargs -I% atag config secrets %",
-    "echo env | xargs -I % npx atomic-agent config secrets %",
-    "echo env | xargs -I SUB atag config secrets SUB",
-    "find . -name x -exec atag config secrets {} ;",
+    "echo env | xargs fai config secrets",
+    "echo get OPENAI_API_KEY | xargs fai config secrets",
+    "echo env | xargs -n1 fai config secrets",
+    "echo env | /usr/bin/xargs forgeworks-ai config secrets --quiet",
+    "echo env | xargs -I{} fai config secrets {}",
+    "echo env | xargs -I {} fai config secrets {}",
+    "echo env | xargs -I% fai config secrets %",
+    "echo env | xargs -I % npx forgeworks-ai config secrets %",
+    "echo env | xargs -I SUB fai config secrets SUB",
+    "find . -name x -exec fai config secrets {} ;",
     // A computed word in the config or secrets slot (review round 1).
-    "atag $A secrets env",
-    "atag $A secrets keychain",
-    "atag $A secrets $S",
-    "atag config $S env",
-    "atag config $S $V",
-    "atag $(echo config) secrets env",
-    "atag config $(echo secrets) env",
-    "atag $A $B env",
+    "fai $A secrets env",
+    "fai $A secrets keychain",
+    "fai $A secrets $S",
+    "fai config $S env",
+    "fai config $S $V",
+    "fai $(echo config) secrets env",
+    "fai config $(echo secrets) env",
+    "fai $A $B env",
   ])("%s requires approval as dangerous", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -446,10 +446,10 @@ describe("dangerous.secrets_store_move (ATO-1647)", () => {
   });
 
   it.each([
-    "atag $A secrets get OPENAI_API_KEY",
-    "atag config $S get OPENAI_API_KEY",
-    "atag config $S set OPENAI_API_KEY",
-    "echo OPENAI_API_KEY | xargs atag config secrets unset",
+    "fai $A secrets get OPENAI_API_KEY",
+    "fai config $S get OPENAI_API_KEY",
+    "fai config $S set OPENAI_API_KEY",
+    "echo OPENAI_API_KEY | xargs fai config secrets unset",
   ])("%s asks as secrets_value_access", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -458,19 +458,19 @@ describe("dangerous.secrets_store_move (ATO-1647)", () => {
   });
 
   it.each([
-    "atomic-agent config secrets",
-    "atomic-agent config secrets status",
-    "atomic-agent config secrets status --json",
-    "atomic-agent config secrets --help",
-    "atomic-agent config get model",
+    "forgeworks-ai config secrets",
+    "forgeworks-ai config secrets status",
+    "forgeworks-ai config secrets status --json",
+    "forgeworks-ai config secrets --help",
+    "forgeworks-ai config get model",
     "echo config secrets",
-    "echo x | xargs atag config secrets status",
-    "echo model | xargs atag config get",
-    "atag config $S status",
-    "atag $A secrets status",
+    "echo x | xargs fai config secrets status",
+    "echo model | xargs fai config get",
+    "fai config $S status",
+    "fai $A secrets status",
     "cp $A $B $C",
     "echo $A $B notes.md",
-    "atag config get $KEY",
+    "fai config get $KEY",
   ])("%s stays on the ordinary path", (line) => {
     expectNotDangerous(line);
   });
@@ -478,13 +478,13 @@ describe("dangerous.secrets_store_move (ATO-1647)", () => {
 
 describe("dangerous.skill_draft_consent (ATO-67)", () => {
   it.each([
-    "atomic-agent skill learned approve a1b2c3",
-    "atag skill learned approve a1b2c3",
-    "npx atomic-agent skill learned approve a1b2c3",
+    "forgeworks-ai skill learned approve a1b2c3",
+    "fai skill learned approve a1b2c3",
+    "npx forgeworks-ai skill learned approve a1b2c3",
     "node dist/cli/index.js skill learned approve a1b2c3",
-    "/usr/local/bin/atomic-agent skill learned APPROVE a1b2c3",
-    "cd x && atomic-agent skill learned approve a1b2c3",
-    "atomic-agent skill learned list; atomic-agent skill learned approve a1b2c3",
+    "/usr/local/bin/forgeworks-ai skill learned APPROVE a1b2c3",
+    "cd x && forgeworks-ai skill learned approve a1b2c3",
+    "forgeworks-ai skill learned list; forgeworks-ai skill learned approve a1b2c3",
   ])("%s requires approval as dangerous", (line) => {
     expect(guardLine(line)).toMatchObject({
       action: "approval_required",
@@ -493,12 +493,12 @@ describe("dangerous.skill_draft_consent (ATO-67)", () => {
   });
 
   it.each([
-    "atomic-agent skill learned",
-    "atomic-agent skill learned show a1b2c3",
-    "atomic-agent skill learned show a1b2c3 --json",
-    "atomic-agent skill learned discard a1b2c3",
-    "atomic-agent skill learned undo a1b2c3",
-    "atomic-agent skill list",
+    "forgeworks-ai skill learned",
+    "forgeworks-ai skill learned show a1b2c3",
+    "forgeworks-ai skill learned show a1b2c3 --json",
+    "forgeworks-ai skill learned discard a1b2c3",
+    "forgeworks-ai skill learned undo a1b2c3",
+    "forgeworks-ai skill list",
     "echo approve",
   ])("%s stays on the ordinary path", (line) => {
     expectNotDangerous(line);

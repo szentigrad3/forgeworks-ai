@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ApprovalRequest } from "../../approval/approval-gate.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { USER_CONFIG_DEFAULTS } from "../../config/index.js";
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
 import type { ChannelStatus } from "../../runtime/channel-status.js";
@@ -178,11 +178,11 @@ function fakeRuntime(overrides: Partial<AgentRuntime> = {}): AgentRuntime {
 function makeConfig(
   stateDir: string,
   ownerUserId: number | null = 42,
-): AtomicAgentConfig {
+): ForgeworksAIConfig {
   return {
     paths: { stateDir },
     telegram: { enabled: true, ownerUserId, parseMode: "html" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 /** grammy's `GrammyError` as the channel sees it: Telegram answered no. */
@@ -871,7 +871,7 @@ describe("TelegramChannel live-control surface", () => {
       config: {
         ...makeConfig(dir),
         telegram: { enabled: true, ownerUserId: null },
-      } as AtomicAgentConfig,
+      } as ForgeworksAIConfig,
       token: "1234:abcdef",
       logger,
       botFactory: factory,
@@ -924,7 +924,7 @@ describe("TelegramChannel live-control surface", () => {
       config: {
         ...makeConfig(dir),
         telegram: { enabled: true, ownerUserId: null },
-      } as AtomicAgentConfig,
+      } as ForgeworksAIConfig,
       token: "1234:abcdef",
       logger,
       botFactory: factory,
@@ -977,7 +977,7 @@ describe("TelegramChannel live-control surface", () => {
       config: {
         ...makeConfig(dir),
         telegram: { enabled: true, ownerUserId: null },
-      } as AtomicAgentConfig,
+      } as ForgeworksAIConfig,
       token: "1234:abcdef",
       logger,
       botFactory: factory,
@@ -1141,7 +1141,7 @@ describe("TelegramChannel live-control surface", () => {
       config: {
         ...makeConfig(dir),
         telegram: { enabled: true, ownerUserId: 42, parseMode: "plain" },
-      } as AtomicAgentConfig,
+      } as ForgeworksAIConfig,
       token: "1234:abcdef",
       logger,
       botFactory: factory,
@@ -2068,7 +2068,7 @@ describe("TelegramChannel polling reconnect", () => {
     const channel = channelWith({ factory, lock, statuses });
     await channel.start();
     state.killPolling?.(networkError());
-    // While this process was down another atomic-agent took the bot over.
+    // While this process was down another forgeworks-ai took the bot over.
     heldElsewhere = true;
 
     vi.advanceTimersByTime(1_500);

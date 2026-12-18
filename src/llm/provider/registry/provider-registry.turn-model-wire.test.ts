@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { getConfig } from "../../../config/index.js";
 import { resolveModelPricingFor } from "../../../runtime/resolve-model-pricing.js";
 import { estimateUsageCostUsd } from "../usage-cost.js";
@@ -46,7 +46,7 @@ async function registryWith(entry: LlmProviderConfigEntry) {
       toolTransport: "auto" as const,
       providers: [entry],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
   const registry = await ProviderRegistry.fromConfig(config, {
     config,
     llamaClient: {} as never,

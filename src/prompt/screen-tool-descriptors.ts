@@ -20,7 +20,7 @@ export const SCREEN_TOOL_DESCRIPTORS: readonly ToolDescriptor[] = [
   {
     name: "os.screen.click",
     summary:
-      "Click at x,y given in the pixels of the last os.screen.capture image (the scale is remembered). Asks the user first, naming the app under the point; never clicks into a terminal, Atomic Agent, settings or a password manager.",
+      "Click at x,y given in the pixels of the last os.screen.capture image (the scale is remembered). Asks the user first, naming the app under the point; never clicks into a terminal, Forgeworks AI, settings or a password manager.",
     argsSchema:
       '{ x: number, y: number, button?: "left"|"right", double?: boolean, scale?: number /* only to override the remembered capture */ }',
     tier: "rare",
@@ -28,7 +28,7 @@ export const SCREEN_TOOL_DESCRIPTORS: readonly ToolDescriptor[] = [
   {
     name: "os.screen.type",
     summary:
-      "Type text into the focused field of the frontmost app, as keystrokes. Asks the user first, showing the whole text; never types into a terminal, Atomic Agent, settings or a password manager.",
+      "Type text into the focused field of the frontmost app, as keystrokes. Asks the user first, showing the whole text; never types into a terminal, Forgeworks AI, settings or a password manager.",
     argsSchema: '{ text: string /* at most 2000 chars */, via?: "keys"|"paste" /* paste goes through the clipboard and restores it */ }',
     tier: "rare",
   },

@@ -5,14 +5,14 @@ import { getConfig } from "../config/index.js";
 import { snapshotSqlite } from "../import/atomic-desktop/index.js";
 
 /**
- * `atomic-agent memory backup [--out <dir>]` (ATO-46, "export and
+ * `forgeworks-ai memory backup [--out <dir>]` (ATO-46, "export and
  * import memory whole"): one consistent copy of everything the agent
  * remembers (notes, profile facts with their history, lessons,
  * procedures, links, embeddings), taken while the agent may be running.
  *
  * The copy is `<dir>/memory.sqlite`, the same file name a data folder
  * uses. The restore it points to is the import that already exists:
- * `atomic-agent import atomic-agent --source <dir> --include memory
+ * `forgeworks-ai import forgeworks-ai --source <dir> --include memory
  * --exclude sessions,skills,mcp,providers --yes`. That import brings back
  * notes and profile facts only, merged into the current memory (anything
  * already here is kept). Lessons, procedures, votes and note links stay in
@@ -27,7 +27,7 @@ export const MEMORY_BACKUP_FILE = "memory.sqlite";
 /** What RESTORE.txt says; exported so the test pins the honest wording. */
 export function restoreNoteFor(dir: string): string {
   return [
-    "Atomic Agent memory backup.",
+    "Forgeworks AI memory backup.",
     "",
     "memory.sqlite here is a full copy of the memory: notes, profile facts with their history,",
     "lessons, procedures, votes and note links.",
@@ -50,7 +50,7 @@ export function defaultBackupDir(stateDir: string, now = new Date()): string {
 }
 
 export function restoreCommandFor(dir: string): string {
-  return `atomic-agent import atomic-agent --source ${JSON.stringify(dir)} --include memory --exclude sessions,skills,mcp,providers --yes`;
+  return `forgeworks-ai import forgeworks-ai --source ${JSON.stringify(dir)} --include memory --exclude sessions,skills,mcp,providers --yes`;
 }
 
 export interface MemoryBackupDeps {

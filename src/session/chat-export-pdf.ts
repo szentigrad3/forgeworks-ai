@@ -494,7 +494,7 @@ function serialize(pages: readonly string[][], title: string, now: number): Buff
     "<< /Type /Catalog /Pages 2 0 R >>",
     `<< /Type /Pages /Kids [${pages.map((_, i) => `${pageObj(i)} 0 R`).join(" ")}] /Count ${pages.length} >>`,
     ...fonts.map((f) => `<< /Type /Font /Subtype /Type1 /BaseFont /${FONT_BASE[f]} /Encoding /WinAnsiEncoding >>`),
-    `<< /Title ${utf16Hex(title)} /Producer (Atomic Agent) /Creator (Atomic Agent) /CreationDate (${pdfDate(now)}) >>`,
+    `<< /Title ${utf16Hex(title)} /Producer (Forgeworks AI) /Creator (Forgeworks AI) /CreationDate (${pdfDate(now)}) >>`,
   ];
   const fontDict = fonts.map((f, i) => `/${FONT_RESOURCE[f]} ${3 + i} 0 R`).join(" ");
   pages.forEach((ops, i) => {

@@ -19,7 +19,7 @@ describe("self-host template (ATO-595)", () => {
 
   it("runs serve as a daemon on all interfaces, from the state and work volumes", () => {
     expect(dockerfile).toMatch(/CMD \["serve", "--host", "0\.0\.0\.0".*"--no-parent-exit"\]/);
-    expect(dockerfile).toContain("ATOMIC_AGENT_STATE_DIR=/data");
+    expect(dockerfile).toContain("FORGEWORKS_STATE_DIR=/data");
     expect(dockerfile).toContain('"--cwd", "/work"');
     expect(dockerfile).toContain('VOLUME ["/data", "/work"]');
   });
@@ -44,16 +44,16 @@ describe("self-host template (ATO-595)", () => {
   });
 
   it("bakes no secret into the image and keeps local secrets out of the build context", () => {
-    expect(dockerfile).not.toMatch(/ATOMIC_AGENT_API_KEY=|_API_KEY=\S/);
+    expect(dockerfile).not.toMatch(/FORGEWORKS_API_KEY=|_API_KEY=\S/);
     expect(dockerfile).not.toMatch(/COPY .*\.env/);
     expect(dockerignore).toMatch(/^\*\*\/\.env$/m);
     expect(dockerignore).toMatch(/^node_modules$/m);
   });
 
   it("compose requires an API key and publishes the port on loopback only", () => {
-    expect(compose).toContain("ATOMIC_AGENT_API_KEY: ${ATOMIC_AGENT_API_KEY:?");
+    expect(compose).toContain("FORGEWORKS_API_KEY: ${FORGEWORKS_API_KEY:?");
     expect(compose).toContain('"127.0.0.1:8787:8787"');
-    expect(compose).toContain("atomic-data:/data");
+    expect(compose).toContain("forgeworks-data:/data");
     expect(compose).toContain("restart: unless-stopped");
   });
 });

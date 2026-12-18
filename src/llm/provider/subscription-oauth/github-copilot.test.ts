@@ -145,7 +145,7 @@ describe("createCopilotTokenSource", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
-  it("no stored sign-in, or GitHub refusing it, says to run atag login copilot", async () => {
+  it("no stored sign-in, or GitHub refusing it, says to run fai login copilot", async () => {
     const fetch = vi.fn<CopilotGetFetch>(async () => reply(401, { message: `bad ${GH_TOKEN}` }));
     const none = createCopilotTokenSource({ store: memoryStore(null), fetch });
     await expect(none.get()).rejects.toBeInstanceOf(CopilotSignInRequiredError);
@@ -154,7 +154,7 @@ describe("createCopilotTokenSource", () => {
     const refused = createCopilotTokenSource({ store: signedIn(), fetch });
     const err = await refused.get().catch((e: unknown) => e);
     expect(err).toBeInstanceOf(CopilotSignInRequiredError);
-    expect((err as Error).message).toContain("atag login copilot");
+    expect((err as Error).message).toContain("fai login copilot");
     expect((err as Error).message).not.toContain(GH_TOKEN);
   });
 

@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { getUserConfigPath, type AtomicAgentConfig } from "../../config/index.js";
+import { getUserConfigPath, type ForgeworksAIConfig } from "../../config/index.js";
 import { TelegramChannel } from "../../channels/telegram/index.js";
 import { DiscordChannel } from "../../channels/discord/index.js";
 import { DiscordLockfile } from "../../channels/discord/discord-lockfile.js";
@@ -22,7 +22,7 @@ export function connectRuntimeChannels(args: {
     swarm: SwarmRegistry | null;
     channels: ChannelRegistry | null;
   };
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   logger: StructuredLogger;
   metrics: AgentMetrics;
   approvals: ApprovalGate;

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as configuration from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { resolveLlmConfig } from "../../llm/provider/index.js";
 import { LlamaServerClient } from "../../llm/llama-server-client.js";
 import * as health from "../../llm/llama-server-health.js";
@@ -11,7 +11,7 @@ import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
 import { connectRuntimeLocalProfile, managedLocalLlmHealthFailureHint, prepareRuntimeLocalProfile } from "./runtime-local-profile.js";
 
 describe("runtime local profile phases", () => {
-  let config: AtomicAgentConfig;
+  let config: ForgeworksAIConfig;
   let logger: StructuredLogger;
   let records: LogRecord[];
   beforeEach(() => {

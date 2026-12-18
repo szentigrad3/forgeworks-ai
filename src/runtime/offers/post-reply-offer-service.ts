@@ -46,7 +46,7 @@ export interface PendingPostReplyOffer {
 }
 
 export interface PostReplyOfferServiceDeps {
-  /** The shared state dir (`~/.atomic-agent`), read on every call. */
+  /** The shared state dir (`~/.forgeworks-ai`), read on every call. */
   stateDir(): string;
   /** `tasks.enabled`. */
   tasksEnabled(): boolean;

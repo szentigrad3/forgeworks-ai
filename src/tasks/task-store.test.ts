@@ -69,7 +69,7 @@ describe("TaskStore", () => {
   }
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tasks-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tasks-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
   });
 

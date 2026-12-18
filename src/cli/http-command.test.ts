@@ -25,7 +25,7 @@ async function run(args: string[]): Promise<{ code: number; out: string; err: st
   return { code, out, err };
 }
 
-describe("atag http tokens (ATO-583)", () => {
+describe("fai http tokens (ATO-583)", () => {
   it("add prints the token once on stdout; list never shows it", async () => {
     const added = await run(["tokens", "add", "phone", "--role", "member"]);
     expect(added.code).toBe(0);
@@ -72,7 +72,7 @@ describe("atag http tokens (ATO-583)", () => {
   ])("usage error for %j is exit 2", async (args) => {
     const out = await run(args);
     expect(out.code).toBe(2);
-    expect(out.err).toContain("Usage: atomic-agent http tokens");
+    expect(out.err).toContain("Usage: forgeworks-ai http tokens");
   });
 
   it("--help prints the roles and exits 0", async () => {

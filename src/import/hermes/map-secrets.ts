@@ -1,7 +1,7 @@
 /**
  * Hard-coded allowlist of provider keys eligible for migration. Only
  * these two keys are ever read from Hermes' `.env` or written to the
- * atomic-agent `.env`. Both names are identical across the two projects,
+ * forgeworks-ai `.env`. Both names are identical across the two projects,
  * so the migration is a verbatim copy.
  */
 export const SECRET_ALLOWLIST = [

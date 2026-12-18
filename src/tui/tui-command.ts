@@ -113,7 +113,7 @@ import {
 } from "./uninstall/uninstall-orchestrator.js";
 
 /**
- * CLI entry for `atomic-agent tui`. Boots the full runtime once and stays
+ * CLI entry for `forgeworks-ai tui`. Boots the full runtime once and stays
  * alive across multiple goals: every Enter in the goal input spawns a
  * fresh `SessionState`, runs the loop, and returns the UI to `idle`. The
  * browser, `llama-server` slot pool and skill registry are kept warm
@@ -158,7 +158,7 @@ export async function tuiCommand(args: string[]): Promise<number> {
   });
   const workingDir = startupDir.workingDir;
   // Interface language, before the first render for the same reason as the
-  // theme below (ATO-571): `tui.language`, then ATOMIC_AGENT_LANG, then
+  // theme below (ATO-571): `tui.language`, then FORGEWORKS_LANG, then
   // the system locale, then English.
   setUiLanguage(resolveUiLanguage({ setting: getConfig().tui.language }));
   // Theme selection BEFORE any Ink render or stdin listener (the first-run
@@ -193,7 +193,7 @@ export async function tuiCommand(args: string[]): Promise<number> {
   // runtime existed at the point it ran.
   const skipOnboarding =
     parsed.skipLlamaSetup ||
-    process.env.ATOMIC_AGENT_TUI_SKIP_LLAMA_SETUP === "1";
+    process.env.FORGEWORKS_TUI_SKIP_LLAMA_SETUP === "1";
   // `--onboarding` is `/onboarding` from the shell: the flow opens
   // whatever `decideOnboarding` would have said. It beats the
   // SKIP_LLAMA_SETUP env var on purpose — a flag typed on this launch is
@@ -1158,7 +1158,7 @@ export async function tuiCommand(args: string[]): Promise<number> {
 
   orchestrator.start();
   if (starterAutostart.fetch) orchestrator.starter.begin(starterAutostart.modelId);
-  // `--session` / `--send` (set by `atag handoff`): land on the saved
+  // `--session` / `--send` (set by `fai handoff`): land on the saved
   // chat, then send the continuation message as if it had been typed.
   if (parsed.sessionId) orchestrator.switchSession(parsed.sessionId);
   if (parsed.send) orchestrator.sendMessage(parsed.send);
@@ -1311,9 +1311,9 @@ export async function tuiCommand(args: string[]): Promise<number> {
   // to the child and blocks until it exits, then we propagate its exit code —
   // a seamless restart without a detached-process race for the terminal.
   if (restartRequested) {
-    process.stdout.write("restarting atomic-agent…\n");
+    process.stdout.write("restarting forgeworks-ai…\n");
     // Relaunch as `tui` with this call's own args, never the process argv:
-    // under `atag handoff` that argv would run the handoff a second time.
+    // under `fai handoff` that argv would run the handoff a second time.
     // See selfUpdateRelaunchArgs for the SEA argv slot and `--send`.
     const relaunchArgs = selfUpdateRelaunchArgs(process.argv, args, isSea());
     const result = spawnSync(process.execPath, relaunchArgs, {
@@ -1342,7 +1342,7 @@ function simulateFakeUpdate(
       400,
       {
         type: "runtime_info",
-        line: `[update] (fake) downloading atomic-agent v${version}…`,
+        line: `[update] (fake) downloading forgeworks-ai v${version}…`,
       },
     ],
     [
@@ -1383,7 +1383,7 @@ function openNewAgentWindow(
     if (result.ok) {
       bus.emit({
         type: "system_message",
-        text: `opened a new atomic-agent window (${result.label})`,
+        text: `opened a new forgeworks-ai window (${result.label})`,
       });
       return;
     }

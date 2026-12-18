@@ -77,7 +77,7 @@ describe("SkillsOrchestrator.preparePluginCommand for own commands", () => {
 
   // ATO-2531: trust is per file, so the line names the file, once per session (rule 10 of the wave 11 merge).
   it("says once which project command file waits for trust", () => {
-    put(join(workingDir, ".atomic-agent", "commands", "deploy.md"), "Deploy\n");
+    put(join(workingDir, ".forgeworks-ai", "commands", "deploy.md"), "Deploy\n");
     orchestrator.refresh();
     orchestrator.refresh();
     const notices = emitted.filter((a): a is { type: string; text: string } =>
@@ -140,7 +140,7 @@ describe("SkillsOrchestrator.preparePluginCommand for own commands", () => {
   });
 
   it("does not run a project command in a folder that is not trusted", () => {
-    put(join(workingDir, ".atomic-agent", "commands", "deploy.md"), "Deploy\n");
+    put(join(workingDir, ".forgeworks-ai", "commands", "deploy.md"), "Deploy\n");
     expect(() => orchestrator.preparePluginCommand("deploy", "")).toThrow("command /deploy is not available");
   });
 });

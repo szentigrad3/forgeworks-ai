@@ -30,7 +30,7 @@ describe("Copy-Item / Move-Item into a key folder (ATO-3444)", () => {
     "cpi C:/tmp/x ~/.ssh/id_rsa",
     "mi C:/tmp/x ~/.aws/credentials",
     "Move-Item -Path C:/tmp/k -Destination ~/.ssh/authorized_keys",
-    "Copy-Item C:/tmp/k ~/.atomic-agent/.env",
+    "Copy-Item C:/tmp/k ~/.forgeworks-ai/.env",
     "cp -Destination ~/.ssh/id_rsa C:/tmp/k",
     "copy -Destination:~/.ssh/id_rsa C:/tmp/k",
     "Remove-Item -Recurse -Force ~/.ssh",
@@ -47,7 +47,7 @@ describe("Copy-Item / Move-Item into a key folder (ATO-3444)", () => {
     String.raw`cpi C:\tmp\x $HOME\.ssh\id_rsa`,
     String.raw`mi C:\tmp\x $HOME\.aws\credentials`,
     String.raw`Copy-Item -Recurse -Force C:\tmp\x $HOME\.ssh`,
-    String.raw`Copy-Item C:\tmp\k $HOME\.atomic-agent\.env`,
+    String.raw`Copy-Item C:\tmp\k $HOME\.forgeworks-ai\.env`,
   ])("asks at every level with backslash paths: %s", (line) => {
     expect(check(line, "powershell"), line).toMatchObject(ASKS);
   });

@@ -101,7 +101,7 @@ describe("readPastWall (ATO-968)", () => {
       calls++;
       return { finalUrl: "https://walled.example/post", title: "", html: PAGE };
     };
-    const out = await readPastWall(base({ renderPage, env: { ATOMIC_AGENT_OFFLINE: "1" } }));
+    const out = await readPastWall(base({ renderPage, env: { FORGEWORKS_OFFLINE: "1" } }));
     expect(calls).toBe(0);
     expect(out.page).toBeNull();
     expect(out.attempts).toEqual(["browser: not used (offline mode)"]);

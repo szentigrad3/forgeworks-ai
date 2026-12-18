@@ -19,7 +19,7 @@
  * drops the install id from the form link when analytics is off.
  *
  * The state lives in `<stateDir>/interview-invite.json`, the folder the
- * terminal and the desktop share (`~/.atomic-agent`). The desktop main
+ * terminal and the desktop share (`~/.forgeworks-ai`). The desktop main
  * process cannot import `src/`, so `desktop/main/interview-invite.ts`
  * copies these rules; keep the two alike.
  */
@@ -130,7 +130,7 @@ export function recordInviteNever(
 /** Everything the rule needs, as plain values. */
 export interface InterviewInviteContext {
   now: number;
-  /** `analytics.enabled` (and not forced off by `ATOMIC_AGENT_ANALYTICS=off`). */
+  /** `analytics.enabled` (and not forced off by `FORGEWORKS_ANALYTICS=off`). */
   analyticsEnabled: boolean;
   /** `DO_NOT_TRACK=1` in the environment. */
   doNotTrack: boolean;

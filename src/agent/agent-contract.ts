@@ -1145,7 +1145,7 @@ export type AgentLoopEvent =
    */
   | ToolDisabledEvent
   /**
-   * The subscription CLI that answered is older than Atomic Agent
+   * The subscription CLI that answered is older than Forgeworks AI
    * supports (ATO-2523). Once per session and CLI.
    */
   | CliOutdatedEvent

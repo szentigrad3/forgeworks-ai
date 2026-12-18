@@ -277,7 +277,7 @@ export interface CoreLease { id: string; release: () => Promise<void> }
 
 /** Take a client lease: Core neither shuts down idle nor counts itself unused while one is held. */
 export async function acquireCoreLease(client: CoreControlClient): Promise<CoreLease> {
-  const lease = await client.call<{ client: { id: string }; heartbeat_interval_ms: number }>("/clients", { name: "Atomic Agent", pid: process.pid });
+  const lease = await client.call<{ client: { id: string }; heartbeat_interval_ms: number }>("/clients", { name: "Forgeworks AI", pid: process.pid });
   const id = lease.client.id;
   const timer = setInterval(() => { void client.call(`/clients/${encodeURIComponent(id)}/heartbeat`, {}).catch(() => {}); }, Math.max(1000, lease.heartbeat_interval_ms));
   timer.unref();

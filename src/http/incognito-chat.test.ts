@@ -38,7 +38,7 @@ describe("incognito chats over HTTP", () => {
     const response = await fetch(`${harness.baseUrl}/v1/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ model: "atomic-agent", messages: [{ role: "user", content: "hello" }], ...body }),
+      body: JSON.stringify({ model: "forgeworks-ai", messages: [{ role: "user", content: "hello" }], ...body }),
     });
     expect(response.status).toBe(200);
     return ((await response.json()) as { session_id: string }).session_id;

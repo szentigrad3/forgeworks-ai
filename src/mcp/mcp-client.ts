@@ -132,7 +132,7 @@ export interface McpClientDeps {
   appsUi?: boolean;
   /**
    * Safe Mode's switch (ATO-620), read at each connect. Omitted ⇒ read
-   * from `ATOMIC_AGENT_SANDBOX`. The state dir hidden from a sandboxed
+   * from `FORGEWORKS_SANDBOX`. The state dir hidden from a sandboxed
    * server is `oauthStateDir` (it is `config.paths.stateDir`).
    */
   sandbox?: () => OsSandboxSettings;
@@ -159,7 +159,7 @@ export interface McpClientDeps {
 }
 
 /** Defaults — agent identity advertised to servers in `initialize`. */
-const CLIENT_NAME = "atomic-agent";
+const CLIENT_NAME = "forgeworks-ai";
 const CLIENT_VERSION = "0.1.0";
 const DEFAULT_CONNECT_TIMEOUT_MS = 15_000;
 /** Grace for a dying child's stderr to arrive after the transport closes. */

@@ -27,7 +27,7 @@ describe("buildMcpServeApprovals (ATO-549)", () => {
   let client: Client | undefined;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-mcp-serve-command-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-mcp-serve-command-"));
   });
 
   afterEach(async () => {
@@ -114,7 +114,7 @@ describe("mcp-server under an organization policy (ATO-587)", () => {
   }
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-mcp-serve-policy-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-mcp-serve-policy-"));
   });
 
   afterEach(async () => {

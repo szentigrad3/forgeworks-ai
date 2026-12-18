@@ -162,7 +162,7 @@ export function editInExternalEditor(
   if (!editor) return { kind: "no-editor" };
   let dir: string | null = null;
   try {
-    dir = mkdtempSync(join(deps.tmpDir, "atomic-agent-edit-"));
+    dir = mkdtempSync(join(deps.tmpDir, "forgeworks-ai-edit-"));
     // `.md` so editors pick a prose mode with soft wrap and highlighting.
     const path = join(dir, "prompt.md");
     writeFileSync(path, draft, { encoding: "utf8", mode: 0o600 });

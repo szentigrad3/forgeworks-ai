@@ -15,7 +15,7 @@ vi.mock("node:child_process", async (importOriginal) => {
  * The recorded pid's image as the stop's identity check reads it
  * (ATO-2766): a llama-server unless a test says otherwise.
  */
-const imageMock = vi.hoisted(() => vi.fn(async (_pid: number): Promise<string | null> => "C:\\atag\\backend\\llama-server.exe"));
+const imageMock = vi.hoisted(() => vi.fn(async (_pid: number): Promise<string | null> => "C:\\fai\\backend\\llama-server.exe"));
 vi.mock("./port-holder.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./port-holder.js")>();
   return { ...actual, runCommand: async () => null, readExecutablePath: (pid: number) => imageMock(pid) };
@@ -104,7 +104,7 @@ function onPlatform(platform: NodeJS.Platform): void {
 beforeEach(() => {
   execSyncMock.mockReset();
   imageMock.mockReset();
-  imageMock.mockResolvedValue("C:\\atag\\backend\\llama-server.exe");
+  imageMock.mockResolvedValue("C:\\fai\\backend\\llama-server.exe");
 });
 
 afterEach(async () => {
@@ -245,7 +245,7 @@ describe("a recorded pid that is not our llama-server any more (ATO-2766)", () =
     onPlatform("win32");
     const dir = dataDir();
     writeFileSync(resolvePidFilePath(dir), "4242", "utf-8");
-    imageMock.mockResolvedValue("C:\\Program Files\\Atomic Agent\\Atomic Agent.exe");
+    imageMock.mockResolvedValue("C:\\Program Files\\Forgeworks AI\\Forgeworks AI.exe");
     const calls = fakeProcess(Number.POSITIVE_INFINITY);
 
     await stopDaemon(dir, { port: await freePort(), timeoutMs: 300 });
@@ -253,7 +253,7 @@ describe("a recorded pid that is not our llama-server any more (ATO-2766)", () =
     expect(execSyncMock).not.toHaveBeenCalled();
     expect(calls.filter((s) => s !== 0)).toEqual([]);
     expect(existsSync(resolvePidFilePath(dir))).toBe(false);
-    expect(readFileSync(resolveLogFilePath(dir), "utf-8")).toContain("is Atomic Agent.exe, not llama-server");
+    expect(readFileSync(resolveLogFilePath(dir), "utf-8")).toContain("is Forgeworks AI.exe, not llama-server");
   });
 
   it("Windows: an image that cannot be read fails closed", async () => {

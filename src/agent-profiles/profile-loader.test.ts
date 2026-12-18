@@ -55,17 +55,17 @@ describe("loadAgentProfiles (ATO-566)", () => {
     expect(set.get("Writer")).toMatchObject({ source: "user", description: "writes" });
   });
 
-  it("withholds project profiles until their path is trusted, then loads .atomic-agent before .claude", () => {
-    put(join(repo, ".atomic-agent/agents"), "deploy.md", "---\nname: deploy\n---\nOURS");
+  it("withholds project profiles until their path is trusted, then loads .forgeworks-ai before .claude", () => {
+    put(join(repo, ".forgeworks-ai/agents"), "deploy.md", "---\nname: deploy\n---\nOURS");
     put(join(repo, ".claude/agents"), "deploy.md", "---\nname: deploy\n---\nCLAUDE");
     put(join(repo, ".claude/agents"), "notes.txt", "ignored");
-    expect(listProjectAgentProfilePaths(repo)).toEqual([".atomic-agent/agents/deploy.md", ".claude/agents/deploy.md"]);
+    expect(listProjectAgentProfilePaths(repo)).toEqual([".forgeworks-ai/agents/deploy.md", ".claude/agents/deploy.md"]);
 
     const pending = load();
     expect(pending.get("deploy")).toBeUndefined();
-    expect(pending.withheld).toEqual([".atomic-agent/agents/deploy.md", ".claude/agents/deploy.md"]);
+    expect(pending.withheld).toEqual([".forgeworks-ai/agents/deploy.md", ".claude/agents/deploy.md"]);
 
-    const trusted = load({ startupTrust: trust([".atomic-agent/agents/deploy.md", ".claude/agents/deploy.md"]) });
+    const trusted = load({ startupTrust: trust([".forgeworks-ai/agents/deploy.md", ".claude/agents/deploy.md"]) });
     expect(trusted.get("deploy")).toMatchObject({ source: "project", prompt: "OURS" });
     expect(trusted.diagnostics.join("\n")).toContain("shadowed");
   });
@@ -92,7 +92,7 @@ describe("loadAgentProfiles (ATO-566)", () => {
 
   it("opened in the folder that holds the state dir, the user's profiles stay the user's, never pending", () => {
     const home = join(base, "home");
-    const homeState = join(home, ".atomic-agent");
+    const homeState = join(home, ".forgeworks-ai");
     put(join(homeState, "agents"), "mine.md", "MINE");
     const set = loadAgentProfiles({ workingDir: home, stateDir: homeState, configFile, startupTrust: [] });
     expect(set.get("mine")).toMatchObject({ source: "user", prompt: "MINE" });

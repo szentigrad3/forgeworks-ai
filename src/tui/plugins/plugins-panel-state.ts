@@ -4,7 +4,7 @@ import type { PluginOverview, PluginPartOverview } from "../../plugins/plugin-ov
  * UI state for the "Plugins" tab: every installed plugin with what it
  * brings, its switches and whether its code may run. Rows are the shared
  * `PluginOverview` (src/plugins/plugin-overview.ts), the same data the
- * desktop Plugins screen and `atomic-agent plugin list --json` show.
+ * desktop Plugins screen and `forgeworks-ai plugin list --json` show.
  *
  * The orchestrator pushes rows in through `plugins_synced`; the reducer
  * only folds actions and never touches plugins.json.

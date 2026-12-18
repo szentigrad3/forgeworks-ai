@@ -12,7 +12,7 @@ import {
 } from "../composio/index.js";
 
 /**
- * ATO-1494 — `atomic-agent composio accounts`: name the Composio
+ * ATO-1494 — `forgeworks-ai composio accounts`: name the Composio
  * connected accounts (a work and a personal Gmail) and pick which one
  * each app acts through. Same shape as `gh auth status|switch` and
  * Raycast's account list: a short local alias per account, one default
@@ -20,7 +20,7 @@ import {
  * becomes a session pin the next time the agent starts.
  */
 const HELP = [
-  "Usage: atomic-agent composio accounts <command>",
+  "Usage: forgeworks-ai composio accounts <command>",
   "",
   "Several accounts for one app (a work and a personal Gmail), each with a short name.",
   "The default account of an app is the one every call for that app goes through.",
@@ -204,7 +204,7 @@ export function formatAccountsTable(
   const saved = new Set(accounts.map((a) => a.connectedAccountId));
   const unsaved = (connected ?? []).filter((c) => !saved.has(c.id));
   if (unsaved.length > 0) {
-    lines.push("", "signed in on Composio, not saved (add one with: atomic-agent composio accounts add <app> <name> <account-id>):");
+    lines.push("", "signed in on Composio, not saved (add one with: forgeworks-ai composio accounts add <app> <name> <account-id>):");
     for (const c of unsaved) {
       lines.push(`  ${c.toolkit.padEnd(16)} ${c.id}${c.displayName ? ` ${c.displayName}` : ""}`);
     }

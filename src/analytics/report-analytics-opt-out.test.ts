@@ -37,7 +37,7 @@ describe("reportAnalyticsOptOut", () => {
     expect(posthog.shutdown).toHaveBeenCalledTimes(1);
   });
 
-  it("sends and writes nothing under ATOMIC_AGENT_ANALYTICS=off", async () => {
+  it("sends and writes nothing under FORGEWORKS_ANALYTICS=off", async () => {
     const posthog = {
       capture: vi.fn(),
       shutdown: vi.fn().mockResolvedValue(undefined),
@@ -47,7 +47,7 @@ describe("reportAnalyticsOptOut", () => {
       version: "1",
       via: "config",
       posthog,
-      env: { ATOMIC_AGENT_ANALYTICS: "off" },
+      env: { FORGEWORKS_ANALYTICS: "off" },
     });
     expect(posthog.capture).not.toHaveBeenCalled();
     expect(existsSync(join(dir, "analytics.json"))).toBe(false);

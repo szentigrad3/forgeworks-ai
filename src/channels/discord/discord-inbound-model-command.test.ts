@@ -5,7 +5,7 @@
  * `../telegram/inbound-model-command.test.ts`; the two are kept
  * deliberately parallel, because the two handlers are. Nothing is
  * mocked here either: the command writes the real user config in an
- * isolated `ATOMIC_AGENT_STATE_DIR`, and the API-key environment
+ * isolated `FORGEWORKS_STATE_DIR`, and the API-key environment
  * variables are cleared per test so an ambient key cannot decide the
  * outcome of a "no API key" assertion.
  */
@@ -48,7 +48,7 @@ const API_KEY_ENV = [
   "GEMINI_API_KEY",
   "OPENAI_COMPAT_API_KEY",
   "OPENAI_API_KEY",
-  "ATOMIC_AGENT_OPENAI_API_KEY",
+  "FORGEWORKS_OPENAI_API_KEY",
   "GROQ_API_KEY",
 ] as const;
 
@@ -179,7 +179,7 @@ describe("/model over Discord", () => {
     for (const name of API_KEY_ENV) delete process.env[name];
 
     stateDir = mkdtempSync(join(tmpdir(), "atomic-dc-model-state-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     writeLlmConfig(stateDir);
 
@@ -211,7 +211,7 @@ describe("/model over Discord", () => {
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     for (const [name, value] of savedEnv) {
       if (value === undefined) delete process.env[name];
       else process.env[name] = value;

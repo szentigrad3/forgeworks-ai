@@ -6,7 +6,7 @@
  */
 import type { FitTask } from "./fit-task.js";
 
-export const FIT_TEST_RUN_KIND = "atomic-agent.fit-test-run";
+export const FIT_TEST_RUN_KIND = "forgeworks-ai.fit-test-run";
 export const FIT_TEST_RUN_VERSION = 1;
 
 export interface FitTaskResult {

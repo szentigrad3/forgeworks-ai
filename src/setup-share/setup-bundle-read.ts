@@ -22,9 +22,9 @@ import {
  * ATO-1073: unpack a setup bundle into a private staging folder, refusing
  * the whole bundle at the first entry that is not what a bundle may hold.
  * The bundle came from someone else, so nothing in it is trusted:
- *  - the manifest must come first and be a valid `atomic-agent-setup`;
+ *  - the manifest must come first and be a valid `forgeworks-ai-setup`;
  *  - every other entry must be a regular file listed in it, under
- *    `atomic-agent-setup/`, at an allow-listed path (no absolute path,
+ *    `forgeworks-ai-setup/`, at an allow-listed path (no absolute path,
  *    no `..`, no backslash; setup-bundle-format.ts isAllowedBundlePath);
  *  - links and devices are refused, not skipped;
  *  - per-file, total and entry-count caps hold while bytes stream, so a

@@ -15,7 +15,7 @@ export const MAX_BACKOFF_MS = 60_000;
 /**
  * Full-jitter exponential backoff.
  *
- * Full jitter rather than plain exponential because every atomic-agent
+ * Full jitter rather than plain exponential because every forgeworks-ai
  * install pointed at the same bot would otherwise retry in lockstep
  * after a platform incident and hammer it on recovery.
  */

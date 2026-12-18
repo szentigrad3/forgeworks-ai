@@ -10,7 +10,7 @@ import { existsSync, statSync } from "node:fs";
  * `setDefaultDownloadConnections`). `null` means the default folder.
  *
  * ATO-2503: a long-lived process (the desktop's `serve` sidecar, the TUI)
- * loads the config once, so a move another process made (`atomic-agent
+ * loads the config once, so a move another process made (`forgeworks-ai
  * models dir`, the desktop card) went unseen until a restart: new pulls
  * landed in the old folder and moved models read as not downloaded. With
  * a `source` the value follows the config file: each read compares the
@@ -73,5 +73,5 @@ export function unreachableModelsDir(): string | null {
 
 /** The words for an unreachable models folder, shared by every refusal. */
 export function modelsDirUnreachableMessage(dir: string): string {
-  return `the models folder ${dir} is not there (is its disk connected?); connect it and try again, or run atomic-agent models dir --reset to go back to the default folder`;
+  return `the models folder ${dir} is not there (is its disk connected?); connect it and try again, or run forgeworks-ai models dir --reset to go back to the default folder`;
 }

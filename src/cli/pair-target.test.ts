@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { normalizeBaseUrl, resolvePairTarget } from "./pair-target.js";
 import type { ServeRecord } from "./serve-reaper.js";
 
-/** ATO-2308: which address goes into the QR code of `atag pair`. */
+/** ATO-2308: which address goes into the QR code of `fai pair`. */
 function record(host: string, port = 8787, pid = 100, startedAt = "2026-11-27T10:00:00.000Z"): ServeRecord {
   return { pid, bootPpid: 1, daemon: true, host, port, cwd: "/tmp", startedAt, strongKey: true };
 }
@@ -36,7 +36,7 @@ describe("resolvePairTarget", () => {
     expect(out.ok).toBe(false);
     if (!out.ok) {
       expect(out.error).toContain("shorter than 16 characters");
-      expect(out.error).toContain("Restart atag serve");
+      expect(out.error).toContain("Restart fai serve");
     }
     const old: ServeRecord = { pid: 100, bootPpid: 1, daemon: true, host: "127.0.0.1", port: 9000, cwd: "/tmp", startedAt: "2026-11-27T10:00:00.000Z" };
     const unknown = resolvePairTarget({ records: [old], remote: true, url: null, isAlive: alive });
@@ -60,7 +60,7 @@ describe("resolvePairTarget", () => {
   it("says to start serve when none is running", () => {
     const out = resolvePairTarget({ records: [record("0.0.0.0")], remote: false, url: null, isAlive: () => false });
     expect(out.ok).toBe(false);
-    if (!out.ok) expect(out.error).toContain("no atag serve is running");
+    if (!out.ok) expect(out.error).toContain("no fai serve is running");
   });
 
   it("--url wins over the records, and cannot go with --remote", () => {

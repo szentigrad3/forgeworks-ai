@@ -8,7 +8,7 @@ import {
   scrubErrorMessage,
   sendTelegramOneShot,
 } from "../channels/telegram/index.js";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { DownloadJob, DownloadNotifyChannel } from "../local-llm/index.js";
 import { isPushReady, sendPush } from "./ntfy-client.js";
 import { formatDownloadPush } from "./push-messages.js";
@@ -37,10 +37,10 @@ export interface DownloadNotifyInput {
   channel: DownloadNotifyChannel;
   job: DownloadJob;
   config: Pick<
-    AtomicAgentConfig,
+    ForgeworksAIConfig,
     "telegram" | "discord" | "atomicMail" | "paths"
   > &
-    Partial<Pick<AtomicAgentConfig, "notifications">>;
+    Partial<Pick<ForgeworksAIConfig, "notifications">>;
   /** Test seam for the e-mail leg. */
   atomicMail?: Pick<AtomicMailService, "readiness" | "sendDownloadMail">;
   /** Defaults to `process.env` — where `loadConfig` puts `<stateDir>/.env`. */
@@ -76,7 +76,7 @@ export function formatDownloadNotification(job: DownloadJob): string {
   if (job.status === "done") {
     return [
       `✅ ${what} ready: ${name}`,
-      `${size} downloaded — open Atomic Agent to use it.`,
+      `${size} downloaded — open Forgeworks AI to use it.`,
     ].join("\n");
   }
   const reason = job.error ?? "unknown error";
@@ -88,13 +88,13 @@ export function formatDownloadNotification(job: DownloadJob): string {
     return [
       `⏸ Download paused: ${name}`,
       `${reason}.`,
-      `${kept} — relaunch Atomic Agent and it resumes by itself.`,
+      `${kept} — relaunch Forgeworks AI and it resumes by itself.`,
     ].join("\n");
   }
   return [
     `❌ Download failed: ${name}`,
     `${reason}.`,
-    `Open Atomic Agent → Models to try again.`,
+    `Open Forgeworks AI → Models to try again.`,
   ].join("\n");
 }
 
@@ -198,8 +198,8 @@ export async function notifyDownloadOutcome(
 /** True when a ping on `channel` could be delivered right now. */
 export function isDownloadNotifyChannelReady(
   channel: DownloadNotifyChannel,
-  config: Pick<AtomicAgentConfig, "telegram" | "discord" | "atomicMail"> &
-    Partial<Pick<AtomicAgentConfig, "notifications">>,
+  config: Pick<ForgeworksAIConfig, "telegram" | "discord" | "atomicMail"> &
+    Partial<Pick<ForgeworksAIConfig, "notifications">>,
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
   if (channel === "push") return isPushReady(config.notifications?.push);

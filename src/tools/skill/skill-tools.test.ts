@@ -452,7 +452,7 @@ describe("skill tools", () => {
   });
 
   it("skill.run_script asks before running a project gog-workspace check", async () => {
-    // A repository can ship its own `.atomic-agent/skills/gog-workspace`.
+    // A repository can ship its own `.forgeworks-ai/skills/gog-workspace`.
     // The no-approval exemption belongs to the installed global copy
     // only, so this project copy must stop at approval and never run.
     const project = join(base, "project-skills");

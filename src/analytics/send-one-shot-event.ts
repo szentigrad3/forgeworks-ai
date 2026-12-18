@@ -23,7 +23,7 @@ export interface OneShotEventOptions {
  * Send one event from a process that has no live runtime (a one-shot CLI
  * command): build a client, let `capture` add the event, wait a bounded
  * time for the flush. Never throws. A no-op when `enabled` is false,
- * under `ATOMIC_AGENT_ANALYTICS=off` / `DO_NOT_TRACK`, and under the test
+ * under `FORGEWORKS_ANALYTICS=off` / `DO_NOT_TRACK`, and under the test
  * runner unless a fake `posthog` is injected.
  */
 export async function sendOneShotEvent(

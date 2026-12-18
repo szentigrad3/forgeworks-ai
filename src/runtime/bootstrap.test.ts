@@ -119,9 +119,9 @@ describe("createAgentRuntime", () => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-runtime-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-cwd-"));
     // Project-local skills dir so the skill loader has somewhere to look.
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
     backend = new FakeBackend();
   });
@@ -129,9 +129,9 @@ describe("createAgentRuntime", () => {
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
     resetConfigCache();
   });
 
@@ -173,7 +173,7 @@ describe("createAgentRuntime", () => {
     // unit tests on `buildSkillCatalog` cannot catch that, so this test
     // sets the env knob and asserts the built runtime honors it.
     const writeProjectSkill = (name: string): void => {
-      const dir = join(workingDir, ".atomic-agent", "skills", name);
+      const dir = join(workingDir, ".forgeworks-ai", "skills", name);
       mkdirSync(dir, { recursive: true });
       writeFileSync(
         join(dir, "SKILL.md"),
@@ -198,7 +198,7 @@ describe("createAgentRuntime", () => {
     // so an honored budget collapses the catalog to the single
     // always-kept first entry, while the legacy 4096-char default would
     // keep every skill written above.
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4";
     resetConfigCache();
     const runtime = await createAgentRuntime({
       workingDir,
@@ -227,7 +227,7 @@ describe("createAgentRuntime", () => {
       expect(runtime.skillCatalog).toHaveLength(1);
     } finally {
       await runtime.shutdown();
-      delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+      delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
       resetConfigCache();
     }
   });
@@ -239,7 +239,7 @@ describe("createAgentRuntime", () => {
     // `/skills` dump — goes through `runtime`, where there was nothing
     // to read, so all four reported the clipped length as the install.
     const writeProjectSkill = (name: string): void => {
-      const dir = join(workingDir, ".atomic-agent", "skills", name);
+      const dir = join(workingDir, ".forgeworks-ai", "skills", name);
       mkdirSync(dir, { recursive: true });
       writeFileSync(
         join(dir, "SKILL.md"),
@@ -262,7 +262,7 @@ describe("createAgentRuntime", () => {
     // Same 4-token budget the wiring test above uses: everything past
     // the always-kept first entry is cut, so `dropped` is knowable
     // exactly from the registry size.
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4";
     resetConfigCache();
     const changes: Array<{ count: number; dropped: number }> = [];
     const runtime = await createAgentRuntime({
@@ -295,7 +295,7 @@ describe("createAgentRuntime", () => {
       expect(changes).toEqual([{ count: 1, dropped: afterRefresh - 1 }]);
     } finally {
       await runtime.shutdown();
-      delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+      delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
       resetConfigCache();
     }
   });
@@ -419,7 +419,7 @@ describe("createAgentRuntime", () => {
       // level 3). The prompt is denied so the file never appears.
       const inHome = join(
         homedir(),
-        `atomic-agent-e2e-${randomBytes(6).toString("hex")}.txt`,
+        `forgeworks-ai-e2e-${randomBytes(6).toString("hex")}.txt`,
       );
       await expect(
         runtime.toolRegistry.invoke(
@@ -1017,7 +1017,7 @@ describe("createAgentRuntime", () => {
   });
 
   it("disables scheduler and tasks.* tools when tasks.enabled=false", async () => {
-    process.env.ATOMIC_AGENT_TASKS_ENABLED = "false";
+    process.env.FORGEWORKS_TASKS_ENABLED = "false";
     resetConfigCache();
     const runtime = await createAgentRuntime({
       workingDir,
@@ -1031,7 +1031,7 @@ describe("createAgentRuntime", () => {
       expect(names).not.toContain("tasks.cron");
     } finally {
       await runtime.shutdown();
-      delete process.env.ATOMIC_AGENT_TASKS_ENABLED;
+      delete process.env.FORGEWORKS_TASKS_ENABLED;
       resetConfigCache();
     }
   });
@@ -1390,7 +1390,7 @@ describe("createAgentRuntime", () => {
 
   it("managedLocalLlmHealthFailureHint documents CLI daemon control", () => {
     expect(managedLocalLlmHealthFailureHint(18991)).toContain(
-      "atomic-agent models start",
+      "forgeworks-ai models start",
     );
     expect(managedLocalLlmHealthFailureHint(18991)).toContain(
       "127.0.0.1:18991",
@@ -1624,18 +1624,18 @@ describe("createAgentRuntime steering", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-runtime-steer-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-cwd-steer-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
     resetConfigCache();
   });
 

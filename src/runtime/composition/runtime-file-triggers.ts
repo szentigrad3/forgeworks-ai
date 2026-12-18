@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { TaskRunner } from "../../tasks/index.js";
 import {
   chokidarWatcherFactory,
@@ -22,7 +22,7 @@ import type { StructuredLogger } from "../../tracing/structured-logger.js";
  * seen by both processes around a hand-over files one task (ATO-2508).
  */
 export function createRuntimeFileTriggers(args: {
-  config: Pick<AtomicAgentConfig, "tasks" | "paths" | "fileTriggers">;
+  config: Pick<ForgeworksAIConfig, "tasks" | "paths" | "fileTriggers">;
   taskRunner: Pick<TaskRunner, "create">;
   logger: StructuredLogger;
   confirmLeader: () => boolean;

@@ -312,8 +312,8 @@ describe("createMcpToolDefinition with an MCP App", () => {
 });
 
 describe("mcpAppsUiFromEnv", () => {
-  it("is off unless the host sets ATOMIC_AGENT_MCP_APPS_UI", () => {
-    expect(MCP_APPS_UI_ENV).toBe("ATOMIC_AGENT_MCP_APPS_UI");
+  it("is off unless the host sets FORGEWORKS_MCP_APPS_UI", () => {
+    expect(MCP_APPS_UI_ENV).toBe("FORGEWORKS_MCP_APPS_UI");
     expect(mcpAppsUiFromEnv({})).toBe(false);
     for (const on of ["1", "true", "TRUE", " yes ", "on"]) expect(mcpAppsUiFromEnv({ [MCP_APPS_UI_ENV]: on })).toBe(true);
     for (const off of ["", "0", "false", "no", "off", "2"]) expect(mcpAppsUiFromEnv({ [MCP_APPS_UI_ENV]: off })).toBe(false);

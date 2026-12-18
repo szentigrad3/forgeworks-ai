@@ -34,8 +34,8 @@ async function fixture(cloud = true) {
   const globalSkill = join(dir, "state", "skills", "local-review");
   mkdirSync(globalSkill, { recursive: true });
   writeFileSync(join(globalSkill, "SKILL.md"), "---\nname: local-review\ndescription: Review local changes\n---\nLOCAL REVIEW BODY");
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(dir, "state"));
-  vi.stubEnv("ATOMIC_AGENT_GRAMMARS_DIR", join(process.cwd(), "grammars"));
+  vi.stubEnv("FORGEWORKS_STATE_DIR", join(dir, "state"));
+  vi.stubEnv("FORGEWORKS_GRAMMARS_DIR", join(process.cwd(), "grammars"));
   resetConfigCache();
   // Project skills load only once the folder is trusted (ATO-298).
   recordProjectTrust(workspace, "trusted", { skills: ["openspec-explore"], instructions: [] });

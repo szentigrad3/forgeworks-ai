@@ -139,14 +139,14 @@ describe("the seo-audit starter skill", () => {
 
   it("sends its own user agent", async () => {
     const lib = await loadLib();
-    expect(lib.USER_AGENT).toMatch(/^AtomicAgent-SEO-Audit\//);
+    expect(lib.USER_AGENT).toMatch(/^ForgeworksAI-SEO-Audit\//);
     expect(crawl).toMatch(/"User-Agent": USER_AGENT/);
   });
 
   it("obeys robots.txt: our group over *, longest rule wins, Allow wins ties", async () => {
     const lib = await loadLib();
     const robots = lib.parseRobots(
-      "User-agent: *\nDisallow: /\n\nUser-agent: AtomicAgent-SEO-Audit\nDisallow: /private\nAllow: /private/ok$\nCrawl-delay: 3\nSitemap: https://x.test/sm.xml\n",
+      "User-agent: *\nDisallow: /\n\nUser-agent: ForgeworksAI-SEO-Audit\nDisallow: /private\nAllow: /private/ok$\nCrawl-delay: 3\nSitemap: https://x.test/sm.xml\n",
     );
     expect(robots.crawlDelay).toBe(3);
     expect(robots.sitemaps).toEqual(["https://x.test/sm.xml"]);

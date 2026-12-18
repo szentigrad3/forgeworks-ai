@@ -90,7 +90,7 @@ describe("TuiApp (smoke)", () => {
     const text = strip(lastFrame() ?? "");
     // The brand lockup lives in the rail now; the one-row bar keeps the
     // breadcrumb and drops its own copy of the brand.
-    expect(text).toContain("atomic-agent");
+    expect(text).toContain("forgeworks-ai");
     // The status bar shows where you are, not a menu of where you could go —
     // the three-section pill row moved into the operator menu.
     expect(text).toContain("☰ Menu");

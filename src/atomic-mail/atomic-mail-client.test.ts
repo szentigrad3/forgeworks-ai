@@ -204,7 +204,7 @@ describe("AtomicMailClient", () => {
     ).d1;
     expect(draft).toMatchObject({
       mailboxIds: { "mb-drafts": true },
-      from: [{ email: "atag-abc123@atomicmail.ai", name: "Atomic Agent" }],
+      from: [{ email: "atag-abc123@atomicmail.ai", name: "Forgeworks AI" }],
       to: [{ email: "boss@example.com" }],
       subject: "hi",
       bodyValues: { t: { value: "plain" }, h: { value: "<b>rich</b>" } },

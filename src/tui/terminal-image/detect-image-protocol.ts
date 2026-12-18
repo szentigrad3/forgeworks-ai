@@ -20,9 +20,9 @@
 export type ImageProtocol = "kitty" | "iterm2";
 
 /** Turns the feature on while it is unverified in live terminals. */
-export const INLINE_IMAGES_OPT_IN_ENV = "ATOMIC_AGENT_INLINE_IMAGES";
+export const INLINE_IMAGES_OPT_IN_ENV = "FORGEWORKS_INLINE_IMAGES";
 /** Turns it off whatever else is set; wins over the opt-in. */
-export const INLINE_IMAGES_OPT_OUT_ENV = "ATOMIC_AGENT_NO_INLINE_IMAGES";
+export const INLINE_IMAGES_OPT_OUT_ENV = "FORGEWORKS_NO_INLINE_IMAGES";
 
 type Env = Readonly<Record<string, string | undefined>>;
 

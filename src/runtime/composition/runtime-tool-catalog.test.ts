@@ -52,7 +52,7 @@ describe("runtime tool assembly phases and live MCP catalog", () => {
   const managers: mcp.McpManager[] = [];
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "atomic-runtime-catalog-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", directory); vi.stubEnv("GITHUB_TOKEN", "");
+    vi.stubEnv("FORGEWORKS_STATE_DIR", directory); vi.stubEnv("GITHUB_TOKEN", "");
     resetConfigCache();
     vi.spyOn(composio, "resolveComposioServerConfig").mockResolvedValue(undefined);
   });
@@ -342,7 +342,7 @@ describe("runtime tool assembly phases and live MCP catalog", () => {
 describe("settings subagent profiles reach subagent.run as they reach fusion.delegate (ATO-2002)", () => {
   it("finds an llm.runMode.agentProfiles entry by name through both loaders", async () => {
     const directory = await mkdtemp(join(tmpdir(), "catalog-settings-profiles-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", directory);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", directory);
     resetConfigCache();
     try {
       const config = getConfig(); const toolRegistry = new ToolRegistry();

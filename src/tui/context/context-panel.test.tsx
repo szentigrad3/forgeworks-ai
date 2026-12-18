@@ -426,7 +426,7 @@ describe("parts and the tip", () => {
     const body = lines(detailed(), 100, 24).join("\n");
     expect(body).toContain("tip: mcp github takes 12% of the window");
     expect(body).toContain("turn it off in /mcp, or load tools on demand:");
-    expect(body).toContain("atag config set agent.tools.search on, then restart");
+    expect(body).toContain("fai config set agent.tools.search on, then restart");
   });
 
   // ATO-2772: a long server name was cut at 14 characters with nothing

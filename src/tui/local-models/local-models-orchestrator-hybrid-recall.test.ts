@@ -34,12 +34,12 @@ describe("LocalModelsOrchestrator hybrid-recall reconciler", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-hybrid-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });

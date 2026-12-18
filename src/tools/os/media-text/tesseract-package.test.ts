@@ -32,7 +32,7 @@ function fakePackage(dir: string): void {
 
 describe("tesseractLocation", () => {
   it("is the binary's folder in the single-file build", () => {
-    expect(tesseractLocation({ isSea: () => true, execPath: "/opt/atomic-agent/atomic-agent" })).toEqual({ root: "/opt/atomic-agent", sea: true });
+    expect(tesseractLocation({ isSea: () => true, execPath: "/opt/forgeworks-ai/forgeworks-ai" })).toEqual({ root: "/opt/forgeworks-ai", sea: true });
   });
 
   it("is the agent's own package otherwise", () => {
@@ -44,7 +44,7 @@ describe("tesseractLocation", () => {
 
 describe("tesseractInstallCommand", () => {
   it("installs into <root>/node_modules, where the loader looks, without touching the agent's package.json", () => {
-    expect(tesseractInstallCommand({ root: "/opt/atomic-agent", sea: true })).toBe('npm install --no-save --prefix "/opt/atomic-agent" tesseract.js@7.0.0');
+    expect(tesseractInstallCommand({ root: "/opt/forgeworks-ai", sea: true })).toBe('npm install --no-save --prefix "/opt/forgeworks-ai" tesseract.js@7.0.0');
   });
 });
 

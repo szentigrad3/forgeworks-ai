@@ -45,7 +45,7 @@ describe("a stop that races the end of a request", () => {
   let workingDir: string;
 
   beforeEach(() => {
-    workingDir = mkdtempSync(join(tmpdir(), "atomic-agent-cancel-race-"));
+    workingDir = mkdtempSync(join(tmpdir(), "forgeworks-ai-cancel-race-"));
   });
 
   afterEach(() => {

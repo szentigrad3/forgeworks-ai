@@ -18,7 +18,7 @@ import { siteGrantHost } from "../approval/site-grants.js";
 import type { StdinLineQueue } from "./stdin-line-queue.js";
 
 /**
- * The approval prompt of `atomic-agent run` over stdin: the text it
+ * The approval prompt of `forgeworks-ai run` over stdin: the text it
  * shows, which lines count as an answer, and reading the answer from the
  * run's one stdin queue. Moved out of `run-agent.ts` unchanged.
  */

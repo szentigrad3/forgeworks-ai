@@ -11,7 +11,7 @@ import {
 const target = (over: Partial<LaunchTarget> = {}): LaunchTarget => ({
   baseUrl: "http://127.0.0.1:41234",
   token: "secret-key",
-  model: "atomic-agent",
+  model: "forgeworks-ai",
   modelGiven: false,
   extraArgs: [],
   ...over,
@@ -52,11 +52,11 @@ describe("launch integrations (ATO-2172)", () => {
     const plan = integration("codex").build(target({ extraArgs: ["exec", "fix it"] }));
     expect(plan.args).toEqual([
       "-c", 'model_provider="atomic"',
-      "-c", 'model_providers.atomic.name="Atomic Agent"',
+      "-c", 'model_providers.atomic.name="Forgeworks AI"',
       "-c", 'model_providers.atomic.base_url="http://127.0.0.1:41234/v1"',
       "-c", `model_providers.atomic.env_key="${LAUNCH_TOKEN_ENV}"`,
       "-c", 'model_providers.atomic.wire_api="responses"',
-      "-m", "atomic-agent",
+      "-m", "forgeworks-ai",
       "exec", "fix it",
     ]);
     expect(plan.env).toEqual({ [LAUNCH_TOKEN_ENV]: "secret-key" });
@@ -74,7 +74,7 @@ describe("launch integrations (ATO-2172)", () => {
     expect(config.provider.atomic.npm).toBe("@ai-sdk/openai-compatible");
     expect(plan.env.OPENCODE_CONFIG_CONTENT).not.toContain("secret-key");
     expect(plan.env[LAUNCH_TOKEN_ENV]).toBe("secret-key");
-    expect(openCodeConfig(target())).toContain('"atomic-agent"');
+    expect(openCodeConfig(target())).toContain('"forgeworks-ai"');
   });
 
   it("quotes TOML strings", () => {

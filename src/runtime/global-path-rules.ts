@@ -5,13 +5,13 @@ import type { PathRule } from "../session/workspace-context.js";
 import { statSnapshot } from "../skills/workspace-files.js";
 import { loadPathRules } from "./project-path-rules-load.js";
 
-/** Same file cap as a project's `.atomic-agent/rules`. */
+/** Same file cap as a project's `.forgeworks-ai/rules`. */
 const MAX_GLOBAL_RULE_FILES = 16;
 
 /**
  * The person's own path-scoped rules for every project (ATO-2443), the
  * top-level `*.md` files of `<state dir>/rules` (by default
- * `~/.atomic-agent/rules`), like Qwen Code's `~/.qwen/rules`. Only files
+ * `~/.forgeworks-ai/rules`), like Qwen Code's `~/.qwen/rules`. Only files
  * with `paths:` (or `globs:`) count: they attach, like a project's path
  * rules, once a file tool touched a matching file of the session folder.
  * A file without patterns is skipped: always-on rules for every project
@@ -52,7 +52,7 @@ export function readGlobalPathRules(rulesDir: string, homeDir: string): { rules:
   return { rules, watched };
 }
 
-/** `~/.atomic-agent/rules` under the home folder, the full path elsewhere; forward slashes. */
+/** `~/.forgeworks-ai/rules` under the home folder, the full path elsewhere; forward slashes. */
 function displayDir(dir: string, homeDir: string): string {
   const rel = relative(homeDir, dir);
   const shown = rel && !rel.startsWith("..") && !rel.includes(":") && !rel.startsWith(sep) ? `~/${rel}` : dir;

@@ -202,7 +202,7 @@ export type BrowserChannel = "chrome" | "msedge" | "chromium";
  * timeouts, etc.). All consumers outside `src/config/` depend only on
  * this shape.
  */
-export interface AtomicAgentConfig {
+export interface ForgeworksAIConfig {
   localModels: RuntimeLocalModelsConfig;
   /**
    * Outcome of the startup `<stateDir>/.env` load performed by
@@ -242,14 +242,14 @@ export interface AtomicAgentConfig {
      * (and therefore never reaches for) the live browser — web work is
      * funnelled to `os.web.search` + `os.web.fetch`. The tools
      * stay registered and grammar-valid so an explicit fallback can
-     * still drive them. Env `ATOMIC_AGENT_BROWSER_ENABLED`, default `true`.
+     * still drive them. Env `FORGEWORKS_BROWSER_ENABLED`, default `true`.
      */
     enabled: boolean;
     channel: BrowserChannel;
     /** The browser runs without a window for every turn (an explicit `true`). */
     headless: boolean;
     /**
-     * `UserConfigFile.browser.headless` after env `ATOMIC_AGENT_BROWSER_HEADLESS`
+     * `UserConfigFile.browser.headless` after env `FORGEWORKS_BROWSER_HEADLESS`
      * (which wins when set): `true` / `false`, or `"auto"` per turn (ATO-959).
      * Absent (hand-built configs): `headless`.
      */
@@ -265,7 +265,7 @@ export interface AtomicAgentConfig {
     workerIsolation?: "tabs" | "context";
     /**
      * Attach to this DevTools endpoint instead of launching. Env
-     * `ATOMIC_AGENT_BROWSER_CDP_URL`, else `UserConfigFile.browser.cdpUrl`
+     * `FORGEWORKS_BROWSER_CDP_URL`, else `UserConfigFile.browser.cdpUrl`
      * (loopback only).
      */
     cdpUrl: string | null;
@@ -317,13 +317,13 @@ export interface AtomicAgentConfig {
    * files beside it. Mirrors `UserConfigFile.sessions`. Nothing in the
    * runtime ever shrank either before this block: `delete(id)` is
    * one-at-a-time and operator-driven, and the only bulk wipe is
-   * `atag uninstall`. See §"Session retention" in README.md.
+   * `fai uninstall`. See §"Session retention" in README.md.
    */
   sessions: RuntimeSessionsConfig;
   tracing: RuntimeTracingConfig;
   /**
    * Network kill switch (ATO-1084). Mirrors `UserConfigFile.network`,
-   * with `ATOMIC_AGENT_OFFLINE=1` folded in by `loadConfig`. Optional so
+   * with `FORGEWORKS_OFFLINE=1` folded in by `loadConfig`. Optional so
    * hand-built configs (tests, embedders) keep compiling; absent reads
    * as `{ offline: false }`. See `src/llm/offline-network.ts`.
    */
@@ -404,7 +404,7 @@ export interface AtomicAgentConfig {
     minIntervalMs: number;
     /**
      * Task report delivery. `quietHours` is the raw
-     * `ATOMIC_AGENT_TASKS_REPORT_QUIET_HOURS` value (`"23:00-08:00"`,
+     * `FORGEWORKS_TASKS_REPORT_QUIET_HOURS` value (`"23:00-08:00"`,
      * local time) or `null` (default: off). Reports of tasks that finish
      * inside the window are held and sent as one digest when it ends;
      * the runtime parses it and turns the feature off, with a warning,
@@ -413,7 +413,7 @@ export interface AtomicAgentConfig {
     report?: { quietHours: string | null };
     /**
      * Keep the computer awake for scheduled tasks (ATO-592): the raw
-     * `ATOMIC_AGENT_TASKS_KEEP_AWAKE` value (`off` or `while-working`:
+     * `FORGEWORKS_TASKS_KEEP_AWAKE` value (`off` or `while-working`:
      * held only while a task or turn runs) or `null` (default: off). The
      * runtime parses it (`src/scheduler/keep-awake.ts`) and treats any
      * other value, the removed `always` included, as off, with a warning. A closed MacBook lid still sleeps the Mac.
@@ -423,8 +423,8 @@ export interface AtomicAgentConfig {
   };
   /**
    * Auto status snapshots on long turns and running tasks (ATO-965).
-   * Env-only: `ATOMIC_AGENT_STATUS_SNAPSHOT_EVERY_STEPS` (default 10)
-   * and `ATOMIC_AGENT_STATUS_SNAPSHOT_EVERY_MS` (default 5 min). A
+   * Env-only: `FORGEWORKS_STATUS_SNAPSHOT_EVERY_STEPS` (default 10)
+   * and `FORGEWORKS_STATUS_SNAPSHOT_EVERY_MS` (default 5 min). A
    * snapshot goes out once either many more steps or that much more
    * time has passed since the last one, so a turn shorter than both
    * never gets one; `0` turns a trigger off, both `0` turn the feature
@@ -442,13 +442,13 @@ export interface AtomicAgentConfig {
   update: {
     /**
      * Fire the startup version check in the TUI. Env-only:
-     * `ATOMIC_AGENT_UPDATE_CHECK_ON_STARTUP`. Set to `false` to disable
+     * `FORGEWORKS_UPDATE_CHECK_ON_STARTUP`. Set to `false` to disable
      * the network call and the update prompt entirely.
      */
     checkOnStartup: boolean;
     /**
      * GitHub `owner/repo` queried for the latest release and used as the
-     * `install.sh` source. Env-only: `ATOMIC_AGENT_REPO`.
+     * `install.sh` source. Env-only: `FORGEWORKS_REPO`.
      */
     repo: string;
   };
@@ -840,7 +840,7 @@ export interface UserConfigFile {
    *
    * `catalogTokenBudget` (added in config v70) is the soft budget for
    * the `### skills` block of the stable prefix, in tokens. It shipped
-   * as `ATOMIC_AGENT_SKILLS_CATALOG_BUDGET` only, which made it the one
+   * as `FORGEWORKS_SKILLS_CATALOG_BUDGET` only, which made it the one
    * `skills.*` knob a config file could not set — writing it there was
    * parsed away in silence (issue #466). Older files are upgraded with
    * the env default, so the prompt is unchanged. The env var still wins
@@ -1170,7 +1170,7 @@ export interface UserConfigFile {
 // at read time like the other optional fusion fields.
 // v70: `skills.catalogTokenBudget` (default 512) — the `### skills`
 // catalog budget, until now settable only through
-// `ATOMIC_AGENT_SKILLS_CATALOG_BUDGET`; the key in config.json was
+// `FORGEWORKS_SKILLS_CATALOG_BUDGET`; the key in config.json was
 // parsed away without a word (issue #466). Additive: an older file has
 // no field, takes the env default, and renders the same prompt. The env
 // var still overrides the file value.
@@ -1330,7 +1330,7 @@ export interface UserConfigFile {
 // keyed by name, ATO-1667). Missing reads as none.
 // Unversioned, additive: `localModels.requestTimeoutMs` (default
 // 300 000 ms, ATO-922). It used to be env-only
-// (`ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS`, which still wins over the
+// (`FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS`, which still wins over the
 // file). An older file has no field and reads the default, as before.
 // Unversioned, additive: top-level `channels` (chat channels beyond
 // Telegram and Discord keyed by id, ATO-1169). Missing reads as `{}`.
@@ -1538,12 +1538,12 @@ export const USER_CONFIG_DEFAULTS: UserConfigFile = {
 
 /** Non-user env-based defaults (not part of the user config file). */
 export const ENV_DEFAULTS = {
-  STATE_DIR: "~/.atomic-agent",
+  STATE_DIR: "~/.forgeworks-ai",
   HEALTH_TIMEOUT_MS: 3000,
   REQUEST_TIMEOUT_MS: 300_000,
   /**
    * 30 minutes. How long a local stream may wait for its first byte — see
-   * `AtomicAgentConfig.localModels.firstTokenTimeoutMs`.
+   * `ForgeworksAIConfig.localModels.firstTokenTimeoutMs`.
    *
    * Sized for the slowest honest wait fusion produces, not for one
    * request on an idle server: several workers on one GPU queue behind
@@ -1551,12 +1551,12 @@ export const ENV_DEFAULTS = {
    * yet evaluated a token was cancelled at the 300 s idle budget. A wait
    * that is really stuck still ends on the caller's own bounds (the
    * worker's turn timeout, Esc). Raise it with
-   * `ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS`.
+   * `FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS`.
    */
   FIRST_TOKEN_TIMEOUT_MS: 30 * 60 * 1_000,
   /**
    * 6 hours. The backstop on a single streaming response — see
-   * `AtomicAgentConfig.localModels.streamTotalTimeoutMs`.
+   * `ForgeworksAIConfig.localModels.streamTotalTimeoutMs`.
    *
    * Chosen to clear the worst *honest* local generation by a wide
    * margin: the default `completionMaxTokens` of 8 192 tokens decoded at
@@ -1565,7 +1565,7 @@ export const ENV_DEFAULTS = {
    * deadline gets dozens of chances to fire first; if this one fires,
    * the server was streaming continuously for six hours without
    * finishing, which no local model this project targets does by
-   * accident. Raise it with `ATOMIC_AGENT_LLAMA_STREAM_TOTAL_TIMEOUT_MS`
+   * accident. Raise it with `FORGEWORKS_LLAMA_STREAM_TOTAL_TIMEOUT_MS`
    * if you really do run a 131 072-token completion on a slow box.
    */
   STREAM_TOTAL_TIMEOUT_MS: 6 * 60 * 60 * 1_000,
@@ -1574,14 +1574,14 @@ export const ENV_DEFAULTS = {
   COMPLETION_RETRIES: 3,
   COMPLETION_RETRY_BACKOFF_MS: 150,
   DEFAULT_SLOT_ID: 0,
-  STABLE_PREFIX_SALT: "atomic-agent-v1",
+  STABLE_PREFIX_SALT: "forgeworks-ai-v1",
   BROWSER_ENABLED: true,
   BROWSER_CHANNEL: "chrome" as BrowserChannel,
   BROWSER_HEADLESS: false,
   BROWSER_NO_SANDBOX: false,
   BROWSER_LAUNCH_TIMEOUT_MS: 30_000,
   SKILLS_CATALOG_BUDGET: DEFAULT_SKILLS_CATALOG_BUDGET,
-  PROJECT_SKILLS_DIR: ".atomic-agent/skills",
+  PROJECT_SKILLS_DIR: ".forgeworks-ai/skills",
   USER_CONFIG_FILE_NAME: "config.json",
   TASKS_ENABLED: true,
   TASKS_MAX_ATTEMPTS: 3,
@@ -1602,7 +1602,7 @@ export const ENV_DEFAULTS = {
   /** Fire the TUI startup version check against GitHub Releases. */
   UPDATE_CHECK_ON_STARTUP: true,
   /** GitHub `owner/repo` for self-update release lookups + install.sh. */
-  UPDATE_REPO: "AtomicBot-ai/atomic-agent",
+  UPDATE_REPO: "szentigrad3/forgeworks-ai",
   /** Max rare-tool schema entries kept in `session.loadedTools` (LRU). */
   LOADED_TOOLS_CAP: 8,
   /** Safety cap (estimated tokens) for the `### loaded-tools` section. */
@@ -1660,7 +1660,7 @@ export function parseBrowserChannel(
 
 export function parseClawHubConfig(
   raw: unknown,
-): AtomicAgentConfig["skills"]["clawhub"] {
+): ForgeworksAIConfig["skills"]["clawhub"] {
   return parseClawHubConfigWithDefaults(raw, () => USER_CONFIG_DEFAULTS.skills.clawhub);
 }
 

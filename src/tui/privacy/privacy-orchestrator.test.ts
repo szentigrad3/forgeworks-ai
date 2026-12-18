@@ -7,7 +7,7 @@ import { PrivacyOrchestrator } from "./privacy-orchestrator.js";
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
 import { resetConfigCache } from "../../config/index.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 interface Emitted {
   type: string;

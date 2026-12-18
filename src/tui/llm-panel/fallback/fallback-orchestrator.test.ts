@@ -13,7 +13,7 @@ import { resetConfigCache } from "../../../config/index.js";
 import type { TuiAction } from "../../tui-action.js";
 import { FallbackOrchestrator } from "./fallback-orchestrator.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 /**
  * A minimal event bus: `subscribe` collects listeners, `emit` fans out.

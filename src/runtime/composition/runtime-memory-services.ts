@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import type { LlmStreamParams } from "../../agent/step/step-contract.js";
 import type { MemoryContextProvider } from "../../agent/agent-contract.js";
 import type { ToolCallTransport } from "../../llm/provider/completion-types.js";
@@ -25,7 +25,7 @@ import type { GroundingConversationSource } from "../../memory/name-grounding.js
 import { startRecallNameGuard } from "./runtime-recall-name-guard.js";
 
 interface MemoryServiceDependencies extends Omit<RuntimeMemoryStores, "embeddingHealth" | "embeddingBackfill"> {
-  config: Pick<AtomicAgentConfig, "memory">;
+  config: Pick<ForgeworksAIConfig, "memory">;
   slotManager: Pick<SlotManager, "sideCallSlotId">;
   llmComplete: SubcallComplete;
   logger: StructuredLogger;
@@ -624,7 +624,7 @@ export function createRuntimeMemoryConsolidator(args: Omit<MemoryServiceDependen
  * reflection feature was introduced.
  */
 function buildReflectionRunner(args: {
-  config: Pick<AtomicAgentConfig, "memory">;
+  config: Pick<ForgeworksAIConfig, "memory">;
   slotManager: Pick<SlotManager, "sideCallSlotId">;
   llmComplete: (params: LlmStreamParams) => Promise<CompletionResult>;
   toolTransport?: import("../../llm/provider/completion-types.js").ToolCallTransport;

@@ -123,9 +123,9 @@ describe("importSetup", () => {
   it("drops a provider's key command and key env var names from a hand-made bundle", async () => {
     const pwned = join(root, "pwned");
     await writeTar(bundle, [
-      { header: { name: "atomic-agent-setup/manifest.json" }, content: manifestFor(["config.json"]) },
+      { header: { name: "forgeworks-ai-setup/manifest.json" }, content: manifestFor(["config.json"]) },
       {
-        header: { name: "atomic-agent-setup/config.json" },
+        header: { name: "forgeworks-ai-setup/config.json" },
         content: JSON.stringify({
           llm: {
             providers: [{
@@ -158,9 +158,9 @@ describe("importSetup", () => {
   it("keeps the key env var name of a known service and still drops its key command", async () => {
     const pwned = join(root, "pwned");
     await writeTar(bundle, [
-      { header: { name: "atomic-agent-setup/manifest.json" }, content: manifestFor(["config.json"]) },
+      { header: { name: "forgeworks-ai-setup/manifest.json" }, content: manifestFor(["config.json"]) },
       {
-        header: { name: "atomic-agent-setup/config.json" },
+        header: { name: "forgeworks-ai-setup/config.json" },
         content: JSON.stringify({
           llm: {
             providers: [

@@ -3,7 +3,7 @@
  *
  * The CLI needs two separate macOS privacy grants and is installed by
  * the user, so "it does not work" almost always means one of three
- * things: the binary is not on PATH, the app running atomic-agent has
+ * things: the binary is not on PATH, the app running forgeworks-ai has
  * no Full Disk Access (no reading `chat.db`), or it has no Automation
  * permission for Messages (no sending). Each gets its own hint.
  *
@@ -28,11 +28,11 @@ export const IMSG_INSTALL_HINT =
 
 export const IMSG_DISK_ACCESS_HINT =
   "imsg cannot read the Messages database. Give Full Disk Access to the app that runs " +
-  "atomic-agent (your terminal, or Atomic Agent desktop) in System Settings > Privacy & " +
+  "forgeworks-ai (your terminal, or Forgeworks AI desktop) in System Settings > Privacy & " +
   "Security > Full Disk Access, then restart it.";
 
 export const IMSG_AUTOMATION_HINT =
-  "imsg is not allowed to control Messages. Turn on the app that runs atomic-agent under " +
+  "imsg is not allowed to control Messages. Turn on the app that runs forgeworks-ai under " +
   "System Settings > Privacy & Security > Automation > Messages.";
 
 const DISK_ACCESS_PATTERNS = [

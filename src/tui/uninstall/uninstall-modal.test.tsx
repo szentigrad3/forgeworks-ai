@@ -18,13 +18,13 @@ import type {
 const PREVIEW: UninstallPreview = {
   rows: [
     {
-      path: "/Users/op/.atomic-agent",
+      path: "/Users/op/.forgeworks-ai",
       label: "state",
       size: "1.7 GB",
       group: "data",
     },
     {
-      path: "/Users/op/.local/bin/atomic-agent",
+      path: "/Users/op/.local/bin/forgeworks-ai",
       label: "the binary",
       size: "135 MB",
       group: "program",
@@ -54,7 +54,7 @@ const text = (state: UninstallFlowState): string =>
 describe("uninstall modal copy", () => {
   it("names every path with its size before asking anything", () => {
     const rendered = text(flow());
-    expect(rendered).toContain("/Users/op/.atomic-agent");
+    expect(rendered).toContain("/Users/op/.forgeworks-ai");
     expect(rendered).toContain("1.7 GB");
     expect(rendered).toContain("total: 1.8 GB");
   });
@@ -104,12 +104,12 @@ describe("uninstall modal copy", () => {
 
 function plan(
   desktop: DesktopSharing,
-  paths: readonly string[] = ["/Users/op/.atomic-agent", "/Users/op/.local/bin/atomic-agent"],
+  paths: readonly string[] = ["/Users/op/.forgeworks-ai", "/Users/op/.local/bin/forgeworks-ai"],
 ): ResolvedUninstallPlan {
   const targets = paths.map((path) => ({
     path,
-    label: path.endsWith(".atomic-agent") ? "state" : "the binary",
-    group: path.endsWith(".atomic-agent") ? ("data" as const) : ("program" as const),
+    label: path.endsWith(".forgeworks-ai") ? "state" : "the binary",
+    group: path.endsWith(".forgeworks-ai") ? ("data" as const) : ("program" as const),
   }));
   return {
     targets,
@@ -124,7 +124,7 @@ function plan(
 }
 
 const SHARED: DesktopSharing = {
-  stateDir: "/Users/op/.atomic-agent",
+  stateDir: "/Users/op/.forgeworks-ai",
   signals: ["state-dirs-record"],
   sharesStateDir: true,
   legacyDir: null,
@@ -139,7 +139,7 @@ const joined = (state: UninstallFlowState): string =>
 describe("uninstall modal: desktop app", () => {
   it("warns right under the state folder row when the desktop shares it", () => {
     const lines = bodyLines(flow({ preview: toPreview(plan(SHARED)) }), 62);
-    const stateRow = lines.findIndex((l) => l.text.includes("/Users/op/.atomic-agent "));
+    const stateRow = lines.findIndex((l) => l.text.includes("/Users/op/.forgeworks-ai "));
     expect(lines[stateRow + 1]?.tone).toBe("warn");
     expect(joined(flow({ preview: toPreview(plan(SHARED)) }))).toContain(
       DESKTOP_SHARED_WARNING,
@@ -150,26 +150,26 @@ describe("uninstall modal: desktop app", () => {
 
   it("says nothing about the desktop when it is not found", () => {
     const rendered = joined(
-      flow({ preview: toPreview(plan(noDesktopSharing("/Users/op/.atomic-agent"))) }),
+      flow({ preview: toPreview(plan(noDesktopSharing("/Users/op/.forgeworks-ai"))) }),
     );
     expect(rendered).not.toContain("desktop app");
   });
 
   it("does not warn when the state folder is not in the plan (keep-data)", () => {
     const rendered = joined(
-      flow({ preview: toPreview(plan(SHARED, ["/Users/op/.local/bin/atomic-agent"])) }),
+      flow({ preview: toPreview(plan(SHARED, ["/Users/op/.local/bin/forgeworks-ai"])) }),
     );
     expect(rendered).not.toContain(DESKTOP_SHARED_WARNING);
   });
 
   it("lists an old desktop folder as left in place", () => {
     const legacy: DesktopSharing = {
-      ...noDesktopSharing("/Users/op/.atomic-agent"),
+      ...noDesktopSharing("/Users/op/.forgeworks-ai"),
       signals: ["legacy-dir"],
-      legacyDir: "/Users/op/.atomic-agent-desktop",
+      legacyDir: "/Users/op/.forgeworks-ai-desktop",
     };
     const rendered = joined(flow({ preview: toPreview(plan(legacy)) }));
-    expect(rendered).toContain(legacyDesktopDirNotice("/Users/op/.atomic-agent-desktop"));
+    expect(rendered).toContain(legacyDesktopDirNotice("/Users/op/.forgeworks-ai-desktop"));
     expect(rendered).not.toContain(DESKTOP_SHARED_WARNING);
   });
 
@@ -179,7 +179,7 @@ describe("uninstall modal: desktop app", () => {
     const alone = joined(
       flow({
         step: "confirm",
-        preview: toPreview(plan(noDesktopSharing("/Users/op/.atomic-agent"))),
+        preview: toPreview(plan(noDesktopSharing("/Users/op/.forgeworks-ai"))),
       }),
     );
     expect(alone).not.toContain("desktop app");
@@ -191,12 +191,12 @@ describe("uninstall modal: desktop app", () => {
   });
 
   it("marks the preview for the desktop question only when the shared folder is deleted", () => {
-    expect(toPreview(plan(SHARED)).desktopSharedDir).toBe("/Users/op/.atomic-agent");
+    expect(toPreview(plan(SHARED)).desktopSharedDir).toBe("/Users/op/.forgeworks-ai");
     expect(
-      toPreview(plan(noDesktopSharing("/Users/op/.atomic-agent"))).desktopSharedDir,
+      toPreview(plan(noDesktopSharing("/Users/op/.forgeworks-ai"))).desktopSharedDir,
     ).toBeUndefined();
     expect(
-      toPreview(plan(SHARED, ["/Users/op/.local/bin/atomic-agent"])).desktopSharedDir,
+      toPreview(plan(SHARED, ["/Users/op/.local/bin/forgeworks-ai"])).desktopSharedDir,
     ).toBeUndefined();
   });
 
@@ -206,7 +206,7 @@ describe("uninstall modal: desktop app", () => {
     const alone = joined(
       flow({
         step: "confirm",
-        preview: toPreview(plan(noDesktopSharing("/Users/op/.atomic-agent"))),
+        preview: toPreview(plan(noDesktopSharing("/Users/op/.forgeworks-ai"))),
       }),
     );
     expect(alone).not.toContain("Next you choose");
@@ -216,7 +216,7 @@ describe("uninstall modal: desktop app", () => {
     const state = flow({ step: "desktop", preview: toPreview(plan(SHARED)) });
     const rendered = joined(state);
     expect(rendered).toContain(DESKTOP_DATA_QUESTION);
-    expect(rendered).toContain("/Users/op/.atomic-agent");
+    expect(rendered).toContain("/Users/op/.forgeworks-ai");
     expect(rendered).toContain("remove only the terminal program");
     expect(bodyLines(state, 62).every((l) => l.text.length <= 62)).toBe(true);
     expect(rendered).not.toContain("—");

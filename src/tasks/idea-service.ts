@@ -158,7 +158,7 @@ function validatePrompt(raw: string): string {
   return prompt;
 }
 
-/** JSON shape shared by the HTTP routes and `atomic-agent ideas`. */
+/** JSON shape shared by the HTTP routes and `forgeworks-ai ideas`. */
 export function ideaToJson(idea: IdeaRecord): Record<string, unknown> {
   return {
     id: idea.id,

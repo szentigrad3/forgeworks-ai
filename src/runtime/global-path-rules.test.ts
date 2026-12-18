@@ -12,13 +12,13 @@ afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: tru
 describe("global path rules in <state dir>/rules (ATO-2443)", () => {
   it("reads only files with paths:/globs:, shown under ~ when inside home", () => {
     const home = temp();
-    const rulesDir = join(home, ".atomic-agent", "rules");
+    const rulesDir = join(home, ".forgeworks-ai", "rules");
     mkdirSync(rulesDir, { recursive: true });
     writeFileSync(join(rulesDir, "sql.md"), "---\npaths: [\"*.sql\"]\n---\nSQL RULE");
     writeFileSync(join(rulesDir, "always.md"), "Always on, not a path rule.");
     writeFileSync(join(rulesDir, "notes.txt"), "---\npaths: [\"*.md\"]\n---\nnot markdown");
     const { rules } = readGlobalPathRules(rulesDir, home);
-    expect(rules).toEqual([{ path: "~/.atomic-agent/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" }]);
+    expect(rules).toEqual([{ path: "~/.forgeworks-ai/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" }]);
   });
 
   it("is empty when the folder is missing, and rereads after a file changes", () => {
@@ -36,8 +36,8 @@ describe("global path rules in <state dir>/rules (ATO-2443)", () => {
   it("local loader: an untrusted project rule stays out, a global rule comes in", () => {
     const home = temp();
     const project = temp();
-    mkdirSync(join(project, ".atomic-agent", "rules"), { recursive: true });
-    writeFileSync(join(project, ".atomic-agent", "rules", "db.md"), "---\npaths: [\"db/**\"]\n---\nPROJECT RULE");
+    mkdirSync(join(project, ".forgeworks-ai", "rules"), { recursive: true });
+    writeFileSync(join(project, ".forgeworks-ai", "rules", "db.md"), "---\npaths: [\"db/**\"]\n---\nPROJECT RULE");
     const stateDir = join(home, "state");
     mkdirSync(join(stateDir, "rules"), { recursive: true });
     writeFileSync(join(stateDir, "rules", "sql.md"), "---\npaths: [\"*.sql\"]\n---\nGLOBAL RULE");

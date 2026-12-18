@@ -26,6 +26,7 @@ export function makeTool(overrides: Partial<OsFsLocateProjectDeps> = {}) {
   return buildOsFsLocateProjectTool({
     listRecentSessions: () => [],
     projectRoots: [],
+    projectSources: [],
     ...overrides,
   });
 }

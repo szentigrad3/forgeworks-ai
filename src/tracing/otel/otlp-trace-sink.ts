@@ -51,7 +51,7 @@ export function createOtlpTraceSink(options: OtlpTraceSinkOptions): OtlpTraceSin
     ...settings.resourceAttributes,
     "service.name": settings.serviceName,
     "service.version": options.version,
-    "telemetry.sdk.name": "atomic-agent",
+    "telemetry.sdk.name": "forgeworks-ai",
     "telemetry.sdk.language": "nodejs",
   };
   const exporter = createOtlpExporter({
@@ -59,7 +59,7 @@ export function createOtlpTraceSink(options: OtlpTraceSinkOptions): OtlpTraceSin
     headers: settings.headers,
     resource: toAttributes(resource),
     scope: {
-      name: "atomic-agent",
+      name: "forgeworks-ai",
       ...(options.version !== undefined ? { version: options.version } : {}),
     },
     ...(options.fetch ? { fetch: options.fetch } : {}),

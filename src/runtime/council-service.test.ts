@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { CompletionRequest, CompletionResult } from "../llm/provider/completion-types.js";
 import { fakeProvider } from "../llm/provider/fake-provider.fixture.js";
 import type { BuiltSpecs, ModelSpec } from "../llm/toolcall-bench/index.js";
@@ -23,7 +23,7 @@ const CONFIG = {
     ],
     toolTransport: "auto",
   },
-} as unknown as AtomicAgentConfig;
+} as unknown as ForgeworksAIConfig;
 
 function result(content: string): CompletionResult {
   return {
@@ -46,7 +46,7 @@ function harness() {
     plain.push(input);
     return { ok: true as const, text: `local answer ${plain.length}` };
   });
-  const build = vi.fn(async (_config: AtomicAgentConfig, specs: readonly ModelSpec[]): Promise<BuiltSpecs> => {
+  const build = vi.fn(async (_config: ForgeworksAIConfig, specs: readonly ModelSpec[]): Promise<BuiltSpecs> => {
     built.push(specs.map((s) => s.spec));
     const providers = new Map(
       specs.map((s) => [

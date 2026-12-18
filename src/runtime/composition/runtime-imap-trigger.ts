@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { resolveWebhookSessionId } from "../../http/route-webhooks.js";
 import type { WebhookSessionStore } from "../../http/webhook-session-store.js";
 import { ImapMailTrigger, type ImapConnect } from "../../imap-mail/index.js";
@@ -14,7 +14,7 @@ import type { AgentRuntime } from "../runtime-contract.js";
  * `TaskRunner.create` exactly like a webhook hit or an Atomic Mail one.
  */
 export function createRuntimeImapTrigger(args: {
-  config: Pick<AtomicAgentConfig, "webhooks" | "paths" | "tasks">;
+  config: Pick<ForgeworksAIConfig, "webhooks" | "paths" | "tasks">;
   taskRunner: Pick<TaskRunner, "create">;
   createSession: AgentRuntime["createSession"];
   webhookSessionStore: WebhookSessionStore;

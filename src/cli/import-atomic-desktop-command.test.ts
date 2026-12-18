@@ -22,7 +22,7 @@ describe("import atomic-desktop", () => {
     sourceDir = join(root, "desktop");
     stateDir = join(root, "agent");
     mkdirSync(sourceDir);
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     stderrChunks = [];
@@ -38,7 +38,7 @@ describe("import atomic-desktop", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(root, { recursive: true, force: true });
   });

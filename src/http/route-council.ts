@@ -1,4 +1,4 @@
-import { getConfig, type AtomicAgentConfig } from "../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../config/index.js";
 import { COUNCIL_MAX_QUESTION_CHARS, runRuntimeCouncil, type CouncilRequest } from "../runtime/council-service.js";
 import { openaiError } from "./openai-errors.js";
 import {
@@ -34,7 +34,7 @@ import {
  *
  * `400` for a bad body before the stream starts.
  */
-export function createCouncilHandler(options: { config?: () => AtomicAgentConfig } = {}): HttpHandler {
+export function createCouncilHandler(options: { config?: () => ForgeworksAIConfig } = {}): HttpHandler {
   const config = options.config ?? getConfig;
   return async (req, res, ctx) => {
     let body: Record<string, unknown>;

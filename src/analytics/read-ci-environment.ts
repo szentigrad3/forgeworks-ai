@@ -4,7 +4,7 @@
  * person at a keyboard.
  *
  * Tag, not drop: the counting rule decided on 12.10.2026 leaves out only our
- * own machines and test runs (ATOMIC_AGENT_TEAM, ATOMIC_AGENT_ANALYTICS=off);
+ * own machines and test runs (FORGEWORKS_TEAM, FORGEWORKS_ANALYTICS=off);
  * other people's scheduled scripts and CI jobs are real use of the product
  * and stay in the numbers. The tag lets a dashboard split them when needed.
  *

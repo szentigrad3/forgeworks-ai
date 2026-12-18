@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { UsageHistoryFile } from "../session/usage-history.js";
 import { usageCommand } from "./usage-command.js";
 
-/** ATO-2352: `atag usage` prints tokens and cost per day, or the same as JSON. */
+/** ATO-2352: `fai usage` prints tokens and cost per day, or the same as JSON. */
 const HISTORY: UsageHistoryFile = {
   version: 1,
   days: {
@@ -66,7 +66,7 @@ describe("usageCommand", () => {
     for (const args of [["--days", "0"], ["--days"], ["--days", "x"], ["--year"]]) {
       const { code, err } = await run(args);
       expect(code).toBe(2);
-      expect(err).toContain("Usage: atomic-agent usage");
+      expect(err).toContain("Usage: forgeworks-ai usage");
     }
   });
 

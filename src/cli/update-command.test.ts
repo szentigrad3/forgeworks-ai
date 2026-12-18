@@ -21,7 +21,7 @@ function makeResult(
   };
 }
 
-describe("atomic-agent update", () => {
+describe("forgeworks-ai update", () => {
   let stdoutChunks: string[];
   let stderrChunks: string[];
   let deps: Required<UpdateCommandDeps>;
@@ -57,7 +57,7 @@ describe("atomic-agent update", () => {
       canSelfUpdate,
       detectInstallSource,
       detectShadowedPackage,
-      getRepo: () => "AtomicBot-ai/atomic-agent",
+      getRepo: () => "szentigrad3/forgeworks-ai",
       isTTY: () => false,
       confirm: async () => true,
       reportInstalled,
@@ -84,7 +84,7 @@ describe("atomic-agent update", () => {
   it("prints help and exits 0 for -h and --help", async () => {
     expect(await updateCommand(["-h"], deps)).toBe(0);
     expect(await updateCommand(["--help"], deps)).toBe(0);
-    expect(stdout()).toMatch(/atomic-agent update/);
+    expect(stdout()).toMatch(/forgeworks-ai update/);
     expect(stdout()).toMatch(/--check/);
     expect(check).not.toHaveBeenCalled();
   });
@@ -171,7 +171,7 @@ describe("atomic-agent update", () => {
   it("says which copy it updates when a package sits beside an install.sh copy", async () => {
     detectShadowedPackage.mockReturnValue("deb");
     expect(await updateCommand([], deps)).toBe(0);
-    expect(stderr()).toMatch(/^note: the deb package also installed atomic-agent/);
+    expect(stderr()).toMatch(/^note: the deb package also installed forgeworks-ai/);
     expect(stderr()).toMatch(/this updates only/);
     expect(runInstaller).toHaveBeenCalledTimes(1);
     // A packaged binary never sees the note: the refusal covers it.
@@ -213,7 +213,7 @@ describe("atomic-agent update", () => {
     expect(runInstaller).toHaveBeenCalledTimes(1);
     expect(runInstaller).toHaveBeenCalledWith(
       expect.objectContaining({
-        repo: "AtomicBot-ai/atomic-agent",
+        repo: "szentigrad3/forgeworks-ai",
         version: undefined,
       }),
     );
@@ -232,14 +232,14 @@ describe("atomic-agent update", () => {
   it("streams installer lines prefixed with [update]", async () => {
     runInstaller.mockImplementation(
       async (opts?: { onLine?: (line: string) => void }) => {
-        opts?.onLine?.("downloading atomic-agent");
-        opts?.onLine?.("installed atomic-agent to /tmp/install");
+        opts?.onLine?.("downloading forgeworks-ai");
+        opts?.onLine?.("installed forgeworks-ai to /tmp/install");
         return { ok: true, installDir: "/tmp/install" };
       },
     );
     expect(await updateCommand([], deps)).toBe(0);
-    expect(stdout()).toMatch(/\[update\] downloading atomic-agent/);
-    expect(stdout()).toMatch(/\[update\] installed atomic-agent/);
+    expect(stdout()).toMatch(/\[update\] downloading forgeworks-ai/);
+    expect(stdout()).toMatch(/\[update\] installed forgeworks-ai/);
   });
 
   it("prompts in an interactive terminal and cancels on 'no'", async () => {

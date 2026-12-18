@@ -19,7 +19,7 @@ describe("buildRuntimePromptInput tool schemas (ATO-1678)", () => {
   let dir: string;
   beforeEach(async () => {
     dir = await mkdtemp(join(tmpdir(), "runtime-preview-schema-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
     resetConfigCache();
   });
   afterEach(async () => {

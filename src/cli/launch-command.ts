@@ -1,5 +1,5 @@
 /**
- * ATO-2172: `atag launch [claude|codex|opencode] [--agent] [--model <id>] [--print-env] [-- args]`.
+ * ATO-2172: `fai launch [claude|codex|opencode] [--agent] [--model <id>] [--print-env] [-- args]`.
  *
  * Starts another coding CLI on this machine's model, the way `ollama
  * launch claude` points Claude Code at Ollama: find the binary on PATH,
@@ -15,7 +15,7 @@
  *
  * ATO-2447: by default the CLI gets the bare local model through serve's
  * `/local/v1` routes and runs its own tools; `--agent` keeps the first
- * slice, an Atomic Agent turn behind `/v1`.
+ * slice, an Forgeworks AI turn behind `/v1`.
  *
  * The key is never printed: `--print-env` shows every variable but the
  * secret ones, which it masks.
@@ -59,7 +59,7 @@ export function launchApprovalNote(serve: { baseUrl: string; started: boolean })
   // ATO-2737: the real address, not a `<port>` placeholder. A serve the
   // person starts themselves listens on the default port.
   return serve.started
-    ? `launch: approvals are refused on this serve (the CLI cannot show them); what needs one comes back as text. To approve instead, run \`atag serve --cwd .\` in another terminal and open ${loopbackBaseUrl(DEFAULT_SERVE_PORT)}/panel\n`
+    ? `launch: approvals are refused on this serve (the CLI cannot show them); what needs one comes back as text. To approve instead, run \`fai serve --cwd .\` in another terminal and open ${loopbackBaseUrl(DEFAULT_SERVE_PORT)}/panel\n`
     : `launch: approval prompts from this serve wait in ${serve.baseUrl}/panel (or the desktop app)\n`;
 }
 
@@ -79,7 +79,7 @@ export interface LaunchCommandDeps {
   readonly resolveKey?: (given: string | null, stateDir: string) => { key: string } | { error: string };
   readonly spawn?: typeof nodeSpawn;
   readonly serveDeps?: LaunchServeDeps;
-  /** ATO-2737: the picker of bare `atag launch`; defaults to stdin and stdout being a TTY. */
+  /** ATO-2737: the picker of bare `fai launch`; defaults to stdin and stdout being a TTY. */
   readonly isTTY?: () => boolean;
   readonly ask?: (prompt: string) => Promise<string>;
   /** ATO-2448: `--config` / `--revert` file access and paths; tests pass their own. */
@@ -95,7 +95,7 @@ export interface LaunchCommandDeps {
 
 /** The operator's own key from the environment, as serve takes it. */
 function givenKey(env: NodeJS.ProcessEnv): string | null {
-  return env.ATOMIC_AGENT_API_KEY?.trim() ? env.ATOMIC_AGENT_API_KEY.trim() : null;
+  return env.FORGEWORKS_API_KEY?.trim() ? env.FORGEWORKS_API_KEY.trim() : null;
 }
 
 export async function launchCommand(args: string[], deps: LaunchCommandDeps = {}): Promise<number> {
@@ -116,7 +116,7 @@ export async function launchCommand(args: string[], deps: LaunchCommandDeps = {}
     // alone on stdout, never the admin serve key (ATO-2451).
     const found = (deps.lastingToken ?? lastingToken)((deps.stateDir ?? resolveStateDir)());
     if ("error" in found) {
-      writeErr("launch: could not save the launch key in the Atomic Agent folder; see atag http tokens list.\n");
+      writeErr("launch: could not save the launch key in the Forgeworks AI folder; see fai http tokens list.\n");
       return 1;
     }
     write(`${found.token}\n`);
@@ -177,13 +177,13 @@ export async function launchCommand(args: string[], deps: LaunchCommandDeps = {}
   if (parsed.printEnv) {
     // Printing starts nothing: a serve started here would stop as soon as
     // this process exits.
-    if (!serve) writeErr(`launch: no atag serve runs${local ? "" : ` in ${cwd}`}; start one with: atag serve --cwd .\n`);
+    if (!serve) writeErr(`launch: no fai serve runs${local ? "" : ` in ${cwd}`}; start one with: fai serve --cwd .\n`);
     const serveUrl = serve?.baseUrl ?? loopbackBaseUrl(DEFAULT_SERVE_PORT);
     // ATO-2451: what is printed outlives this process, so it is the
     // lasting member token of --config, never the admin serve key.
     const lasting = (deps.lastingToken ?? lastingToken)(stateDir);
     if ("error" in lasting) {
-      writeErr("launch: could not save the launch key in the Atomic Agent folder; see atag http tokens list.\n");
+      writeErr("launch: could not save the launch key in the Forgeworks AI folder; see fai http tokens list.\n");
       return 1;
     }
     const found = local && serve ? await probe(serve.baseUrl, lasting.token) : null;
@@ -193,7 +193,7 @@ export async function launchCommand(args: string[], deps: LaunchCommandDeps = {}
     return 0;
   }
   if (!serve) {
-    writeErr(`launch: starting atag serve for ${cwd} ...\n`);
+    writeErr(`launch: starting fai serve for ${cwd} ...\n`);
     const started = await (deps.startServe ?? ((s: string, c: string) => startLaunchServe(s, c, deps.serveDeps)))(stateDir, cwd);
     if ("error" in started) {
       writeErr(`launch: ${started.error}\n`);
@@ -252,9 +252,9 @@ async function runWithKey(
   if (local) {
     const name = parsed.model ?? modelId ?? LOCAL_MODEL_FALLBACK_NAME;
     writeErr(`launch: ${integration.displayName} on the local model ${name}, through ${serve.baseUrl}/local\n`);
-    writeErr(`launch: ${integration.displayName} runs its own tools here; for Atomic Agent's tools and memory use --agent\n`);
+    writeErr(`launch: ${integration.displayName} runs its own tools here; for Forgeworks AI's tools and memory use --agent\n`);
   } else {
-    writeErr(`launch: ${integration.displayName} on Atomic Agent at ${serve.baseUrl}\n`);
+    writeErr(`launch: ${integration.displayName} on Forgeworks AI at ${serve.baseUrl}\n`);
     writeErr(launchApprovalNote(serve));
   }
   const spawn = deps.spawn ?? nodeSpawn;

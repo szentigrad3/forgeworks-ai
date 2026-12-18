@@ -4,7 +4,7 @@ import {
   parseUserConfigFile,
   resetConfigCache,
   writeUserConfigFileSync,
-  type AtomicAgentConfig,
+  type ForgeworksAIConfig,
 } from "../../config/index.js";
 import { resolveLlmConfig } from "../../llm/provider/index.js";
 import type { PrivacyNamesStatus } from "../runtime-contract.js";
@@ -32,7 +32,7 @@ import { pickLocalNameEntry } from "./runtime-privacy-names.js";
  *    `runtime-privacy-coverage.ts` (ChatGPT and Copilot sign-ins are
  *    covered, ATO-3029, ATO-3034).
  */
-export function privacyNamesStatus(config: AtomicAgentConfig = getConfig()): PrivacyNamesStatus {
+export function privacyNamesStatus(config: ForgeworksAIConfig = getConfig()): PrivacyNamesStatus {
   const enabled = config.privacy?.shield.localNames === true;
   const llm = resolveLlmConfig(config);
   const entry = pickLocalNameEntry(llm, config.localModels.url);

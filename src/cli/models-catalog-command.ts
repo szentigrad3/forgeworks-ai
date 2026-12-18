@@ -1,11 +1,11 @@
 /**
- * `atomic-agent models catalog [--refresh] [--json]` (ATO-27).
+ * `forgeworks-ai models catalog [--refresh] [--json]` (ATO-27).
  *
  * Lists the rows an external catalog adds to the local model
  * list, each with its compatibility mark for this machine, and the
  * entries that were dropped with the reason. `--refresh` fetches the
  * catalog URL into the cache first: our own hosted JSON by default, or
- * the one named in `ATOMIC_AGENT_MODEL_CATALOG_URL` (environment or
+ * the one named in `FORGEWORKS_MODEL_CATALOG_URL` (environment or
  * `<stateDir>/.env`). While our catalog is not published (404) the
  * refresh says nothing and the list stays the curated one.
  */
@@ -112,7 +112,7 @@ export async function runModelsCatalog(
     );
   } else {
     write(formatCatalogRows(rows));
-    write("Pull one with `atomic-agent models pull <id>`. Speeds are estimates.\n");
+    write("Pull one with `forgeworks-ai models pull <id>`. Speeds are estimates.\n");
   }
   for (const line of catalog.rejected) write(`skipped: ${line}\n`);
   return refreshError ? 1 : 0;

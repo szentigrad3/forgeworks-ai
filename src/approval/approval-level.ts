@@ -122,7 +122,7 @@ export type ApprovalCategory =
    * (`src/tools/read-scope/state-secrets.ts`). The read-side twin of
    * `trust_config`: pinned at level 5 and never grantable, so a level-4
    * operator whose shell runs unasked is still asked before
-   * `cat ~/.atomic-agent/.env` or `sed -i … config.json` runs.
+   * `cat ~/.forgeworks-ai/.env` or `sed -i … config.json` runs.
    */
   | "state_secret"
   /**

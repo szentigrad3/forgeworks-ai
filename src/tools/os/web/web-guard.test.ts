@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ApprovalGate, type ApprovalRequest } from "../../../approval/approval-gate.js";
 import { GUARD_FAILURE_ASK_NOTE } from "../../../approval/guard-check.js";
 import type { GuardVerdict } from "../../../approval/guard-review.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { CommandResult } from "../../../sandbox/command-runner.js";
 import type { ToolContext, ToolDefinition } from "../../tool-registry.js";
 import { buildOsHttpRequestTool } from "./http-request.js";
@@ -23,7 +23,7 @@ function ctx(): ToolContext {
   return { workingDir: "/tmp", sessionId: "s", stepIndex: 0, signal: new AbortController().signal };
 }
 
-function httpConfig(approvalMode: "writes" | "never"): Pick<AtomicAgentConfig, "http"> {
+function httpConfig(approvalMode: "writes" | "never"): Pick<ForgeworksAIConfig, "http"> {
   return {
     http: {
       enabled: true,

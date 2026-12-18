@@ -10,7 +10,7 @@ import {
   TELEGRAM_LOCK_FILE,
 } from "./scheduler-leadership.js";
 
-// ATO-416: the desktop's `atag serve` and the TUI share one state dir.
+// ATO-416: the desktop's `fai serve` and the TUI share one state dir.
 // Two "processes" are modelled in one test with injected pids and a
 // liveness table, against real lock files in a temp dir.
 describe("scheduler leadership", () => {

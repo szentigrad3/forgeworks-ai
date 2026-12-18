@@ -41,9 +41,9 @@ import { disarmImportedMcpServer, IMPORTED_MCP_OFF_REASON } from "./disarm-mcp-s
 import { providerImportReason } from "./provider-import-reason.js";
 
 /**
- * "Atomic Agent" as an import source: another Atomic Agent data folder
- * (default `~/.atomic-agent`, when this app runs on a different
- * ATOMIC_AGENT_STATE_DIR, or any folder the person picks), the way a
+ * "Forgeworks AI" as an import source: another Forgeworks AI data folder
+ * (default `~/.forgeworks-ai`, when this app runs on a different
+ * FORGEWORKS_STATE_DIR, or any folder the person picks), the way a
  * browser imports from another profile. The source is only read: its
  * databases through private snapshots (atomic-desktop-importer.ts), its
  * files with plain reads.
@@ -62,16 +62,16 @@ import { providerImportReason } from "./provider-import-reason.js";
  *  - cron       `tasks.sqlite`, scheduled jobs included. Off by default.
  *  - secrets    `<source>/.env` keys missing here. Off by default.
  */
-export type AtomicAgentOptionId =
+export type ForgeworksAIOptionId =
   "sessions" | "memory" | "skills" | "mcp" | "providers" | "cron" | "secrets";
 
-export interface AtomicAgentOptionMeta {
-  id: AtomicAgentOptionId;
+export interface ForgeworksAIOptionMeta {
+  id: ForgeworksAIOptionId;
   label: string;
   description: string;
 }
 
-export const ATOMIC_AGENT_IMPORT_OPTIONS: readonly AtomicAgentOptionMeta[] = [
+export const FORGEWORKS_IMPORT_OPTIONS: readonly ForgeworksAIOptionMeta[] = [
   { id: "sessions", label: "Chats", description: "Your chats, in the projects and folders they were in" },
   { id: "memory", label: "Memory", description: "Notes and facts the agent remembers" },
   { id: "skills", label: "Skills", description: "Your skills" },
@@ -81,42 +81,42 @@ export const ATOMIC_AGENT_IMPORT_OPTIONS: readonly AtomicAgentOptionMeta[] = [
   { id: "secrets", label: "API keys", description: "API keys, stored only on this computer" },
 ];
 
-const DEFAULT_OPTIONS: readonly AtomicAgentOptionId[] = ["sessions", "memory", "skills", "mcp", "providers"];
+const DEFAULT_OPTIONS: readonly ForgeworksAIOptionId[] = ["sessions", "memory", "skills", "mcp", "providers"];
 
-export class AtomicAgentOptionError extends Error {
+export class ForgeworksAIOptionError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "AtomicAgentOptionError";
+    this.name = "ForgeworksAIOptionError";
   }
 }
 
 /** Default set, `include` / `exclude` applied; `secrets` only through `migrateSecrets`. */
-export function resolveAtomicAgentOptions(
+export function resolveForgeworksAIOptions(
   input: { include?: readonly string[]; exclude?: readonly string[]; migrateSecrets?: boolean } = {},
-): AtomicAgentOptionId[] {
-  const known = new Set<string>(ATOMIC_AGENT_IMPORT_OPTIONS.map((o) => o.id));
+): ForgeworksAIOptionId[] {
+  const known = new Set<string>(FORGEWORKS_IMPORT_OPTIONS.map((o) => o.id));
   const selected = new Set<string>(DEFAULT_OPTIONS);
   for (const raw of input.include ?? []) {
     const id = raw.trim();
     if (!id) continue;
-    if (!known.has(id)) throw new AtomicAgentOptionError(`unknown option in --include: ${id}`);
+    if (!known.has(id)) throw new ForgeworksAIOptionError(`unknown option in --include: ${id}`);
     if (id === "secrets") {
-      throw new AtomicAgentOptionError("secrets cannot be selected via --include; use --migrate-secrets");
+      throw new ForgeworksAIOptionError("secrets cannot be selected via --include; use --migrate-secrets");
     }
     selected.add(id);
   }
   for (const raw of input.exclude ?? []) {
     const id = raw.trim();
     if (!id) continue;
-    if (!known.has(id)) throw new AtomicAgentOptionError(`unknown option in --exclude: ${id}`);
+    if (!known.has(id)) throw new ForgeworksAIOptionError(`unknown option in --exclude: ${id}`);
     selected.delete(id);
   }
   if (input.migrateSecrets) selected.add("secrets");
   else selected.delete("secrets");
-  return ATOMIC_AGENT_IMPORT_OPTIONS.map((o) => o.id).filter((id) => selected.has(id));
+  return FORGEWORKS_IMPORT_OPTIONS.map((o) => o.id).filter((id) => selected.has(id));
 }
 
-export interface AtomicAgentImporterDeps {
+export interface ForgeworksAIImporterDeps {
   sourceDir: string;
   /** This app's state dir; refused as a source. */
   stateDir: string;
@@ -130,16 +130,16 @@ export interface AtomicAgentImporterDeps {
   targets?: AtomicDesktopImportTargets;
 }
 
-export interface AtomicAgentRunOptions {
-  options: readonly AtomicAgentOptionId[];
+export interface ForgeworksAIRunOptions {
+  options: readonly ForgeworksAIOptionId[];
   execute: boolean;
   overwrite: boolean;
 }
 
-export class AtomicAgentImporter {
-  constructor(private readonly deps: AtomicAgentImporterDeps) {}
+export class ForgeworksAIImporter {
+  constructor(private readonly deps: ForgeworksAIImporterDeps) {}
 
-  async run(options: AtomicAgentRunOptions): Promise<ImportReport<string>> {
+  async run(options: ForgeworksAIRunOptions): Promise<ImportReport<string>> {
     const items: ImportItemResult<string>[] = [];
     const selected = new Set(options.options);
     const problem = checkAtomicDesktopSource(this.deps.sourceDir, this.deps.stateDir);
@@ -171,8 +171,8 @@ export class AtomicAgentImporter {
 
   private async importDatabases(
     items: ImportItemResult<string>[],
-    selected: ReadonlySet<AtomicAgentOptionId>,
-    options: AtomicAgentRunOptions,
+    selected: ReadonlySet<ForgeworksAIOptionId>,
+    options: ForgeworksAIRunOptions,
   ): Promise<void> {
     const targets = this.deps.targets;
     if (!targets) {
@@ -221,7 +221,7 @@ export class AtomicAgentImporter {
   private importGrouping(
     items: ImportItemResult<string>[],
     sessionIds: ReadonlySet<string>,
-    options: AtomicAgentRunOptions,
+    options: ForgeworksAIRunOptions,
   ): void {
     try {
       const plan = mergeGroupingFrom({
@@ -252,8 +252,8 @@ export class AtomicAgentImporter {
 
   private importConfig(
     items: ImportItemResult<string>[],
-    selected: ReadonlySet<AtomicAgentOptionId>,
-    options: AtomicAgentRunOptions,
+    selected: ReadonlySet<ForgeworksAIOptionId>,
+    options: ForgeworksAIRunOptions,
   ): void {
     const sourcePath = join(this.deps.sourceDir, "config.json");
     let raw: Record<string, unknown> = {};
@@ -368,7 +368,7 @@ export class AtomicAgentImporter {
     }
   }
 
-  private importSecrets(items: ImportItemResult<string>[], options: AtomicAgentRunOptions): void {
+  private importSecrets(items: ImportItemResult<string>[], options: ForgeworksAIRunOptions): void {
     const sourceEnv = join(this.deps.sourceDir, ".env");
     const keys = listDotenvKeys(sourceEnv);
     if (keys.length === 0) {

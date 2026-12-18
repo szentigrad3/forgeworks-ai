@@ -2,7 +2,7 @@ import type { Key } from "ink";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { fetchOpenAiCompatModels } from "../../llm/provider/openai/fetch-openai-compat-models.js";
 import { OPENROUTER_MODELS_CATALOG } from "../../llm/provider/openrouter/openrouter-models-catalog.js";
 import { reduceTuiState } from "../agent-event-reducer.js";
@@ -52,14 +52,14 @@ vi.mock("../../config/llm-provider-commands.js", async (importOriginal) => {
       currentConfig = {
         ...currentConfig,
         llm: { ...currentConfig.llm!, activeTextProvider: id },
-      } as AtomicAgentConfig;
+      } as ForgeworksAIConfig;
     },
   };
 });
 
-let currentConfig: AtomicAgentConfig;
+let currentConfig: ForgeworksAIConfig;
 
-function configWithNous(baseUrl: string): AtomicAgentConfig {
+function configWithNous(baseUrl: string): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "nous",
@@ -76,10 +76,10 @@ function configWithNous(baseUrl: string): AtomicAgentConfig {
         },
       ],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
 }
 
-function configWithOpenRouter(): AtomicAgentConfig {
+function configWithOpenRouter(): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "or",
@@ -95,13 +95,13 @@ function configWithOpenRouter(): AtomicAgentConfig {
         },
       ],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
 }
 
 function configWithTwoProviders(
   nousBaseUrl: string,
   xaiBaseUrl: string,
-): AtomicAgentConfig {
+): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "nous",
@@ -126,7 +126,7 @@ function configWithTwoProviders(
         },
       ],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
 }
 
 function emptyKey(overrides: Partial<Key> = {}): Key {

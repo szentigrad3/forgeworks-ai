@@ -101,7 +101,7 @@ export class ServerTemplateRenderer {
       ) {
         this.unsupported = true;
         this.logger?.warn(
-          "llama-server has no /apply-template; local prompts stay in atag's own framing",
+          "llama-server has no /apply-template; local prompts stay in fai's own framing",
           { status: err.status },
         );
         return null;

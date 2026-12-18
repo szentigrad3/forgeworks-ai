@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import {
   buildFusionGuidance,
   formatFusionPastRunsLine,
 } from "./fusion-guidance.js";
 import { resolveFusionMachineFacts } from "./fusion-machine-facts.js";
 
-function config(): AtomicAgentConfig {
+function config(): ForgeworksAIConfig {
   return {
     localModels: {
       mode: "managed",
@@ -21,7 +21,7 @@ function config(): AtomicAgentConfig {
       ],
       runMode: { mode: "fusion", fusion: {} },
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 const PAST = [

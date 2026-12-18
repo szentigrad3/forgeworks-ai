@@ -57,7 +57,7 @@ describe("LocalModelsOrchestrator hybrid-recall intent", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-intent-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     vi.mocked(localLlm.getDaemonStatus).mockReset();
     vi.mocked(localLlm.getEmbeddingDaemonStatus).mockReset();
@@ -70,7 +70,7 @@ describe("LocalModelsOrchestrator hybrid-recall intent", () => {
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });

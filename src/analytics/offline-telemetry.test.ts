@@ -19,16 +19,16 @@ import {
  * "0 requests blocked".
  */
 describe("telemetry while offline mode is on (ATO-1085)", () => {
-  const savedEnv = process.env.ATOMIC_AGENT_OFFLINE;
+  const savedEnv = process.env.FORGEWORKS_OFFLINE;
 
   beforeEach(() => {
-    delete process.env.ATOMIC_AGENT_OFFLINE;
+    delete process.env.FORGEWORKS_OFFLINE;
     resetOfflineNetworkForTests();
   });
 
   afterEach(() => {
-    if (savedEnv === undefined) delete process.env.ATOMIC_AGENT_OFFLINE;
-    else process.env.ATOMIC_AGENT_OFFLINE = savedEnv;
+    if (savedEnv === undefined) delete process.env.FORGEWORKS_OFFLINE;
+    else process.env.FORGEWORKS_OFFLINE = savedEnv;
     resetOfflineNetworkForTests();
     resetFeatureFlagCache();
   });
@@ -65,10 +65,10 @@ describe("telemetry while offline mode is on (ATO-1085)", () => {
     expect(ph.capture).not.toHaveBeenCalled();
   });
 
-  it("PostHog: ATOMIC_AGENT_OFFLINE=1 drops events from a client built before it was read", () => {
+  it("PostHog: FORGEWORKS_OFFLINE=1 drops events from a client built before it was read", () => {
     const ph = posthog();
     const client = new AnalyticsClient({ installId: "x", platform: "linux", version: "1.0.0", posthog: ph });
-    process.env.ATOMIC_AGENT_OFFLINE = "1";
+    process.env.FORGEWORKS_OFFLINE = "1";
     client.capture("message_sent");
     expect(ph.capture).not.toHaveBeenCalled();
   });

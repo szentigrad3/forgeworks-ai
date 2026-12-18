@@ -145,8 +145,8 @@ describe.skipIf(process.platform === "win32")(
         req.category === "shell"
           ? { approved: true, grant: "category" }
           : { approved: false, reason: "no" };
-      await runDenied({ cmd: "atomic-agent", args: ["config", "secrets", "env"] });
-      await runDenied({ cmd: "cd . && npx atomic-agent config secrets env" });
+      await runDenied({ cmd: "forgeworks-ai", args: ["config", "secrets", "env"] });
+      await runDenied({ cmd: "cd . && npx forgeworks-ai config secrets env" });
       await runDenied({ cmd: "node dist/index.js config secrets env | cat" });
       expect(asked).toHaveLength(3);
       for (const req of asked) {

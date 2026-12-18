@@ -8,7 +8,7 @@
  * Linux installs it. LM Studio: `lms server start`.
  *
  * The process we spawn is detached and unreferenced: the server belongs to
- * its app, not to us, and quitting Atomic Agent never stops it.
+ * its app, not to us, and quitting Forgeworks AI never stops it.
  */
 
 import { spawn } from "node:child_process";

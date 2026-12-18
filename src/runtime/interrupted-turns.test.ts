@@ -45,7 +45,7 @@ describe("createInterruptedTurns", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-interrupted-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-interrupted-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file, turnOwnerProbe: probe(100) });
   });

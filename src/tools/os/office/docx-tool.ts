@@ -28,7 +28,7 @@ interface DocxArgs {
   replaceWith: string;
   all: boolean;
   overwrite: boolean;
-  /** Write the edit as Word tracked changes by "Atomic Agent" (append, replace). */
+  /** Write the edit as Word tracked changes by "Forgeworks AI" (append, replace). */
   track: boolean;
 }
 

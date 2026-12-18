@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { getConfig, resetConfigCache } from "../../config/index.js";
 import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
@@ -46,7 +46,7 @@ type RuntimeInferenceOptions = Pick<CreateAgentRuntimeOptions, "overrides">;
 const OLLAMA_RETRY_MS = 15_000;
 
 export async function connectRuntimeProviders(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   logger: StructuredLogger,
   local: Pick<RuntimeLocalProfile, "llama" | "modelAlias">,
   connected: Pick<RuntimeConnectedLocalProfile, "getLiveProfile" | "getLiveModelId">,
@@ -152,7 +152,7 @@ export async function connectRuntimeProviders(
 export type RuntimeProviders = Awaited<ReturnType<typeof connectRuntimeProviders>>;
 
 export function createRuntimeModelContext(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   providers: Pick<RuntimeProviders, "providerRegistry" | "resolveCurrentRunMode" | "resolveActiveModelName">,
   options: {
     /** Reads an Ollama model's real window (ATO-1276); swapped in tests. */
@@ -360,7 +360,7 @@ export function connectRuntimeFallback(
     sessionUsage?: SessionUsageLedger;
     /** Today's spend over every session, and the daily ceiling's source (ATO-649). */
     dailySpend?: DailySpendStore;
-    /** Tokens and spend per day and model, for `atomic-agent usage` (ATO-2352). */
+    /** Tokens and spend per day and model, for `forgeworks-ai usage` (ATO-2352). */
     usageHistory?: Pick<UsageHistoryStore, "record">;
     resolveModelPricing: RuntimeModelContext["resolveModelPricing"];
     resolveCatalogContextWindow?: RuntimeModelContext["resolveCatalogContextWindow"];

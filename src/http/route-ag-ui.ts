@@ -3,7 +3,7 @@
  *
  * A second way in next to `/v1/chat/completions`, for web frontends built
  * on AG-UI (CopilotKit, `@ag-ui/client`'s `HttpAgent`) so they talk to
- * `atag serve` without learning our own frames. The body is AG-UI's
+ * `fai serve` without learning our own frames. The body is AG-UI's
  * `RunAgentInput`:
  *
  *   { threadId, runId, messages: [{ id, role, content }], state?, tools?, context?, forwardedProps? }

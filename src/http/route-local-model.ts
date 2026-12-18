@@ -5,11 +5,11 @@ import { BodyTooLargeError, sendJson, type HttpHandler } from "./request-context
 import { defaultRawModelShareDeps, type RawModelUpstream } from "./route-raw-model.js";
 
 /**
- * ATO-2447: the bare local model for a coding CLI that `atag launch`
+ * ATO-2447: the bare local model for a coding CLI that `fai launch`
  * starts (Claude Code, Codex, OpenCode, ...).
  *
  * `/v1/messages`, `/v1/responses` and `/v1/chat/completions` on serve run
- * an Atomic Agent turn: the agent answers with its own tools and the CLI's
+ * an Forgeworks AI turn: the agent answers with its own tools and the CLI's
  * `tools` never reach the model. These routes run nothing of the agent.
  * They pass the CLI's request, tools and all, to the local model server the
  * agent uses (`localModels.url`: the managed llama-server or the one Atomic
@@ -51,7 +51,7 @@ export interface LocalModelHandlers {
 
 type Dialect = "openai" | "anthropic";
 
-const NOT_RUNNING = "The local model is not running. Start it with `atag models start` or in the Atomic Agent app, then try again.";
+const NOT_RUNNING = "The local model is not running. Start it with `fai models start` or in the Forgeworks AI app, then try again.";
 
 function errorBody(dialect: Dialect, status: number, message: string, code: string): unknown {
   return dialect === "anthropic" ? anthropicError(status, message) : openaiError(message, status >= 500 ? "server_error" : "invalid_request_error", null, code);
@@ -83,7 +83,7 @@ export function createLocalModelHandlers(deps: LocalModelDeps = { upstream: defa
       notFound: errorBody(
         dialect,
         404,
-        `The local model engine does not answer ${path} (an older build). Update it with \`atag models update\`, or use a CLI that speaks chat completions.`,
+        `The local model engine does not answer ${path} (an older build). Update it with \`fai models update\`, or use a CLI that speaks chat completions.`,
         "endpoint_unsupported",
       ),
     });

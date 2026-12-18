@@ -143,7 +143,7 @@ import { formatMonitorWakeLine } from "./monitor-wake-line.js";
 import { StarterAutostart } from "./onboarding/starter-autostart-controller.js";
 
 const DEBUG_BUNDLE_TRACE_LIMIT = 10;
-const DEBUG_BUNDLE_DIR_NAME = "atomic-agent-debug";
+const DEBUG_BUNDLE_DIR_NAME = "forgeworks-ai-debug";
 
 /**
  * A line `notify` puts in the transcript, plus — for the ones that are
@@ -191,7 +191,7 @@ export interface ChatOrchestratorOptions {
    * Facts source for the pre-turn local-model gate. Injectable so tests
    * stay hermetic — the default reads live config + disk, and a test
    * that never passes this would silently depend on the developer's own
-   * `~/.atomic-agent` state.
+   * `~/.forgeworks-ai` state.
    */
   readGateFacts?: () => LocalTurnGateFacts;
   /**
@@ -2351,7 +2351,7 @@ export class ChatOrchestrator {
 
   /**
    * Dump a zipped snapshot of the TUI state plus NDJSON traces for the
-   * most recent sessions into `~/Documents/atomic-agent-debug/`. The
+   * most recent sessions into `~/Documents/forgeworks-ai-debug/`. The
    * heavy work (readFile + zip compression) is off-thread via
    * `Promise`, but we stash the snapshot synchronously so the archive
    * reflects the exact UI state at the moment `/dump` was submitted.

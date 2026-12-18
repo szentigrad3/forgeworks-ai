@@ -722,12 +722,12 @@ const PLUGIN_CONSENT_FLAG_VERBS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The agent granting itself plugin consent: `atomic-agent plugin
+ * The agent granting itself plugin consent: `forgeworks-ai plugin
  * allow-code x`, or `plugin install|update … --accept-code`. Consent
  * only ever comes from a person, so these ask every time whatever the
  * level below full trust, and no `shell` grant covers them. Matched on
  * the words after `plugin`, not on the binary name: the same command
- * also runs as `atag`, `npx atomic-agent` or `node dist/index.js`.
+ * also runs as `fai`, `npx forgeworks-ai` or `node dist/index.js`.
  */
 function matchPluginConsent(
   segments: readonly (readonly string[])[],
@@ -794,7 +794,7 @@ function isPlaceholderVerb(verb: string, fedByXargs: boolean): boolean {
 }
 
 /**
- * The agent touching saved keys through its own CLI: `atomic-agent
+ * The agent touching saved keys through its own CLI: `forgeworks-ai
  * config secrets get|set|unset NAME` (ATO-1639) and `config secrets
  * env|keychain` (ATO-1647). `get` prints the value from .env or the OS
  * keychain without naming either file, so the path-based state-secret
@@ -803,14 +803,14 @@ function isPlaceholderVerb(verb: string, fedByXargs: boolean): boolean {
  * `.env`, a downgrade a prompt injection could ask for. Only the desktop
  * app and a person run these; like plugin consent they ask every time
  * below full trust and no `shell` grant covers them. Matched on the
- * words after `config`, not the binary name (`atag`, `npx atomic-agent`,
+ * words after `config`, not the binary name (`fai`, `npx forgeworks-ai`,
  * `node dist/index.js`); options between the words are skipped. A word
  * only known when the line runs asks too: the subcommand (`secrets $S`),
  * the `config` or `secrets` word before a known or computed subcommand
- * (`atag $A secrets env`, `atag config $S env`, the way
+ * (`fai $A secrets env`, `fai config $S env`, the way
  * `gitInvocations` reads `$g push -f`), and a subcommand that `xargs`
- * or `find -exec` supplies (`echo env | xargs atag config secrets`,
- * `xargs -I{} atag config secrets {}`, `xargs -I% ... secrets %`).
+ * or `find -exec` supplies (`echo env | xargs fai config secrets`,
+ * `xargs -I{} fai config secrets {}`, `xargs -I% ... secrets %`).
  */
 function matchSecretsAccess(
   segments: readonly (readonly string[])[],
@@ -863,11 +863,11 @@ function matchSecretsAccess(
 }
 
 /**
- * The agent approving its own learned skill draft (ATO-67): `atomic-agent
+ * The agent approving its own learned skill draft (ATO-67): `forgeworks-ai
  * skill learned approve <id>`. A draft is held because the turn that made
  * it read outside content, and only a person may let it become a live
  * skill, so this asks every time like `plugin allow-code`. Matched on the
- * words, not the binary name (`atag`, `node dist/cli/index.js`); the
+ * words, not the binary name (`fai`, `node dist/cli/index.js`); the
  * verb is compared case-insensitively because the command parser is.
  * `undo`, `discard` and the listing stay on the ordinary path.
  */

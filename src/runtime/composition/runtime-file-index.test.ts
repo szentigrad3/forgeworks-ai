@@ -3,15 +3,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { FileIndex } from "../../tools/files/index.js";
 import type { VisionModel } from "../../tools/os/media-text/media-text.js";
 import { createRuntimeFileIndex, fileIndexReaders, LOCAL_VISION_HINT, warnOcrUnavailableOnce } from "./runtime-file-index.js";
 
 // ATO-2501: `vision.indexFiles` hands My files its readers, read live.
-type ReaderConfig = Pick<AtomicAgentConfig, "paths" | "vision">;
+type ReaderConfig = Pick<ForgeworksAIConfig, "paths" | "vision">;
 
-function readerConfig(vision: Partial<AtomicAgentConfig["vision"]>): ReaderConfig {
+function readerConfig(vision: Partial<ForgeworksAIConfig["vision"]>): ReaderConfig {
   return {
     paths: { localModelsDataDir: "/models" },
     vision: { enabled: true, autoDetect: true, maxImageBytes: 1024, maxImagesPerCall: 4, ...vision },
@@ -56,11 +56,11 @@ describe("fileIndexReaders", () => {
     const readers = fileIndexReaders({
       readConfig: () => readerConfig({ indexFiles: true }),
       localVision: () => undefined,
-      tesseract: { load: async () => undefined, location: { root: "/opt/atomic-agent", sea: true } },
+      tesseract: { load: async () => undefined, location: { root: "/opt/forgeworks-ai", sea: true } },
     });
     expect(await readers.ocr()?.unavailableReason(["rus", "eng"])).toBe(
       `no vision model is configured: ${LOCAL_VISION_HINT}; ` +
-        'tesseract.js is not installed: install it with npm install --no-save --prefix "/opt/atomic-agent" tesseract.js@7.0.0, ' +
+        'tesseract.js is not installed: install it with npm install --no-save --prefix "/opt/forgeworks-ai" tesseract.js@7.0.0, ' +
         "then put rus.traineddata.gz and eng.traineddata.gz (5.6 MB, @tesseract.js-data 4.0.0_best_int) in " +
         join("/models", "tesseract", "4.0.0_best_int"),
     );

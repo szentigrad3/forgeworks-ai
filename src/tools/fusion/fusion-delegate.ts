@@ -207,7 +207,7 @@ export interface FusionDelegateDeps extends WorkerRunnerDeps {
   outcomeLog?: Pick<FusionOutcomeLog, "append">;
   /**
    * The agent's own state directory (`config.paths.stateDir`, usually
-   * `~/.atomic-agent`). A fan-out whose write scope lies inside it is
+   * `~/.forgeworks-ai`). A fan-out whose write scope lies inside it is
    * refused before the operator is asked (ATO-1267): workers have no
    * business there, and one yes would cover every file the agent keeps
    * for itself. Absent (tests, embedders), no such check.

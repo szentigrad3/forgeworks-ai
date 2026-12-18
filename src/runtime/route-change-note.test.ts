@@ -68,17 +68,17 @@ describe("route change note", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-route-note-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-route-note-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     writeConfig(AIML, "deepseek/deepseek-v4-flash");
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
   });
 

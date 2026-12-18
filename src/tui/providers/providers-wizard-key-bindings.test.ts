@@ -810,7 +810,7 @@ describe("handleProvidersWizardKey", () => {
       "GEMINI_API_KEY",
       "OPENAI_COMPAT_API_KEY",
       "OPENAI_API_KEY",
-      "ATOMIC_AGENT_OPENAI_API_KEY",
+      "FORGEWORKS_OPENAI_API_KEY",
     ] as const;
     const saved = new Map<string, string | undefined>();
     beforeEach(() => {
@@ -892,9 +892,9 @@ describe("handleProvidersWizardKey", () => {
     let previousStateDir: string | undefined;
 
     beforeEach(() => {
-      previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
+      previousStateDir = process.env.FORGEWORKS_STATE_DIR;
       stateDir = mkdtempSync(join(tmpdir(), "wizard-configure-"));
-      process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+      process.env.FORGEWORKS_STATE_DIR = stateDir;
       delete process.env.OPENROUTER_API_KEY;
       resetConfigCache();
     });
@@ -902,9 +902,9 @@ describe("handleProvidersWizardKey", () => {
     afterEach(() => {
       rmSync(stateDir, { recursive: true, force: true });
       if (previousStateDir === undefined) {
-        delete process.env.ATOMIC_AGENT_STATE_DIR;
+        delete process.env.FORGEWORKS_STATE_DIR;
       } else {
-        process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+        process.env.FORGEWORKS_STATE_DIR = previousStateDir;
       }
       delete process.env.OPENROUTER_API_KEY;
       resetConfigCache();

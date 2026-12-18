@@ -241,10 +241,10 @@ describe("tuiCommand mouse wiring", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "tui-mouse-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     // A Windows CI runner looks like the classic console, where the mouse
     // now starts off (ATO-249). These cases are about the wiring.
-    process.env.ATOMIC_AGENT_CONHOST_GUARD = "0";
+    process.env.FORGEWORKS_CONHOST_GUARD = "0";
     resetConfigCache();
     trackingCalls.enabled = 0;
     trackingCalls.disabled = 0;
@@ -261,8 +261,8 @@ describe("tuiCommand mouse wiring", () => {
     vi.useRealTimers();
     if (realStdin) Object.defineProperty(process, "stdin", realStdin);
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_CONHOST_GUARD;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_CONHOST_GUARD;
     resetConfigCache();
     vi.resetModules();
   });
@@ -328,7 +328,7 @@ describe("tuiCommand mouse wiring", () => {
   });
 
   it("starts with mouse reporting off on the classic Windows console (ATO-249)", async () => {
-    process.env.ATOMIC_AGENT_CONHOST_GUARD = "1";
+    process.env.FORGEWORKS_CONHOST_GUARD = "1";
     writeMouseConfig(true);
     const app = await bootTui();
     expect(trackingCalls.enabled).toBe(0);

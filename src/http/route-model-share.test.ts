@@ -21,14 +21,14 @@ let handle: HttpServerHandle | null = null;
 
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "route-model-share-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   resetConfigCache();
 });
 
 afterEach(async () => {
   if (handle) await handle.close();
   handle = null;
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   resetConfigCache();
   rmSync(stateDir, { recursive: true, force: true });
 });

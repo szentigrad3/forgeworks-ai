@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ApprovalGate } from "../../approval/approval-gate.js";
 import { createModelGuardReviewer } from "../../approval/guard-review.js";
 import { GuardRulesSource } from "../../approval/guard-rules.js";
@@ -11,7 +11,7 @@ import { resolveRiskReviewProvider } from "./runtime-risk-review.js";
 export interface SecurityGuardWiring {
   approvals: Pick<ApprovalGate, "setGuard">;
   stateDir: string;
-  readConfig: () => AtomicAgentConfig;
+  readConfig: () => ForgeworksAIConfig;
   complete: (params: RiskReviewCompletionParams) => Promise<CompletionResult>;
   resolveTransport: (providerId: string | undefined) => ToolCallTransport;
   sideCallSlotId: () => number;
@@ -22,7 +22,7 @@ export interface SecurityGuardWiring {
 /**
  * Install plain-text security rules (ATO-2111) on the gate. Always
  * installed; it does anything only while `<stateDir>/guard.md` or a
- * project's `.atomic-agent/guard.md` exists, read per call. The review
+ * project's `.forgeworks-ai/guard.md` exists, read per call. The review
  * runs on the smart-approval model (`agent.smartApprovalModel`, else a
  * local model, else the session's), see `resolveRiskReviewProvider`.
  */

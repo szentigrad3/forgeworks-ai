@@ -117,7 +117,7 @@ describe("startDaemon with a draft model (ATO-2424)", () => {
     expect(argv[argv.indexOf("--device-draft") + 1]).toBe("Metal0");
     expect(argv).not.toContain("--ctx-size-draft");
     expect(result.draftModel).toBe(draftPath);
-    expect(readFileSync(resolveLogFilePath(dataDir), "utf-8")).toContain(`[atomic-agent] launch: draft: on (${draftPath}, `);
+    expect(readFileSync(resolveLogFilePath(dataDir), "utf-8")).toContain(`[forgeworks-ai] launch: draft: on (${draftPath}, `);
   });
 
   it("with draftModel off spawns no draft flag and never runs --help", async () => {

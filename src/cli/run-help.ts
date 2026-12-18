@@ -1,14 +1,14 @@
-/** `atomic-agent run --help`. */
+/** `forgeworks-ai run --help`. */
 export const RUN_HELP =
   [
-    "atomic-agent run: chat with the agent over stdin",
+    "forgeworks-ai run: chat with the agent over stdin",
     "",
     "Usage:",
-    "  atomic-agent run [options]           interactive: one message per line",
-    '  echo "<goal>" | atomic-agent run     one-shot: answer on stdout, logs on stderr',
+    "  forgeworks-ai run [options]           interactive: one message per line",
+    '  echo "<goal>" | forgeworks-ai run     one-shot: answer on stdout, logs on stderr',
     "                                       (each piped line is a separate turn)",
-    '  atomic-agent run [options] "<goal>"  one turn with this message',
-    '  cat log | atomic-agent run "<goal>"  the piped text is added to the message',
+    '  forgeworks-ai run [options] "<goal>"  one turn with this message',
+    '  cat log | forgeworks-ai run "<goal>"  the piped text is added to the message',
     "",
     "Options:",
     "  --cwd <dir>          Working directory for OS tools (default: current directory)",

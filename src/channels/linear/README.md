@@ -5,7 +5,7 @@ Owner: src/channels/linear/
 
 Mention the agent in a Linear issue comment, or assign it the issue, and it starts working and answers as a comment in the same thread (ATO-2324). Each issue is one conversation: later mentions on the same issue continue the same session (`<stateDir>/linear-session.json`). The channel never edits an issue on its own; changing a status is a tool call, which goes through the approval gate, and the approval prompt arrives as a comment you answer with `yes <code>` or `no <code>`.
 
-Linear reaches the agent in one of two ways, and Atomic Agent runs no relay in either: a signed webhook to a small endpoint on your machine (instant, needs a tunnel), or polling the Linear API once a minute (no public address, no tunnel; see "Without a public address" below). The channel is off by default and only answers the Linear users you list as owners. Same design as the Cline CLI Linear connector (Apache-2.0): signed webhook in, GraphQL `commentCreate` out.
+Linear reaches the agent in one of two ways, and Forgeworks AI runs no relay in either: a signed webhook to a small endpoint on your machine (instant, needs a tunnel), or polling the Linear API once a minute (no public address, no tunnel; see "Without a public address" below). The channel is off by default and only answers the Linear users you list as owners. Same design as the Cline CLI Linear connector (Apache-2.0): signed webhook in, GraphQL `commentCreate` out.
 
 ## Quick setup: `atag connect linear` (ATO-2464)
 
@@ -15,12 +15,12 @@ Linear reaches the agent in one of two ways, and Atomic Agent runs no relay in e
 
 ## 1. Create an API key and a webhook in Linear
 
-1. Linear, Settings, Account, Security & access, **Personal API keys**: create a key (`lin_api_...`). The agent posts its comments as this key's user. A separate Linear member for the agent (for example "Atomic Agent") keeps its comments apart from yours; your own key works too.
+1. Linear, Settings, Account, Security & access, **Personal API keys**: create a key (`lin_api_...`). The agent posts its comments as this key's user. A separate Linear member for the agent (for example "Forgeworks AI") keeps its comments apart from yours; your own key works too.
 2. Linear, Settings, API, **Webhooks**, New webhook: URL is your public tunnel URL plus `/linear/webhook` (step 3), resource types **Comments** and **Issues**. Copy the **signing secret** (shown once).
 
-## 2. Configure Atomic Agent
+## 2. Configure Forgeworks AI
 
-Secrets go in `<stateDir>/.env` (normally `~/.atomic-agent/.env`), never in `config.json`:
+Secrets go in `<stateDir>/.env` (normally `~/.forgeworks-ai/.env`), never in `config.json`:
 
 ```
 LINEAR_API_KEY=lin_api_...
@@ -78,7 +78,7 @@ Skip the webhook and the tunnel: save only `LINEAR_API_KEY` and leave `LINEAR_WE
 
 ## As a Linear app: agent sessions (ATO-2464)
 
-Installed in the workspace as a Linear app (OAuth with `actor=app`, scopes `app:assignable` and `app:mentionable`), Atomic Agent shows up in Linear as its own member: people @mention it or delegate an issue to it, and Linear opens an **agent session** with live progress, the way Cursor, Devin and Codex work in Linear. Put the app's access token in `LINEAR_API_KEY` (an OAuth token is sent as `Bearer`) and enable the app webhook's **Agent session events**; they come signed to the same `/linear/webhook` endpoint ([linear-agent-session.ts](linear-agent-session.ts)).
+Installed in the workspace as a Linear app (OAuth with `actor=app`, scopes `app:assignable` and `app:mentionable`), Forgeworks AI shows up in Linear as its own member: people @mention it or delegate an issue to it, and Linear opens an **agent session** with live progress, the way Cursor, Devin and Codex work in Linear. Put the app's access token in `LINEAR_API_KEY` (an OAuth token is sent as `Bearer`) and enable the app webhook's **Agent session events**; they come signed to the same `/linear/webhook` endpoint ([linear-agent-session.ts](linear-agent-session.ts)).
 
 - `created`: the channel answers "Working on it." as a `thought` at once (Linear marks a session unresponsive after ten seconds without one), then runs the request with Linear's own `promptContext` and posts the answer as a `response`. A failure is an `error` activity.
 - `prompted`: a follow-up in the session continues the issue's conversation (the same session as comment mentions on that issue). Stop in Linear cancels the running turn. `yes <code>` answers an approval, which the agent posts as an `elicitation`; `/status`, `/new` and `/cancel` work as in comments.

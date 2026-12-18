@@ -69,7 +69,7 @@ describe("handleSlackSlashCommand", () => {
   it("a bare /atomic shows the help", async () => {
     const { ctx, posted } = makeCtx();
     await handleSlackSlashCommand(slash(""), ctx);
-    expect(posted[0]?.text).toMatch(/Atomic Agent on Slack/);
+    expect(posted[0]?.text).toMatch(/Forgeworks AI on Slack/);
   });
 
   it("/atomic status reads the DM session", async () => {

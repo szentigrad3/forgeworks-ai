@@ -1,5 +1,5 @@
 /**
- * Build the atomic-agent deb and rpm from the release bundles with nfpm, and render the AUR
+ * Build the forgeworks-ai deb and rpm from the release bundles with nfpm, and render the AUR
  * PKGBUILD. Names, versions and the PKGBUILD filling are in linux-packaging.ts.
  *
  *   npx tsx scripts/linux-packages.ts build [--version X.Y.Z] [--archives bundle] [--out dist/pkg]
@@ -7,8 +7,8 @@
  *   npx tsx scripts/linux-packages.ts pkgbuild --product desktop --version X.Y.Z --sums SHA256SUMS.txt [--out .]
  *
  * `build` runs on Linux (it needs nfpm, tar and readelf from binutils) for both architectures at
- * once: a package is the release archive `atomic-agent-<slug>.tar.gz` extracted under
- * /usr/lib/atomic-agent, nothing is compiled or run. It signs the rpm when RPM_SIGNING_KEY_FILE
+ * once: a package is the release archive `forgeworks-ai-<slug>.tar.gz` extracted under
+ * /usr/lib/forgeworks-ai, nothing is compiled or run. It signs the rpm when RPM_SIGNING_KEY_FILE
  * names an armored private key (its passphrase in NFPM_RPM_PASSPHRASE); unset, the rpm is unsigned
  * (a dry run). Each package gets a `<name>.sha256` beside it, as the bundles have.
  *
@@ -54,7 +54,7 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
 /** The ELF files of a bundle whose glibc requirements decide the package's dependency. */
 const ELF_FILES = [
-  "atomic-agent",
+  "forgeworks-ai",
   "node_modules/better-sqlite3/build/Release/better_sqlite3.node",
   "vendor/rg",
 ];
@@ -94,9 +94,9 @@ function extractBundle(archive: string, target: PackageTarget, into: string): st
   mkdirSync(into, { recursive: true });
   run("tar", ["-xzf", archive, "-C", into]);
   const tree = join(into, target.slug);
-  if (!existsSync(join(tree, "atomic-agent"))) fail(`${archive} has no ${target.slug}/atomic-agent`);
+  if (!existsSync(join(tree, "forgeworks-ai"))) fail(`${archive} has no ${target.slug}/forgeworks-ai`);
   // Modes travel in the archive, but a bundle re-packed on the way here may have lost them.
-  chmodSync(join(tree, "atomic-agent"), 0o755);
+  chmodSync(join(tree, "forgeworks-ai"), 0o755);
   if (existsSync(join(tree, "vendor", "rg"))) chmodSync(join(tree, "vendor", "rg"), 0o755);
   return tree;
 }
@@ -121,7 +121,7 @@ function treeGlibc(tree: string): string {
     return floor;
   });
   const floor = maxGlibc(floors);
-  if (!floor) fail(`${tree}/atomic-agent references no GLIBC_ version`);
+  if (!floor) fail(`${tree}/forgeworks-ai references no GLIBC_ version`);
   return floor;
 }
 
@@ -133,7 +133,7 @@ function writeDigest(file: string): void {
 function build(): void {
   const archives = resolve(option("archives", join(ROOT, "bundle")));
   const out = resolve(option("out", join(ROOT, "dist", "pkg")));
-  const stage = mkdtempSync(join(tmpdir(), "atomic-agent-pkg-"));
+  const stage = mkdtempSync(join(tmpdir(), "forgeworks-ai-pkg-"));
   try {
     const trees = PACKAGE_TARGETS.map((target) => {
       const tree = extractBundle(archivePath(archives, target), target, join(stage, target.slug));
@@ -207,4 +207,31 @@ function pkgbuild(): void {
 const command = argv[2];
 if (command === "build") build();
 else if (command === "pkgbuild") pkgbuild();
-else fail("usage: linux-packages.ts build|pkgbuild [options]; see the header of this file");
+else if (command === "appimage") appimage();
+else fail("usage: linux-packages.ts build|pkgbuild|appimage [options]; see the header of this file");
+
+function appimage(): void {
+  const archives = resolve(option("archives", join(ROOT, "bundle")));
+  const out = resolve(option("out", join(ROOT, "dist", "appimage")));
+  const version = option("version", (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string }).version);
+  const stage = mkdtempSync(join(tmpdir(), "forgeworks-ai-appimage-"));
+  mkdirSync(out, { recursive: true });
+
+  const linuxTargets = PACKAGE_TARGETS.filter((t) => t.slug.startsWith("linux"));
+  if (linuxTargets.length === 0) fail("no Linux targets in PACKAGE_TARGETS");
+
+  try {
+    for (const target of linuxTargets) {
+      const archive = join(archives, `forgeworks-ai-${target.slug}.tar.gz`);
+      if (!existsSync(archive)) fail(`${archive} missing; build the Linux bundle first`);
+      const tree = extractBundle(archive, target, join(stage, target.slug));
+      const appdir = join(out, `forgeworks-ai-${version}-${target.slug}`, "AppDir");
+      rmSync(appdir, { recursive: true, force: true });
+      run("npx", ["tsx", "scripts/linux-appimage.ts", "build", "--bundle", tree, "--out", out, "--version", version], { cwd: ROOT });
+      stdout.write(`AppDir ready for ${target.slug}: ${appdir}\n`);
+    }
+    stdout.write(`AppDir(s) ready in ${out}\n`);
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}

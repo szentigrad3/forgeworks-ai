@@ -252,7 +252,7 @@ export class Scheduler {
 
   /**
    * Execute one tick explicitly. Exposed for tests and for the
-   * `atomic-agent task tick` CLI so operators can drain due tasks
+   * `forgeworks-ai task tick` CLI so operators can drain due tasks
    * without waiting for the interval. Re-entry guard identical to the
    * interval-driven path.
    */

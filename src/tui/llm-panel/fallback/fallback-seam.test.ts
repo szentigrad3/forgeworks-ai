@@ -19,7 +19,7 @@ import { createInitialTuiState, type TuiState } from "../../tui-state.js";
 import { handleLlmPanelKey } from "../llm-panel-key-bindings.js";
 import { FallbackOrchestrator } from "./fallback-orchestrator.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 /**
  * The UI→orchestrator seam, end to end: a KEYPRESS in the Fallback pane

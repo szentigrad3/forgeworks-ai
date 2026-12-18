@@ -19,7 +19,7 @@ import {
   reopenOnboarding,
 } from "./rerun-onboarding.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 const STAMP = "2026-09-01T10:00:00.000Z";
 
 function escKey(): Key {

@@ -13,14 +13,14 @@ import { TaskStore } from "../tasks/index.js";
 
 export const IMPORT_ATOMIC_DESKTOP_HELP =
   [
-    "atomic-agent import atomic-desktop — merge an old desktop state dir into this one",
+    "forgeworks-ai import atomic-desktop — merge an old desktop state dir into this one",
     "",
     "Usage:",
-    "  atomic-agent import atomic-desktop --source <dir> [--json]",
+    "  forgeworks-ai import atomic-desktop --source <dir> [--json]",
     "",
-    "Merges the databases of the Atomic Agent desktop app's former state dir",
-    "(~/.atomic-agent-desktop) into the current one (ATOMIC_AGENT_STATE_DIR,",
-    "default ~/.atomic-agent). Safe to re-run: a second run imports nothing new.",
+    "Merges the databases of the Forgeworks AI desktop app's former state dir",
+    "(~/.forgeworks-ai-desktop) into the current one (FORGEWORKS_STATE_DIR,",
+    "default ~/.forgeworks-ai). Safe to re-run: a second run imports nothing new.",
     "The source is only read, through a snapshot; it is never written or removed.",
     "",
     "  sessions        copied by id; an id already here is kept as it is",
@@ -39,7 +39,7 @@ export const IMPORT_ATOMIC_DESKTOP_HELP =
   ].join("\n") + "\n";
 
 /**
- * `atomic-agent import atomic-desktop`: the database half of moving the
+ * `forgeworks-ai import atomic-desktop`: the database half of moving the
  * desktop app onto the shared state dir (ATO-416). Non-interactive on
  * purpose — the desktop runs it once at startup — and safe beside a TUI
  * or `serve` holding the target databases open: every write is a short

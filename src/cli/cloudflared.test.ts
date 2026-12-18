@@ -112,15 +112,15 @@ describe("findOnPath", () => {
   });
 
   it("the per-OS hint names only this OS's installer and the command to run again (ATO-2758)", () => {
-    const mac = cloudflaredInstallHint("atag pair --remote", "darwin");
+    const mac = cloudflaredInstallHint("fai pair --remote", "darwin");
     expect(mac).toContain("brew install cloudflared");
     expect(mac).not.toContain("winget");
-    expect(mac).toContain("run atag pair --remote again");
+    expect(mac).toContain("run fai pair --remote again");
     expect(mac).not.toContain("serve");
-    const win = cloudflaredInstallHint("atag pair --remote", "win32");
+    const win = cloudflaredInstallHint("fai pair --remote", "win32");
     expect(win).toContain("winget install --id Cloudflare.cloudflared");
     expect(win).not.toContain("brew");
-    const linux = cloudflaredInstallHint("atag pair --remote", "linux");
+    const linux = cloudflaredInstallHint("fai pair --remote", "linux");
     expect(linux).toContain("developers.cloudflare.com");
     expect(linux).not.toContain("brew");
   });

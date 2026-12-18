@@ -27,7 +27,7 @@ describe("SkillsOrchestrator analytics", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "skills-analytics-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     resetConfigCache();
     reportProductEvent = vi.fn();
     const runtime = {

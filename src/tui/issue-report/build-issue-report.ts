@@ -224,7 +224,7 @@ function buildTitle(
     const short = line.length > 90 ? `${line.slice(0, 87)}…` : line;
     return `Turn failed ${short}`.trim();
   }
-  return `Issue report from atomic-agent v${facts.version}`;
+  return `Issue report from forgeworks-ai v${facts.version}`;
 }
 
 function buildHeader(
@@ -267,7 +267,7 @@ function buildHeader(
     "",
     table,
     "",
-    `_Filed from atomic-agent's \`/report\`. Title: ${title}_`,
+    `_Filed from forgeworks-ai's \`/report\`. Title: ${title}_`,
   ].join("\n");
 }
 

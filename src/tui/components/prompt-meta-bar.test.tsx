@@ -483,7 +483,7 @@ describe("the meta bar while the provider is down", () => {
     const notice = (
       <Box flexShrink={META_SLOT_SHRINK} minWidth={0}>
         <Text wrap="truncate">
-          saved settings to ~/.atomic-agent/config.json
+          saved settings to ~/.forgeworks-ai/config.json
         </Text>
       </Box>
     );

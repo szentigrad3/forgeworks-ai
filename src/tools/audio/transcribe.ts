@@ -109,7 +109,7 @@ function tail(text: string, max = 600): string {
  * their published SHA-256. macOS has no upstream CLI build, so there
  * the user's `brew install whisper-cpp` stays the route and a missing
  * binary answers with that line. A binary named by
- * `ATOMIC_AGENT_WHISPER_BIN` or found on PATH is used as is.
+ * `FORGEWORKS_WHISPER_BIN` or found on PATH is used as is.
  */
 export function buildAudioTranscribeTool(options: AudioTranscribeToolOptions): ToolDefinition {
   const run = options.run ?? runProcess;

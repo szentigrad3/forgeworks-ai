@@ -252,11 +252,11 @@ describe("tasks.minIntervalMs at runtime (#548)", () => {
   afterEach(async () => {
     if (harness) await harness.cleanup();
     harness = null;
-    delete process.env.ATOMIC_AGENT_TASKS_MIN_INTERVAL_MS;
+    delete process.env.FORGEWORKS_TASKS_MIN_INTERVAL_MS;
   });
 
-  it("the booted runner enforces ATOMIC_AGENT_TASKS_MIN_INTERVAL_MS", async () => {
-    process.env.ATOMIC_AGENT_TASKS_MIN_INTERVAL_MS = "30000";
+  it("the booted runner enforces FORGEWORKS_TASKS_MIN_INTERVAL_MS", async () => {
+    process.env.FORGEWORKS_TASKS_MIN_INTERVAL_MS = "30000";
     harness = await startTestHarness();
     const session = harness.runtime.createSession();
     const create = (everyMs: number) =>

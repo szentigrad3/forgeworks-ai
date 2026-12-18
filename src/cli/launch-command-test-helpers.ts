@@ -1,4 +1,4 @@
-/** Shared fakes for the `atag launch` tests (launch-command*.test.ts). */
+/** Shared fakes for the `fai launch` tests (launch-command*.test.ts). */
 import { EventEmitter } from "node:events";
 import type { spawn as nodeSpawn } from "node:child_process";
 

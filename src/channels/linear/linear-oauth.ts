@@ -1,11 +1,11 @@
 /**
- * Installing Atomic Agent as a Linear app (ATO-2464): OAuth 2.0 with
+ * Installing Forgeworks AI as a Linear app (ATO-2464): OAuth 2.0 with
  * `actor=app`, so the agent acts as its own workspace member and can be
  * mentioned and delegated to (Linear Agents API).
  *
  * The user creates an OAuth application in Linear (Settings, API, OAuth
  * applications) with the redirect URL `http://localhost:3980/linear/oauth/callback`;
- * `atag connect linear --app` opens the authorize page, catches the code
+ * `fai connect linear --app` opens the authorize page, catches the code
  * on that local address (127.0.0.1 only, checked against a random
  * `state`), and trades it for an access token. Linear app tokens can
  * expire; the refresh token and client secret are saved next to it so
@@ -101,7 +101,7 @@ export function refreshLinearToken(
 }
 
 const DONE_PAGE =
-  "<!doctype html><meta charset=utf-8><title>Atomic Agent</title><p style=\"font-family:system-ui\">Linear is connected. You can close this tab and go back to the terminal.</p>";
+  "<!doctype html><meta charset=utf-8><title>Forgeworks AI</title><p style=\"font-family:system-ui\">Linear is connected. You can close this tab and go back to the terminal.</p>";
 
 /**
  * Wait for Linear to redirect the browser back with `?code=...&state=...`.
@@ -117,7 +117,7 @@ export function waitForLinearOAuthCode(state: string, timeoutMs = 5 * 60_000, po
       }
       const code = url.searchParams.get("code");
       if (url.searchParams.get("state") !== state || !code) {
-        res.writeHead(400, { "Content-Type": "text/plain" }).end("This sign-in link is not the one Atomic Agent opened.");
+        res.writeHead(400, { "Content-Type": "text/plain" }).end("This sign-in link is not the one Forgeworks AI opened.");
         if (url.searchParams.get("error")) finish(new Error("Linear sign-in was cancelled"));
         return;
       }

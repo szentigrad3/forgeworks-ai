@@ -59,7 +59,7 @@ export interface TelegramConfig {
   /**
    * Live streamed replies (ATO-634). Optional and presence-driven: an
    * absent key means the built-in default (`"private"`), so older files
-   * need no migration. `ATOMIC_AGENT_TELEGRAM_STREAM_REPLIES` overrides
+   * need no migration. `FORGEWORKS_TELEGRAM_STREAM_REPLIES` overrides
    * it for one process.
    */
   streamReplies?: TelegramStreamReplies;

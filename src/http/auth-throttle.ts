@@ -77,7 +77,7 @@ export function isLoopbackAddress(address: string): boolean {
 
 /**
  * ATO-2308: the address auth failures are counted against. Usually the
- * socket's own address. `atag pair --remote` puts a cloudflared quick
+ * socket's own address. `fai pair --remote` puts a cloudflared quick
  * tunnel in front of serve's loopback port, so every caller from the
  * internet arrives from 127.0.0.1 and would never be counted; cloudflared
  * names the real caller in `cf-connecting-ip` (Cloudflare sets it at its
@@ -97,7 +97,7 @@ export function throttleAddress(req: Pick<IncomingMessage, "socket" | "headers">
  * ATO-2308: whether a request really comes from this machine, for routes
  * that give something only to a local caller (`/health` process fields,
  * the saved-keys routes). A loopback socket is not enough: through the
- * `atag pair --remote` cloudflared tunnel every internet caller arrives
+ * `fai pair --remote` cloudflared tunnel every internet caller arrives
  * from 127.0.0.1, and cloudflared marks those requests with
  * `cf-connecting-ip`. Any request carrying that header is treated as
  * remote, whatever its value; a local program that sends it only loses.

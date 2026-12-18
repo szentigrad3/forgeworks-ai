@@ -19,12 +19,12 @@ type Emitted = { type: string; failure?: unknown; line?: string };
 let stateDir: string;
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "local-models-core-failure-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   resetConfigCache();
   vi.mocked(downloadBackend).mockReset();
 });
 afterEach(() => {
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   resetConfigCache();
   rmSync(stateDir, { recursive: true, force: true });
 });

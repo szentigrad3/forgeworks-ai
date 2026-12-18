@@ -523,17 +523,17 @@ describe("LlmHealthPoller — gated on the active text provider", () => {
   };
 
   beforeEach(() => {
-    previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    previousStateDir = process.env.FORGEWORKS_STATE_DIR;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     spy = vi.spyOn(healthModule, "checkLlamaServer");
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
     if (previousStateDir === undefined) {
-      delete process.env.ATOMIC_AGENT_STATE_DIR;
+      delete process.env.FORGEWORKS_STATE_DIR;
     } else {
-      process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+      process.env.FORGEWORKS_STATE_DIR = previousStateDir;
     }
     rmSync(getUserConfigPath(stateDir), { force: true });
     resetConfigCache();

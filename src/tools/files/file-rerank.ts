@@ -16,7 +16,7 @@ export interface Reranker {
 }
 
 /** The variable that turns reranking on; documented in `config/env-settings.ts`. */
-export const RERANK_URL_ENV = "ATOMIC_AGENT_RERANK_URL";
+export const RERANK_URL_ENV = "FORGEWORKS_RERANK_URL";
 const DEFAULT_TIMEOUT_MS = 10_000;
 /** Longest document text sent; rerankers truncate to their context anyway. */
 export const RERANK_DOCUMENT_CHARS = 2000;
@@ -85,7 +85,7 @@ export function parseRerankResponse(body: unknown, count: number): RerankScore[]
 }
 
 /**
- * The reranker `ATOMIC_AGENT_RERANK_URL` names, or `null` (the default:
+ * The reranker `FORGEWORKS_RERANK_URL` names, or `null` (the default:
  * off). Only a server on this machine or the local network is used,
  * since file text is sent to it; any other URL is ignored with a warning.
  */
@@ -93,7 +93,7 @@ export function rerankerFromEnv(
   env: Readonly<Record<string, string | undefined>>,
   warn: (message: string) => void = () => {},
 ): Reranker | null {
-  const url = env["ATOMIC_AGENT_RERANK_URL"]?.trim();
+  const url = env["FORGEWORKS_RERANK_URL"]?.trim();
   if (!url) return null;
   if (!isLocalServerUrl(url)) {
     warn(`${RERANK_URL_ENV} is not a local server; reranking stays off so file text stays on this machine`);

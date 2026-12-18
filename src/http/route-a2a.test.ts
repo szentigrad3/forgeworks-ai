@@ -84,7 +84,7 @@ describe("A2A agent card and JSON-RPC (ATO-693)", () => {
     expect(res.status).toBe(200);
     const card = (await res.json()) as Record<string, unknown>;
     expect(card.protocolVersion).toBe(A2A_PROTOCOL_VERSION);
-    expect(card.name).toBe("Atomic Agent");
+    expect(card.name).toBe("Forgeworks AI");
     expect(card.url).toBe(`${harness.baseUrl}/api/a2a`);
     expect(card.preferredTransport).toBe("JSONRPC");
     expect(card.capabilities).toMatchObject({ streaming: false });

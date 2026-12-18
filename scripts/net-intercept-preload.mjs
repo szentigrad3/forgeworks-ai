@@ -3,7 +3,7 @@
 // Loaded with `node --import <this file>` (or the same flag in NODE_OPTIONS,
 // which also reaches every Node grandchild: MCP servers, workers, helpers).
 // Any attempt to reach a host that is not this machine is
-//   - written as one JSON line to $ATOMIC_AGENT_NET_INTERCEPT_LOG, and
+//   - written as one JSON line to $FORGEWORKS_NET_INTERCEPT_LOG, and
 //   - failed before a packet leaves (ECONNREFUSED / ENOTFOUND), so a test
 //     never depends on the network and never leaks anything through it.
 // Loopback (127.0.0.0/8, ::1, localhost, 0.0.0.0) and unix sockets / named
@@ -20,7 +20,7 @@ import dgram from "node:dgram";
 import dns from "node:dns";
 import net from "node:net";
 
-const LOG = process.env.ATOMIC_AGENT_NET_INTERCEPT_LOG || "";
+const LOG = process.env.FORGEWORKS_NET_INTERCEPT_LOG || "";
 
 /** True for this machine: loopback addresses and names, the unspecified address. */
 export function isLocalHost(host) {

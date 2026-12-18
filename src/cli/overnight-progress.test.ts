@@ -156,13 +156,13 @@ describe("overnight progress", () => {
 describe("formatTelegramUndelivered (ATO-1358)", () => {
   it("names the other agent holding Telegram", () => {
     const line = formatTelegramUndelivered(
-      "channel-locked: already running in another atomic-agent (pid 4242)",
+      "channel-locked: already running in another forgeworks-ai (pid 4242)",
       "t-9",
     );
     expect(line).toContain("telegram report not sent");
     expect(line).toContain("pid 4242");
     expect(line).toContain("the desktop app or the TUI");
-    expect(line).toContain("atomic-agent task show t-9");
+    expect(line).toContain("forgeworks-ai task show t-9");
     expect(line).not.toContain("channel-locked:");
   });
 

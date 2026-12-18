@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { attachFailingLink } from "../../llm/fallback/index.js";
 import { LlamaServerError, LocalEngineDownError, LocalPortTakenError, TransportError } from "../../llm/index.js";
 import { describeLlmFailure, type LlmFailureContextDeps } from "./llm-failure-context.js";
@@ -10,15 +10,15 @@ function config(opts: {
   mode?: "managed" | "external";
   engine?: "atomic-core" | "llama-server";
   llm?: { activeTextProvider: string; providers: Array<{ id: string; kind: string }> };
-}): AtomicAgentConfig {
+}): ForgeworksAIConfig {
   return {
     llm: opts.llm ? { ...opts.llm, activeEmbeddingProvider: "local-llama-embed", toolTransport: "auto" } : undefined,
     localModels: { mode: opts.mode ?? "managed", url: "http://127.0.0.1:8080", managed: { engine: opts.engine ?? "atomic-core" } },
     paths: { localModelsDataDir: "/state/models" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
-function deps(cfg: AtomicAgentConfig, state: ReturnType<LlmFailureContextDeps["readDaemonPidState"]> = "dead") {
+function deps(cfg: ForgeworksAIConfig, state: ReturnType<LlmFailureContextDeps["readDaemonPidState"]> = "dead") {
   return { readConfig: () => cfg, readDaemonPidState: vi.fn(() => state) };
 }
 

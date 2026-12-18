@@ -9,6 +9,7 @@ import {
   collectSessionHistory,
   dedupeByPath,
   dropMissingDirs,
+  matchTier,
   normalizeForMatch,
   resolveDirectPath,
   sortCandidates,
@@ -39,6 +40,8 @@ export interface OsFsLocateProjectDeps {
   listRecentSessions: (limit: number) => readonly RecentSessionDir[];
   /** User-declared project roots (`projects.roots`, config v36). */
   projectRoots: readonly string[];
+  /** Registered project sources (`projects.sources`, config v38). */
+  projectSources: readonly { path: string; name?: string; description?: string }[];
 }
 
 const DEFAULT_CANDIDATE_LIMIT = 8;
@@ -92,6 +95,21 @@ export function buildOsFsLocateProjectTool(
         ctx.signal,
       );
       collected.push(...rootScan.candidates);
+
+      // Registered project sources are individual directories the user
+      // wants the agent to know about. Match them by basename like any
+      // other candidate; they use configured-root priority.
+      for (const source of deps.projectSources) {
+        const tier = matchTier(basename(source.path), query);
+        if (tier !== null) {
+          collected.push({
+            path: source.path,
+            source: "configured-root",
+            tier,
+            recency: 0,
+          });
+        }
+      }
 
       // realpath before dedupe: the same dir reached via different
       // spellings (/tmp vs /private/tmp, symlinked session cwd) must

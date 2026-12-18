@@ -2,7 +2,7 @@ import type { AgentLoopEvent } from "../agent/agent-contract.js";
 import type { SessionState } from "../session/session-state.js";
 
 /**
- * The machine-readable output of `atomic-agent run --output-format
+ * The machine-readable output of `forgeworks-ai run --output-format
  * json|stream-json` (ATO-2307). `stream-json` (also `--json`) writes one
  * JSON object per stdout line as the run goes, in the spirit of
  * `claude -p --output-format stream-json` and `codex exec --json`;

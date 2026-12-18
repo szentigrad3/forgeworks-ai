@@ -40,7 +40,7 @@ describe("LocalModelsOrchestrator snapshot: rejected key", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-auth-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     previousFetch = globalThis.fetch;
     // The backend-release probe is the only network in refresh().
@@ -50,7 +50,7 @@ describe("LocalModelsOrchestrator snapshot: rejected key", () => {
 
   afterEach(() => {
     globalThis.fetch = previousFetch;
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });

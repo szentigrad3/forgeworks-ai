@@ -24,7 +24,7 @@ posix("sign-in folders and the named-token file (ATO-2496)", () => {
 
   beforeEach(() => {
     home = mkdtempSync(join(tmpdir(), "secret-dirs-"));
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     work = join(home, "project");
     mkdirSync(join(stateDir, "auth"), { recursive: true });
     mkdirSync(join(stateDir, "mcp-oauth"), { recursive: true });

@@ -33,4 +33,4 @@ const RESERVED = new Set([
   "PYTHONPATH",
 ]);
 
-const RESERVED_PREFIXES = ["ATOMIC_AGENT_", "LD_", "DYLD_", "NODE_TLS_"];
+const RESERVED_PREFIXES = ["FORGEWORKS_", "LD_", "DYLD_", "NODE_TLS_"];

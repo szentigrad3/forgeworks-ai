@@ -57,7 +57,7 @@ describe("LocalModelsOrchestrator Atomic Core CPU-build fallback", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-core-cpufb-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process, "platform", "get").mockReturnValue("win32");
     vi.spyOn(process, "arch", "get").mockReturnValue("x64");
     resetConfigCache();
@@ -79,7 +79,7 @@ describe("LocalModelsOrchestrator Atomic Core CPU-build fallback", () => {
     vi.restoreAllMocks();
     setConfiguredBackendVariant("auto");
     setConfiguredCoreBackendVariant("auto");
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -104,7 +104,7 @@ describe("LocalModelsOrchestrator Atomic Core CPU-build fallback", () => {
     expect(localLlm.revertCoreCpuFallback).not.toHaveBeenCalled();
     const lines = actions.map(a => a.line).filter(Boolean);
     expect(lines.some(l => l!.includes("falling back to the CPU build (slower)"))).toBe(true);
-    expect(lines.some(l => l!.includes('coreBackendVariant "cpu"') && l!.includes("atomic-agent models update"))).toBe(true);
+    expect(lines.some(l => l!.includes('coreBackendVariant "cpu"') && l!.includes("forgeworks-ai models update"))).toBe(true);
     const [, dlOpts] = vi.mocked(localLlm.fallBackToCoreCpuBuild).mock.calls[0]! as [string, { signal?: AbortSignal }];
     expect(dlOpts.signal).toBeInstanceOf(AbortSignal);
   });

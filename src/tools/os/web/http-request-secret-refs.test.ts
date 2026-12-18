@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { ApprovalGate, type ApprovalRequest } from "../../../approval/approval-gate.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { ToolSecretSource } from "../../../config/tool-secrets.js";
 import type { CommandOptions, CommandResult } from "../../../sandbox/command-runner.js";
 import { resetResolvedSecretValues } from "../../../sandbox/resolved-secret-values.js";
@@ -64,7 +64,7 @@ function recordingRun(replies: string[]) {
   return { calls, run };
 }
 
-function config(approvalMode: "never" | "writes" = "writes"): Pick<AtomicAgentConfig, "http"> {
+function config(approvalMode: "never" | "writes" = "writes"): Pick<ForgeworksAIConfig, "http"> {
   return {
     http: {
       enabled: true,

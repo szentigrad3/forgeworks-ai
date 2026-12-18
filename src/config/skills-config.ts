@@ -40,7 +40,7 @@ export interface ProjectTrustRecord {
 /**
  * Skill Lab settings (`skills.eval`, ATO-1101). `judgeProvider` names the
  * configured provider (an id from `llm.providers`) that grades `judge`
- * checks in `atomic-agent skill eval`. Unset: the active text provider,
+ * checks in `forgeworks-ai skill eval`. Unset: the active text provider,
  * when it is a cloud one. Never a built-in paid endpoint.
  */
 export interface SkillsEvalConfig {
@@ -69,7 +69,7 @@ export interface RuntimeSkillsConfig {
    * in tokens. `buildSkillCatalog` converts it to a char cap at
    * `SKILL_CATALOG_CHARS_PER_TOKEN` (8) chars/token and drops
    * catalog entries past the cap so the prompt stays bounded. Env
-   * `ATOMIC_AGENT_SKILLS_CATALOG_BUDGET`, default `512` — which
+   * `FORGEWORKS_SKILLS_CATALOG_BUDGET`, default `512` — which
    * maps to the historical hardcoded 4096-char cap, so an unset
    * key keeps pre-existing behavior byte-for-byte. Env values are
    * clamped to `[1, 100_000]` tokens, so a zero or negative value

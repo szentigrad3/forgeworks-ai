@@ -1,10 +1,10 @@
 /**
  * ATO-1128: the phone panel's page and script, served by `route-panel.ts`.
- * Kept as strings because `atag` ships as one binary with no files beside it.
+ * Kept as strings because `fai` ships as one binary with no files beside it.
  * The page holds no data: it asks for the agent's API key (or takes it from
  * a `#key=…` fragment, the address serve prints) and keeps it in the
  * browser (localStorage), and every call carries it as a bearer token.
- * ATO-2308: a phone paired by `atag pair` has no key; its calls go out
+ * ATO-2308: a phone paired by `fai pair` has no key; its calls go out
  * without one and the browser adds the device cookie, so it opens straight
  * to the chats. A 401 then means it was signed out (Revoke, or 30 days unused).
  * ATO-2494: an app added to the iPhone home screen keeps its own cookies,
@@ -16,13 +16,13 @@
 export const PANEL_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atomic Agent</title>
+<title>Forgeworks AI</title>
 <link rel="manifest" href="/panel/manifest.webmanifest">
 <link rel="icon" href="/panel/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/panel/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Atomic Agent">
+<meta name="apple-mobile-web-app-title" content="Forgeworks AI">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#006aff">
 <style>
@@ -41,7 +41,7 @@ input,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line)
 footer{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;background:var(--paper);border-top:1px solid var(--line)}
 .err{color:var(--bad)}
 </style></head><body>
-<header><button id="back" hidden aria-label="Back">‹</button><h1 id="title">Atomic Agent</h1><button id="new" hidden>New</button></header>
+<header><button id="back" hidden aria-label="Back">‹</button><h1 id="title">Forgeworks AI</h1><button id="new" hidden>New</button></header>
 <main id="main"></main>
 <footer id="composer" hidden><textarea id="text" rows="1" placeholder="Message"></textarea><button id="send" class="p">Send</button></footer>
 <script src="/panel/app.js"></script>
@@ -71,11 +71,11 @@ function forget() {
 }
 const standalone = () => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } };
 function login(note) {
-  clearInterval(timer); open = null; $('back').hidden = true; $('new').hidden = true; $('composer').hidden = true; $('title').textContent = 'Atomic Agent';
+  clearInterval(timer); open = null; $('back').hidden = true; $('new').hidden = true; $('composer').hidden = true; $('title').textContent = 'Forgeworks AI';
   const app = standalone();
   const connect = app
-    ? '<p>This app keeps its own sign-in, apart from your browser, so it needs to be connected once. On your computer, open Connect phone in Atomic Agent Settings (or run atag pair) and type the code shown under the QR.</p><p><a id="code" class="p" href="/panel/pair">Connect this app</a></p><p><small>Or type the API key this agent runs with:</small></p>'
-    : '<p>Run atag pair on your computer and scan its code with this phone, or <a id="code" href="/panel/pair">type the short code</a> shown under it, or type the API key this agent runs with (the --api-key of atag serve, or what atag serve --print-api-key prints).</p>';
+    ? '<p>This app keeps its own sign-in, apart from your browser, so it needs to be connected once. On your computer, open Connect phone in Forgeworks AI Settings (or run fai pair) and type the code shown under the QR.</p><p><a id="code" class="p" href="/panel/pair">Connect this app</a></p><p><small>Or type the API key this agent runs with:</small></p>'
+    : '<p>Run fai pair on your computer and scan its code with this phone, or <a id="code" href="/panel/pair">type the short code</a> shown under it, or type the API key this agent runs with (the --api-key of fai serve, or what fai serve --print-api-key prints).</p>';
   $('main').innerHTML = connect + '<input id="key" type="password" autocomplete="off"><p class="err">' + esc(note || '') + '</p><button id="go"' + (app ? '' : ' class="p"') + '>Open</button>';
   $('go').onclick = () => { key = $('key').value.trim(); try { localStorage.setItem('atomic.panel.key', key); } catch (e) {} list(); };
 }
@@ -111,7 +111,7 @@ async function show(id) {
 async function send() {
   const text = $('text').value.trim(); if (!text) return;
   $('text').value = '';
-  const body = {model: 'atomic-agent', stream: false, messages: [{role: 'user', content: text}]};
+  const body = {model: 'forgeworks-ai', stream: false, messages: [{role: 'user', content: text}]};
   if (open) body.session_id = open;
   // A refused message (a turn already running, an error) comes back to the box, with why.
   const failed = (e) => { if (e.loggedOut) return; $('text').value = text; const p = document.createElement('p'); p.className = 'err'; p.textContent = e.message; $('main').appendChild(p); };

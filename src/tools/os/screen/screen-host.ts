@@ -106,7 +106,7 @@ const NODE_PRIVATE_DIR_FS: PrivateDirFs = {
  * The folder lives under `os.tmpdir()`. On macOS that is a per-user 0700
  * folder, but on Linux it is the shared `/tmp`, where another local user
  * could read a full-screen capture, or pre-create the predictable
- * `atomic-agent-screens` parent (or a symlink) and own what lands inside.
+ * `forgeworks-ai-screens` parent (or a symlink) and own what lands inside.
  * So both levels are created 0700, must be real directories (not
  * symlinks) owned by this user, and are set back to 0700 if they were
  * looser. Anything else refuses the capture. Windows has no uid and a
@@ -307,7 +307,7 @@ export function hostAppName(env: NodeJS.ProcessEnv): string {
   if (term) return term;
   const bundle = env.__CFBundleIdentifier;
   if (bundle) return bundle;
-  return "the app that runs Atomic Agent (your terminal or Atomic Agent Desktop)";
+  return "the app that runs Forgeworks AI (your terminal or Forgeworks AI Desktop)";
 }
 
 export function accessibilityMessage(env: NodeJS.ProcessEnv): string {

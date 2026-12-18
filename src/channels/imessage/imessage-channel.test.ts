@@ -137,7 +137,7 @@ describe("ImessageChannel", () => {
     const t = make({
       lock: {
         acquire: () => {
-          throw new Error("channel-locked: already running in another atomic-agent (pid 42)");
+          throw new Error("channel-locked: already running in another forgeworks-ai (pid 42)");
         },
         release: vi.fn(),
       },

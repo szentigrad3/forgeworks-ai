@@ -16,7 +16,7 @@ describe("LinkStore", () => {
   let insertMem: Database.Statement;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-links-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-links-"));
     db = new DatabaseCtor(join(tmp, "memory.sqlite"));
     db.pragma("foreign_keys = ON");
     applyMigrations(db);

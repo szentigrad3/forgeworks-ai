@@ -75,7 +75,7 @@ export function buildLogbookQueryTool(options: LogbookQueryToolOptions): ToolDef
         const on = readLogbookSettings(options.stateDir).enabled;
         const hint = on
           ? ""
-          : " The logbook is off; the person turns it on with `atomic-agent logbook start` (it needs a local vision model).";
+          : " The logbook is off; the person turns it on with `forgeworks-ai logbook start` (it needs a local vision model).";
         return result("ok", `No logbook notes for ${span}${query.contains ? ` matching "${query.contains}"` : ""}.${hint}`, {
           day: query.day,
           count: 0,

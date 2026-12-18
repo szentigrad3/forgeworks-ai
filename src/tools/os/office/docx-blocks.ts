@@ -37,7 +37,7 @@ export interface Revision {
   nextId: number;
 }
 
-export const REVISION_AUTHOR = "Atomic Agent";
+export const REVISION_AUTHOR = "Forgeworks AI";
 
 export interface RenderOptions {
   /** Pictures by the path the block wrote. */

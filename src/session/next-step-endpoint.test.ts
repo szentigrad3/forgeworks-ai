@@ -40,19 +40,19 @@ describe("chatCompletionsUrl", () => {
 describe("readNextStepEndpoint", () => {
   it("is null without the URL variable or with a bad one", () => {
     expect(readNextStepEndpoint({})).toBeNull();
-    expect(readNextStepEndpoint({ ATOMIC_AGENT_NEXT_STEP_URL: "  " })).toBeNull();
-    expect(readNextStepEndpoint({ ATOMIC_AGENT_NEXT_STEP_URL: "ftp://x" })).toBeNull();
+    expect(readNextStepEndpoint({ FORGEWORKS_NEXT_STEP_URL: "  " })).toBeNull();
+    expect(readNextStepEndpoint({ FORGEWORKS_NEXT_STEP_URL: "ftp://x" })).toBeNull();
   });
 
   it("reads URL, model and key", () => {
     expect(
       readNextStepEndpoint({
-        ATOMIC_AGENT_NEXT_STEP_URL: "http://127.0.0.1:8081/v1",
-        ATOMIC_AGENT_NEXT_STEP_MODEL: " qwen3.5-0.8b ",
-        ATOMIC_AGENT_NEXT_STEP_API_KEY: "k",
+        FORGEWORKS_NEXT_STEP_URL: "http://127.0.0.1:8081/v1",
+        FORGEWORKS_NEXT_STEP_MODEL: " qwen3.5-0.8b ",
+        FORGEWORKS_NEXT_STEP_API_KEY: "k",
       }),
     ).toEqual({ url: "http://127.0.0.1:8081/v1/chat/completions", model: "qwen3.5-0.8b", apiKey: "k" });
-    expect(readNextStepEndpoint({ ATOMIC_AGENT_NEXT_STEP_URL: "http://127.0.0.1:8081" })).toEqual({
+    expect(readNextStepEndpoint({ FORGEWORKS_NEXT_STEP_URL: "http://127.0.0.1:8081" })).toEqual({
       url: "http://127.0.0.1:8081/v1/chat/completions",
       model: null,
       apiKey: null,

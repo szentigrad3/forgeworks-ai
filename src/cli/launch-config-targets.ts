@@ -1,11 +1,11 @@
 /**
- * ATO-2448: where each CLI keeps the setting `atag launch --config`
+ * ATO-2448: where each CLI keeps the setting `fai launch --config`
  * writes, and what goes in it. Pure: paths come from the environment and
  * home folder handed in. Modelled on Ollama's `cmd/launch` editors
  * (claude.go, codex.go, opencode.go): the same files and keys.
  *
  * The key is never written in clear where the CLI can fetch it itself:
- * Claude Code runs `apiKeyHelper` (`atag launch --print-key`), OpenCode
+ * Claude Code runs `apiKeyHelper` (`fai launch --print-key`), OpenCode
  * reads `{file:...}`, Codex and Qwen Code read the variable named by
  * `env_key` / `envKey`, which the person exports in their shell. The key
  * is the lasting `member` token of launch-token.ts, not the serve key.
@@ -23,7 +23,7 @@ export interface PersistInput {
   readonly model: string;
   /** Whether to write the model name (local mode, or `--model`). */
   readonly modelGiven: boolean;
-  /** Shell command that prints the key (`"<atag>" launch --print-key`). */
+  /** Shell command that prints the key (`"<fai>" launch --print-key`). */
   readonly keyCommand: string;
   /** ATO-2451: the 0600 file with the lasting launch token, for OpenCode's `{file:...}`. */
   readonly keyFile: string;
@@ -72,7 +72,7 @@ function codexSpec(input: PersistInput): PersistSpec {
       topLevel: [`model_provider = ${tomlString("atomic")}`, `model = ${tomlString(input.model)}`],
       table: [
         "[model_providers.atomic]",
-        `name = ${tomlString("Atomic Agent")}`,
+        `name = ${tomlString("Forgeworks AI")}`,
         `base_url = ${tomlString(`${input.baseUrl}/v1`)}`,
         `env_key = ${tomlString(LAUNCH_TOKEN_ENV)}`,
         `wire_api = ${tomlString("responses")}`,
@@ -92,7 +92,7 @@ function openCodeSpec(input: PersistInput): PersistSpec {
         path: ["provider", "atomic"],
         value: {
           npm: "@ai-sdk/openai-compatible",
-          name: "Atomic Agent",
+          name: "Forgeworks AI",
           options: { baseURL: `${input.baseUrl}/v1`, apiKey },
           models: { [input.model]: { name: input.model } },
         },
@@ -106,7 +106,7 @@ export function qwenSettingsPath(home: string): string {
   return join(home, ".qwen", "settings.json");
 }
 
-/** The export line for a CLI that reads the key from ATOMIC_AGENT_TOKEN. */
+/** The export line for a CLI that reads the key from FORGEWORKS_TOKEN. */
 function exportNote(cli: string, keyCommand: string): string {
   return (
     `${cli} reads the key from ${LAUNCH_TOKEN_ENV}. Add this line to your shell profile (~/.zshrc, ~/.bashrc):\n` +
@@ -119,7 +119,7 @@ function qwenSpec(input: PersistInput): PersistSpec {
   // As Ollama's qwen.go: our entry first in `modelProviders.openai`, the
   // person's other entries kept after it, the OpenAI auth type selected.
   const baseUrl = `${input.baseUrl}/v1`;
-  const ours = { id: input.model, name: `${input.model} (Atomic Agent)`, baseUrl, envKey: LAUNCH_TOKEN_ENV };
+  const ours = { id: input.model, name: `${input.model} (Forgeworks AI)`, baseUrl, envKey: LAUNCH_TOKEN_ENV };
   const isOurs = (entry: unknown): boolean => (entry as { envKey?: unknown } | null)?.envKey === LAUNCH_TOKEN_ENV;
   return {
     kind: "json",

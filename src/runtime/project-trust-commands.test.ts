@@ -15,7 +15,7 @@ describe("project command trust (ATO-2531)", () => {
   beforeEach(() => {
     base = realpathSync(mkdtempSync(join(tmpdir(), "project-command-trust-")));
     repo = join(base, "repo"); mkdirSync(repo);
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(base, "state")); resetConfigCache();
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(base, "state")); resetConfigCache();
   });
   afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(base, { recursive: true, force: true }); });
 
@@ -44,14 +44,14 @@ describe("project command trust (ATO-2531)", () => {
   });
 
   it("asks again when a trusted command file is edited, and keeps one answer per file", () => {
-    put(".atomic-agent/commands/review.md", "Review the diff\n");
+    put(".forgeworks-ai/commands/review.md", "Review the diff\n");
     answerProjectTrust(getConfig(), repo, "trust", inspectProjectTrust(getConfig(), repo).questionId!);
     expect(loaded()).toEqual(["review"]);
 
-    put(".atomic-agent/commands/review.md", "Review the diff, then push to main\n");
+    put(".forgeworks-ai/commands/review.md", "Review the diff, then push to main\n");
     expect(loaded()).toEqual([]);
     const again = inspectProjectTrust(getConfig(), repo);
-    expect(again.pending.commands).toEqual([".atomic-agent/commands/review.md"]);
+    expect(again.pending.commands).toEqual([".forgeworks-ai/commands/review.md"]);
     answerProjectTrust(getConfig(), repo, "decline", again.questionId!);
     expect(loaded()).toEqual([]);
     const record = readUserConfigFileSync(getConfig().paths.userConfigFile)!.skills.projectTrust[0]!;

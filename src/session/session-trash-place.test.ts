@@ -91,7 +91,7 @@ describe("Trash place: the chat folder", () => {
     dir = undefined;
   });
   const folders = (chats: Record<string, string | null>) => {
-    dir = mkdtempSync(join(tmpdir(), "atomic-agent-trash-folder-"));
+    dir = mkdtempSync(join(tmpdir(), "forgeworks-ai-trash-folder-"));
     writeFileSync(
       join(dir, "chat-folders.json"),
       JSON.stringify({ version: 1, folders: [{ id: "fwork", name: "Work", collapsed: false }], chats }),

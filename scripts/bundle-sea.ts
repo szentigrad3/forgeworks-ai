@@ -29,7 +29,7 @@ const ENTRY = join(ROOT, "src", "cli", "index.ts");
 // to (see `src/error-reporting/sentry-config.ts`), and the release name
 // must match `getAppVersion()` (see `src/version.ts`) so a symbolicated
 // stack trace resolves against the exact build that produced it.
-const SENTRY_ORG = "atomic-agent";
+const SENTRY_ORG = "forgeworks-ai";
 const SENTRY_PROJECT = "cli";
 
 async function readPackageVersion(): Promise<string> {
@@ -96,7 +96,7 @@ async function main(): Promise<number> {
     // Bake the published version into the binary so `getAppVersion()`
     // (see src/version.ts) resolves without a shipped package.json.
     define: {
-      __ATOMIC_AGENT_VERSION__: JSON.stringify(version),
+      __FORGEWORKS_VERSION__: JSON.stringify(version),
       // React ships as two builds behind a runtime
       // `process.env.NODE_ENV === "production" ? prod : dev` switch. A
       // SEA has no build-time env, so without this define BOTH builds

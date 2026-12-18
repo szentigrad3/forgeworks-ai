@@ -1,4 +1,4 @@
-/** The slice of the config the key is read from; structurally satisfied by `AtomicAgentConfig`. */
+/** The slice of the config the key is read from; structurally satisfied by `ForgeworksAIConfig`. */
 export interface OpenRouterKeySource {
   readonly llm?: { readonly providers?: readonly { readonly kind: string; readonly apiKey?: string; readonly baseUrl?: string }[] } | undefined;
 }

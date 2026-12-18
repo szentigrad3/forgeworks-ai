@@ -26,7 +26,7 @@ describe("assistant replies over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "sess-1" },
-      request: { model: "atomic-agent", extensionsEnabled: false },
+      request: { model: "forgeworks-ai", extensionsEnabled: false },
     } as never;
     const hook = buildStreamEventHook(writer as never, env);
     for (const e of events) hook(e as never);

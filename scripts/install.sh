@@ -1,27 +1,27 @@
 #!/usr/bin/env sh
-# Install a released atomic-agent CLI (Node SEA) from GitHub Releases.
+# Install a released forgeworks-ai CLI (Node SEA) from GitHub Releases.
 #
 # Usage:
-#   curl -fsSL https://atomicagent.io/install | sh
+#   curl -fsSL https://forgeworks.ai/install | sh
 #
 # Environment:
-#   ATOMIC_AGENT_REPO=owner/atomic-agent   (default: AtomicBot-ai/atomic-agent)
-#   ATOMIC_AGENT_VERSION=v0.1.0            (optional: pin a tag; default: latest)
-#   ATOMIC_AGENT_INSTALL_DIR=path         (default: $HOME/.local/bin)
-#   ATOMIC_AGENT_NO_PATH=1                 (optional: skip rc-file PATH update)
-#   ATOMIC_AGENT_VERIFY_TIMEOUT=20         (optional: seconds to allow the macOS
+#   FORGEWORKS_REPO=owner/forgeworks-ai   (default: szentigrad3/forgeworks-ai)
+#   FORGEWORKS_VERSION=v0.1.0            (optional: pin a tag; default: latest)
+#   FORGEWORKS_INSTALL_DIR=path         (default: $HOME/.local/bin)
+#   FORGEWORKS_NO_PATH=1                 (optional: skip rc-file PATH update)
+#   FORGEWORKS_VERIFY_TIMEOUT=20         (optional: seconds to allow the macOS
 #                                           `codesign --verify`; 0 skips it, the
 #                                           Team ID pin below still runs)
-#   ATOMIC_AGENT_TEAM_ID=XXXXXXXXXX        (optional: Apple Team ID the macOS
+#   FORGEWORKS_TEAM_ID=XXXXXXXXXX        (optional: Apple Team ID the macOS
 #                                           binary must be signed by; default:
 #                                           ours for the default repo, none for a
 #                                           fork; set it empty to turn the pin off)
-#   ATOMIC_AGENT_EXPECTED_SHA256=<hex>     (set by `atomic-agent update` from the
+#   FORGEWORKS_EXPECTED_SHA256=<hex>     (set by `forgeworks-ai update` from the
 #                                           release's signed SHA256SUMS; the
 #                                           archive must hash to it)
-#   ATOMIC_AGENT_INSTALL_FROM=reddit       (optional: where the install link was
+#   FORGEWORKS_INSTALL_FROM=reddit       (optional: where the install link was
 #                                           found, for anonymous analytics)
-#   ATOMIC_AGENT_INSTALL_PAGE=/blog/<slug>/ (optional: the atomicagent.io article
+#   FORGEWORKS_INSTALL_PAGE=/blog/<slug>/ (optional: the forgeworks.ai article
 #                                           the install came from, for anonymous
 #                                           analytics)
 
@@ -30,7 +30,7 @@ set -eu
 # shellcheck disable=SC3043
 # POSIX sh: local may not exist; we avoid local for dash compatibility.
 
-REPO_DEFAULT="AtomicBot-ai/atomic-agent"
+REPO_DEFAULT="szentigrad3/forgeworks-ai"
 
 # Public half of the release signing key (SPKI PEM), the same value as
 # RELEASE_SIGNING_PUBLIC_KEY in src/update/release-signature.ts. Empty until the
@@ -43,27 +43,27 @@ RELEASE_SIGNING_PUBLIC_KEY=""
 # refused instead of trusting the .sha256 beside the archive. Left empty while a
 # key is set, every release must be signed.
 FIRST_SIGNED_VERSION=""
-REPO="${ATOMIC_AGENT_REPO:-$REPO_DEFAULT}"
+REPO="${FORGEWORKS_REPO:-$REPO_DEFAULT}"
 # The Apple Team ID the release workflow signs the macOS binary with
 # (Developer ID Application: AtomicMail Systems OU). A fork signs with its
 # own certificate, so the pin applies to the default repo only unless
-# ATOMIC_AGENT_TEAM_ID names one. `-` (not `:-`) on purpose: an explicitly
-# empty ATOMIC_AGENT_TEAM_ID turns the pin off instead of falling back to ours.
+# FORGEWORKS_TEAM_ID names one. `-` (not `:-`) on purpose: an explicitly
+# empty FORGEWORKS_TEAM_ID turns the pin off instead of falling back to ours.
 TEAM_ID_DEFAULT="MU9G7XKJUL"
 if [ "$REPO" = "$REPO_DEFAULT" ]; then
-  EXPECTED_TEAM_ID="${ATOMIC_AGENT_TEAM_ID-$TEAM_ID_DEFAULT}"
+  EXPECTED_TEAM_ID="${FORGEWORKS_TEAM_ID-$TEAM_ID_DEFAULT}"
 else
-  EXPECTED_TEAM_ID="${ATOMIC_AGENT_TEAM_ID:-}"
+  EXPECTED_TEAM_ID="${FORGEWORKS_TEAM_ID:-}"
 fi
-VERSION="${ATOMIC_AGENT_VERSION:-}"
-INSTALL_DIR="${ATOMIC_AGENT_INSTALL_DIR:-$HOME/.local/bin}"
+VERSION="${FORGEWORKS_VERSION:-}"
+INSTALL_DIR="${FORGEWORKS_INSTALL_DIR:-$HOME/.local/bin}"
 
 # Where the install link was found, for anonymous analytics
 # (`install_source`). `curl ... | sh` cannot see its own URL, so
-# atomicagent.io/install?from=<tag> fills in the empty value on the next line
+# forgeworks.ai/install?from=<tag> fills in the empty value on the next line
 # before serving this script. Keep that line exactly as it is.
 INSTALL_FROM_TAG=""
-INSTALL_FROM="${ATOMIC_AGENT_INSTALL_FROM:-$INSTALL_FROM_TAG}"
+INSTALL_FROM="${FORGEWORKS_INSTALL_FROM:-$INSTALL_FROM_TAG}"
 
 if command -v uname >/dev/null 2>&1; then
   OS_NAME="$(uname -s)"
@@ -301,7 +301,7 @@ download() {
 #
 # This check used to run inline and silently, so a perfectly healthy install
 # printed the checksum line and then sat there with a bare cursor. People read
-# that as a hang and pressed Ctrl-C -- which left them with no atomic-agent at
+# that as a hang and pressed Ctrl-C -- which left them with no forgeworks-ai at
 # all. That is the failure this bounds: show the wait, cap it, and never let
 # it be the reason an install ends with nothing installed.
 #
@@ -315,7 +315,7 @@ download() {
 # The Team ID pin (verify_team_id) is not part of that budget: it reads the
 # signature with `codesign -dv`, which does not wait for the scan, so it runs
 # after a pass, after a timeout and with the check switched off alike.
-VERIFY_TIMEOUT="${ATOMIC_AGENT_VERIFY_TIMEOUT:-20}"
+VERIFY_TIMEOUT="${FORGEWORKS_VERIFY_TIMEOUT:-20}"
 case "$VERIFY_TIMEOUT" in
   '' | *[!0-9]*) VERIFY_TIMEOUT=20 ;;
 esac
@@ -429,13 +429,13 @@ verify_team_id() {
   case "$_vt_team" in
     '' | 'not set')
       echo "error: downloaded binary has no Apple Team ID (ad-hoc signed or unsigned), expected ${EXPECTED_TEAM_ID}; aborting" >&2
-      echo "  (a fork that ships ad-hoc builds can set ATOMIC_AGENT_TEAM_ID='' to skip this check)" >&2
+      echo "  (a fork that ships ad-hoc builds can set FORGEWORKS_TEAM_ID='' to skip this check)" >&2
       exit 1
       ;;
   esac
   if [ "$_vt_team" != "$EXPECTED_TEAM_ID" ]; then
     echo "error: downloaded binary is signed by Apple Team ID ${_vt_team}, expected ${EXPECTED_TEAM_ID}; aborting" >&2
-    echo "  (set ATOMIC_AGENT_TEAM_ID to the Team ID your fork signs with)" >&2
+    echo "  (set FORGEWORKS_TEAM_ID to the Team ID your fork signs with)" >&2
     exit 1
   fi
   return 0
@@ -443,11 +443,11 @@ verify_team_id() {
 
 BASE="https://github.com/${REPO}"
 if [ -n "$VERSION" ]; then
-  TAR_NAME="atomic-agent-${SLUG}.${ARCHIVE_EXT}"
+  TAR_NAME="forgeworks-ai-${SLUG}.${ARCHIVE_EXT}"
   TAR_URL="${BASE}/releases/download/${VERSION}/${TAR_NAME}"
   SHA_URL="${BASE}/releases/download/${VERSION}/${TAR_NAME}.sha256"
 else
-  TAR_NAME="atomic-agent-${SLUG}.${ARCHIVE_EXT}"
+  TAR_NAME="forgeworks-ai-${SLUG}.${ARCHIVE_EXT}"
   TAR_URL="${BASE}/releases/latest/download/${TAR_NAME}"
   SHA_URL="${BASE}/releases/latest/download/${TAR_NAME}.sha256"
 fi
@@ -485,9 +485,9 @@ no_build_published() {
     echo "  https://github.com/${REPO}/releases" >&2
   fi
   echo >&2
-  echo "to run atomic-agent here, build it from source (needs Node 25.7+):" >&2
+  echo "to run forgeworks-ai here, build it from source (needs Node 25.7+):" >&2
   echo "  git clone https://github.com/${REPO}.git" >&2
-  echo "  cd atomic-agent && npm install && npm run build" >&2
+  echo "  cd forgeworks-ai && npm install && npm run build" >&2
   echo "  node dist/cli/index.js" >&2
   exit 1
 }
@@ -497,10 +497,10 @@ if asset_missing "$TAR_URL"; then
 fi
 
 TMPDIR="${TMPDIR:-/tmp}"
-WORK="$(mktemp -d "$TMPDIR/atomic-agent-install.XXXXXX")"
+WORK="$(mktemp -d "$TMPDIR/forgeworks-ai-install.XXXXXX")"
 TMP_BIN=""
 
-# Ctrl-C used to leave a 140 MB .atomic-agent.tmp.NNN orphan in the install
+# Ctrl-C used to leave a 140 MB .forgeworks-ai.tmp.NNN orphan in the install
 # dir, because only the work dir was cleaned and only on a normal exit. POSIX
 # sh does not run the EXIT trap for an uncaught signal, so INT/TERM are wired
 # up explicitly. cleanup is idempotent; the re-entry from `exit` is harmless.
@@ -514,7 +514,7 @@ trap 'cleanup' EXIT
 trap 'cleanup; exit 130' INT
 trap 'cleanup; exit 143' TERM
 
-download "$TAR_URL" "$WORK/${TAR_NAME}" "downloading atomic-agent"
+download "$TAR_URL" "$WORK/${TAR_NAME}" "downloading forgeworks-ai"
 download "$SHA_URL" "$WORK/${TAR_NAME}.sha256"
 
 # The checksum is not optional: an archive that cannot be verified is not
@@ -564,10 +564,10 @@ require_sha() {
 }
 
 # The .sha256 above lives in the same release as the archive, so whoever can
-# replace one can replace both. `atomic-agent update` checks the release's
+# replace one can replace both. `forgeworks-ai update` checks the release's
 # signed SHA256SUMS first and passes the archive's digest down here.
-if [ -n "${ATOMIC_AGENT_EXPECTED_SHA256:-}" ]; then
-  require_sha "$ATOMIC_AGENT_EXPECTED_SHA256" "the signed SHA256SUMS"
+if [ -n "${FORGEWORKS_EXPECTED_SHA256:-}" ]; then
+  require_sha "$FORGEWORKS_EXPECTED_SHA256" "the signed SHA256SUMS"
   echo "${TAR_NAME}: matches the signed SHA256SUMS"
 fi
 
@@ -640,8 +640,8 @@ mkdir -p "$INSTALL_DIR"
 
 # Sweep orphans left by installs interrupted before the cleanup trap above
 # existed. Each one is a full copy of the binary -- 140 MB a piece.
-rm -f "$INSTALL_DIR"/.atomic-agent.tmp.* 2>/dev/null || true
-rm -f "$INSTALL_DIR"/.atomic-agent.exe.tmp.* 2>/dev/null || true
+rm -f "$INSTALL_DIR"/.forgeworks-ai.tmp.* 2>/dev/null || true
+rm -f "$INSTALL_DIR"/.forgeworks-ai.exe.tmp.* 2>/dev/null || true
 
 # Atomically replace a directory next to the binary. Copies the fresh tree
 # into a temp sibling, removes the old tree (unlinked inodes survive for any
@@ -668,27 +668,27 @@ replace_dir() {
 # SIGKILL in the CODESIGNING namespace ("invalid signature (code or signature
 # have been modified)" / "Invalid Page"). A self-update never restarts the
 # process, so the live binary MUST keep its own inode.
-if [ -f "$STAGE/atomic-agent" ]; then
+if [ -f "$STAGE/forgeworks-ai" ]; then
   # Verify the archive copy, before a single byte is written into the install
   # dir: a check that fails (or is interrupted) then leaves whatever is
   # already installed exactly as it was.
-  verify_signature "$STAGE/atomic-agent"
-  TMP_BIN="$INSTALL_DIR/.atomic-agent.tmp.$$"
-  cp -f "$STAGE/atomic-agent" "$TMP_BIN"
+  verify_signature "$STAGE/forgeworks-ai"
+  TMP_BIN="$INSTALL_DIR/.forgeworks-ai.tmp.$$"
+  cp -f "$STAGE/forgeworks-ai" "$TMP_BIN"
   chmod 755 "$TMP_BIN" 2>/dev/null || true
-  mv -f "$TMP_BIN" "$INSTALL_DIR/atomic-agent"
+  mv -f "$TMP_BIN" "$INSTALL_DIR/forgeworks-ai"
   TMP_BIN=""
-elif [ -f "$STAGE/atomic-agent.exe" ]; then
-  TMP_BIN="$INSTALL_DIR/.atomic-agent.exe.tmp.$$"
-  cp -f "$STAGE/atomic-agent.exe" "$TMP_BIN"
-  mv -f "$TMP_BIN" "$INSTALL_DIR/atomic-agent.exe"
+elif [ -f "$STAGE/forgeworks-ai.exe" ]; then
+  TMP_BIN="$INSTALL_DIR/.forgeworks-ai.exe.tmp.$$"
+  cp -f "$STAGE/forgeworks-ai.exe" "$TMP_BIN"
+  mv -f "$TMP_BIN" "$INSTALL_DIR/forgeworks-ai.exe"
   TMP_BIN=""
 else
   echo "binary not found in archive under $STAGE" >&2
   exit 1
 fi
 
-# Short alias: `atag` is the same binary under a shorter name. A relative
+# Short alias: `fai` is the same binary under a shorter name. A relative
 # symlink keeps the install dir movable, and because it points at a sibling
 # the runtime still resolves grammars/, starter-skills/, vendor/ and
 # node_modules/ next to the binary (dirname(process.execPath)) — execPath
@@ -699,10 +699,10 @@ link_alias() {
   ln -sfn "$1" "$2" 2>/dev/null || cp -f "$INSTALL_DIR/$1" "$2"
 }
 
-if [ -f "$INSTALL_DIR/atomic-agent" ]; then
-  link_alias atomic-agent "$INSTALL_DIR/atag"
-elif [ -f "$INSTALL_DIR/atomic-agent.exe" ]; then
-  link_alias atomic-agent.exe "$INSTALL_DIR/atag.exe"
+if [ -f "$INSTALL_DIR/forgeworks-ai" ]; then
+  link_alias forgeworks-ai "$INSTALL_DIR/fai"
+elif [ -f "$INSTALL_DIR/forgeworks-ai.exe" ]; then
+  link_alias forgeworks-ai.exe "$INSTALL_DIR/fai.exe"
 fi
 
 replace_dir "$STAGE/grammars" "$INSTALL_DIR/grammars"
@@ -732,7 +732,7 @@ add_to_path() {
       ;;
   esac
 
-  if [ "${ATOMIC_AGENT_NO_PATH:-0}" = "1" ]; then
+  if [ "${FORGEWORKS_NO_PATH:-0}" = "1" ]; then
     PATH_STATUS="manual"
     echo "add to PATH: export PATH=\"${_dir}:\$PATH\""
     return 0
@@ -773,7 +773,7 @@ add_to_path() {
       ;;
   esac
 
-  _marker="# added by atomic-agent installer"
+  _marker="# added by forgeworks-ai installer"
   RC_FILE="$_rc"
 
   mkdir -p "$(dirname "$_rc")"
@@ -796,7 +796,7 @@ add_to_path() {
 # of the two install-script words is overwritten; any other value is left
 # alone.
 record_install_channel() {
-  _state_dir="${ATOMIC_AGENT_STATE_DIR:-$HOME/.atomic-agent}"
+  _state_dir="${FORGEWORKS_STATE_DIR:-$HOME/.forgeworks-ai}"
   _channel_file="$_state_dir/install-channel"
   if [ -f "$_channel_file" ]; then
     _existing="$(head -n 1 "$_channel_file" 2>/dev/null || true)"
@@ -821,7 +821,7 @@ record_install_source() {
     x|reddit|github|email|site|discord|hn|youtube|other) ;;
     *) return 0 ;;
   esac
-  _state_dir="${ATOMIC_AGENT_STATE_DIR:-$HOME/.atomic-agent}"
+  _state_dir="${FORGEWORKS_STATE_DIR:-$HOME/.forgeworks-ai}"
   _source_file="$_state_dir/install-source"
   if [ -f "$_source_file" ]; then
     _existing="$(head -n 1 "$_source_file" 2>/dev/null || true)"
@@ -836,15 +836,15 @@ record_install_source() {
 record_install_source
 
 # Install page marker for anonymous analytics (`install_page`, sent on
-# `app_installed` only): which atomicagent.io article the install came from.
+# `app_installed` only): which forgeworks.ai article the install came from.
 # The file holds one path of the form /blog/<slug>/ or /compare/<slug>/ and
 # nothing else (the rule in src/analytics/resolve-install-page.ts); any other
 # value is never written. The first recorded page is kept.
 record_install_page() {
-  _page="$(printf '%s' "${ATOMIC_AGENT_INSTALL_PAGE:-}" | tr '[:upper:]' '[:lower:]')"
+  _page="$(printf '%s' "${FORGEWORKS_INSTALL_PAGE:-}" | tr '[:upper:]' '[:lower:]')"
   _page="$(printf '%s' "$_page" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
   _page="${_page%%[?#]*}"
-  _page="${_page#https://atomicagent.io}"
+  _page="${_page#https://forgeworks.ai}"
   case "$_page" in
     */) ;;
     *) _page="$_page/" ;;
@@ -853,7 +853,7 @@ record_install_page() {
     *[!a-z0-9/-]*) return 0 ;;
   esac
   printf '%s\n' "$_page" | grep -Eq '^/(blog|compare)/[a-z0-9-]{1,80}/$' || return 0
-  _state_dir="${ATOMIC_AGENT_STATE_DIR:-$HOME/.atomic-agent}"
+  _state_dir="${FORGEWORKS_STATE_DIR:-$HOME/.forgeworks-ai}"
   _page_file="$_state_dir/install-page"
   if [ -f "$_page_file" ]; then
     if head -n 1 "$_page_file" 2>/dev/null | grep -Eq '^/(blog|compare)/[a-z0-9-]{1,80}/$'; then
@@ -875,32 +875,32 @@ if [ "$OS_NAME" = "Darwin" ]; then
 fi
 
 echo
-echo "installed atomic-agent to ${INSTALL_DIR}/atomic-agent"
-echo "(plus the short alias 'atag' next to it)"
+echo "installed forgeworks-ai to ${INSTALL_DIR}/forgeworks-ai"
+echo "(plus the short alias 'fai' next to it)"
 # Left by a deb, rpm or AUR package (src/update/install-source.ts). Two copies: whichever comes
 # first on PATH runs, and only the package's follows system updates.
-PACKAGE_MARKER="${ATOMIC_AGENT_PACKAGE_MARKER:-/usr/lib/atomic-agent/install-source}"
+PACKAGE_MARKER="${FORGEWORKS_PACKAGE_MARKER:-/usr/lib/forgeworks-ai/install-source}"
 if [ -f "$PACKAGE_MARKER" ]; then
-  echo "note: a $(cat "$PACKAGE_MARKER") package also installed atomic-agent in /usr/bin; with ${INSTALL_DIR}"
-  echo "      first on PATH this copy shadows it. Keep one: remove the package, or ${INSTALL_DIR}/atomic-agent."
+  echo "note: a $(cat "$PACKAGE_MARKER") package also installed forgeworks-ai in /usr/bin; with ${INSTALL_DIR}"
+  echo "      first on PATH this copy shadows it. Keep one: remove the package, or ${INSTALL_DIR}/forgeworks-ai."
 fi
 case "${PATH_STATUS:-added}" in
   present)
     echo "to run:"
-    echo "  atomic-agent"
-    echo "  atag           # same thing, shorter"
+    echo "  forgeworks-ai"
+    echo "  fai           # same thing, shorter"
     ;;
   manual)
-    echo "atomic-agent is NOT on your PATH yet."
+    echo "forgeworks-ai is NOT on your PATH yet."
     echo "add ${INSTALL_DIR} to your PATH, then run:"
-    echo "  atomic-agent"
-    echo "  atag           # same thing, shorter"
+    echo "  forgeworks-ai"
+    echo "  fai           # same thing, shorter"
     ;;
   *)
-    echo "atomic-agent was added to your PATH."
+    echo "forgeworks-ai was added to your PATH."
     echo "open a NEW terminal, then run:"
-    echo "  atomic-agent"
-    echo "  atag           # same thing, shorter"
+    echo "  forgeworks-ai"
+    echo "  fai           # same thing, shorter"
     if [ -n "${RC_FILE:-}" ]; then
       echo "(to use it in THIS terminal, first reload your shell config: ${RC_FILE})"
     fi

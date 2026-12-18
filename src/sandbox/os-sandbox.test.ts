@@ -25,7 +25,7 @@ import {
 const HOME = "/home/op";
 const TMP = "/var/tmp-op";
 
-function policy(network = false, stateDir = "/home/op/.atomic-agent") {
+function policy(network = false, stateDir = "/home/op/.forgeworks-ai") {
   return buildOsSandboxPolicy({
     workspaceRoots: ["/home/op/project"],
     stateDir,
@@ -38,18 +38,18 @@ function policy(network = false, stateDir = "/home/op/.atomic-agent") {
 describe("readOsSandboxSettings (ATO-469)", () => {
   it("is off unless asked for, and a typo stays off", () => {
     expect(readOsSandboxSettings({})).toEqual({ mode: "off", network: false });
-    expect(readOsSandboxSettings({ ATOMIC_AGENT_SANDBOX: "workspce" }).mode).toBe("off");
+    expect(readOsSandboxSettings({ FORGEWORKS_SANDBOX: "workspce" }).mode).toBe("off");
   });
 
   it("turns on with workspace, network off unless allowed", () => {
-    expect(readOsSandboxSettings({ ATOMIC_AGENT_SANDBOX: "workspace" })).toEqual({
+    expect(readOsSandboxSettings({ FORGEWORKS_SANDBOX: "workspace" })).toEqual({
       mode: "workspace",
       network: false,
     });
     expect(
       readOsSandboxSettings({
-        ATOMIC_AGENT_SANDBOX: "Workspace",
-        ATOMIC_AGENT_SANDBOX_NETWORK: "on",
+        FORGEWORKS_SANDBOX: "Workspace",
+        FORGEWORKS_SANDBOX_NETWORK: "on",
       }),
     ).toEqual({ mode: "workspace", network: true });
   });
@@ -141,41 +141,41 @@ describe("buildOsSandboxPolicy", () => {
     const p = policy();
     expect(p.denyRead).toContain("/home/op/.ssh");
     expect(p.denyRead).toContain("/home/op/.aws");
-    expect(p.denyRead).toContain("/home/op/.atomic-agent");
+    expect(p.denyRead).toContain("/home/op/.forgeworks-ai");
   });
 
   it("reopens only a working folder inside the state dir, not the state dir", () => {
     const p = buildOsSandboxPolicy({
-      workspaceRoots: ["/home/op/.atomic-agent/workspace"],
-      stateDir: "/home/op/.atomic-agent",
+      workspaceRoots: ["/home/op/.forgeworks-ai/workspace"],
+      stateDir: "/home/op/.forgeworks-ai",
       network: false,
       home: HOME,
       tmp: TMP,
     });
-    expect(p.denyRead).toContain("/home/op/.atomic-agent");
-    expect(p.reopen).toEqual([{ path: "/home/op/.atomic-agent/workspace", write: true }]);
+    expect(p.denyRead).toContain("/home/op/.forgeworks-ai");
+    expect(p.reopen).toEqual([{ path: "/home/op/.forgeworks-ai/workspace", write: true }]);
   });
 
   it("reopens a keep-readable folder read-only and keeps its parent denied", () => {
     const p = buildOsSandboxPolicy({
       workspaceRoots: ["/home/op/project"],
-      stateDir: "/home/op/.atomic-agent",
-      keepReadable: ["/home/op/.atomic-agent/plugins/installed/p"],
+      stateDir: "/home/op/.forgeworks-ai",
+      keepReadable: ["/home/op/.forgeworks-ai/plugins/installed/p"],
       network: true,
       home: HOME,
       tmp: TMP,
     });
-    expect(p.denyRead).toContain("/home/op/.atomic-agent");
+    expect(p.denyRead).toContain("/home/op/.forgeworks-ai");
     expect(p.reopen).toEqual([
-      { path: "/home/op/.atomic-agent/plugins/installed/p", write: false },
+      { path: "/home/op/.forgeworks-ai/plugins/installed/p", write: false },
     ]);
   });
 
   it("never reopens a denied folder itself or anything in a credential folder", () => {
     const p = buildOsSandboxPolicy({
       workspaceRoots: ["/home/op/project"],
-      stateDir: "/home/op/.atomic-agent",
-      keepReadable: ["/home/op/.atomic-agent", "/home/op/.ssh", "/home/op/.ssh/known_hosts"],
+      stateDir: "/home/op/.forgeworks-ai",
+      keepReadable: ["/home/op/.forgeworks-ai", "/home/op/.ssh", "/home/op/.ssh/known_hosts"],
       network: true,
       home: HOME,
       tmp: TMP,
@@ -341,7 +341,7 @@ describe("wrapWithOsSandbox", () => {
     const win = wrapWithOsSandbox("ls", [], policy(), { platform: "win32" });
     expect(win.ok).toBe(false);
     if (win.ok) return;
-    expect(formatSandboxUnavailable(win.reason)).toContain("ATOMIC_AGENT_SANDBOX");
+    expect(formatSandboxUnavailable(win.reason)).toContain("FORGEWORKS_SANDBOX");
   });
 });
 

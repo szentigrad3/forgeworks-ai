@@ -10,7 +10,7 @@ describe("TaskStore.countByStatus (ATO-646)", () => {
   let store: TaskStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-task-counts-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-task-counts-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
   });
 

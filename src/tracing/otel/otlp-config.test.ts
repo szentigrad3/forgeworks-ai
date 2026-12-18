@@ -53,7 +53,7 @@ describe("resolveOtlpExportSettings", () => {
     if (result.kind !== "on") return;
     expect(result.settings.tracesUrl).toBe("http://localhost:4318/v1/traces");
     expect(result.settings.captureContent).toBe(false);
-    expect(result.settings.serviceName).toBe("atomic-agent");
+    expect(result.settings.serviceName).toBe("forgeworks-ai");
   });
 
   it("does not append /v1/traces twice", () => {

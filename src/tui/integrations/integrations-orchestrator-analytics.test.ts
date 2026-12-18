@@ -16,7 +16,7 @@ describe("IntegrationsOrchestrator analytics", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "integrations-analytics-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     delete process.env.TELEGRAM_BOT_TOKEN;
     resetConfigCache();
   });

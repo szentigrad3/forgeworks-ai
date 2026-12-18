@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import { getStateSecretDirectories, getStateSecretPaths } from "../../config/index.js";
 import { createMentionServices, type MentionServices } from "../../mentions/index.js";
 import type { LspPoolRef } from "../../tools/os/index.js";
@@ -10,7 +10,7 @@ import type { LspPoolRef } from "../../tools/os/index.js";
  * agent's edits already started. The agent's key and trust files, and
  * every file in its sign-in folders (ATO-2496), are never inlined.
  */
-export function createRuntimeMentions(config: Pick<AtomicAgentConfig, "paths">): {
+export function createRuntimeMentions(config: Pick<ForgeworksAIConfig, "paths">): {
   lspPoolRef: LspPoolRef;
   mentions: MentionServices;
 } {

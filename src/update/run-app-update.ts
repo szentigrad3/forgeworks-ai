@@ -33,7 +33,7 @@ export class AppUpdateError extends Error {
   }
 }
 
-const DEFAULT_REPO = "AtomicBot-ai/atomic-agent";
+const DEFAULT_REPO = "szentigrad3/forgeworks-ai";
 
 /**
  * How many trailing installer lines travel with a failure. The installers put
@@ -65,7 +65,7 @@ export function formatInstallFailure(
  *
  * Supported on all platforms. On Windows the installer (`install.ps1`)
  * applies the new tree as an all-or-nothing transaction: every existing
- * file — including the locked, running `atomic-agent.exe` and the loaded
+ * file — including the locked, running `forgeworks-ai.exe` and the loaded
  * `better_sqlite3.node` — is displaced to `<name>.old-<stamp>` before its
  * replacement is written, so a mid-run failure rolls back instead of
  * leaving a half-updated install. The update completes while the process
@@ -82,7 +82,7 @@ export function canSelfUpdate(
   const exe = base.toLowerCase();
   // `node` / `node.exe` (and the rare `tsx` shim) are dev runtimes.
   if (exe.startsWith("node") || exe.startsWith("tsx")) return false;
-  return exe.startsWith("atomic-agent");
+  return exe.startsWith("forgeworks-ai");
 }
 
 export interface UpdateInvocation {
@@ -147,12 +147,12 @@ export function buildUpdateInvocation(params: {
   const baseEnv = params.baseEnv ?? process.env;
   const env: NodeJS.ProcessEnv = {
     ...baseEnv,
-    ATOMIC_AGENT_REPO: repo,
-    ATOMIC_AGENT_INSTALL_DIR: installDir,
+    FORGEWORKS_REPO: repo,
+    FORGEWORKS_INSTALL_DIR: installDir,
     // The PATH entry already exists on an upgrade; don't touch it.
-    ATOMIC_AGENT_NO_PATH: "1",
-    ...(version ? { ATOMIC_AGENT_VERSION: version } : {}),
-    ...(expectedSha256 ? { ATOMIC_AGENT_EXPECTED_SHA256: expectedSha256 } : {}),
+    FORGEWORKS_NO_PATH: "1",
+    ...(version ? { FORGEWORKS_VERSION: version } : {}),
+    ...(expectedSha256 ? { FORGEWORKS_EXPECTED_SHA256: expectedSha256 } : {}),
   };
 
   if (platform === "win32") {
@@ -193,7 +193,7 @@ export async function runAppUpdate(
     );
   }
   // A deb, rpm or AUR install passes `canSelfUpdate` (the binary is named
-  // atomic-agent) but belongs to the package manager: see install-source.ts.
+  // forgeworks-ai) but belongs to the package manager: see install-source.ts.
   const packaged = detectInstallSource();
   if (packaged) {
     throw new AppUpdateError(packagedUpdateRefusal(packaged));

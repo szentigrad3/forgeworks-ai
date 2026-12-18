@@ -22,7 +22,7 @@ import { handleBackup } from "./memory-backup.js";
 
 const HELP =
   [
-    "atomic-agent memory — inspect, export + reindex the cross-session memory store",
+    "forgeworks-ai memory — inspect, export + reindex the cross-session memory store",
     "",
     "The corpus (notes / lessons / procedures) lives in <stateDir>/memory.sqlite.",
     "",
@@ -45,7 +45,7 @@ const HELP =
     "                            as <dir>/memory.sqlite, safe while the agent runs.",
     "                            Default <stateDir>/backups/memory-<time>. Restore",
     "                            notes and profile facts (merged, no duplicates):",
-    "                            import atomic-agent --source <dir> --include memory,",
+    "                            import forgeworks-ai --source <dir> --include memory,",
     "                            as RESTORE.txt says. Lessons, procedures and links",
     "                            are not imported back.",
     "  reindex [--prune] [--json]",
@@ -56,7 +56,7 @@ const HELP =
     "                            in the background unless",
     "                            memory.embeddings.backfill is false; this runs it",
     "                            now. Needs the embedding model running",
-    "                            (atomic-agent models start-embedding). Safe to",
+    "                            (forgeworks-ai models start-embedding). Safe to",
     "                            stop and rerun: it resumes where it stopped.",
     "                            --prune then deletes the vectors of every other",
     "                            model, once every note has one for the current",
@@ -72,12 +72,12 @@ const HELP =
     "                            it only prints what would be cleared.",
     "",
     "Examples:",
-    "  atomic-agent memory export --vault ~/Documents/MyVault",
-    "  OBSIDIAN_VAULT_PATH=~/Documents/MyVault atomic-agent memory export",
-    "  atomic-agent memory backup --out ~/Backups/agent-memory",
-    "  atomic-agent memory reindex",
-    "  atomic-agent memory reindex --prune",
-    "  atomic-agent memory forget --before 2026-10-15",
+    "  forgeworks-ai memory export --vault ~/Documents/MyVault",
+    "  OBSIDIAN_VAULT_PATH=~/Documents/MyVault forgeworks-ai memory export",
+    "  forgeworks-ai memory backup --out ~/Backups/agent-memory",
+    "  forgeworks-ai memory reindex",
+    "  forgeworks-ai memory reindex --prune",
+    "  forgeworks-ai memory forget --before 2026-10-15",
   ].join("\n") + "\n";
 
 export async function memoryCommand(args: string[]): Promise<number> {
@@ -114,7 +114,7 @@ function handleExport(args: string[]): number {
     readOption(args, "--vault") ?? process.env.OBSIDIAN_VAULT_PATH;
   if (!vaultDir) {
     process.stderr.write(
-      "usage: atomic-agent memory export --vault <path> [--folder <name>] (or set OBSIDIAN_VAULT_PATH)\n",
+      "usage: forgeworks-ai memory export --vault <path> [--folder <name>] (or set OBSIDIAN_VAULT_PATH)\n",
     );
     return 2;
   }
@@ -141,7 +141,7 @@ function handleExport(args: string[]): number {
   }
 }
 
-const FORGET_USAGE = "usage: atomic-agent memory forget --before <YYYY-MM-DD> [--yes]\n";
+const FORGET_USAGE = "usage: forgeworks-ai memory forget --before <YYYY-MM-DD> [--yes]\n";
 
 /** `memory forget`: exit 0 on success (dry run included), 1 on failure, 2 on usage errors. */
 export function handleForget(args: string[]): number {
@@ -185,8 +185,8 @@ export function handleForget(args: string[]): number {
   }
 }
 
-const REINDEX_USAGE = "usage: atomic-agent memory reindex [--prune] [--json]\n";
-const START_EMBEDDING_HINT = "start it with: atomic-agent models start-embedding";
+const REINDEX_USAGE = "usage: forgeworks-ai memory reindex [--prune] [--json]\n";
+const START_EMBEDDING_HINT = "start it with: forgeworks-ai models start-embedding";
 
 /** Why `memory reindex` did not cover every note: the backfill's reasons, plus embeddings turned off. */
 export type ReindexStopReason = EmbeddingBackfillStopReason | "disabled";
@@ -247,7 +247,7 @@ export async function handleReindex(args: string[], deps: ReindexDeps = {}): Pro
   if (connection.state === "disabled") {
     return report({
       model: null, embedded: 0, skipped: 0, remaining: null, stoppedReason: "disabled",
-      message: "memory embeddings are off: pick a model with 'atomic-agent models use-embedding <id>' " +
+      message: "memory embeddings are off: pick a model with 'forgeworks-ai models use-embedding <id>' " +
         "and set memory.embeddings.enabled to true",
     }, 1);
   }

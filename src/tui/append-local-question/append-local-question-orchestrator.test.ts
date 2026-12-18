@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 
 vi.mock("../../runtime/append-local-question.js", () => ({
   inspectAppendLocalQuestion: vi.fn(),
@@ -12,7 +12,7 @@ import {
 } from "../../runtime/append-local-question.js";
 import { AppendLocalQuestionOrchestrator } from "./append-local-question-orchestrator.js";
 
-const config = { paths: { userConfigFile: "/state/config.json", stateDir: "/state" } } as unknown as AtomicAgentConfig;
+const config = { paths: { userConfigFile: "/state/config.json", stateDir: "/state" } } as unknown as ForgeworksAIConfig;
 
 function make() {
   const emit = vi.fn();

@@ -46,7 +46,7 @@ function resolveFolder(
  * `GET /api/approval-rules?workingDir=<abs>|sessionId=<id>` — the saved
  * approval rules (ATO-1141). `rules` are the global file's (allow, ask,
  * deny; deletable); `projectRules` are the ask / deny rules of the
- * folder's own `.atomic-agent/approval-rules.json`, read-only here: the
+ * folder's own `.forgeworks-ai/approval-rules.json`, read-only here: the
  * project file is edited by hand, and an allow in it is never honoured.
  */
 export function createListApprovalRulesHandler(): HttpHandler {

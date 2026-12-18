@@ -13,7 +13,7 @@ import {
  * text, like `/tools`. With no words it lists the blocks; with words it
  * shows the matching keys with type, default, description and, where the
  * config file sets something else, the current value. Changing a value
- * stays with `atomic-agent config set` and the panels that own it.
+ * stays with `forgeworks-ai config set` and the panels that own it.
  */
 
 /** Most rows one search prints; past this the user is asked to narrow it. */
@@ -31,8 +31,8 @@ export function renderSettingsOverview(entries: readonly SettingEntry[] = listSe
   return [
     `${entries.length} settings in config.json: ${blocks}.`,
     "Search: `/settings <words>`, e.g. `/settings memory recall` or `/settings timeout`.",
-    "Change one: `atomic-agent config set <key> <value>` (`config unset <key>` restores the default).",
-    "Everything with descriptions: `atomic-agent config list --describe`; env-only settings: `atomic-agent config env`.",
+    "Change one: `forgeworks-ai config set <key> <value>` (`config unset <key>` restores the default).",
+    "Everything with descriptions: `forgeworks-ai config list --describe`; env-only settings: `forgeworks-ai config env`.",
   ].join("\n");
 }
 
@@ -43,7 +43,7 @@ function currentValues(entries: readonly SettingEntry[]): Map<string, string> {
     if (!file) return new Map();
     return new Map(entries.map((entry) => [entry.key, formatSettingValue(entry.key, readConfigPath(file, entry.key))]));
   } catch {
-    // A broken file is reported elsewhere (startup, `atag doctor`); the list still helps.
+    // A broken file is reported elsewhere (startup, `fai doctor`); the list still helps.
     return new Map();
   }
 }
@@ -60,7 +60,7 @@ export function renderSettingsSearch(
   const shown = matches.slice(0, SETTINGS_SEARCH_LIMIT);
   const body = renderSettingsText(shown, values ?? currentValues(shown));
   const more = matches.length > shown.length
-    ? `\n… ${matches.length - shown.length} more; add a word to narrow it, or run \`atomic-agent config list --describe ${query}\`.`
+    ? `\n… ${matches.length - shown.length} more; add a word to narrow it, or run \`forgeworks-ai config list --describe ${query}\`.`
     : "";
   return `${body}${more}`;
 }

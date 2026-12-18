@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { MASKED } from "./launch-command.js";
 import { fakeSpawn, run, SERVE } from "./launch-command-test-helpers.js";
 
-describe("atag launch: local model, key, config, run token, setup step and install (ATO-2447 to ATO-2451)", () => {
+describe("fai launch: local model, key, config, run token, setup step and install (ATO-2447 to ATO-2451)", () => {
   it("points the CLI at the bare local model by default: /local, the loaded model's name, any folder (ATO-2447)", async () => {
     const { spawn, calls } = fakeSpawn(0);
     const findServe = vi.fn(async () => SERVE);
@@ -23,7 +23,7 @@ describe("atag launch: local model, key, config, run token, setup step and insta
     expect(calls[0]?.env).toMatchObject({ ANTHROPIC_MODEL: "mine" });
   });
 
-  it("--agent keeps the Atomic Agent turn path: serve root, this folder, approval note (ATO-2447)", async () => {
+  it("--agent keeps the Forgeworks AI turn path: serve root, this folder, approval note (ATO-2447)", async () => {
     const { spawn, calls } = fakeSpawn(0);
     const findServe = vi.fn(async () => SERVE);
     const probeLocal = vi.fn();
@@ -40,7 +40,7 @@ describe("atag launch: local model, key, config, run token, setup step and insta
     const { spawn, calls } = fakeSpawn(0);
     const down = await run(["claude"], { spawn, probeLocal: async () => ({ ok: false, reason: "not_running" }) });
     expect(down.code).toBe(1);
-    expect(down.err).toContain("atag models start");
+    expect(down.err).toContain("fai models start");
     const old = await run(["claude"], { spawn, probeLocal: async () => ({ ok: false, reason: "no_route" }) });
     expect(old.code).toBe(1);
     expect(old.err).toContain("--agent");
@@ -63,7 +63,7 @@ describe("atag launch: local model, key, config, run token, setup step and insta
       remove: (p: string) => void files.delete(p),
     };
     const { spawn, calls } = fakeSpawn(0);
-    const over = { spawn, configFs, home: "/home/u", keyCommand: "atag launch --print-key", findServe: async () => SERVE };
+    const over = { spawn, configFs, home: "/home/u", keyCommand: "fai launch --print-key", findServe: async () => SERVE };
     const r = await run(["claude", "--config"], over);
     expect(r.code).toBe(0);
     expect(calls).toHaveLength(0);
@@ -71,7 +71,7 @@ describe("atag launch: local model, key, config, run token, setup step and insta
     expect(JSON.parse(settings).env).toMatchObject({ ANTHROPIC_BASE_URL: "http://127.0.0.1:8787/local", ANTHROPIC_MODEL: "qwen-local" });
     expect(settings).not.toContain("the-lasting-token");
     expect(settings).not.toContain("the-serve-key");
-    expect(r.out).toContain("atag launch claude --revert");
+    expect(r.out).toContain("fai launch claude --revert");
     const back = await run(["claude", "--revert"], over);
     expect(back.code).toBe(0);
     expect([...files.keys()].some((p) => p.endsWith("settings.json"))).toBe(false);
@@ -127,7 +127,7 @@ describe("atag launch: local model, key, config, run token, setup step and insta
 
   it("--print-env on Windows masks the key in env and args before quoting (ATO-2758, ATO-2451)", async () => {
     const codex = await run(["codex", "--print-env"], { platform: "win32" });
-    expect(codex.out).toContain(`$env:ATOMIC_AGENT_TOKEN = '${MASKED}'`);
+    expect(codex.out).toContain(`$env:FORGEWORKS_TOKEN = '${MASKED}'`);
     expect(codex.out).not.toContain("the-lasting-token");
     const cline = await run(["cline", "--print-env"], { platform: "win32" });
     expect(cline.out).toContain(`auth -p openai -k '${MASKED}'`);

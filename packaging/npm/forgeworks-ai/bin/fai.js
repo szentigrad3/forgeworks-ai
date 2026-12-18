@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Launcher of the npm package `atomic-agent`: finds the platform package npm
+// Launcher of the npm package `forgeworks-ai`: finds the platform package npm
 // installed beside it (an optionalDependency, so npm fetches only the one
 // matching this os/cpu) and runs its binary with this process's arguments,
 // terminal and exit status. The binary is the same Node SEA build the GitHub
@@ -15,7 +15,7 @@ import { executableName, platformPackageName, slugFor } from "../lib/platform.js
 const require = createRequire(import.meta.url);
 
 function fail(message) {
-  process.stderr.write(`atomic-agent: ${message}\n`);
+  process.stderr.write(`forgeworks-ai: ${message}\n`);
   process.exit(1);
 }
 
@@ -23,7 +23,7 @@ const slug = slugFor(process.platform, process.arch);
 if (!slug) {
   fail(
     `no build for ${process.platform}-${process.arch}. ` +
-      "See https://github.com/AtomicBot-ai/atomic-agent#install for other ways to install.",
+      "See https://github.com/szentigrad3/forgeworks-ai#install for other ways to install.",
   );
 }
 
@@ -35,7 +35,7 @@ try {
   fail(
     `the package ${pkg} is missing. It is an optional dependency, so an install ` +
       "with --no-optional (or --omit=optional) skips it. Reinstall with:\n" +
-      "  npm install -g atomic-agent",
+      "  npm install -g forgeworks-ai",
   );
 }
 

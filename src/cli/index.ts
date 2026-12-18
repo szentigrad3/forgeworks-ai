@@ -208,7 +208,7 @@ const COMMANDS: CommandDescriptor[] = [
   },
   {
     name: "launch",
-    summary: "Start Claude Code, Codex, OpenCode, Qwen Code or Cline on the local model through atag serve (--agent for Atomic Agent, --config to keep it)",
+    summary: "Start Claude Code, Codex, OpenCode, Qwen Code or Cline on the local model through fai serve (--agent for Forgeworks AI, --config to keep it)",
     run: (args) => launchCommand(args),
   },
   {
@@ -305,55 +305,55 @@ const COMMANDS: CommandDescriptor[] = [
     // rather than next to `update`, which it otherwise rhymes with.
     name: "uninstall",
     summary:
-      "Remove atomic-agent and all of its data from this machine (--dry-run to preview)",
+      "Remove forgeworks-ai and all of its data from this machine (--dry-run to preview)",
     run: uninstallCommand,
   },
 ];
 
 function printHelp(): void {
   const lines = [
-    "atomic-agent — lightweight local operator agent (browser + OS)",
+    "forgeworks-ai — lightweight local operator agent (browser + OS)",
     "",
     "Usage:",
-    "  atomic-agent <command> [options]",
-    "  atag <command> [options]       (short alias, same binary)",
+    "  forgeworks-ai <command> [options]",
+    "  fai <command> [options]       (short alias, same binary)",
     "",
     "Commands:",
     ...COMMANDS.filter((c) => !c.hidden).map(
       (c) => `  ${c.name.padEnd(9)} ${c.summary}`,
     ),
     "",
-    "User config (edit via `atomic-agent config`):",
+    "User config (edit via `forgeworks-ai config`):",
     "  <stateDir>/config.json         localModels.url, localModels.mode, log.level, agent.{tokenBudget,maxSteps,task.*,toolTimeoutMs,approvalLevel}",
     "",
     "Bootstrap env:",
-    "  ATOMIC_AGENT_STATE_DIR         Directory for persistent state + config.json (default ~/.atomic-agent)",
-    "  ATOMIC_POLICY_URL              Organization policy to fetch at start (cached for offline use; see `atag policy show`)",
-    "  ATOMIC_AGENT_LLAMA_API_KEY     Bearer token for a llama-server you run yourself (external mode) or the legacy managed llama-server engine (unset = a generated key in <models dir>/llama-server.key).",
+    "  FORGEWORKS_STATE_DIR         Directory for persistent state + config.json (default ~/.forgeworks-ai)",
+    "  ATOMIC_POLICY_URL              Organization policy to fetch at start (cached for offline use; see `fai policy show`)",
+    "  FORGEWORKS_LLAMA_API_KEY     Bearer token for a llama-server you run yourself (external mode) or the legacy managed llama-server engine (unset = a generated key in <models dir>/llama-server.key).",
     "                                 Not needed with Atomic Core: Core issues and rotates its own key.",
-    "  ATOMIC_AGENT_SERVE_NO_PARENT_EXIT  1 to keep `serve` running after its parent exits (same as --no-parent-exit)",
-    "  ATOMIC_AGENT_SERVE_A2A         1 to serve the A2A agent card and POST /api/a2a (same as `serve --a2a`; needs an API key)",
-    "  ATOMIC_AGENT_A2A_PUBLIC_URL    Address the A2A agent card names, when serve sits behind a proxy or tunnel",
-    "  ATOMIC_AGENT_API_KEY           Bearer key `serve` requires (same as --api-key; unset = a generated key in <stateDir>/serve-api.key)",
-    `  ATOMIC_AGENT_LLAMA_MAX_TOKENS  Max new tokens per completion (n_predict / max_tokens), default ${USER_CONFIG_DEFAULTS.localModels.completionMaxTokens}, clamped 64..131072`,
-    "  ATOMIC_AGENT_BROWSER_CHANNEL           Preferred browser family: chrome | msedge | chromium (default chrome)",
-    "  ATOMIC_AGENT_BROWSER_EXECUTABLE_PATH   Explicit path to a Chromium-family binary (overrides auto-detect)",
-    "  ATOMIC_AGENT_BROWSER_HEADLESS          1 / 0 to always / never run headless (default: config browser.headless, \"auto\")",
-    "  ATOMIC_AGENT_BROWSER_NO_SANDBOX        1 to pass --no-sandbox (containers / CI only)",
-    "  ATOMIC_AGENT_BROWSER_CDP_URL           Attach to an already-running browser via CDP instead of launching",
+    "  FORGEWORKS_SERVE_NO_PARENT_EXIT  1 to keep `serve` running after its parent exits (same as --no-parent-exit)",
+    "  FORGEWORKS_SERVE_A2A         1 to serve the A2A agent card and POST /api/a2a (same as `serve --a2a`; needs an API key)",
+    "  FORGEWORKS_A2A_PUBLIC_URL    Address the A2A agent card names, when serve sits behind a proxy or tunnel",
+    "  FORGEWORKS_API_KEY           Bearer key `serve` requires (same as --api-key; unset = a generated key in <stateDir>/serve-api.key)",
+    `  FORGEWORKS_LLAMA_MAX_TOKENS  Max new tokens per completion (n_predict / max_tokens), default ${USER_CONFIG_DEFAULTS.localModels.completionMaxTokens}, clamped 64..131072`,
+    "  FORGEWORKS_BROWSER_CHANNEL           Preferred browser family: chrome | msedge | chromium (default chrome)",
+    "  FORGEWORKS_BROWSER_EXECUTABLE_PATH   Explicit path to a Chromium-family binary (overrides auto-detect)",
+    "  FORGEWORKS_BROWSER_HEADLESS          1 / 0 to always / never run headless (default: config browser.headless, \"auto\")",
+    "  FORGEWORKS_BROWSER_NO_SANDBOX        1 to pass --no-sandbox (containers / CI only)",
+    "  FORGEWORKS_BROWSER_CDP_URL           Attach to an already-running browser via CDP instead of launching",
   ];
   process.stdout.write(`${lines.join("\n")}\n`);
 }
 
 function userArgsFromArgv(): string[] {
-  if (process.env.ATOMIC_AGENT_DEBUG_ARGV === "1") {
+  if (process.env.FORGEWORKS_DEBUG_ARGV === "1") {
     process.stderr.write(
       `argv=${JSON.stringify(argv)}\nexecPath=${process.execPath}\nisSea=${isSea()}\n`,
     );
   }
   // Node SEA (both CJS and ESM entrypoints) sets argv to
   // `[execPath, execPath-or-invoke-path, ...userArgs]`. The second slot is
-  // whatever path the shell used to invoke the binary (e.g. `./atomic-agent`);
+  // whatever path the shell used to invoke the binary (e.g. `./forgeworks-ai`);
   // in CJS SEA this often duplicates `execPath`, in ESM SEA it mirrors
   // the invocation, but either way the real user args start at index 2.
   if (isSea()) {
@@ -385,7 +385,7 @@ async function main(): Promise<number> {
     return 0;
   }
   if (command === "-v" || command === "--version" || command === "version") {
-    process.stdout.write(`atomic-agent ${getAppVersion()}\n`);
+    process.stdout.write(`forgeworks-ai ${getAppVersion()}\n`);
     return 0;
   }
   // `help <cmd>` reads as naturally as `<cmd> --help`; alias one to the other.
@@ -406,7 +406,7 @@ async function main(): Promise<number> {
   if (!command) {
     return tuiCommand([]);
   }
-  // ATO-2500: `atomic-agent --models a/b` is the TUI with that flag.
+  // ATO-2500: `forgeworks-ai --models a/b` is the TUI with that flag.
   if (isBareTuiLaunchFlag(command)) return tuiCommand([command, ...rest]);
   const descriptor = COMMANDS.find((c) => c.name === command);
   if (!descriptor) {

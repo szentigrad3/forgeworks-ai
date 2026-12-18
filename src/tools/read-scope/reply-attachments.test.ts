@@ -24,7 +24,7 @@ posix("reply attachments are checked like reads (ATO-2807)", () => {
 
   beforeEach(() => {
     home = mkdtempSync(join(tmpdir(), "reply-attachments-"));
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     work = join(home, "project");
     mkdirSync(stateDir, { recursive: true });
     mkdirSync(work, { recursive: true });

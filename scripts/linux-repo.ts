@@ -265,7 +265,7 @@ function buildDeb(site: string, sign: Sign): void {
   const release = run(
     "apt-ftparchive",
     [
-      ...["-o", "APT::FTPArchive::Release::Origin=Atomic Agent"],
+      ...["-o", "APT::FTPArchive::Release::Origin=Forgeworks AI"],
       ...["-o", `APT::FTPArchive::Release::Label=${PACKAGE_NAME}`],
       ...["-o", "APT::FTPArchive::Release::Suite=stable"],
       ...["-o", "APT::FTPArchive::Release::Codename=stable"],

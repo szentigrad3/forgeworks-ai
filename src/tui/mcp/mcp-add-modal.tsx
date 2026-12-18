@@ -112,7 +112,7 @@ export function McpAddModal({
       <Box marginTop={1} width="100%">
         <Text color={theme.colors.muted}>
           enter: submit · shift/alt+enter: newline · esc: cancel · restart
-          atomic-agent for the new server to connect
+          forgeworks-ai for the new server to connect
         </Text>
       </Box>
     </Box>

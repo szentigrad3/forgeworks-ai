@@ -68,7 +68,7 @@ export function handleBoard(args: string[], openTaskStore: Open): number {
 export function handleMove(args: string[], openTaskStore: Open): number {
   const [id, lane] = args;
   if (!id || !lane || lane.startsWith("--")) {
-    process.stderr.write(`usage: atomic-agent task move <id> <${BOARD_LANES.join("|")}> [--note <text>]\n`);
+    process.stderr.write(`usage: forgeworks-ai task move <id> <${BOARD_LANES.join("|")}> [--note <text>]\n`);
     return 1;
   }
   const note = readOption(args, "--note");
@@ -78,7 +78,7 @@ export function handleMove(args: string[], openTaskStore: Open): number {
 export function handleAssign(args: string[], openTaskStore: Open): number {
   const [id, profile] = args;
   if (!id || !profile) {
-    process.stderr.write("usage: atomic-agent task assign <id> <profile|none>\n");
+    process.stderr.write("usage: forgeworks-ai task assign <id> <profile|none>\n");
     return 1;
   }
   return patchCard(openTaskStore, id, { assignee: profile === "none" ? null : profile });
@@ -87,7 +87,7 @@ export function handleAssign(args: string[], openTaskStore: Open): number {
 export function handleComment(args: string[], openTaskStore: Open): number {
   const [id, ...words] = args;
   if (!id) {
-    process.stderr.write("usage: atomic-agent task comment <id> [<text>]\n");
+    process.stderr.write("usage: forgeworks-ai task comment <id> [<text>]\n");
     return 1;
   }
   return withStore(openTaskStore, (store) => {
@@ -112,7 +112,7 @@ export function handleComment(args: string[], openTaskStore: Open): number {
 export function handleDepends(args: string[], openTaskStore: Open): number {
   const [id, ...rest] = args;
   if (!id) {
-    process.stderr.write("usage: atomic-agent task depends <id> [<id>...|none]\n");
+    process.stderr.write("usage: forgeworks-ai task depends <id> [<id>...|none]\n");
     return 1;
   }
   return withStore(openTaskStore, (store) => {

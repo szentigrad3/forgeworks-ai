@@ -7,7 +7,7 @@ import { checkCoreLocks } from "./doctor-core-lock.js";
 import { createSecretRefsCheck } from "./doctor-secret-refs.js";
 
 /**
- * ATO-577 — `atag doctor`: a registry of checks, each of which can find one
+ * ATO-577 — `fai doctor`: a registry of checks, each of which can find one
  * kind of problem and, where the repair is bounded, offer a fix. A fix
  * either edits the raw config tree (the command backs the file up first and
  * `--undo` puts it back) or acts on the file itself (its mode). Nothing here
@@ -81,7 +81,7 @@ function checkConfig(ctx: DoctorContext): DoctorFinding[] {
         }];
       }
     }
-    return [{ check: "config", status: "fail", message: `${err.field}: ${err.reason} (no automatic fix; \`atag config set\` or edit the file)` }];
+    return [{ check: "config", status: "fail", message: `${err.field}: ${err.reason} (no automatic fix; \`fai config set\` or edit the file)` }];
   }
 }
 

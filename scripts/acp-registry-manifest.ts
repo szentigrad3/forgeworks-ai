@@ -1,5 +1,5 @@
 /**
- * The ACP registry entry for atomic-agent (ATO-689): what goes into
+ * The ACP registry entry for forgeworks-ai (ATO-689): what goes into
  * `agent.json` and `icon.svg` in a fork of
  * https://github.com/agentclientprotocol/registry, and the offline checks
  * that registry's CI runs on them (`agent.schema.json`, `CONTRIBUTING.md`,
@@ -10,13 +10,13 @@
  * its sha256) and names the command that starts the agent speaking ACP over
  * stdio. The registry's CI also launches the agent and calls `initialize`:
  * it must answer with `authMethods` holding one `agent` or `terminal`
- * method (`AUTHENTICATION.md`). `atomic-agent acp` (ATO-543) answers with
+ * method (`AUTHENTICATION.md`). `forgeworks-ai acp` (ATO-543) answers with
  * a `terminal` method; only a release that ships it can be submitted.
  */
 import { BUNDLE_TARGETS, type BundleTarget } from "./bundle-targets.js";
 
 /** The registry entry's id and folder name. */
-export const ACP_AGENT_ID = "atomic-agent";
+export const ACP_AGENT_ID = "forgeworks-ai";
 
 /**
  * The arguments that start the ACP server (ATO-543). The registry runs
@@ -24,7 +24,7 @@ export const ACP_AGENT_ID = "atomic-agent";
  */
 export const ACP_ARGS: readonly string[] = ["acp"];
 
-export const ACP_REPOSITORY = "https://github.com/AtomicBot-ai/atomic-agent";
+export const ACP_REPOSITORY = "https://github.com/szentigrad3/forgeworks-ai";
 
 /** Registry platform key for each of our bundle slugs. */
 export const ACP_PLATFORMS: Readonly<Record<string, string>> = {
@@ -79,7 +79,7 @@ export interface ManifestInput {
 
 /** The release asset a bundle is published as. */
 export function archiveName(target: BundleTarget): string {
-  return `atomic-agent-${target.slug}.${target.archiveExt}`;
+  return `forgeworks-ai-${target.slug}.${target.archiveExt}`;
 }
 
 /**
@@ -116,12 +116,12 @@ export function buildAcpManifest(input: ManifestInput): AcpAgentManifest {
   if (Object.keys(binary).length === 0) throw new Error("no archive digests given");
   return {
     id: ACP_AGENT_ID,
-    name: "Atomic Agent",
+    name: "Forgeworks AI",
     version,
     description: "Local-first AI agent that runs on your own models or any cloud provider",
     repository: ACP_REPOSITORY,
-    website: "https://atomicagent.io",
-    authors: ["Atomic Bot"],
+    website: "https://forgeworks.ai",
+    authors: ["szentigrad3"],
     license: "MIT",
     license_url: `${ACP_REPOSITORY}/blob/main/LICENSE`,
     distribution: { binary },

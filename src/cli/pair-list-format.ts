@@ -1,7 +1,7 @@
 import type { PairedDevice } from "../http/device-store.js";
 
 /**
- * ATO-2758: `atag pair --list` dates for people, not ISO stamps: the
+ * ATO-2758: `fai pair --list` dates for people, not ISO stamps: the
  * local date and time plus how long ago ("27 Nov 2026, 10:00 (3 days
  * ago)"), like `gh` and `docker ps` print ages. A stamp that does not
  * parse is printed as it is.

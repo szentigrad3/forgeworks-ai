@@ -39,7 +39,7 @@ export function runHookCommand(hook: HookCommand, input: unknown, options: RunHo
   const env: NodeJS.ProcessEnv = {
     ...buildCommandEnv(options.baseEnv ?? process.env),
     CLAUDE_PROJECT_DIR: options.cwd,
-    ATOMIC_AGENT_HOOK: "1",
+    FORGEWORKS_HOOK: "1",
   };
   if (hook.source.kind === "plugin") {
     env.CLAUDE_PLUGIN_ROOT = hook.source.root;

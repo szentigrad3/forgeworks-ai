@@ -1,7 +1,7 @@
 /**
  * Shared primitives for the Discord remote-control channel.
  *
- * atomic-agent talks to Discord over the raw HTTP + Gateway APIs with
+ * forgeworks-ai talks to Discord over the raw HTTP + Gateway APIs with
  * Node's built-in `fetch` and `WebSocket` — no `discord.js`, no
  * `@discordjs/*`. The channel needs six REST calls and one WebSocket
  * state machine; a client library would add a large transitive tree to

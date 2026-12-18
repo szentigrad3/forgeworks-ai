@@ -27,7 +27,7 @@ posix("padded paths are checked as the tools read them (ATO-2496)", () => {
 
   beforeEach(() => {
     home = mkdtempSync(join(tmpdir(), "padded-paths-"));
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     work = join(home, "project");
     mkdirSync(join(stateDir, "auth"), { recursive: true });
     mkdirSync(join(work, "src"), { recursive: true });

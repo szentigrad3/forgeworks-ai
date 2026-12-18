@@ -38,7 +38,7 @@ describe("POST/GET/DELETE /mcp (ATO-549)", () => {
     const transport = new StreamableHTTPClientTransport(new URL(`${h.baseUrl}/mcp`), {
       ...(apiKey ? { requestInit: { headers: { authorization: `Bearer ${apiKey}` } } } : {}),
     });
-    const c = new Client({ name: "atomic-agent-test", version: "0.0.0" });
+    const c = new Client({ name: "forgeworks-ai-test", version: "0.0.0" });
     await c.connect(transport);
     return { client: c, transport };
   }
@@ -49,13 +49,13 @@ describe("POST/GET/DELETE /mcp (ATO-549)", () => {
     client = connected.client;
 
     expect(connected.transport.sessionId).toMatch(/^[0-9a-f-]{36}$/);
-    expect(client.getServerVersion()?.name).toBe("atomic-agent");
+    expect(client.getServerVersion()?.name).toBe("forgeworks-ai");
 
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name);
     expect(names).toContain("skills_list");
     expect(names).toContain("skill_view");
-    // Writes and the shell stay on `atomic-agent mcp-server` only.
+    // Writes and the shell stay on `forgeworks-ai mcp-server` only.
     expect(names).not.toContain("os_shell_run");
     expect(names).not.toContain("memory_notes_store");
     expect(names).not.toContain("memory_profile_set");
@@ -123,8 +123,8 @@ describe("POST/GET/DELETE /mcp (ATO-549)", () => {
     await local.body?.cancel();
   });
 
-  it("accepts an origin ATOMIC_AGENT_ALLOWED_ORIGINS lists, never every origin through a lone * (ATO-2475)", async () => {
-    vi.stubEnv("ATOMIC_AGENT_ALLOWED_ORIGINS", "https://app.example, *");
+  it("accepts an origin FORGEWORKS_ALLOWED_ORIGINS lists, never every origin through a lone * (ATO-2475)", async () => {
+    vi.stubEnv("FORGEWORKS_ALLOWED_ORIGINS", "https://app.example, *");
     harness = await startTestHarness({ apiKey: KEY });
     const post = (origin: string) =>
       fetch(`${harness!.baseUrl}/mcp`, {

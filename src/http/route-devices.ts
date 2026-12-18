@@ -6,7 +6,7 @@ import { sendError, sendJson, type HttpHandler } from "./request-context.js";
 
 /**
  * ATO-2308: the paired phones, for an admin client (the desktop app's
- * "Connect phone" sheet). Same store as `atag pair`.
+ * "Connect phone" sheet). Same store as `fai pair`.
  *
  * - `POST /api/devices/pairing`: a new one-time link; answers the path
  *   (`/pair/<token>`) and when it expires. The caller puts its own

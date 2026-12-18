@@ -8,7 +8,7 @@
  */
 
 /** Product tokens a site may address us by. Matched case-insensitively. */
-export const ROBOTS_PRODUCT_TOKENS: readonly string[] = ["atomic-agent", "atomicagent"];
+export const ROBOTS_PRODUCT_TOKENS: readonly string[] = ["forgeworks-ai", "atomicagent"];
 
 export interface RobotsRule {
   allow: boolean;

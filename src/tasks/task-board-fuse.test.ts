@@ -46,7 +46,7 @@ describe("tripBoardFuse and holdBlockedCard", () => {
   let store: TaskStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-board-fuse-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-board-fuse-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
   });
 

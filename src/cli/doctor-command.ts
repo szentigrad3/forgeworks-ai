@@ -1,7 +1,7 @@
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
-import { getUserConfigPath, loadConfig, resolveStateDir, type AtomicAgentConfig } from "../config/index.js";
+import { getUserConfigPath, loadConfig, resolveStateDir, type ForgeworksAIConfig } from "../config/index.js";
 import { readRawConfigTree, writeRawUserConfigFileSync } from "../config/config-paths.js";
 import { readSupportId } from "../analytics/index.js";
 import { runEngineChecks, type EngineProbes } from "./doctor-engine-checks.js";
@@ -9,7 +9,7 @@ import { checkScanOcr, type OcrProbes } from "./doctor-ocr-check.js";
 import { findOnPath, runDoctorChecks, type DoctorContext, type DoctorFinding } from "./doctor-checks.js";
 
 /**
- * ATO-577 — `atag doctor`: check config, its file mode and MCP commands;
+ * ATO-577 — `fai doctor`: check config, its file mode and MCP commands;
  * `--fix` applies the bounded fixes after copying config.json into
  * `<stateDir>/doctor-backups/`; `--undo` puts the newest copy back.
  * Once the config is valid, the local engine (installed, model on disk,
@@ -17,7 +17,7 @@ import { findOnPath, runDoctorChecks, type DoctorContext, type DoctorFinding } f
  * checked too (doctor-engine-checks.ts); those say the command that fixes them.
  */
 const HELP = [
-  "Usage: atomic-agent doctor [--fix] [--undo] [--json]",
+  "Usage: forgeworks-ai doctor [--fix] [--undo] [--json]",
   "",
   "Check this install for problems the agent can name, and fix the bounded ones.",
   "Checks config.json, its file mode, MCP commands, saved keys written as references",
@@ -40,7 +40,7 @@ export interface DoctorCommandDeps {
   now?: () => Date;
   /** null skips the engine and key checks (tests of the config checks). */
   engine?: EngineProbes | null;
-  loadConfig?: () => AtomicAgentConfig;
+  loadConfig?: () => ForgeworksAIConfig;
   /** Test seam for the `ocr` line; defaults to the real tesseract.js lookup. */
   ocr?: OcrProbes;
   /** The support id line (ATO-1466); defaults to `readSupportId` over `stateDir`. */
@@ -130,7 +130,7 @@ export async function doctorCommand(args: string[], deps: DoctorCommandDeps = {}
       const tree = readRawConfigTree(configPath);
       for (const f of treeFixes) f.fix!.tree!(tree);
       writeRawUserConfigFileSync(configPath, tree);
-      say(`backed up config.json to ${backup} (atag doctor --undo puts it back)\n`);
+      say(`backed up config.json to ${backup} (fai doctor --undo puts it back)\n`);
     }
     for (const f of fixable) {
       f.fix!.file?.();
@@ -141,7 +141,7 @@ export async function doctorCommand(args: string[], deps: DoctorCommandDeps = {}
 
   // The engine and the key are read from the loaded config, once, and only while config.json is valid.
   if (deps.engine !== null && !findings.some((f) => f.check === "config" && f.status === "fail")) {
-    let cfg: AtomicAgentConfig | null = null;
+    let cfg: ForgeworksAIConfig | null = null;
     try {
       cfg = (deps.loadConfig ?? loadConfig)();
       findings = [...findings, ...(await runEngineChecks(cfg, deps.engine ?? undefined))];
@@ -157,11 +157,11 @@ export async function doctorCommand(args: string[], deps: DoctorCommandDeps = {}
     write(JSON.stringify(findings.map(({ fix, ...f }) => ({ ...f, ...(fix ? { fix: fix.describe } : {}) })), null, 2) + "\n");
   } else {
     print(findings, write);
-    // Not a finding: the id support asks for, so one `atag doctor` paste carries it.
+    // Not a finding: the id support asks for, so one `fai doctor` paste carries it.
     const supportId = (deps.supportId ?? (() => readSupportId({ stateDir })))();
-    write(`\nsupport id: ${supportId ?? "none yet"} (\`atag id\` prints it alone)\n`);
+    write(`\nsupport id: ${supportId ?? "none yet"} (\`fai id\` prints it alone)\n`);
     const left = findings.filter((f) => f.fix).length;
-    if (left && !args.includes("--fix")) write(`\n${left} fixable; run \`atag doctor --fix\`\n`);
+    if (left && !args.includes("--fix")) write(`\n${left} fixable; run \`fai doctor --fix\`\n`);
   }
   return findings.some((f) => f.status === "fail") ? 1 : 0;
 }

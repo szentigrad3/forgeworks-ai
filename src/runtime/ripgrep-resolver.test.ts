@@ -7,11 +7,11 @@ describe("resolveRipgrepPath", () => {
     resetRipgrepCache();
   });
 
-  it("prefers ATOMIC_AGENT_RG_PATH override when it exists", () => {
+  it("prefers FORGEWORKS_RG_PATH override when it exists", () => {
     const override = "/custom/rg";
     const result = resolveRipgrepPath({
-      env: { ATOMIC_AGENT_RG_PATH: override, PATH: "/usr/bin" },
-      execPath: "/opt/app/atomic-agent-sidecar",
+      env: { FORGEWORKS_RG_PATH: override, PATH: "/usr/bin" },
+      execPath: "/opt/app/forgeworks-ai-sidecar",
       cwd: "/repo",
       platform: "linux",
       fileExists: (p) => p === override,
@@ -20,7 +20,7 @@ describe("resolveRipgrepPath", () => {
   });
 
   it("falls back to bundled vendor/rg next to the SEA binary", () => {
-    const execPath = "/opt/app/atomic-agent-sidecar";
+    const execPath = "/opt/app/forgeworks-ai-sidecar";
     const bundled = join("/opt/app", "vendor", "rg");
     const result = resolveRipgrepPath({
       env: { PATH: "/usr/bin" },
@@ -36,7 +36,7 @@ describe("resolveRipgrepPath", () => {
     // The resolver uses path.dirname/join which run with the host's
     // separator semantics; feed it forward-slash paths so the unit test
     // is portable across hosts and still exercises the rg.exe suffix.
-    const execPath = "/app/atomic-agent-sidecar.exe";
+    const execPath = "/app/forgeworks-ai-sidecar.exe";
     const bundled = join("/app", "vendor", "rg.exe");
     const result = resolveRipgrepPath({
       env: { PATH: "/windows/system32" },
@@ -106,7 +106,7 @@ describe("resolveRipgrepPath", () => {
     () => {
       const systemBin = "/usr/bin/rg";
       const result = resolveRipgrepPath({
-        env: { ATOMIC_AGENT_RG_PATH: "/does/not/exist", PATH: "/usr/bin" },
+        env: { FORGEWORKS_RG_PATH: "/does/not/exist", PATH: "/usr/bin" },
         execPath: "/usr/local/bin/node",
         cwd: "/repo",
         platform: "linux",

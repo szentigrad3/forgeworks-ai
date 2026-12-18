@@ -3,7 +3,7 @@ import { join } from "node:path";
 /**
  * Speaker diarization (ATO-2514): who spoke when, on this computer, with
  * sherpa-onnx (Apache-2.0, k2-fsa/sherpa-onnx). Nothing here is bundled:
- * `atomic-agent diarize install` downloads the pinned build and two small
+ * `forgeworks-ai diarize install` downloads the pinned build and two small
  * models on first use, each checked against its published SHA-256.
  *
  * The engine is upstream's prebuilt `sherpa-onnx-offline-speaker-diarization`

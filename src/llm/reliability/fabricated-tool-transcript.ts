@@ -1,5 +1,5 @@
 /**
- * A completion that continued atag's own TEXT transcript instead of
+ * A completion that continued fai's own TEXT transcript instead of
  * calling tools.
  *
  * History reaches the model as text inside one user message

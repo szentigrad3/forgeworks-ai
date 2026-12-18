@@ -11,7 +11,7 @@ import { deleteArchivedTurns } from "./turn-archive.js";
  *
  * Nothing in the runtime ever shrank this table: `SessionStore.delete`
  * is one row at a time behind an operator's confirmation, and the only
- * bulk wipe that ships is `atag uninstall`, which destroys the whole
+ * bulk wipe that ships is `fai uninstall`, which destroys the whole
  * state dir. An install left running for a year therefore carries every
  * session it ever had, plus one `traces/<id>.ndjson` per session. Opt-in
  * (`sessions.retention.enabled`); see README.md for lifecycle ownership.

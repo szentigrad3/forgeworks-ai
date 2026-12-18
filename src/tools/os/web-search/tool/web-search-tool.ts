@@ -1,7 +1,7 @@
 import { join } from "node:path";
 
 import { compressToolResult } from "../../../../compressor/result-compressor.js";
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import { runCommand as defaultRunCommand } from "../../../../sandbox/command-runner.js";
 import type { ToolDefinition } from "../../../tool-registry.js";
 import type { HostLookup } from "../../web/web-fetch-ssrf-guard.js";
@@ -31,7 +31,7 @@ const CACHE_FILE_NAME = "web-search-cache.json";
 const COOLDOWN_FILE_NAME = "web-search-cooldown.json";
 
 export interface OsWebSearchOptions {
-  config: Pick<AtomicAgentConfig, "web">;
+  config: Pick<ForgeworksAIConfig, "web">;
   /**
    * Absolute state directory backing the persistent result cache and
    * provider cooldown (#256). Omitted — or opted out via

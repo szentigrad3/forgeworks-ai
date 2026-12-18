@@ -135,7 +135,7 @@ describe("captureError", () => {
 });
 
 // ATO-2767: a local llama-server restarting reset a socket under a
-// request, and the uncaught error ended `atag serve` (exit 1).
+// request, and the uncaught error ended `fai serve` (exit 1).
 describe("createUncaughtExceptionHandler: loopback reset", () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -218,7 +218,7 @@ describe("createUncaughtExceptionHandler: loopback reset", () => {
   it("under survive, a raw read reset marked by the pool neither exits nor reports", async () => {
     const { handler, exit, captured } = harness("survive");
     const err = rawReadReset();
-    Object.defineProperty(err, Symbol.for("atomic-agent.loopbackPeer"), { value: true });
+    Object.defineProperty(err, Symbol.for("forgeworks-ai.loopbackPeer"), { value: true });
     handler(err);
     await settle();
     expect(exit).not.toHaveBeenCalled();

@@ -2,7 +2,7 @@
  * Packages a platform-specific redistributable for the CLI (Node SEA) built by
  * `build-binary.ts`. A bundle contains:
  *
- *   atomic-agent[.exe]             SEA binary (CLI: tui, run, serve, …)
+ *   forgeworks-ai[.exe]             SEA binary (CLI: tui, run, serve, …)
  *   grammars/                      GBNF grammars the agent needs at runtime
  *   prebuilds/                     Native prebuilds (better-sqlite3) for the target
  *   README.txt                     short usage note + requirements
@@ -336,13 +336,13 @@ async function main(): Promise<number> {
   for (const name of pty.prebuilds) stdout.write(`bundled @lydell/${name}\n`);
 
   const readme = [
-    `atomic-agent CLI (${target.slug}, Node SEA)`,
+    `forgeworks-ai CLI (${target.slug}, Node SEA)`,
     "",
     "Requirements:",
-    "  - External llama.cpp server reachable via HTTP, or use `atomic-agent models`",
+    "  - External llama.cpp server reachable via HTTP, or use `forgeworks-ai models`",
     "    for managed local models.",
     "  - Point the runtime at the server (if external), e.g.",
-    "      atomic-agent config set localModels.url http://127.0.0.1:9931",
+    "      forgeworks-ai config set localModels.url http://127.0.0.1:9931",
     "  - Install Google Chrome or Microsoft Edge (stable channel). Playwright",
     "    browsers are NOT bundled; playwright-core attaches to the system",
     "    browser via --channel=chrome|msedge.",
@@ -359,19 +359,19 @@ async function main(): Promise<number> {
       ? "    gracefully without it."
       : "",
     "",
-    "Skills live under $ATOMIC_AGENT_STATE_DIR/skills/ and",
-    "./.atomic-agent/skills/. Built-in starter skills are copied there on",
+    "Skills live under $FORGEWORKS_STATE_DIR/skills/ and",
+    "./.forgeworks-ai/skills/. Built-in starter skills are copied there on",
     "each boot from ./starter-skills/ next to this binary (override with",
-    "ATOMIC_AGENT_STARTER_SKILLS_DIR). Same-named skill dirs are replaced.",
+    "FORGEWORKS_STARTER_SKILLS_DIR). Same-named skill dirs are replaced.",
     "",
     "The bundle ships a pinned ripgrep binary at ./vendor/rg[.exe] which",
     "powers the os.fs.grep tool. Override it by setting",
-    "ATOMIC_AGENT_RG_PATH to the path of a different rg binary.",
+    "FORGEWORKS_RG_PATH to the path of a different rg binary.",
     "",
     "Run the CLI, for example:",
     `  ./${target.executableName} tui --cwd /path/to/work`,
     "  # or use the Tauri/stdio sidecar: install the npm package and",
-    "  # run the separate `atomic-agent-sidecar` entry, not this SEA bundle.",
+    "  # run the separate `forgeworks-ai-sidecar` entry, not this SEA bundle.",
     "",
   ]
     .filter((line) => line !== "")
@@ -381,7 +381,7 @@ async function main(): Promise<number> {
 
   const archivePath = join(
     BUNDLE_ROOT,
-    `atomic-agent-${target.slug}.${target.archiveExt}`,
+    `forgeworks-ai-${target.slug}.${target.archiveExt}`,
   );
   stdout.write(`creating archive ${archivePath}\n`);
   if (target.archiveExt === "tar.gz") {

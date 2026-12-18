@@ -12,7 +12,7 @@ describe("session search and the Trash flag", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-sess-trash-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-sess-trash-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

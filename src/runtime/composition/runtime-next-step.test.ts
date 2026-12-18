@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { AgentLoopEvent } from "../../agent/agent-contract.js";
 import type { CompletionResult } from "../../llm/llama-server-client.js";
 import { createEmptySessionState, type SessionState } from "../../session/index.js";
@@ -10,12 +10,12 @@ import {
   type NextStepSuggesterDeps,
 } from "./runtime-next-step.js";
 
-function cfg(nextStepSuggestions?: unknown): AtomicAgentConfig {
+function cfg(nextStepSuggestions?: unknown): ForgeworksAIConfig {
   return {
     agent: {},
     tui: nextStepSuggestions === undefined ? {} : { nextStepSuggestions },
     localModels: { useServerTemplate: "auto" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 function completion(content: string): CompletionResult {

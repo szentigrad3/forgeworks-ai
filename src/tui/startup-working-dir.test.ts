@@ -7,7 +7,7 @@ import {
 } from "./startup-working-dir.js";
 
 const HOME = resolve("/home/op");
-const STATE = join(HOME, ".atomic-agent");
+const STATE = join(HOME, ".forgeworks-ai");
 const PROJECT = join(HOME, "code", "project");
 const OTHER = join(HOME, "code", "other");
 

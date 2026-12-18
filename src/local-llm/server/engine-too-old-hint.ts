@@ -14,7 +14,7 @@ import { currentRunLog, LAUNCH_MARKER } from "./server-fault.js";
  * so no re-download; the engine comes with the agent, so update the agent.
  */
 export const ENGINE_TOO_OLD_SENTENCE =
-  "This model is newer than the bundled engine. Update Atomic Agent (atomic-agent update), then start it again.";
+  "This model is newer than the bundled engine. Update Forgeworks AI (forgeworks-ai update), then start it again.";
 
 /**
  * `message` with the sentence above in front when `logText` (the server log,

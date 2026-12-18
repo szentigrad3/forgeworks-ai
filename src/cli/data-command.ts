@@ -9,15 +9,15 @@ import { backupStateDir, unpackBackup } from "./data-archive.js";
 import { exportDatasetCommand } from "./data-export-dataset.js";
 
 /**
- * ATO-579 — `atag data`: back up, restore, move and reset the state dir.
+ * ATO-579 — `fai data`: back up, restore, move and reset the state dir.
  * The folder is shared by the terminal and the desktop app, so every
  * command says so, and nothing is deleted: a restore or a reset moves the
  * old folder aside (`<stateDir>.before-restore-<time>`, `.reset-<time>`)
- * and prints where. Close every Atomic Agent window and terminal first;
+ * and prints where. Close every Forgeworks AI window and terminal first;
  * the desktop app stops its own agent before it calls these.
  */
 const HELP = [
-  "Usage: atomic-agent data <command>",
+  "Usage: forgeworks-ai data <command>",
   "",
   "The data folder holds chats, memory, tasks, settings and models. The terminal",
   "and the desktop app share it: everything here acts on both.",
@@ -118,7 +118,7 @@ export async function dataCommand(args: string[], deps: DataCommandDeps = {}): P
 
   if (sub === "backup") {
     const file = positional[0];
-    if (!file) { write("data backup needs a file name, e.g. atomic-agent-backup.tar.gz\n"); return 2; }
+    if (!file) { write("data backup needs a file name, e.g. forgeworks-ai-backup.tar.gz\n"); return 2; }
     const withModels = rest.includes("--with-models");
     const modelsDir = withModels ? movedModelsDir(real) : null;
     if (modelsDir && !existsSync(modelsDir)) {
@@ -159,7 +159,7 @@ export async function dataCommand(args: string[], deps: DataCommandDeps = {}): P
       renameSync(real, aside);
     } catch (err) {
       rmSync(incoming, { recursive: true, force: true });
-      write(`could not move ${real} aside (${(err as Error).message}); close every Atomic Agent window and terminal, then try again\n`);
+      write(`could not move ${real} aside (${(err as Error).message}); close every Forgeworks AI window and terminal, then try again\n`);
       return 1;
     }
     try {
@@ -197,7 +197,7 @@ export async function dataCommand(args: string[], deps: DataCommandDeps = {}): P
   }
 
   if (sub === "reset") {
-    if (!rest.includes("--keep-models")) { write("data reset keeps downloaded models and needs --keep-models; to remove everything use `atag uninstall`\n"); return 2; }
+    if (!rest.includes("--keep-models")) { write("data reset keeps downloaded models and needs --keep-models; to remove everything use `fai uninstall`\n"); return 2; }
     if (!yes) { write("reset clears chats, memory, tasks and settings for the terminal and the desktop app alike; run again with --yes\n"); return 2; }
     const aside = `${real}.reset-${stamp(now)}`;
     mkdirSync(aside, { mode: 0o700 });

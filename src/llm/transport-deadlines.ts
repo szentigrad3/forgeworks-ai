@@ -7,7 +7,7 @@ import {
 } from "undici";
 
 import { ENV_DEFAULTS } from "../config/config-schema.js";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import {
   agentProxyFrom,
   currentAgentProxy,
@@ -51,7 +51,7 @@ export const OPENAI_DEFAULT_REQUEST_TIMEOUT_MS = 600_000;
  *   `OpenAiHttpDeps.requestTimeoutMs`   10 min   cut to 5
  *
  * along with whatever an operator put in
- * `ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS`, however high.
+ * `FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS`, however high.
  *
  * Measured against a socket that accepts the connection and answers
  * nothing, with a 30-minute signal attached: the request died at
@@ -85,7 +85,7 @@ export const OPENAI_DEFAULT_REQUEST_TIMEOUT_MS = 600_000;
  * change — the ones that had none were relying on undici's default by
  * accident, which is a bug at that call site either way.
  */
-export function transportDeadlinesFor(config?: AtomicAgentConfig): {
+export function transportDeadlinesFor(config?: ForgeworksAIConfig): {
   headersTimeout: number;
   bodyTimeout: number;
 } {
@@ -152,7 +152,7 @@ let directPool: Agent | null = null;
  * `requestTimeoutMs` is hand-edited into the config file, so nothing a
  * running UI can do moves these numbers under us.
  */
-export function installTransportDeadlines(config?: AtomicAgentConfig): {
+export function installTransportDeadlines(config?: ForgeworksAIConfig): {
   headersTimeout: number;
   bodyTimeout: number;
 } {

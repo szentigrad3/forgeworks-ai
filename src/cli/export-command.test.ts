@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseExportArgs } from "./export-command.js";
 
-describe("atomic-agent export args (ATO-1054)", () => {
+describe("forgeworks-ai export args (ATO-1054)", () => {
   it("defaults to Markdown on stdout with tool lines", () => {
     expect(parseExportArgs(["s-1"])).toEqual({ sessionId: "s-1", last: false, format: "markdown", out: null, tools: true });
   });

@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
 
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { privacyNamesStatus } from "./runtime-privacy-names-status.js";
 
 function withNames(
   localNames: boolean,
-  llm: AtomicAgentConfig["llm"],
+  llm: ForgeworksAIConfig["llm"],
   localModelsUrl = "http://127.0.0.1:9931",
-): AtomicAgentConfig {
+): ForgeworksAIConfig {
   const base = getConfig();
   return {
     ...base,
     localModels: { ...base.localModels, url: localModelsUrl },
     llm,
     privacy: { shield: { enabled: true, localNames } },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
 }
 
 const cloudOnly = {
@@ -22,7 +22,7 @@ const cloudOnly = {
   activeEmbeddingProvider: "embed",
   providers: [{ id: "cloud", kind: "openai-compatible", baseUrl: "https://api.example.invalid/v1", model: "big" }],
   toolTransport: "auto",
-} as unknown as AtomicAgentConfig["llm"];
+} as unknown as ForgeworksAIConfig["llm"];
 
 const withLocal = {
   activeTextProvider: "cloud",
@@ -32,7 +32,7 @@ const withLocal = {
     { id: "lmstudio", kind: "openai-compatible", baseUrl: "http://localhost:1234/v1", model: "qwen3-4b" },
   ],
   toolTransport: "auto",
-} as unknown as AtomicAgentConfig["llm"];
+} as unknown as ForgeworksAIConfig["llm"];
 
 describe("privacyNamesStatus (ATO-2527)", () => {
   it("is off when the switch is off, and still names the model it would use", () => {
@@ -65,7 +65,7 @@ describe("privacyNamesStatus (ATO-2527)", () => {
         ...withLocal,
         activeTextProvider: "sub",
         providers: [...(withLocal as unknown as { providers: unknown[] }).providers, { id: "sub", kind }],
-      } as unknown as AtomicAgentConfig["llm"];
+      } as unknown as ForgeworksAIConfig["llm"];
       expect(privacyNamesStatus(withNames(true, llm))).toEqual({
         enabled: true,
         state: "provider-not-shielded",
@@ -83,7 +83,7 @@ describe("privacyNamesStatus (ATO-2527)", () => {
         ...(withLocal as unknown as { providers: unknown[] }).providers,
         { id: "sub", kind: "subscription-oauth", subscriptionOauth: { service: "chatgpt" } },
       ],
-    } as unknown as AtomicAgentConfig["llm"];
+    } as unknown as ForgeworksAIConfig["llm"];
     expect(privacyNamesStatus(withNames(true, llm)).state).toBe("ready");
   });
 
@@ -95,7 +95,7 @@ describe("privacyNamesStatus (ATO-2527)", () => {
         ...(withLocal as unknown as { providers: unknown[] }).providers,
         { id: "copilot", kind: "subscription-oauth", subscriptionOauth: { service: "copilot" } },
       ],
-    } as unknown as AtomicAgentConfig["llm"];
+    } as unknown as ForgeworksAIConfig["llm"];
     expect(privacyNamesStatus(withNames(true, llm)).state).toBe("ready");
   });
 

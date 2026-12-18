@@ -22,7 +22,7 @@ function productionSources(dir: string = SRC): string[] {
 function namesReadByTheCode(): Set<string> {
   const names = new Set<string>();
   for (const file of productionSources()) {
-    for (const match of readFileSync(file, "utf8").matchAll(/"(ATOMIC_AGENT_[A-Z0-9_]+)"/g)) names.add(match[1]!);
+    for (const match of readFileSync(file, "utf8").matchAll(/"(FORGEWORKS_[A-Z0-9_]+)"/g)) names.add(match[1]!);
   }
   return names;
 }
@@ -34,7 +34,7 @@ describe("ENV_SETTINGS", () => {
     expect(documented.size).toBe(ENV_SETTINGS.length);
   });
 
-  it("documents every ATOMIC_AGENT_* variable the code reads, or names it internal", () => {
+  it("documents every FORGEWORKS_* variable the code reads, or names it internal", () => {
     const missing = [...namesReadByTheCode()].filter((name) => !documented.has(name) && !INTERNAL_ENV_NAMES.has(name));
     expect(missing, "add them to ENV_SETTINGS (or INTERNAL_ENV_NAMES) in src/config/env-settings.ts").toEqual([]);
   });
@@ -42,23 +42,23 @@ describe("ENV_SETTINGS", () => {
   it("has no entry the code no longer reads", () => {
     const read = namesReadByTheCode();
     const stale = [...documented, ...INTERNAL_ENV_NAMES.keys()].filter(
-      (name) => name.startsWith("ATOMIC_AGENT_") && !read.has(name),
+      (name) => name.startsWith("FORGEWORKS_") && !read.has(name),
     );
     expect(stale).toEqual([]);
   });
 
   it("takes defaults from ENV_DEFAULTS rather than restating them", () => {
     const byName = new Map(ENV_SETTINGS.map((setting) => [setting.name, setting.default]));
-    expect(byName.get("ATOMIC_AGENT_STATE_DIR")).toBe(ENV_DEFAULTS.STATE_DIR);
-    expect(byName.get("ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS")).toBe(ENV_DEFAULTS.MAX_PARALLEL_TOOL_CALLS);
-    expect(byName.get("ATOMIC_AGENT_TASKS_SCHEDULER_TICK_MS")).toBe(ENV_DEFAULTS.TASKS_SCHEDULER_TICK_MS);
+    expect(byName.get("FORGEWORKS_STATE_DIR")).toBe(ENV_DEFAULTS.STATE_DIR);
+    expect(byName.get("FORGEWORKS_MAX_PARALLEL_TOOL_CALLS")).toBe(ENV_DEFAULTS.MAX_PARALLEL_TOOL_CALLS);
+    expect(byName.get("FORGEWORKS_TASKS_SCHEDULER_TICK_MS")).toBe(ENV_DEFAULTS.TASKS_SCHEDULER_TICK_MS);
   });
 
   it("names the config key each override wins over", () => {
-    expect(envOverrideFor("localModels.completionMaxTokens")).toBe("ATOMIC_AGENT_LLAMA_MAX_TOKENS");
-    expect(envOverrideFor("localModels.requestTimeoutMs")).toBe("ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS");
-    expect(envOverrideFor("skills.catalogTokenBudget")).toBe("ATOMIC_AGENT_SKILLS_CATALOG_BUDGET");
-    expect(envOverrideFor("browser.cdpUrl")).toBe("ATOMIC_AGENT_BROWSER_CDP_URL");
+    expect(envOverrideFor("localModels.completionMaxTokens")).toBe("FORGEWORKS_LLAMA_MAX_TOKENS");
+    expect(envOverrideFor("localModels.requestTimeoutMs")).toBe("FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS");
+    expect(envOverrideFor("skills.catalogTokenBudget")).toBe("FORGEWORKS_SKILLS_CATALOG_BUDGET");
+    expect(envOverrideFor("browser.cdpUrl")).toBe("FORGEWORKS_BROWSER_CDP_URL");
     expect(envOverrideFor("agent.maxSteps")).toBeNull();
   });
 });

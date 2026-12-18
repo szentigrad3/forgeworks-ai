@@ -27,7 +27,7 @@ const TOKENS: OAuthTokens = {
   expiresAt: 1_900_000_000_000,
 };
 
-describe("atomic-agent login / logout chatgpt (ATO-1454)", () => {
+describe("forgeworks-ai login / logout chatgpt (ATO-1454)", () => {
   let dir: string;
   let store: FileTokenStore;
   let out: string;

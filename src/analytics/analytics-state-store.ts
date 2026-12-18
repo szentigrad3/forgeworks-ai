@@ -14,7 +14,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * any machine-derived value is stored here — the id is a bare UUID with
  * no link back to the user or the device.
  *
- * The desktop app and the terminal share one state dir (`~/.atomic-agent`)
+ * The desktop app and the terminal share one state dir (`~/.forgeworks-ai`)
  * and so one file. `app_installed` is counted per surface, so it has two
  * flags: `appInstalledSent` for the terminal (`tui` / `cli`, and the only
  * flag files written before ATO-1227 have) and `appInstalledSentDesktop`

@@ -26,7 +26,7 @@ export type SecretsStoreKind = "env" | "keychain";
 export const SECRETS_STORE_FILE = "secrets-store.json";
 
 /** Keychain service name; the account is the env var name. */
-export const KEYCHAIN_SERVICE = "atomic-agent";
+export const KEYCHAIN_SERVICE = "forgeworks-ai";
 
 export interface SecretsStoreState {
   store: SecretsStoreKind;
@@ -50,7 +50,7 @@ export function secretsStorePath(stateDir: string): string {
 }
 
 function warnDefault(message: string): void {
-  process.stderr.write(`atomic-agent: ${message}\n`);
+  process.stderr.write(`forgeworks-ai: ${message}\n`);
 }
 
 /**

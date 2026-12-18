@@ -39,15 +39,15 @@ export interface UninstallCommandDeps {
 
 const HELP =
   [
-    "atomic-agent uninstall — remove atomic-agent and its data from this machine",
+    "forgeworks-ai uninstall — remove forgeworks-ai and its data from this machine",
     "",
     "Deletes the state directory (config, memory, sessions, tasks, traces and any",
-    "downloaded GGUF models), the installed binary and its `atag` alias, the asset",
+    "downloaded GGUF models), the installed binary and its `fai` alias, the asset",
     "directories the installer put beside them, and the PATH line install.sh added",
     "to your shell rc file (on Windows, the install dir install.ps1 added to your",
     "user PATH).",
     "",
-    "The Atomic Agent desktop app (0.0.3 and later) uses the same state directory,",
+    "The Forgeworks AI desktop app (0.0.3 and later) uses the same state directory,",
     "so deleting it deletes the desktop's chats, memory, settings, API keys and",
     "models too. When the desktop app is found, an interactive run asks about that",
     "separately, after the typed confirmation; answering no keeps the folder and",
@@ -55,7 +55,7 @@ const HELP =
     "unless --include-desktop-data is also passed.",
     "",
     "This cannot be undone. There is no backup. Nothing is uploaded anywhere, and",
-    "nothing is kept — after this the only trace of atomic-agent on the machine is",
+    "nothing is kept — after this the only trace of forgeworks-ai on the machine is",
     "whatever you copied out yourself.",
     "",
     "Interactive runs print the full list with sizes and then ask you to type the",
@@ -78,9 +78,9 @@ const HELP =
     "  2  usage error (unknown flag, or no TTY and no --yes)",
     "",
     "Examples:",
-    "  atomic-agent uninstall --dry-run",
-    "  atomic-agent uninstall",
-    "  atomic-agent uninstall --keep-data      # reinstall later, keep your memory",
+    "  forgeworks-ai uninstall --dry-run",
+    "  forgeworks-ai uninstall",
+    "  forgeworks-ai uninstall --keep-data      # reinstall later, keep your memory",
   ].join("\n") + "\n";
 
 interface UninstallFlags {
@@ -159,7 +159,7 @@ async function defaultAsk(prompt: string): Promise<string> {
 }
 
 /**
- * `atomic-agent uninstall` — the one command that undoes the install,
+ * `forgeworks-ai uninstall` — the one command that undoes the install,
  * so nobody has to reconstruct an `rm -rf` from the README and get the
  * paths wrong in either direction.
  *
@@ -228,7 +228,7 @@ export async function uninstallCommand(
       write("nothing was removed\n");
       return 0;
     }
-    write("nothing to remove — atomic-agent is not installed here\n");
+    write("nothing to remove — forgeworks-ai is not installed here\n");
     return 0;
   }
   if (flags.dryRun) {
@@ -249,7 +249,7 @@ export async function uninstallCommand(
       return 0;
     }
     // A second, separate question: the typed word agreed to removing
-    // atomic-agent, not to wiping a folder another app still runs on.
+    // forgeworks-ai, not to wiping a folder another app still runs on.
     // Anything but an explicit yes keeps it.
     if (!flags.includeDesktopData && plansToDeleteDesktopData(plan)) {
       const desktopAnswer = await ask(`${DESKTOP_DATA_QUESTION} [y/N] `);
@@ -290,7 +290,7 @@ export async function uninstallCommand(
     );
     return 1;
   }
-  write("atomic-agent is uninstalled. Thanks for trying it.\n");
+  write("forgeworks-ai is uninstalled. Thanks for trying it.\n");
   return 0;
 }
 
@@ -300,7 +300,7 @@ function renderPlan(
   flags: UninstallFlags,
   keptForDesktop: boolean,
 ): string {
-  const lines: string[] = ["", "atomic-agent uninstall will remove:", ""];
+  const lines: string[] = ["", "forgeworks-ai uninstall will remove:", ""];
   for (const target of plan.measured.targets) {
     lines.push(
       `  ${target.path}  (${formatBytes(target.bytes)})`,

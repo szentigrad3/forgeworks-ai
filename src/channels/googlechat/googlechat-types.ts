@@ -3,7 +3,7 @@
  *
  * The operator registers their own Chat app in their own Google Cloud
  * project; we run no relay. The app is configured with a Cloud Pub/Sub
- * connection, and atomic-agent *pulls* events from a subscription, so
+ * connection, and forgeworks-ai *pulls* events from a subscription, so
  * the machine needs no public URL. Everything goes over the global
  * `fetch` with a service-account token minted locally (see
  * `googlechat-auth.ts`): no `googleapis`, no `google-auth-library`.

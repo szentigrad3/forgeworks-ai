@@ -21,7 +21,7 @@ describe("MemoryStore v2 phase 1A", () => {
   let metrics: AgentMetrics;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-memv2-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-memv2-"));
     captured = [];
     metrics = new AgentMetrics(
       new MetricsCollector({

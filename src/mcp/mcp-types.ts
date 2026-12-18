@@ -1,7 +1,7 @@
 /**
  * MCP (Model Context Protocol) client types.
  *
- * atomic-agent is an MCP **client only** — it connects to external
+ * forgeworks-ai is an MCP **client only** — it connects to external
  * MCP servers and surfaces their `tools` / `resources` / `prompts`
  * through the existing `ToolRegistry`. The agent itself never
  * exposes an MCP server interface.
@@ -77,7 +77,7 @@ export interface McpServerConfig {
   env?: Record<string, string>;
   /**
    * Safe Mode's OS sandbox for a `stdio` server (ATO-620). When Safe
-   * Mode is on (`ATOMIC_AGENT_SANDBOX=workspace`) every stdio server runs
+   * Mode is on (`FORGEWORKS_SANDBOX=workspace`) every stdio server runs
    * inside it: writes only in its `cwd`, temp and tool caches, no reads
    * of credential folders or the agent's state; network stays on, since
    * most servers call an API. `false` opts this one server out (a

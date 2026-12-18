@@ -8,9 +8,9 @@ import { installPluginFromDir, readPluginState } from "../plugins/index.js";
 import { writeClaudePlugin } from "../plugins/plugin-test-helpers.js";
 import { pluginCommand } from "./plugin-command.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
-describe("atomic-agent plugin (ATO-954 additions)", () => {
+describe("forgeworks-ai plugin (ATO-954 additions)", () => {
   let base: string;
   let stateDir: string;
   let originalEnv: string | undefined;

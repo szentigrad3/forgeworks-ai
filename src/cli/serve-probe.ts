@@ -1,6 +1,6 @@
 /**
  * The sweep's one question to a server it found on record: are you an
- * atomic-agent, which one, and are you busy?
+ * forgeworks-ai, which one, and are you busy?
  *
  * Kept apart from `serve-reaper.ts` because it is the only part that
  * touches the network, and the only part whose failure modes have to be

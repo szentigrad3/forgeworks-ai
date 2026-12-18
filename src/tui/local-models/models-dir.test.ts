@@ -93,7 +93,7 @@ describe("ModelsDirOrchestrator", () => {
   });
 
   it("says refusals with the TUI's keys", () => {
-    expect(modelsDirTuiWords("models dir: a local model is running; stop it first (atomic-agent models stop)\n")).toMatch(/s on the list/);
+    expect(modelsDirTuiWords("models dir: a local model is running; stop it first (forgeworks-ai models stop)\n")).toMatch(/s on the list/);
     expect(modelsDirTuiWords("models dir: the models folder /V is not there (is its disk connected?); x\n")).toMatch(/not connected/);
   });
 

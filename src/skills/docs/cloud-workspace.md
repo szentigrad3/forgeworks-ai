@@ -3,7 +3,7 @@
 Status: current
 Owner: src/skills/
 
-Cloud discovery reads skills in place from root directories, in this order: configured Atomic project directory (default `.atomic-agent/skills`), `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.pi/skills`, then global Atomic skills, then the shared `~/.agents/skills` folder. That last folder is where `npx skills` (vercel-labs/skills) and agents such as Codex, Cline, Pi and Zed put skills installed "for all agents"; set `ATOMIC_AGENT_SHARED_SKILLS_DIR` to read another folder instead. Local sessions read the same folder with the same priority (see [skill format](skill-format.md#install-locations)). It does not scan nested packages or other agents' own home directories. Each `manifest.name` has one selected entry: a global copy wins, so a checked-out repository cannot shadow a skill the user installed; otherwise the first project directory in that order wins. A shared-folder copy is used only when no global, plugin or project skill has that name. Different copies produce shadowing diagnostics; identical copies do not duplicate the catalog. Body, references and scripts resolve from that selected source directory.
+Cloud discovery reads skills in place from root directories, in this order: configured Atomic project directory (default `.forgeworks-ai/skills`), `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.pi/skills`, then global Atomic skills, then the shared `~/.agents/skills` folder. That last folder is where `npx skills` (vercel-labs/skills) and agents such as Codex, Cline, Pi and Zed put skills installed "for all agents"; set `ATOMIC_AGENT_SHARED_SKILLS_DIR` to read another folder instead. Local sessions read the same folder with the same priority (see [skill format](skill-format.md#install-locations)). It does not scan nested packages or other agents' own home directories. Each `manifest.name` has one selected entry: a global copy wins, so a checked-out repository cannot shadow a skill the user installed; otherwise the first project directory in that order wins. A shared-folder copy is used only when no global, plugin or project skill has that name. Different copies produce shadowing diagnostics; identical copies do not duplicate the catalog. Body, references and scripts resolve from that selected source directory.
 
 Ordinary `SKILL.md` requires a name and description; version is optional. In `.claude/skills` the folder name supplies an omitted name. Cloud compatibility accepts one-character names. `disable-model-invocation: true` keeps a skill visible to the operator with a reason but excludes it from model discovery and special skill tools. `allowed-tools` grants no permissions. Hooks, commands, argument substitution, command expansion and foreign subagents are not implemented.
 
@@ -24,14 +24,14 @@ Cloud tools reread configuration on `skill.view` and `skill.run_script`, and rev
 ## Commands and TUI
 
 ```sh
-atomic-agent skill list --workspace /path/to/repo
-atomic-agent skill show example --workspace /path/to/repo
-atomic-agent skill disable example --workspace /path/to/repo
-atomic-agent skill enable example --workspace /path/to/repo
-atomic-agent skill project off --workspace /path/to/repo  # also revokes trust
-atomic-agent skill project on --workspace /path/to/repo   # also trusts what the folder ships now
-atomic-agent skill disable example  # global, including every cloud workspace
-atomic-agent skill enable example   # global; workspace bans remain
+forgeworks-ai skill list --workspace /path/to/repo
+forgeworks-ai skill show example --workspace /path/to/repo
+forgeworks-ai skill disable example --workspace /path/to/repo
+forgeworks-ai skill enable example --workspace /path/to/repo
+forgeworks-ai skill project off --workspace /path/to/repo  # also revokes trust
+forgeworks-ai skill project on --workspace /path/to/repo   # also trusts what the folder ships now
+forgeworks-ai skill disable example  # global, including every cloud workspace
+forgeworks-ai skill enable example   # global; workspace bans remain
 ```
 
 In the cloud Skills panel, `w` toggles the selected skill in this project, `e` toggles globally and `p` toggles all project skills. The clickable controls call the same keyboard handlers. Detail and selected rows display the source path and disabled reasons. Local sessions retain their existing Atomic registry and global controls.

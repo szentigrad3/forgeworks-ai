@@ -43,7 +43,7 @@ export interface WorkspaceSkillsOptions {
   pluginSkills?: () => readonly PluginSkillDir[];
   /**
    * Home folder whose `.agents/skills` is read as the shared skills folder.
-   * Omitted: `ATOMIC_AGENT_SHARED_SKILLS_DIR` if set, else the user's home.
+   * Omitted: `FORGEWORKS_SHARED_SKILLS_DIR` if set, else the user's home.
    * `null` turns the shared folder off.
    */
   homeDir?: string | null;

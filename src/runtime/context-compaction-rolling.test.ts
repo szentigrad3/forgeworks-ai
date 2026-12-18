@@ -21,7 +21,7 @@ import { TurnController } from "./turn-controller.js";
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "context-compaction-rolling-"));
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
+  vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
   resetConfigCache();
 });
 afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(dir, { recursive: true, force: true }); });

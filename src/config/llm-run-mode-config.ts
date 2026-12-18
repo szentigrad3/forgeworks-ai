@@ -713,7 +713,7 @@ function parseRoles(
     if (!FUSION_ROLES.includes(key as FusionRole)) {
       // ATO-1241: a role a newer build added; `keepSetAsideConfigValues` keeps its pin on a write.
       emitConfigNoticeOnce(
-        `[atomic-agent] ${field}.${key} is a role this build does not know (a newer app may have written it); it is not used here — update atomic-agent to use it`,
+        `[forgeworks-ai] ${field}.${key} is a role this build does not know (a newer app may have written it); it is not used here — update forgeworks-ai to use it`,
       );
       continue;
     }
@@ -735,7 +735,7 @@ function parseRoleModels(raw: unknown, field: string): FusionRoleModelPins {
     if (!FUSION_ROLES.includes(key as FusionRole)) {
       // Same as an unknown key in `roles` (ATO-1241): skipped, kept on a write.
       emitConfigNoticeOnce(
-        `[atomic-agent] ${field}.${key} is a role this build does not know (a newer app may have written it); it is not used here. Update atomic-agent to use it.`,
+        `[forgeworks-ai] ${field}.${key} is a role this build does not know (a newer app may have written it); it is not used here. Update forgeworks-ai to use it.`,
       );
       continue;
     }

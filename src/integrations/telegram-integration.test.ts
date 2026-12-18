@@ -93,7 +93,7 @@ describe("telegramIntegration", () => {
       ctx(
         BOTH,
         "down",
-        "another atomic-agent (pid 42) is already running the Telegram channel — stop it first",
+        "another forgeworks-ai (pid 42) is already running the Telegram channel — stop it first",
       ),
     );
     expect(status.detail).toMatch(/already running/);
@@ -115,7 +115,7 @@ describe("telegramIntegration", () => {
     );
     expect(status.level).toBe("configured");
     expect(status.detail).toBe(
-      "already running in another atomic-agent (pid 4242)",
+      "already running in another forgeworks-ai (pid 4242)",
     );
     expect(status.detail).not.toContain("channel-locked:");
   });

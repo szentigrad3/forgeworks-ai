@@ -11,7 +11,7 @@ export interface ModelsCheckDeps {
 }
 
 /**
- * `atomic-agent models check [--json]`: ask `localModels.url` what it is,
+ * `forgeworks-ai models check [--json]`: ask `localModels.url` what it is,
  * the same way saving the address does, and print the verdict (ATO-873,
  * variant B). The terminal's half of the desktop's Reconnect button, and
  * the command a failed turn names when the local server answered 404/405.

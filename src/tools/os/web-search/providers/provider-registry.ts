@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import { createBraveProvider } from "./brave-provider.js";
 import { createDuckDuckGoProvider } from "./duckduckgo-provider.js";
 import { createExaProvider } from "./exa-provider.js";
@@ -10,7 +10,7 @@ import type {
 } from "../web-search-provider.js";
 
 export function resolveWebSearchProvider(
-  config: Pick<AtomicAgentConfig, "web">,
+  config: Pick<ForgeworksAIConfig, "web">,
   deps: WebSearchHttpDeps = {},
 ): WebSearchProvider {
   return resolveProviderByName(config.web.search.provider, config, deps);
@@ -22,7 +22,7 @@ export function resolveWebSearchProvider(
  */
 export function resolveProviderByName(
   name: WebSearchProviderName,
-  config: Pick<AtomicAgentConfig, "web">,
+  config: Pick<ForgeworksAIConfig, "web">,
   deps: WebSearchHttpDeps = {},
 ): WebSearchProvider {
   const search = config.web.search;

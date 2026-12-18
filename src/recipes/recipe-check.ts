@@ -24,7 +24,7 @@ import { recipeTexts } from "./recipe-link.js";
  * Like the skill scan it is a best-effort tripwire, not a guarantee: `ok`
  * means no known pattern matched, never "safe", and `note` says so. The
  * card still shows the whole text. `willDo` is the plain-English summary the
- * card and `atag recipe check` print.
+ * card and `fai recipe check` print.
  */
 
 export type RecipeFinding = SkillScanFinding;

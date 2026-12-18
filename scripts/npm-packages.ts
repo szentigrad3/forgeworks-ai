@@ -5,10 +5,10 @@
  *
  *   npx tsx scripts/npm-packages.ts stage --version 0.7.1 --archives dl --out dist/npm
  *
- * `--archives` holds the release's `atomic-agent-<slug>.tar.gz|zip` with their
- * `.sha256` files (`gh release download vX.Y.Z -p 'atomic-agent-*'`). Every
+ * `--archives` holds the release's `forgeworks-ai-<slug>.tar.gz|zip` with their
+ * `.sha256` files (`gh release download vX.Y.Z -p 'forgeworks-ai-*'`). Every
  * target whose archive is there becomes `<out>/<slug>/`, a package with the
- * unpacked bundle; `<out>/atomic-agent/` is the launcher depending on them.
+ * unpacked bundle; `<out>/forgeworks-ai/` is the launcher depending on them.
  * `<out>/publish-order.txt` lists the directories in the order to publish.
  */
 import { spawnSync } from "node:child_process";
@@ -139,7 +139,7 @@ function stage(options: { version: string; archives: string; out: string }): num
     );
     writeFileSync(
       join(pkgDir, "README.md"),
-      `# ${target.slug} binary of atomic-agent\n\nInstall [atomic-agent](https://www.npmjs.com/package/atomic-agent) instead: \`npm install -g atomic-agent\`. It depends on this package on ${target.slug} and runs the binary in it.\n`,
+      `# ${target.slug} binary of forgeworks-ai\n\nInstall [forgeworks-ai](https://www.npmjs.com/package/forgeworks-ai) instead: \`npm install -g forgeworks-ai\`. It depends on this package on ${target.slug} and runs the binary in it.\n`,
       "utf8",
     );
     staged.push(target.slug);

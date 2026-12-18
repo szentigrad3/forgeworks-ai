@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
 import type { SkillCatalogEntry } from "../../prompt/stable-prefix.js";
@@ -22,12 +22,12 @@ export function recurringTaskTexts(taskStore: Pick<TaskStore, "list">): string[]
 
 /**
  * The automatic skill curator pass (ATO-580): off unless
- * `ATOMIC_AGENT_SKILL_CURATOR=1`, then at most once a week, in the
+ * `FORGEWORKS_SKILL_CURATOR=1`, then at most once a week, in the
  * background so boot never waits on it. Archived skills disappear from
  * the catalog on the next refresh; `onArchived` triggers that refresh.
  */
 export function startRuntimeSkillCurator(input: {
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   logger: StructuredLogger;
   cronTexts: () => readonly string[];
   onArchived?: () => Promise<void> | void;
@@ -61,7 +61,7 @@ export function startRuntimeSkillCurator(input: {
 }
 
 export async function prepareRuntimeSkills(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   workingDir: string,
   logger: StructuredLogger,
 ) {

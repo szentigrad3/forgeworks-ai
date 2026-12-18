@@ -115,7 +115,7 @@ describe("GET /health", () => {
       busyTurns?: number;
     };
 
-    expect(body.runtime).toBe("atomic-agent");
+    expect(body.runtime).toBe("forgeworks-ai");
     expect(body.pid).toBe(process.pid);
     expect(body.ppid).toBe(process.ppid);
     // No turn is running in a bare harness, and the field must be a real
@@ -131,7 +131,7 @@ describe("GET /health", () => {
     const tunnelled = (await (await fetch(`${harness.baseUrl}/health?llama=0`, {
       headers: { "cf-connecting-ip": "203.0.113.50" },
     })).json()) as Record<string, unknown> & { runtime: string; llama: Record<string, unknown> };
-    expect(tunnelled.runtime).toBe("atomic-agent");
+    expect(tunnelled.runtime).toBe("forgeworks-ai");
     expect(tunnelled.pid).toBeUndefined();
     expect(tunnelled.ppid).toBeUndefined();
     expect(tunnelled.busyTurns).toBeUndefined();

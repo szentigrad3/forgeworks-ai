@@ -287,7 +287,7 @@ describe("buildIssueReport", () => {
       level: "errors",
       redaction: { homeDir: HOME },
     });
-    expect(report.title).toBe("Issue report from atomic-agent v0.5.6");
+    expect(report.title).toBe("Issue report from forgeworks-ai v0.5.6");
   });
 
   describe("support details (ATO-1466)", () => {

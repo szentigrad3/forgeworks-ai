@@ -52,7 +52,7 @@ describe("LocalModelsOrchestrator: the grown local window (ATO-848)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-grow-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     vi.mocked(localLlm.maybeAutoUpdateBackend).mockReset();
     vi.mocked(localLlm.startChatAndEmbeddingDaemons).mockReset();
@@ -69,7 +69,7 @@ describe("LocalModelsOrchestrator: the grown local window (ATO-848)", () => {
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

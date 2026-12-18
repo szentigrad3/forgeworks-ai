@@ -1,5 +1,5 @@
 /**
- * Compare-and-swap flags for `atomic-agent config` (ATO-416).
+ * Compare-and-swap flags for `forgeworks-ai config` (ATO-416).
  *
  * The desktop app and the terminal agent share one state dir, so both
  * write the same `config.json`. A client that reads the file, edits its

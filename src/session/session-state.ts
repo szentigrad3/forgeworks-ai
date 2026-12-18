@@ -30,7 +30,7 @@ export type SessionStatus =
 
 /**
  * Whether a session in this state should make the process exit non-zero.
- * Both entry points that own an exit code — `atomic-agent run` and the
+ * Both entry points that own an exit code — `forgeworks-ai run` and the
  * TUI's chat orchestrator — read it from here so they cannot drift: they
  * previously each carried their own copy of the rule, and only one was
  * updated when `stalled` stopped counting as success.

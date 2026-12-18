@@ -38,13 +38,13 @@ export function listPluginMonitors(stateDir: string, loaded: LoadedPlugins = loa
     for (const monitor of bundle.monitors) {
       if (isPartDisabled(record, `monitor:${monitor.name}`)) continue;
       if (record.runsCodeAccepted !== true) {
-        skipped.push({ plugin: bundle.name, name: monitor.name, reason: `runs a command; allow code for this plugin first (atomic-agent plugin allow-code ${bundle.name})` });
+        skipped.push({ plugin: bundle.name, name: monitor.name, reason: `runs a command; allow code for this plugin first (forgeworks-ai plugin allow-code ${bundle.name})` });
         continue;
       }
       // A consent given before skill monitors were read never listed this
       // one (review round 1 of ATO-3921): it waits for a fresh "allow".
       if (monitor.skill !== undefined && record.skillMonitorsReviewed !== true) {
-        skipped.push({ plugin: bundle.name, name: monitor.name, reason: `starts when skill ${monitor.skill} runs, which this plugin's code consent did not cover; allow its code again to review it (atomic-agent plugin allow-code ${bundle.name})` });
+        skipped.push({ plugin: bundle.name, name: monitor.name, reason: `starts when skill ${monitor.skill} runs, which this plugin's code consent did not cover; allow its code again to review it (forgeworks-ai plugin allow-code ${bundle.name})` });
         continue;
       }
       const dataDir = pluginDataDir(stateDir, bundle.name);

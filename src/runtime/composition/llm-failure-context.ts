@@ -1,4 +1,4 @@
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { createLocalModelsDefaults } from "../../config/local-models/local-models-defaults.js";
 import type { EngineWaitVerdicts } from "../../agent/agent-contract.js";
 import type { LlmFailureContext, LlmPromptBudget, LlmTruncationCounts } from "../../error-reporting/index.js";
@@ -25,7 +25,7 @@ import { readCompletionFacts, serverKindOf } from "./model-failure-facts.js";
 import { readContextOverflow } from "./llm-failure-overflow.js";
 
 export interface LlmFailureContextDeps {
-  readConfig: () => AtomicAgentConfig;
+  readConfig: () => ForgeworksAIConfig;
   readDaemonPidState: (dataDir: string) => ChatDaemonPidState;
   /**
    * The managed engine's liveness as the outage wait reads it (ATO-772).
@@ -117,7 +117,7 @@ export function describeLlmFailure(
   if (portTaken) context.portHeldByOther = true;
   const requestUrl = readRequestUrl(event.error);
   if (requestUrl !== undefined) context.requestUrl = requestUrl;
-  let config: AtomicAgentConfig;
+  let config: ForgeworksAIConfig;
   try {
     config = deps.readConfig();
     if (requestUrl !== undefined) {

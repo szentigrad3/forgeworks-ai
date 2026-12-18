@@ -78,7 +78,7 @@ describe("background model downloads (CLI)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-dl-cli-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     dataDir = getConfig().paths.localModelsDataDir;
     stdoutChunks = [];
@@ -96,7 +96,7 @@ describe("background model downloads (CLI)", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 

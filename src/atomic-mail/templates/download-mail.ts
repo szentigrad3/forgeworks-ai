@@ -81,7 +81,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
       "",
       "ADDITIONAL WEIGHTS ACQUIRED · RESEARCH COMPLETE",
       "",
-      "▶ PRESS START — open Atomic Agent, the model is ready to use.",
+      "▶ PRESS START — open Forgeworks AI, the model is ready to use.",
       "",
       `sent by ${input.from} · reply to talk to your agent`,
     ].join("\n");
@@ -96,7 +96,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
         `<span style="color:${SCREEN.green}">&gt;</span> ${renderBar(100, SCREEN.green)}`,
       ],
       status: "ADDITIONAL WEIGHTS ACQUIRED · RESEARCH COMPLETE",
-      cta: "PRESS START — open Atomic Agent, the model is ready to use.",
+      cta: "PRESS START — open Forgeworks AI, the model is ready to use.",
       from: input.from,
       title: `${what === "MODEL" ? "Model" : "Vision projector"} ready: ${name}`,
     });
@@ -123,7 +123,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
       "",
       "NOT ENOUGH BANDWIDTH · THE PARTIAL WAITS",
       "",
-      "▶ PRESS START — relaunch Atomic Agent and the download resumes by itself.",
+      "▶ PRESS START — relaunch Forgeworks AI and the download resumes by itself.",
       "",
       `sent by ${input.from} · reply to talk to your agent`,
     ].join("\n");
@@ -138,7 +138,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
         `<span style="color:${SCREEN.amber}">&gt;</span> ${renderBar(percent, SCREEN.amber)}`,
       ],
       status: "NOT ENOUGH BANDWIDTH · THE PARTIAL WAITS",
-      cta: "PRESS START — relaunch Atomic Agent and the download resumes by itself.",
+      cta: "PRESS START — relaunch Forgeworks AI and the download resumes by itself.",
       from: input.from,
       title: `Download paused: ${name}`,
     });
@@ -156,7 +156,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
     "",
     "MISSION ABORTED · THE FILE, NOT THE LINK",
     "",
-    "▶ PRESS START — open Atomic Agent → Models to try again or pick another build.",
+    "▶ PRESS START — open Forgeworks AI → Models to try again or pick another build.",
     "",
     `sent by ${input.from} · reply to talk to your agent`,
   ].join("\n");
@@ -171,7 +171,7 @@ export function renderDownloadMail(input: DownloadMailInput): RenderedMail {
     ],
     status: "MISSION ABORTED · THE FILE, NOT THE LINK",
     statusColor: SCREEN.red,
-    cta: "PRESS START — open Atomic Agent → Models to try again or pick another build.",
+    cta: "PRESS START — open Forgeworks AI → Models to try again or pick another build.",
     from: input.from,
     title: `Download failed: ${name}`,
   });

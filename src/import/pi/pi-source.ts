@@ -17,7 +17,7 @@ import {
  *
  * Layout:
  *  - `skills/…/SKILL.md`   — agent skills per the agentskills.io
- *    standard Pi implements (the same manifest family atomic-agent
+ *    standard Pi implements (the same manifest family forgeworks-ai
  *    parses, so a skill imports as a directory copy). Pi discovers
  *    skills recursively, so grouping dirs (`skills/group/<skill>/`)
  *    are walked too. Loose root-level `*.md` skill files — a Pi

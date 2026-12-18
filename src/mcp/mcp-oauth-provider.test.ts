@@ -60,7 +60,7 @@ describe("McpOAuthProvider", () => {
     expect(p.redirectUrl).toBe(MCP_OAUTH_DEFAULT_REDIRECT_URI);
     expect(MCP_OAUTH_DEFAULT_REDIRECT_URI).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/callback$/);
     expect(p.clientMetadata).toEqual({
-      client_name: "Atomic Agent",
+      client_name: "Forgeworks AI",
       redirect_uris: [MCP_OAUTH_DEFAULT_REDIRECT_URI],
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],

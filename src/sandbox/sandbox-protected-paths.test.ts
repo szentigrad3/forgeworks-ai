@@ -113,8 +113,8 @@ describe("Seatbelt protected-write patterns", () => {
 
   it("deny after every rule that allows a write, reopened folders included", () => {
     const p = buildOsSandboxPolicy({
-      workspaceRoots: ["/home/op/.atomic-agent/workspace"],
-      stateDir: "/home/op/.atomic-agent",
+      workspaceRoots: ["/home/op/.forgeworks-ai/workspace"],
+      stateDir: "/home/op/.forgeworks-ai",
       network: true,
       home: "/home/op",
       tmp: "/var/tmp-op",

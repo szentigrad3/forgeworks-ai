@@ -33,7 +33,7 @@ describe("LlamaServerClient on a 401 with our engine gone (ATO-1732)", () => {
     expect(err.status).toBe(401);
     expect(err.message).toContain("Another program answers on the local model's address");
     expect(err.message).toContain("localModels.managed.port");
-    expect(err.message).not.toContain("atomic-agent models start");
+    expect(err.message).not.toContain("forgeworks-ai models start");
     expect(asked).toEqual(["http://127.0.0.1:9931/completion"]);
   });
 
@@ -49,19 +49,19 @@ describe("LlamaServerClient on a 401 with our engine gone (ATO-1732)", () => {
     const err = await refusal(refusingClient("running"));
     expect(err.status).toBe(401);
     expect(err.message).toContain("refused the agent's key");
-    expect(err.message).toContain("atomic-agent models start");
+    expect(err.message).toContain("forgeworks-ai models start");
     expect(err.message).not.toContain("Another program");
   });
 
   it("keeps the restart advice when the engine state is unknown", async () => {
     const err = await refusal(refusingClient("unknown"));
-    expect(err.message).toContain("atomic-agent models start");
+    expect(err.message).toContain("forgeworks-ai models start");
     expect(err.message).not.toContain("Another program");
   });
 
   it("keeps the restart advice, and says so on the error, when our Core's record claims the port (ATO-2460)", async () => {
     const err = await refusal(refusingClient("core_session"));
-    expect(err.message).toContain("atomic-agent models start");
+    expect(err.message).toContain("forgeworks-ai models start");
     expect(err.message).not.toContain("Another program");
     expect(err.ownEngine).toBe("core_session");
   });

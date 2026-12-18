@@ -34,7 +34,7 @@ function run(teamLine: string, expected: string): { status: number | null; stder
   dirs.push(dir);
   const stub = join(dir, "codesign");
   // `codesign -dv` prints its answer on stderr.
-  writeFileSync(stub, `#!/bin/sh\nprintf '%s\\n' 'Identifier=atomic-agent' '${teamLine}' >&2\n`);
+  writeFileSync(stub, `#!/bin/sh\nprintf '%s\\n' 'Identifier=forgeworks-ai' '${teamLine}' >&2\n`);
   chmodSync(stub, 0o755);
   const body = `set -eu\nEXPECTED_TEAM_ID='${expected}'\n${extractFunction("verify_team_id")}\nverify_team_id /bin/sh\necho passed\n`;
   const res = spawnSync("sh", ["-c", body], {
@@ -47,21 +47,21 @@ function run(teamLine: string, expected: string): { status: number | null; stder
 describe("install.sh Team ID pin", () => {
   it("defaults to the release workflow's Team ID for the default repo only", () => {
     expect(script).toContain('TEAM_ID_DEFAULT="MU9G7XKJUL"');
-    // `-`, not `:-`: an explicitly empty ATOMIC_AGENT_TEAM_ID turns the pin off.
-    expect(script).toContain('EXPECTED_TEAM_ID="${ATOMIC_AGENT_TEAM_ID-$TEAM_ID_DEFAULT}"');
-    expect(script).toContain('EXPECTED_TEAM_ID="${ATOMIC_AGENT_TEAM_ID:-}"');
+    // `-`, not `:-`: an explicitly empty FORGEWORKS_TEAM_ID turns the pin off.
+    expect(script).toContain('EXPECTED_TEAM_ID="${FORGEWORKS_TEAM_ID-$TEAM_ID_DEFAULT}"');
+    expect(script).toContain('EXPECTED_TEAM_ID="${FORGEWORKS_TEAM_ID:-}"');
   });
 
-  it("resolves ATOMIC_AGENT_TEAM_ID='' to no pin and unset to ours", () => {
+  it("resolves FORGEWORKS_TEAM_ID='' to no pin and unset to ours", () => {
     const teamFor = (env: Record<string, string>) =>
       spawnSync(
         "sh",
-        ["-c", 'TEAM_ID_DEFAULT=MU9G7XKJUL; printf "[%s]" "${ATOMIC_AGENT_TEAM_ID-$TEAM_ID_DEFAULT}"'],
+        ["-c", 'TEAM_ID_DEFAULT=MU9G7XKJUL; printf "[%s]" "${FORGEWORKS_TEAM_ID-$TEAM_ID_DEFAULT}"'],
         { env: { PATH: process.env.PATH ?? "", ...env }, encoding: "utf8" },
       ).stdout;
     expect(teamFor({})).toBe("[MU9G7XKJUL]");
-    expect(teamFor({ ATOMIC_AGENT_TEAM_ID: "" })).toBe("[]");
-    expect(teamFor({ ATOMIC_AGENT_TEAM_ID: "ABCDE12345" })).toBe("[ABCDE12345]");
+    expect(teamFor({ FORGEWORKS_TEAM_ID: "" })).toBe("[]");
+    expect(teamFor({ FORGEWORKS_TEAM_ID: "ABCDE12345" })).toBe("[ABCDE12345]");
   });
 
   it("runs the pin on every macOS path, including a --verify timeout or skip", () => {
@@ -92,7 +92,7 @@ describe("install.sh Team ID pin", () => {
     }
   });
 
-  it("does not pin when no Team ID is expected (ATOMIC_AGENT_TEAM_ID='' or a fork)", () => {
+  it("does not pin when no Team ID is expected (FORGEWORKS_TEAM_ID='' or a fork)", () => {
     expect(run("TeamIdentifier=ABCDE12345", "").status).toBe(0);
     expect(run("Signature=adhoc", "").status).toBe(0);
     expect(run("TeamIdentifier=not set", "").status).toBe(0);

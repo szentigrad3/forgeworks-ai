@@ -20,7 +20,7 @@ const serveOn = (host: string, port = 8787, pid = 42): ServeRecord => ({
 });
 const urls = { local: "http://127.0.0.1:8787/raw/v1", lan: ["http://192.168.1.5:8787/raw/v1"] };
 
-/** ATO-2336: `atomic-agent models share` and serve's start line about it. */
+/** ATO-2336: `forgeworks-ai models share` and serve's start line about it. */
 describe("models share", () => {
   let dir: string;
   beforeEach(() => {
@@ -80,7 +80,7 @@ describe("models share", () => {
     expect(reach.listening).toBe(false);
     const text = formatShareSummary({ key: "k".repeat(64), urls: reach.urls, rotated: false, listening: reach.listening });
     expect(text).toContain("but nothing answers yet");
-    expect(text).toContain("Start it with: atomic-agent serve");
+    expect(text).toContain("Start it with: forgeworks-ai serve");
     expect(text).not.toContain("Model sharing is on.");
     expect(shareJson("k", reach, "/s/key")).toMatchObject({ listening: false, mode: "local" });
     const live = resolveShareReach({ records: [serveOn("127.0.0.1")], isAlive: () => true, mode: "local", port: 8787, urls });

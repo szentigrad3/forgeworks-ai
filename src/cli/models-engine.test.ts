@@ -18,12 +18,12 @@ vi.mock("../local-llm/engine-selection.js", () => ({
 let stateDir: string;
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "models-engine-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   resetConfigCache();
 });
 afterEach(() => {
   vi.restoreAllMocks();
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   resetConfigCache();
   rmSync(stateDir, { recursive: true, force: true });
 });

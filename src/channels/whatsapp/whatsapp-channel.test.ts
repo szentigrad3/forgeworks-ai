@@ -242,7 +242,7 @@ describe("WhatsAppChannel", () => {
       load: fake.load,
       lock: {
         acquire: () => {
-          throw new Error("channel-locked: another atomic-agent process (pid 42) owns this channel");
+          throw new Error("channel-locked: another forgeworks-ai process (pid 42) owns this channel");
         },
         release: vi.fn(),
       },

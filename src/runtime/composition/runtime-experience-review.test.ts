@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { CompletionResult } from "../../llm/llama-server-client.js";
 import type { ConversationTurn } from "../../session/conversation-turn.js";
 import { createEmptySessionState, type SessionState } from "../../session/index.js";
@@ -44,11 +44,11 @@ describe("createExperienceReviewer", () => {
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-  const cfg = (): AtomicAgentConfig => ({
+  const cfg = (): ForgeworksAIConfig => ({
     paths: { globalSkillsDir: skillsDir, stateDir: root },
     skills: selfLearning === undefined ? {} : { selfLearning },
     localModels: { useServerTemplate: "auto" },
-  }) as unknown as AtomicAgentConfig;
+  }) as unknown as ForgeworksAIConfig;
 
   // `plan.update` reads nothing from outside, so the turn may be saved live.
   function session(steps: number, tool = "plan.update"): SessionState {

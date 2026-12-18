@@ -16,8 +16,8 @@ const write = (t: string): void => {
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "push-cmd-"));
-  prior = process.env.ATOMIC_AGENT_STATE_DIR;
-  process.env.ATOMIC_AGENT_STATE_DIR = dir;
+  prior = process.env.FORGEWORKS_STATE_DIR;
+  process.env.FORGEWORKS_STATE_DIR = dir;
   resetConfigCache();
   out = "";
   err = "";
@@ -29,8 +29,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
-  if (prior === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-  else process.env.ATOMIC_AGENT_STATE_DIR = prior;
+  if (prior === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+  else process.env.FORGEWORKS_STATE_DIR = prior;
   resetConfigCache();
   rmSync(dir, { recursive: true, force: true });
 });
@@ -42,7 +42,7 @@ function savedPush(): Record<string, unknown> {
   return file.notifications.push;
 }
 
-describe("atomic-agent push (ATO-1129)", () => {
+describe("forgeworks-ai push (ATO-1129)", () => {
   it("on mints a random topic, saves it, and warns that ntfy.sh topics are public", async () => {
     expect(await pushCommand(["on"], { write })).toBe(0);
     const push = savedPush();
@@ -98,7 +98,7 @@ describe("atomic-agent push (ATO-1129)", () => {
 
   it("prints help, and returns 2 for nothing or an unknown command", async () => {
     expect(await pushCommand(["--help"], { write })).toBe(0);
-    expect(out).toContain("Usage: atomic-agent push");
+    expect(out).toContain("Usage: forgeworks-ai push");
     expect(await pushCommand([], { write })).toBe(2);
     expect(await pushCommand(["louder"], { write })).toBe(2);
   });

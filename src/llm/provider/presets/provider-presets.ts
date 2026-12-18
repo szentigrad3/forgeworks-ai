@@ -354,7 +354,7 @@ export const PROVIDER_PRESETS: readonly ProviderPreset[] = [
     // Known upstream quirk (issue #283): Ollama's serving layer corrupts
     // literal thinking-tag strings (`<think>`/`</think>` and variants)
     // that appear inside message content, silently dropping or mangling
-    // them (ollama/ollama#17248, #17617). atomic-agent injects no
+    // them (ollama/ollama#17248, #17617). forgeworks-ai injects no
     // reasoning prefill into chat-transport prompts, and for Ollama cloud
     // models wherever they are reached (this host, or a `:cloud` /
     // `-cloud` model on a local Ollama daemon, ATO-2771) it rewrites
@@ -381,7 +381,7 @@ export const PROVIDER_PRESETS: readonly ProviderPreset[] = [
     // The service asks apps to name themselves for its usage stats, the
     // way OpenRouter's attribution headers work. Not a secret and not
     // required for auth; the operator can drop them in config.json.
-    headers: { "X-Title": "Atomic Agent", "HTTP-Referer": "https://atomicagent.io" },
+    headers: { "X-Title": "Forgeworks AI", "HTTP-Referer": "https://forgeworks.ai" },
     note: "uncensored open-weight models; models listed without a key",
   },
   {

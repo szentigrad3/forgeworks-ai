@@ -62,7 +62,7 @@ export function buildImportRunner(
 ): ImportRunner {
   const inner = buildSourceRunner(runtime, id, dir);
   // The chats keep the projects and folders they had at the source
-  // (src/import/grouping.ts), the same step `atag import` runs.
+  // (src/import/grouping.ts), the same step `fai import` runs.
   return {
     run: async (input) =>
       groupImportReport(await inner.run(input), {

@@ -96,8 +96,8 @@ export function spawnDownloadWorker(
       stdio: ["ignore", logFd, logFd],
       detached: true,
       ...(process.platform === "win32" ? { windowsHide: true } : {}),
-      // The state dir and every other ATOMIC_AGENT_* knob travel by
-      // environment; a worker reading a different `~/.atomic-agent`
+      // The state dir and every other FORGEWORKS_* knob travel by
+      // environment; a worker reading a different `~/.forgeworks-ai`
       // would download into the wrong place.
       env: { ...(input.env ?? process.env) },
     });

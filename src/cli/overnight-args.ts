@@ -1,5 +1,5 @@
 /**
- * Argument parsing for `atomic-agent overnight` (ATO-1113). Pure: the
+ * Argument parsing for `forgeworks-ai overnight` (ATO-1113). Pure: the
  * caller hands in the working directory and a directory probe, so every
  * branch is unit-reachable without touching the disk.
  */

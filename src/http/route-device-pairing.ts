@@ -6,7 +6,7 @@ import { getHeader, type HttpHandler } from "./request-context.js";
 
 /**
  * ATO-2308: `GET` and `POST /pair/{token}`, where the QR code of
- * `atag pair` leads. Open (no key): the one-time token in the path is
+ * `fai pair` leads. Open (no key): the one-time token in the path is
  * the credential, the way OpenCode's pairing links and WhatsApp Web's QR
  * work.
  *
@@ -47,13 +47,13 @@ export function sendPage(res: ServerResponse, status: number, html: string): voi
 
 const CONFIRM_PAGE = page(
   "Connect this phone",
-  "<p>This phone will open your Atomic Agent panel without typing the API key. It can chat and answer the agent's questions and approvals one at a time. It cannot change settings, save an Always allow rule, or move a chat to another folder. You can sign it out any time with <code>atag pair --revoke</code>.</p>"
+  "<p>This phone will open your Forgeworks AI panel without typing the API key. It can chat and answer the agent's questions and approvals one at a time. It cannot change settings, save an Always allow rule, or move a chat to another folder. You can sign it out any time with <code>fai pair --revoke</code>.</p>"
     + '<form method="post"><button type="submit">Connect this phone</button></form>',
 );
 
 const USED_PAGE = page(
   "This link does not work",
-  "<p>A pairing link works once, for 5 minutes. Run <code>atag pair</code> again on your computer and scan the new code.</p>"
+  "<p>A pairing link works once, for 5 minutes. Run <code>fai pair</code> again on your computer and scan the new code.</p>"
     + '<p><a href="/panel/pair">Type a code instead</a></p>',
 );
 

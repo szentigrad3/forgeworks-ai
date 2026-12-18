@@ -50,7 +50,7 @@ describe("MCP orchestrator persistence and lifecycle", () => {
   const orchestrators: McpOrchestrator[] = [];
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "mcp-orchestrator-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     resetConfigCache();
   });
   afterEach(() => {

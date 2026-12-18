@@ -109,7 +109,7 @@ export interface DownloadFileOptions {
   /**
    * Parallel connections for one file. Defaults to the value pushed in
    * from config (`localModels.download.connections`, 16 out of the box),
-   * overridden by the `ATOMIC_AGENT_DOWNLOAD_CONNECTIONS` env var. `1`
+   * overridden by the `FORGEWORKS_DOWNLOAD_CONNECTIONS` env var. `1`
    * is the old single stream. Only used when the server honours `Range`
    * requests and the file is large enough to split.
    */

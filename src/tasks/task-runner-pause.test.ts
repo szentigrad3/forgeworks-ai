@@ -24,7 +24,7 @@ describe("TaskRunner with a paused task", () => {
   let runner: TaskRunner;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-runner-pause-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-runner-pause-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-1", workingDir: "/tmp/work" });
     turns = [];

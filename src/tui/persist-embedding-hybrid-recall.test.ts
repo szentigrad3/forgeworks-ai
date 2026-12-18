@@ -20,7 +20,7 @@ describe("persistEmbeddingHybridRecall", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-embed-hybrid-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     writeUserConfigFileSync(getUserConfigPath(stateDir), USER_CONFIG_DEFAULTS);
     resetConfigCache();
@@ -28,7 +28,7 @@ describe("persistEmbeddingHybridRecall", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

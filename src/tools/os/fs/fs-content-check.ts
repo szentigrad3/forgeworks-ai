@@ -9,7 +9,7 @@
  *    parse (the parse check only knew `.js`);
  *  - a `game.js` with 36 literal `\n` sequences and no real newlines —
  *    the model escaped its content twice;
- *  - atag's own transcript markup (`assistant_tool_call:`,
+ *  - fai's own transcript markup (`assistant_tool_call:`,
  *    `tool_result[`) written into a file as if it were content.
  *
  * Same contract as the parse check: warn only, never block, never alter
@@ -50,7 +50,7 @@ const HTML_EXTENSIONS = new Set([".html", ".htm"]);
  */
 export const DOUBLE_ESCAPE_MIN_LITERALS = 4;
 
-/** atag's transcript syntax, which has no business at the start of a file line. */
+/** fai's transcript syntax, which has no business at the start of a file line. */
 const TRANSCRIPT_MARKERS = [
   "assistant_tool_call:",
   "tool_result[",

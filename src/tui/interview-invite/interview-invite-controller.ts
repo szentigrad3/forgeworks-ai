@@ -24,7 +24,7 @@ export interface InterviewInviteRuntime {
 
 export interface InterviewInviteDeps {
   runtime: InterviewInviteRuntime;
-  /** The shared state dir (`~/.atomic-agent`). */
+  /** The shared state dir (`~/.forgeworks-ai`). */
   stateDir: string;
   /** Prints one quiet line in the transcript. */
   emitLine(text: string): void;

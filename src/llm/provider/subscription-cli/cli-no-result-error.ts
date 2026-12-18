@@ -23,7 +23,7 @@ export function noResultEnvelopeError(binary: string, productName: string): Subs
         ? `update it (for example ${CODEX_UPDATE})`
         : "update it the way you installed it";
   return new SubscriptionCliInvocationError(
-    `${productName} finished without sending its answer (its output had no final result line). Send the message again; if it keeps happening, ${update} and restart Atomic Agent.`,
+    `${productName} finished without sending its answer (its output had no final result line). Send the message again; if it keeps happening, ${update} and restart Forgeworks AI.`,
     0,
     "no_result_envelope",
   );

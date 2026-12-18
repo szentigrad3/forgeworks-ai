@@ -3,17 +3,17 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { AtomicAgentImporter } from "./atomic-agent-importer.js";
+import { ForgeworksAIImporter } from "./forgeworks-ai-importer.js";
 import { disarmImportedMcpServer, IMPORTED_MCP_OFF_REASON } from "./disarm-mcp-server.js";
 
 /* ATO-2473: MCP servers from another data folder arrive switched off. */
-describe("AtomicAgentImporter MCP servers (ATO-2473)", () => {
+describe("ForgeworksAIImporter MCP servers (ATO-2473)", () => {
   let root: string;
   let sourceDir: string;
   let targetDir: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "atomic-agent-import-mcp-"));
+    root = mkdtempSync(join(tmpdir(), "forgeworks-ai-import-mcp-"));
     sourceDir = join(root, "other-profile");
     targetDir = join(root, "this-app");
     mkdirSync(sourceDir);
@@ -40,7 +40,7 @@ describe("AtomicAgentImporter MCP servers (ATO-2473)", () => {
         },
       }),
     );
-    const report = await new AtomicAgentImporter({
+    const report = await new ForgeworksAIImporter({
       sourceDir,
       stateDir: targetDir,
       userConfigFile: join(targetDir, "config.json"),

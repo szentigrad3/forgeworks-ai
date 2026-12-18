@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { routeTurnProvider } from "./runtime-turn-router.js";
 import { createCompactionDefaults } from "../../config/agent/compaction-config.js";
 import { EMPTY_CONTEXT_USAGE } from "../../session/context-usage.js";
 import { localFirstSessionSize } from "./local-first-fit.js";
 import { createLocalFirstWindowResolver } from "../local-first-window.js";
 
-function configWith(router: unknown): AtomicAgentConfig {
+function configWith(router: unknown): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "openrouter",
@@ -20,10 +20,10 @@ function configWith(router: unknown): AtomicAgentConfig {
       ],
       ...(router === undefined ? {} : { router }),
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
-function run(config: AtomicAgentConfig, overrides: Partial<Parameters<typeof routeTurnProvider>[0]> = {}) {
+function run(config: ForgeworksAIConfig, overrides: Partial<Parameters<typeof routeTurnProvider>[0]> = {}) {
   const info = vi.fn();
   const providerId = routeTurnProvider({
     config,
@@ -76,7 +76,7 @@ describe("routeTurnProvider (ATO-483)", () => {
   });
 });
 
-function localFirstConfig(fallback: unknown, router?: unknown): AtomicAgentConfig {
+function localFirstConfig(fallback: unknown, router?: unknown): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "openrouter",
@@ -93,7 +93,7 @@ function localFirstConfig(fallback: unknown, router?: unknown): AtomicAgentConfi
     agent: { compaction: createCompactionDefaults(), conversationMaxTokens: 0 },
     localModels: { completionMaxTokens: 4096, thinking: "off", reasoningBudgetTokens: 0, mode: "external", managed: { contextSize: 0 } },
     paths: { localModelsDataDir: "/nonexistent/models" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 describe("routeTurnProvider local-first cascade (ATO-2208)", () => {

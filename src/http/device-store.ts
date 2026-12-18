@@ -9,7 +9,7 @@ import { secretEquals } from "./secret-equal.js";
 
 /**
  * ATO-2308: `<stateDir>/http-devices.json`, the phones paired with
- * `atag serve` by a QR code (`atag pair`), and the pairing links not yet
+ * `fai serve` by a QR code (`fai pair`), and the pairing links not yet
  * used. Modelled on OpenCode's `pair` command (MIT): a link works once,
  * for a few minutes, and turns into a device session the panel signs in
  * with, so nobody types the API key on a phone.
@@ -17,7 +17,7 @@ import { secretEquals } from "./secret-equal.js";
  * Only SHA-256 hashes are stored, of each link token and of each device's
  * session secret, the way `http-tokens.json` keeps named tokens. Both are
  * 256 random bits. The file is owner-only and every change goes through
- * `withFileLock`, because serve and `atag pair` both write it.
+ * `withFileLock`, because serve and `fai pair` both write it.
  */
 export const HTTP_DEVICES_FILE = "http-devices.json";
 
@@ -43,7 +43,7 @@ export interface PendingPairing {
 }
 
 export interface PairedDevice {
-  /** Short id for `atag pair --revoke <id>`. */
+  /** Short id for `fai pair --revoke <id>`. */
   id: string;
   /** "iPhone", "Android phone", from the browser that paired. */
   name: string;

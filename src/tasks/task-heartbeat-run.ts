@@ -101,7 +101,7 @@ export function finishHeartbeatRun(input: {
     input.report();
     if (config.osNotify && options.notifyDesktop && replyText !== null) {
       const message = replyText.trim().slice(0, DESKTOP_MESSAGE_MAX_CHARS);
-      void (async () => options.notifyDesktop?.("Atomic Agent", message))().catch(
+      void (async () => options.notifyDesktop?.("Forgeworks AI", message))().catch(
         (err) => {
           logger?.warn("heartbeat desktop notification failed", {
             taskId: task.id,

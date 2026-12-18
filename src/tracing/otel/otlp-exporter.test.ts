@@ -45,8 +45,8 @@ describe("createOtlpExporter", () => {
     const exporter = createOtlpExporter({
       tracesUrl: "http://collector:4318/v1/traces",
       headers: { Authorization: "Basic abc" },
-      resource: toAttributes({ "service.name": "atomic-agent" }),
-      scope: { name: "atomic-agent", version: "1.2.3" },
+      resource: toAttributes({ "service.name": "forgeworks-ai" }),
+      scope: { name: "forgeworks-ai", version: "1.2.3" },
       fetch,
     });
     exporter.enqueue(span(1));
@@ -60,9 +60,9 @@ describe("createOtlpExporter", () => {
     });
     const rs = call.body.resourceSpans[0]!;
     expect(rs.resource.attributes).toEqual([
-      { key: "service.name", value: { stringValue: "atomic-agent" } },
+      { key: "service.name", value: { stringValue: "forgeworks-ai" } },
     ]);
-    expect(rs.scopeSpans[0]!.scope).toEqual({ name: "atomic-agent", version: "1.2.3" });
+    expect(rs.scopeSpans[0]!.scope).toEqual({ name: "forgeworks-ai", version: "1.2.3" });
     expect(rs.scopeSpans[0]!.spans[0]!.startTimeUnixNano).toBe("1000000");
     expect(exporter.stats()).toMatchObject({ exported: 1, dropped: 0, queued: 0 });
   });

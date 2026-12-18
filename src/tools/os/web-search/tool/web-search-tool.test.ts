@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { USER_CONFIG_DEFAULTS, type AtomicAgentConfig } from "../../../../config/index.js";
+import { USER_CONFIG_DEFAULTS, type ForgeworksAIConfig } from "../../../../config/index.js";
 import type { runCommand as RunCommandType } from "../../../../sandbox/command-runner.js";
 import type { ToolContext } from "../../../tool-registry.js";
 import { buildOsWebSearchTool } from "./web-search-tool.js";
@@ -14,8 +14,8 @@ const MARKER = "__ATOMIC_WEB_SEARCH_META__";
 const publicLookup = async () => [{ address: "93.184.216.34", family: 4 }];
 
 function makeConfig(
-  overrides: Partial<AtomicAgentConfig["web"]["search"]> = {},
-): Pick<AtomicAgentConfig, "web"> {
+  overrides: Partial<ForgeworksAIConfig["web"]["search"]> = {},
+): Pick<ForgeworksAIConfig, "web"> {
   return {
     web: {
       search: {
@@ -505,7 +505,7 @@ describe("os.web.search with an Exa primary", () => {
       "Free Exa searches ran out. Open /integrations in the terminal app and add an Exa key (https://dashboard.exa.ai/api-keys)",
     );
     expect(result.summary).not.toContain("key card");
-    expect(result.summary).not.toContain("~/.atomic-agent/.env");
+    expect(result.summary).not.toContain("~/.forgeworks-ai/.env");
   });
 
   it("keeps the desktop and .env advice when no key help is given", async () => {

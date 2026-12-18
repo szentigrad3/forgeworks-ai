@@ -7,7 +7,7 @@ vi.mock("node:process", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:process")>();
   return {
     ...actual,
-    argv: ["node", "atomic-agent", "--help"],
+    argv: ["node", "forgeworks-ai", "--help"],
     exit: vi.fn(),
   };
 });
@@ -20,8 +20,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("atomic-agent --help", () => {
-  it("states the real completionMaxTokens default for ATOMIC_AGENT_LLAMA_MAX_TOKENS", async () => {
+describe("forgeworks-ai --help", () => {
+  it("states the real completionMaxTokens default for FORGEWORKS_LLAMA_MAX_TOKENS", async () => {
     const chunks: string[] = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
       chunks.push(String(chunk));
@@ -29,12 +29,12 @@ describe("atomic-agent --help", () => {
     });
     await import("./index.js");
     await vi.waitFor(() => {
-      expect(chunks.join("")).toContain("ATOMIC_AGENT_LLAMA_MAX_TOKENS");
+      expect(chunks.join("")).toContain("FORGEWORKS_LLAMA_MAX_TOKENS");
     });
     const line = chunks
       .join("")
       .split("\n")
-      .find((l) => l.includes("ATOMIC_AGENT_LLAMA_MAX_TOKENS"));
+      .find((l) => l.includes("FORGEWORKS_LLAMA_MAX_TOKENS"));
     expect(line).toContain(
       `default ${USER_CONFIG_DEFAULTS.localModels.completionMaxTokens},`,
     );
@@ -42,7 +42,7 @@ describe("atomic-agent --help", () => {
     // Importing the CLI entry pulls in the whole TUI graph.
   }, 60_000);
 
-  it("does not tell Atomic Core users to set ATOMIC_AGENT_LLAMA_API_KEY or llama-server.key", async () => {
+  it("does not tell Atomic Core users to set FORGEWORKS_LLAMA_API_KEY or llama-server.key", async () => {
     const chunks: string[] = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
       chunks.push(String(chunk));
@@ -52,10 +52,10 @@ describe("atomic-agent --help", () => {
     vi.resetModules();
     await import("./index.js");
     await vi.waitFor(() => {
-      expect(chunks.join("")).toContain("ATOMIC_AGENT_LLAMA_API_KEY");
+      expect(chunks.join("")).toContain("FORGEWORKS_LLAMA_API_KEY");
     });
     const lines = chunks.join("").split("\n");
-    const at = lines.findIndex((l) => l.includes("ATOMIC_AGENT_LLAMA_API_KEY"));
+    const at = lines.findIndex((l) => l.includes("FORGEWORKS_LLAMA_API_KEY"));
     const entry = lines.slice(at, at + 2).join(" ");
     // The variable and the key file belong to llama-server, not Core.
     expect(entry).not.toContain("managed mode: the daemon runs with it");

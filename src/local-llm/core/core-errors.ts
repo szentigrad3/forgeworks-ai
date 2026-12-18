@@ -9,7 +9,7 @@ import { isWindowsArm64, WINDOWS_ARM64_NO_BACKEND_MESSAGE } from "../backend/pla
  * sentence instead; the start paths then fall back to the llama-server
  * engine for this machine (`shouldFallBackFromCore`).
  */
-export const CORE_RETRY_HINT = "Retry with: atomic-agent models update (TUI: press R in Models).";
+export const CORE_RETRY_HINT = "Retry with: forgeworks-ai models update (TUI: press R in Models).";
 
 /** Reasons this computer cannot run Atomic Core at all. */
 const NO_CORE_FOR_MACHINE: ReadonlySet<CoreFailureReason> = new Set(["no_backend", "unsupported"]);
@@ -101,7 +101,7 @@ export function shouldFallBackFromCore(failure: Pick<CoreFailureInfo, "reasonCod
 }
 
 /** The one line a start prints when it switches this machine to llama.cpp. */
-export const CORE_FALLBACK_LINE = "Atomic Chat has no engine build for this computer, so local models now use the llama.cpp engine (llama-server). Switch back with: atomic-agent models engine atomic-core";
+export const CORE_FALLBACK_LINE = "Atomic Chat has no engine build for this computer, so local models now use the llama.cpp engine (llama-server). Switch back with: forgeworks-ai models engine atomic-core";
 
 /** A short fixed word for an arbitrary failure. */
 export function classifyCoreFailure(err: unknown): CoreFailureReason {

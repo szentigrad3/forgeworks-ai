@@ -1,5 +1,5 @@
 /**
- * Command line surface for `atomic-agent serve` — the flag list, the
+ * Command line surface for `forgeworks-ai serve` — the flag list, the
  * help text and the parse. Split out of `serve-command.ts` so the
  * command file stays about running a server rather than describing one.
  */
@@ -18,7 +18,7 @@ export interface ServeArgs {
   port: number;
   workingDir: string;
   /**
-   * The key the operator gave (`--api-key`, `ATOMIC_AGENT_API_KEY`), or
+   * The key the operator gave (`--api-key`, `FORGEWORKS_API_KEY`), or
    * `null` for none: serve then runs with its persisted key
    * (`resolveServeApiKey`), never without one.
    */
@@ -39,16 +39,16 @@ export interface ServeArgs {
   tunnel: TunnelRequest | null;
   /** ATO-693: serve the A2A agent card and JSON-RPC endpoint (needs an API key). */
   a2a: boolean;
-  /** ATO-2172: refuse every approval prompt at once (the serve `atag launch` starts). */
+  /** ATO-2172: refuse every approval prompt at once (the serve `fai launch` starts). */
   refuseApprovals: boolean;
 }
 
 export const HELP =
   [
-    "atomic-agent serve — start the OpenAI-compatible HTTP API and any enabled remote channels",
+    "forgeworks-ai serve — start the OpenAI-compatible HTTP API and any enabled remote channels",
     "",
     "Usage:",
-    "  atomic-agent serve [options]",
+    "  forgeworks-ai serve [options]",
     "",
     "Options:",
     "  --host <h>          Listen host (default 127.0.0.1). A host other than loopback",
@@ -56,7 +56,7 @@ export const HELP =
     "  --port <p>          Listen port (default 8787)",
     "  --cwd <dir>         Working directory for OS tools / sessions (default: cwd)",
     "  --api-key <k>       The bearer token required on all routes except /health, /v1/models",
-    "                      and /panel (falls back to env ATOMIC_AGENT_API_KEY when flag is omitted).",
+    "                      and /panel (falls back to env FORGEWORKS_API_KEY when flag is omitted).",
     "                      Without either, serve uses the key in <state dir>/serve-api.key,",
     "                      generated on the first run: a key is always required, on loopback too.",
     "                      On a network host it must be at least 16 characters, and an address",
@@ -64,12 +64,12 @@ export const HELP =
     "  --api-key-stdin     Read the key from the first line of stdin instead, so it is in no",
     "                      argument and no environment variable (`ps`, /proc/<pid>/environ)",
     "  --print-api-key     Print the key serve runs with (generating it if needed) and exit,",
-    "                      e.g. curl -H \"Authorization: Bearer $(atomic-agent serve --print-api-key)\"",
-    "  --refuse-approvals  Refuse every approval prompt at once (set by `atag launch`, whose clients cannot answer one)",
+    "                      e.g. curl -H \"Authorization: Bearer $(forgeworks-ai serve --print-api-key)\"",
+    "  --refuse-approvals  Refuse every approval prompt at once (set by `fai launch`, whose clients cannot answer one)",
     "  --no-approval       Force approval level 5: auto-approve every dangerous tool call (dev / trusted use only)",
     "  --parent-pid <p>    Watch this pid instead of the actual parent (for spawners that double-fork)",
     "  --no-parent-exit    Keep running after the parent exits — the way to daemonise from a shell,",
-    "                      including under nohup or with & disown (or ATOMIC_AGENT_SERVE_NO_PARENT_EXIT=1)",
+    "                      including under nohup or with & disown (or FORGEWORKS_SERVE_NO_PARENT_EXIT=1)",
     "  --reap              Sweep stranded servers from earlier runs, print what was found, and exit",
     "  --tunnel            Reach the webhooks from the internet through a Cloudflare quick tunnel",
     "                      (random https://….trycloudflare.com address, no account). Needs cloudflared",
@@ -78,9 +78,9 @@ export const HELP =
     "  --tunnel-name <n>   Use your named Cloudflare tunnel <n> instead (cloudflared login done),",
     "  --tunnel-hostname <h>  with the public hostname routed to it, e.g. hooks.example.com",
     "  --a2a               Let other agents send this one tasks over the A2A protocol (off by default,",
-    "                      or ATOMIC_AGENT_SERVE_A2A=1). Needs an API key; adds the public",
+    "                      or FORGEWORKS_SERVE_A2A=1). Needs an API key; adds the public",
     "                      GET /.well-known/agent-card.json and the authenticated POST /api/a2a.",
-    "                      ATOMIC_AGENT_A2A_PUBLIC_URL=<https://…> sets the address the card names",
+    "                      FORGEWORKS_A2A_PUBLIC_URL=<https://…> sets the address the card names",
     "",
     "Remote channels:",
     "  serve boots the same runtime the TUI does, so an enabled Telegram or Discord",
@@ -89,7 +89,7 @@ export const HELP =
     "  process for you.",
     "  A channel is single-instance: the first process to start it takes a lockfile in the",
     "  state dir, and a second one reports that channel as 'already running in another",
-    "  atomic-agent (pid N)' and stays down without retrying — the bot itself keeps working,",
+    "  forgeworks-ai (pid N)' and stays down without retrying — the bot itself keeps working,",
     "  it is just served from the other process.",
     "",
     "Endpoints (authenticated unless noted):",
@@ -100,7 +100,7 @@ export const HELP =
     "  POST /v1/responses                       OpenAI Responses API (Codex, Agents SDK; stream or sync)",
     "  GET  /v1/models                          Single-model catalog (public)",
     "  GET  /raw/v1/models, POST /raw/v1/chat/completions  The bare local model for other apps:",
-    "                                           off unless `atomic-agent models share`, its own key",
+    "                                           off unless `forgeworks-ai models share`, its own key",
     "                                           only, one request at a time",
     "  GET  /health                             Liveness + llama-server reachability (public)",
     "  GET  /api/capabilities                   Runtime wiring summary",
@@ -134,13 +134,13 @@ export function parseArgs(
   let apiKeyStdin = false;
   let noApproval = false;
   let parentPid: number | null = null;
-  let noParentExit = process.env.ATOMIC_AGENT_SERVE_NO_PARENT_EXIT === "1";
+  let noParentExit = process.env.FORGEWORKS_SERVE_NO_PARENT_EXIT === "1";
   let reapOnly = false;
   let printApiKey = false;
   let quickTunnel = false;
   let tunnelName: string | null = null;
   let tunnelHostname: string | null = null;
-  let a2a = process.env.ATOMIC_AGENT_SERVE_A2A === "1";
+  let a2a = process.env.FORGEWORKS_SERVE_A2A === "1";
   let refuseApprovals = false;
   for (let i = 0; i < args.length; i += 1) {
     const flag = args[i];
@@ -235,7 +235,7 @@ export function parseArgs(
     return { error: "--api-key and --api-key-stdin both give the key; pass one" };
   }
   if (!apiKeyProvided && !apiKeyStdin) {
-    const envKey = process.env.ATOMIC_AGENT_API_KEY;
+    const envKey = process.env.FORGEWORKS_API_KEY;
     apiKey = envKey && envKey.length > 0 ? envKey : null;
   }
   // A key from stdin is checked once serve has read it (serve-api-key-stdin.ts).

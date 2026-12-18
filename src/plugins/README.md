@@ -17,7 +17,7 @@ A plugin is a folder that bundles skills, slash commands, subagent profiles, hoo
 - [plugin-monitor-entries.ts](plugin-monitor-entries.ts) and [plugin-monitors.ts](plugin-monitors.ts): `monitors` entries read from the manifest or `monitors/monitors.json`, and the ones an allowed, enabled plugin offers to start; the runtime starts them as background jobs with a monitor ([format](docs/plugin-format.md#monitors), ATO-2438).
 - [plugin-subagents.ts](plugin-subagents.ts): `agents/*.md` profiles; a Fusion task or a `subagent.run` task can name one as `plugin:agent` ([subagent profiles](../agent-profiles/README.md)).
 - [plugin-commands.ts](plugin-commands.ts): `commands/**/*.md` as slash commands `/plugin:command`; renders `$ARGUMENTS`, `$1`..`$9` and `${CLAUDE_PLUGIN_ROOT}`, never runs anything.
-- [user-commands.ts](user-commands.ts): the operator's own commands from `.atomic-agent/commands/`, `.claude/commands/` (each file once its exact text is trusted, [project-command-trust.ts](project-command-trust.ts), ATO-2531), `<stateDir>/commands/` and `~/.claude/commands/`, in the same format. See [docs/user-commands.md](docs/user-commands.md).
+- [user-commands.ts](user-commands.ts): the operator's own commands from `.forgeworks-ai/commands/`, `.claude/commands/` (each file once its exact text is trusted, [project-command-trust.ts](project-command-trust.ts), ATO-2531), `<stateDir>/commands/` and `~/.claude/commands/`, in the same format. See [docs/user-commands.md](docs/user-commands.md).
 - [command-shell.ts](command-shell.ts), [command-shell-runner.ts](command-shell-runner.ts): an own command's `` !`cmd` `` / `!{cmd}` lines, cut out before arguments are filled and run at invocation as `os.shell.run` calls through the registry, so the normal approval applies (ATO-2441).
 - [command-catalog.ts](command-catalog.ts): the one listing and render route for own and plugin commands, used by the terminal palette and `GET /api/commands` / `POST /api/commands/render`.
 - [marketplace-manifest.ts](marketplace-manifest.ts): reads `.claude-plugin/marketplace.json` (and `.omp-plugin/`), each entry's source kind, and the git URL allowlist.
@@ -27,7 +27,7 @@ A plugin is a folder that bundles skills, slash commands, subagent profiles, hoo
 - [plugin-permissions.ts](plugin-permissions.ts): what a plugin would run (hooks, local MCP commands, monitors, scripts), `diffPluginPermissions` between two versions, consent id.
 - [plugin-install-review.ts](plugin-install-review.ts): the review every install and update runs: security scan, permission diff, runs-code consent. See [docs/install-safety.md](docs/install-safety.md).
 - [plugin-overview.ts](plugin-overview.ts): one view model per installed plugin (counts, parts with their switches, runs code, code consent, missing MCP keys), shared by the `/plugins` panel, `plugin list --json` and the desktop Plugins screen.
-- CLI: `atomic-agent plugin` in [../cli/plugin-command.ts](../cli/plugin-command.ts); `list --json` / `show <name> --json` print overviews, `enable|disable <name> --part <id>` switches one part. Marketplaces: [docs/marketplaces.md](docs/marketplaces.md).
+- CLI: `forgeworks-ai plugin` in [../cli/plugin-command.ts](../cli/plugin-command.ts); `list --json` / `show <name> --json` print overviews, `enable|disable <name> --part <id>` switches one part. Marketplaces: [docs/marketplaces.md](docs/marketplaces.md).
 - TUI: [../tui/plugins/README.md](../tui/plugins/README.md).
 
 ## Ownership and dependencies

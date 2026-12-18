@@ -67,7 +67,7 @@ export function webhookPublicBase(): string | null {
 /**
  * `GET /api/webhooks` (ATO-625) — the configured webhook bindings and
  * where each one is reached: the local path on this server and, while
- * `atag serve --tunnel` is up, the public address. A binding without a
+ * `fai serve --tunnel` is up, the public address. A binding without a
  * `secret` gets no public address: the tunnel gateway refuses it.
  * Secrets are never returned, only whether one is set.
  *

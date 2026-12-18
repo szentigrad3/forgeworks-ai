@@ -28,7 +28,7 @@ export type LoopbackResetPolicy = "exit" | "survive";
 
 /** The one line `survive` writes; plain words, no address or port. */
 export const LOOPBACK_RESET_NOTE =
-  "[atomic-agent] a local connection was reset; continuing\n";
+  "[forgeworks-ai] a local connection was reset; continuing\n";
 
 /**
  * True when `err` is a proven loopback reset and the policy is

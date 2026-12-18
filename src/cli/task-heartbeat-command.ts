@@ -20,13 +20,13 @@ import { createAgentRuntime } from "../runtime/bootstrap.js";
 import { parseDurationFlag } from "./task-budget-flags.js";
 
 /**
- * `atomic-agent task heartbeat` (ATO-454): a recurring task that wakes
+ * `forgeworks-ai task heartbeat` (ATO-454): a recurring task that wakes
  * the agent, has it go through a checklist file, and writes to the user
  * only when there is news. Off until someone creates one.
  */
 export const HEARTBEAT_HELP =
   [
-    "atomic-agent task heartbeat — the agent checks a list and writes first",
+    "forgeworks-ai task heartbeat — the agent checks a list and writes first",
     "",
     "Subcommands:",
     "  create [--every <dur>] [--checklist <path>] [--active-hours HH:MM-HH:MM]",

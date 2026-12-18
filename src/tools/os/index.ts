@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import type { ToolRegistry } from "../tool-registry.js";
 import type { DangerousToolOptions } from "../../approval/dangerous-tool.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { createToolSecretSource } from "../../config/tool-secrets.js";
 import { buildOsShellTool } from "./shell/shell.js";
 import type { ShellGuardPolicy } from "./shell-command-guard/index.js";
@@ -168,7 +168,7 @@ export { startDeclaredMonitor } from "./shell/shell-declared-monitor.js";
 export type { DeclaredMonitorSpec, DeclaredMonitorStart } from "./shell/shell-declared-monitor.js";
 
 export interface RegisterOsToolsOptions extends DangerousToolOptions {
-  config: Pick<AtomicAgentConfig, "http" | "web" | "projects" | "tools">;
+  config: Pick<ForgeworksAIConfig, "http" | "web" | "projects" | "tools">;
   /**
    * Column-only recent-session projection for `os.fs.locate_project`
    * (`SessionStore.listRecentWorkingDirs`). A closure so the caller
@@ -326,6 +326,7 @@ export function registerOsTools(
     buildOsFsLocateProjectTool({
       listRecentSessions: options.listRecentSessionDirs,
       projectRoots: options.config.projects.roots,
+      projectSources: options.config.projects.sources,
     }),
   );
   registry.register(buildOsFsCodeMapTool());

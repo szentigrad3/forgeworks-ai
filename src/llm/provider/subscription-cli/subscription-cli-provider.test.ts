@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { getConfig } from "../../../config/index.js";
 import { VisionUnsupportedError } from "../llm-provider.js";
 import {
@@ -305,7 +305,7 @@ describe("registry factory", () => {
       subscriptionCli: { cli: "claude" },
     };
     const provider = await factory!({
-      config: getConfig() as AtomicAgentConfig,
+      config: getConfig() as ForgeworksAIConfig,
       entry,
       logger: { debug() {}, info() {}, warn() {}, error() {} } as never,
     });
@@ -320,7 +320,7 @@ describe("registry factory", () => {
     // backstop for an entry built in code rather than loaded from disk.
     expect(() =>
       factory({
-        config: getConfig() as AtomicAgentConfig,
+        config: getConfig() as ForgeworksAIConfig,
         entry: { id: "claude-cli", kind: "subscription-cli" },
         logger: { debug() {}, info() {}, warn() {}, error() {} } as never,
       }),

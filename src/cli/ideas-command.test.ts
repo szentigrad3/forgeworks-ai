@@ -15,7 +15,7 @@ describe("ideasCommand", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-ideas-cli-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     out = [];
     err = [];
@@ -31,7 +31,7 @@ describe("ideasCommand", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -61,7 +61,7 @@ describe("ideasCommand", () => {
 
   it("prints help without a subcommand", async () => {
     expect(await ideasCommand([])).toBe(0);
-    expect(out.join("")).toMatch(/atomic-agent ideas/);
+    expect(out.join("")).toMatch(/forgeworks-ai ideas/);
   });
 
   it("refresh lists a failed task as an idea with its evidence", async () => {

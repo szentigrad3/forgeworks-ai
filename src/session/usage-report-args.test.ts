@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseUsageArgs, usageHelp } from "./usage-report-args.js";
 
-/** ATO-2442: the options `atomic-agent usage` and the TUI's `/usage` share. */
+/** ATO-2442: the options `forgeworks-ai usage` and the TUI's `/usage` share. */
 describe("parseUsageArgs", () => {
   it("defaults to the last 7 days with nothing extra", () => {
     expect(parseUsageArgs([])).toEqual({
@@ -32,7 +32,7 @@ describe("parseUsageArgs", () => {
   it("names the command it helps with and every option", () => {
     const help = usageHelp("/usage");
     expect(help.startsWith("usage: /usage ")).toBe(true);
-    expect(usageHelp("atomic-agent usage").startsWith("Usage: atomic-agent usage ")).toBe(true);
+    expect(usageHelp("forgeworks-ai usage").startsWith("Usage: forgeworks-ai usage ")).toBe(true);
     for (const flag of ["--tools", "--projects", "--sessions", "--compare <model>", "--json"]) expect(help).toContain(flag);
     expect(help).toContain("estimate");
   });

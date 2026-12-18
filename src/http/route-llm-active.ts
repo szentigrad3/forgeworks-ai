@@ -20,7 +20,7 @@ import {
 /**
  * `POST /api/llm/active` — `{ providerId, model? }`: make a provider (and
  * optionally a chat model on it) the active text route of the running
- * agent, without restarting `atag serve` (ATO-1021).
+ * agent, without restarting `fai serve` (ATO-1021).
  *
  * The same legs as `/model` in the chat channels (model-switch.ts): pin
  * the model, rebuild the provider from the config, make it active,
@@ -33,7 +33,7 @@ import {
  * applies to the next message, the way Claude Code applies a model pick.
  * `runningTurnsKeep` says how many turns were running at the switch and
  * finish on what they started with. It used to answer `409` here, and
- * the desktop restarted `atag serve` on that, which killed the turn.
+ * the desktop restarted `fai serve` on that, which killed the turn.
  */
 export function createSetActiveLlmHandler(): HttpHandler {
   return async (req, res, ctx) => {

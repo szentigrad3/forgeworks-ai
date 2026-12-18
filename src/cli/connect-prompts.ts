@@ -1,5 +1,5 @@
 /**
- * Terminal questions for setup wizards such as `atag connect linear`
+ * Terminal questions for setup wizards such as `fai connect linear`
  * (ATO-2464). `ask` echoes; `askSecret` does not, so an API key typed
  * or pasted never shows on screen or in the scrollback (the same as `gh
  * auth login` and `npm login`). Without a terminal (piped input) both

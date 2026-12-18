@@ -98,7 +98,7 @@ export interface ModelProfileRefreshResult {
  * Owns the mutable side of the model wiring: current `ModelProfile`, the
  * matching GBNF grammar, and the last known `model_alias` returned by the
  * server. Lets the agent recover when the operator hot-swaps the model
- * behind `llama-server` without restarting atomic-agent.
+ * behind `llama-server` without restarting forgeworks-ai.
  *
  * Two detection paths feed into the manager:
  *  - `observeCompletionModelId(id)` — cheap check after every LLM call;

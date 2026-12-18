@@ -3,15 +3,15 @@ import { join, resolve } from "node:path";
 
 import { getConfig } from "../config/index.js";
 import {
-  AtomicAgentImporter,
-  AtomicAgentOptionError,
+  ForgeworksAIImporter,
+  ForgeworksAIOptionError,
   ClaudeAppImporter,
   ClaudeAppOptionError,
   ClaudeAppSource,
   groupImportReport,
-  resolveAtomicAgentOptions,
+  resolveForgeworksAIOptions,
   resolveClaudeAppOptions,
-  type AtomicAgentOptionId,
+  type ForgeworksAIOptionId,
   type ClaudeAppOptionId,
 } from "../import/index.js";
 import { MemoryStore, ProfileStore } from "../memory/index.js";
@@ -20,7 +20,7 @@ import { TaskStore } from "../tasks/index.js";
 import { parseCsv, readOption, runTwoPhase } from "./import-pi-family-command.js";
 
 /**
- * `atomic-agent import claude-app` and `atomic-agent import atomic-agent`:
+ * `forgeworks-ai import claude-app` and `forgeworks-ai import forgeworks-ai`:
  * the two sources that are not another coding agent's state dir. Kept out
  * of import-command.ts, which is past the layout cap; the dispatcher and
  * the shared HELP stay there.
@@ -86,22 +86,22 @@ export async function importClaudeApp(args: string[]): Promise<number> {
   }
 }
 
-export async function importAtomicAgent(args: string[]): Promise<number> {
+export async function importForgeworksAI(args: string[]): Promise<number> {
   const sourceDir = resolve(
-    readOption(args, "--source") ?? join(homedir(), ".atomic-agent"),
+    readOption(args, "--source") ?? join(homedir(), ".forgeworks-ai"),
   );
   const overwrite = args.includes("--overwrite");
   const dryRun = args.includes("--dry-run");
   const yes = args.includes("--yes");
-  let options: AtomicAgentOptionId[];
+  let options: ForgeworksAIOptionId[];
   try {
-    options = resolveAtomicAgentOptions({
+    options = resolveForgeworksAIOptions({
       include: parseCsv(readOption(args, "--include")),
       exclude: parseCsv(readOption(args, "--exclude")),
       migrateSecrets: args.includes("--migrate-secrets"),
     });
   } catch (err) {
-    if (err instanceof AtomicAgentOptionError) {
+    if (err instanceof ForgeworksAIOptionError) {
       process.stderr.write(`${err.message}\n`);
       return 1;
     }
@@ -132,7 +132,7 @@ export async function importAtomicAgent(args: string[]): Promise<number> {
       maxEntries: config.memory.profile.maxEntries,
     });
     opened.push(profileStore);
-    const importer = new AtomicAgentImporter({
+    const importer = new ForgeworksAIImporter({
       sourceDir,
       stateDir: config.paths.stateDir,
       userConfigFile: config.paths.userConfigFile,

@@ -58,7 +58,7 @@ describe("SessionStore turn marks", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-turns-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-turns-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file, turnOwnerProbe: probe(100) });
   });
@@ -526,7 +526,7 @@ describe("SessionStore turn marks", () => {
 
 describe("SessionStore on a database from before turn marks", () => {
   it("adds the column, keeps every row readable, and marks turns on it", () => {
-    const tmp = mkdtempSync(join(tmpdir(), "atomic-agent-turns-old-"));
+    const tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-turns-old-"));
     const file = join(tmp, "sessions.sqlite");
     try {
       // The schema as every earlier release created it.
@@ -577,7 +577,7 @@ describe("SessionStore on a database from before turn marks", () => {
     // The first open after an upgrade needs the write lock; another
     // process holding it past the busy timeout (a long VACUUM) must not
     // keep the agent from starting.
-    const tmp = mkdtempSync(join(tmpdir(), "atomic-agent-turns-locked-"));
+    const tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-turns-locked-"));
     const file = join(tmp, "sessions.sqlite");
     const holder = new DatabaseCtor(file);
     try {
@@ -627,7 +627,7 @@ describe("SessionStore on a database from before turn marks", () => {
     () => {
       // Such a file opens, reads, and passes the schema check; only
       // adding the column is refused.
-      const tmp = mkdtempSync(join(tmpdir(), "atomic-agent-turns-readonly-"));
+      const tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-turns-readonly-"));
       const file = join(tmp, "sessions.sqlite");
       try {
         const seed = new DatabaseCtor(file);

@@ -11,8 +11,8 @@ import { renderShellExit, type ShellCommandFacts } from "./shell-result.js";
  * own command's output.
  */
 
-const CHAR_CAP_ENV = "ATOMIC_AGENT_SHELL_TOOL_RESULT_CHAR_CAP";
-const TAIL_LINES_ENV = "ATOMIC_AGENT_SHELL_TOOL_RESULT_TAIL_LINES";
+const CHAR_CAP_ENV = "FORGEWORKS_SHELL_TOOL_RESULT_CHAR_CAP";
+const TAIL_LINES_ENV = "FORGEWORKS_SHELL_TOOL_RESULT_TAIL_LINES";
 
 function facts(cmd: string, gog = false): ShellCommandFacts {
   return {

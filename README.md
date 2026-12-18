@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Atomic Agent" width="120" />
+<img src="assets/logo.svg" alt="Forgeworks AI" width="120" />
 
-# Atomic Agent
+# Forgeworks AI
 
 ### A local-first AI agent that runs on your machine, with local or cloud models.
 
 Drives your browser, edits files, runs approved commands, and remembers context across sessions. Open source, running on our TurboQuant `llama.cpp` so long sessions with small local models fit in less memory.
 
 [![GAIA L1 · 69.8%](https://img.shields.io/badge/GAIA%20L1-69.8%25-0b63f6)](#benchmarks)
-[![Release](https://github.com/AtomicBot-ai/atomic-agent/actions/workflows/release.yml/badge.svg)](https://github.com/AtomicBot-ai/atomic-agent/actions/workflows/release.yml)
-[![Latest release](https://img.shields.io/github/v/release/AtomicBot-ai/atomic-agent?sort=semver&display_name=tag&logo=github)](https://github.com/AtomicBot-ai/atomic-agent/releases)
-[![Version](https://img.shields.io/github/package-json/v/AtomicBot-ai/atomic-agent?logo=npm)](package.json)
-[![License](https://img.shields.io/github/license/AtomicBot-ai/atomic-agent)](LICENSE)
+[![Release](https://github.com/szentigrad3/forgeworks-ai/actions/workflows/release.yml/badge.svg)](https://github.com/szentigrad3/forgeworks-ai/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/szentigrad3/forgeworks-ai?sort=semver&display_name=tag&logo=github)](https://github.com/szentigrad3/forgeworks-ai/releases)
+[![Version](https://img.shields.io/github/package-json/v/szentigrad3/forgeworks-ai?logo=npm)](package.json)
+[![License](https://img.shields.io/github/license/szentigrad3/forgeworks-ai)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D25.7-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 ![Local first](https://img.shields.io/badge/local--first-agent-7C3AED)
@@ -23,7 +23,7 @@ Drives your browser, edits files, runs approved commands, and remembers context 
 
 **[Quick Install](#quick-install) · [Uninstall](#uninstall) · [Benchmarks](#benchmarks) · [Why Local-First](#why-local-first) · [Ways to Use It](#ways-to-use-it) · [Docs](#development)**
 
-![Atomic Agent terminal demo](assets/demo.gif)
+![Forgeworks AI terminal demo](assets/demo.gif)
 
 </div>
 
@@ -36,23 +36,23 @@ A local-first AI agent that runs the control loop and all state on your machine.
 macOS / Linux:
 
 ```bash
-curl -fsSL "https://atomicagent.io/install?from=github" | sh
+curl -fsSL "https://forgeworks.ai/install?from=github" | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm "https://atomicagent.io/install.ps1?from=github" | iex
+irm "https://forgeworks.ai/install.ps1?from=github" | iex
 ```
 
-The installer downloads the release archive, verifies the checksum, and installs the CLI plus support assets (`grammars/`, native prebuilds, and bundled `ripgrep`). Atomic Agent updates itself in place; after an update the TUI prompts you to restart. Outside the TUI, run `atomic-agent update` (or `atag update`) to check for a newer release and re-run the installer in place; `atomic-agent update --check` probes without installing, and `--version <tag>` pins a specific release. Only the installed binary can self-update; a dev checkout updates via git, and a Linux package (below) updates with the package manager.
+The installer downloads the release archive, verifies the checksum, and installs the CLI plus support assets (`grammars/`, native prebuilds, and bundled `ripgrep`). Forgeworks AI updates itself in place; after an update the TUI prompts you to restart. Outside the TUI, run `forgeworks-ai update` (or `fai update`) to check for a newer release and re-run the installer in place; `forgeworks-ai update --check` probes without installing, and `--version <tag>` pins a specific release. Only the installed binary can self-update; a dev checkout updates via git, and a Linux package (below) updates with the package manager.
 
 ### Verify a download
 
 CLI releases carry `SHA256SUMS.txt` (releases up to v0.7.0 have only a `.sha256` beside each file), the SHA-256 of each file in the release, signed with the packages key in [`packaging/atomic-chat.asc`](packaging/atomic-chat.asc) (fingerprint `1047 F119 58C6 442D D472  E497 E4C3 D361 FB7F F123`) as `SHA256SUMS.txt.asc`. Check the signature, then the file you downloaded:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AtomicBot-ai/atomic-agent/main/packaging/atomic-chat.asc | gpg --import
+curl -fsSL https://raw.githubusercontent.com/szentigrad3/forgeworks-ai/main/packaging/atomic-chat.asc | gpg --import
 gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
 sha256sum --check --ignore-missing SHA256SUMS.txt     # macOS: shasum -a 256 --check --ignore-missing SHA256SUMS.txt
 ```
@@ -60,24 +60,24 @@ sha256sum --check --ignore-missing SHA256SUMS.txt     # macOS: shasum -a 256 --c
 Each file also has a GitHub build-provenance attestation, which shows it was built by this repository's release workflow from the tagged commit:
 
 ```bash
-gh attestation verify atomic-agent-linux-x64.tar.gz --repo AtomicBot-ai/atomic-agent
+gh attestation verify forgeworks-ai-linux-x64.tar.gz --repo szentigrad3/forgeworks-ai
 ```
 
 The macOS binary is also signed with an Apple Developer ID and notarized, and the Windows binaries are Authenticode-signed.
 
 ### Linux packages
 
-On Debian, Ubuntu, Fedora, RHEL-compatible systems and Arch, Atomic Agent also comes as a package, and the package manager then updates it with the rest of the system. A package carries the same release bundle as the installer, under `/usr/lib/atomic-agent`, with `atomic-agent` and `atag` in `/usr/bin`. The repository and the rpm packages are signed with the Atomic Chat packages key in [`packaging/atomic-chat.asc`](packaging/atomic-chat.asc), fingerprint `1047 F119 58C6 442D D472  E497 E4C3 D361 FB7F F123`.
+On Debian, Ubuntu, Fedora, RHEL-compatible systems and Arch, Forgeworks AI also comes as a package, and the package manager then updates it with the rest of the system. A package carries the same release bundle as the installer, under `/usr/lib/forgeworks-ai`, with `forgeworks-ai` and `fai` in `/usr/bin`. The repository and the rpm packages are signed with the Atomic Chat packages key in [`packaging/atomic-chat.asc`](packaging/atomic-chat.asc), fingerprint `1047 F119 58C6 442D D472  E497 E4C3 D361 FB7F F123`.
 
 Debian, Ubuntu (x86-64, arm64):
 
 <!-- install:apt -->
 
 ```bash
-curl -fsSL https://atomic-agent-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/atomic-chat.gpg] https://atomic-agent-packages.fsn1.your-objectstorage.com/deb stable main" \
-  | sudo tee /etc/apt/sources.list.d/atomic-agent.list
-sudo apt update && sudo apt install atomic-agent
+curl -fsSL https://forgeworks-ai-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/atomic-chat.gpg] https://forgeworks-ai-packages.fsn1.your-objectstorage.com/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/forgeworks-ai.list
+sudo apt update && sudo apt install forgeworks-ai
 ```
 
 Fedora, RHEL, Rocky, Alma (x86-64, aarch64):
@@ -85,52 +85,52 @@ Fedora, RHEL, Rocky, Alma (x86-64, aarch64):
 <!-- install:dnf -->
 
 ```bash
-sudo curl -fsSL -o /etc/yum.repos.d/atomic-agent.repo https://atomic-agent-packages.fsn1.your-objectstorage.com/rpm/atomic-agent.repo
-sudo dnf install atomic-agent
+sudo curl -fsSL -o /etc/yum.repos.d/forgeworks-ai.repo https://forgeworks-ai-packages.fsn1.your-objectstorage.com/rpm/forgeworks-ai.repo
+sudo dnf install forgeworks-ai
 ```
 
-Arch Linux: `yay -S atomic-agent-bin`, or any other AUR helper.
+Arch Linux: `yay -S forgeworks-ai-bin`, or any other AUR helper.
 
-Updates come with `sudo apt upgrade`, `sudo dnf upgrade` or `yay -Syu`; on a packaged install `atomic-agent update` refuses and names the command to use, and the TUI does not offer its in-app update. A copy left by `install.sh` in `~/.local/bin` runs ahead of the package on the usual PATH and keeps its own updates; `atomic-agent update` names both copies when that happens, and removing the copy hands the command to the package. `sudo apt remove atomic-agent`, `sudo dnf remove atomic-agent` or `sudo pacman -R atomic-agent-bin` removes the program and leaves your data; `atomic-agent uninstall` then lists only the data. The repository keeps the last ten releases; older ones are on the [releases page](https://github.com/AtomicBot-ai/atomic-agent/releases) as `.deb` and `.rpm` files. A package states the glibc its binary needs (2.34 today: Debian 12, Ubuntu 22.04, RHEL 9 and newer), and the package manager refuses where the system's is older.
+Updates come with `sudo apt upgrade`, `sudo dnf upgrade` or `yay -Syu`; on a packaged install `forgeworks-ai update` refuses and names the command to use, and the TUI does not offer its in-app update. A copy left by `install.sh` in `~/.local/bin` runs ahead of the package on the usual PATH and keeps its own updates; `forgeworks-ai update` names both copies when that happens, and removing the copy hands the command to the package. `sudo apt remove forgeworks-ai`, `sudo dnf remove forgeworks-ai` or `sudo pacman -R forgeworks-ai-bin` removes the program and leaves your data; `forgeworks-ai uninstall` then lists only the data. The repository keeps the last ten releases; older ones are on the [releases page](https://github.com/szentigrad3/forgeworks-ai/releases) as `.deb` and `.rpm` files. A package states the glibc its binary needs (2.34 today: Debian 12, Ubuntu 22.04, RHEL 9 and newer), and the package manager refuses where the system's is older.
 
 #### Desktop app
 
-The desktop app is in the same repository as `atomic-agent-desktop` (on Arch `atomic-agent-desktop-bin`). It has releases of its own (`desktop-vX.Y.Z`), carries its own copy of the agent under `/opt/Atomic Agent` and leaves a packaged or installed `atomic-agent` alone, so the two can be installed side by side. Once installed it is in the applications menu, and `atomic-agent-desktop` starts it from a terminal.
+The desktop app is in the same repository as `forgeworks-ai-desktop` (on Arch `forgeworks-ai-desktop-bin`). It has releases of its own (`desktop-vX.Y.Z`), carries its own copy of the agent under `/opt/Forgeworks AI` and leaves a packaged or installed `forgeworks-ai` alone, so the two can be installed side by side. Once installed it is in the applications menu, and `forgeworks-ai-desktop` starts it from a terminal.
 
 Debian, Ubuntu (x86-64, arm64):
 
-> **Not in the apt repository yet.** Until the next release rebuilds the repository, `apt install atomic-agent-desktop` answers "Unable to locate package". For now, download `Atomic-Agent-<version>-amd64.deb` (or `-arm64.deb`) from the [releases page](https://github.com/AtomicBot-ai/atomic-agent/releases) and install it with `sudo apt install ./Atomic-Agent-<version>-amd64.deb`. The dnf and AUR commands below already work.
+> **Not in the apt repository yet.** Until the next release rebuilds the repository, `apt install forgeworks-ai-desktop` answers "Unable to locate package". For now, download `ForgeworksAI-<version>-amd64.deb` (or `-arm64.deb`) from the [releases page](https://github.com/szentigrad3/forgeworks-ai/releases) and install it with `sudo apt install ./ForgeworksAI-<version>-amd64.deb`. The dnf and AUR commands below already work.
 
 ```bash
-curl -fsSL https://atomic-agent-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/atomic-chat.gpg] https://atomic-agent-packages.fsn1.your-objectstorage.com/deb stable main" \
-  | sudo tee /etc/apt/sources.list.d/atomic-agent.list
-sudo apt update && sudo apt install atomic-agent-desktop
+curl -fsSL https://forgeworks-ai-packages.fsn1.your-objectstorage.com/atomic-chat.gpg | sudo tee /usr/share/keyrings/atomic-chat.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/atomic-chat.gpg] https://forgeworks-ai-packages.fsn1.your-objectstorage.com/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/forgeworks-ai.list
+sudo apt update && sudo apt install forgeworks-ai-desktop
 ```
 
 Fedora, RHEL, Rocky, Alma (x86-64, aarch64):
 
 ```bash
-sudo curl -fsSL -o /etc/yum.repos.d/atomic-agent.repo https://atomic-agent-packages.fsn1.your-objectstorage.com/rpm/atomic-agent.repo
-sudo dnf install atomic-agent-desktop
+sudo curl -fsSL -o /etc/yum.repos.d/forgeworks-ai.repo https://forgeworks-ai-packages.fsn1.your-objectstorage.com/rpm/forgeworks-ai.repo
+sudo dnf install forgeworks-ai-desktop
 ```
 
-Arch Linux: `yay -S atomic-agent-desktop-bin`, or any other AUR helper.
+Arch Linux: `yay -S forgeworks-ai-desktop-bin`, or any other AUR helper.
 
-Installed as a package, the app is updated with the rest of the system (`sudo apt upgrade`, `sudo dnf upgrade` or `yay -Syu`) and its Settings say so instead of offering an in-app update; the AppImage from the [releases page](https://github.com/AtomicBot-ai/atomic-agent/releases) updates itself. `sudo apt remove atomic-agent-desktop`, `sudo dnf remove atomic-agent-desktop` or `sudo pacman -R atomic-agent-desktop-bin` removes the app and leaves your data.
+Installed as a package, the app is updated with the rest of the system (`sudo apt upgrade`, `sudo dnf upgrade` or `yay -Syu`) and its Settings say so instead of offering an in-app update; the AppImage from the [releases page](https://github.com/szentigrad3/forgeworks-ai/releases) updates itself. `sudo apt remove forgeworks-ai-desktop`, `sudo dnf remove forgeworks-ai-desktop` or `sudo pacman -R forgeworks-ai-desktop-bin` removes the app and leaves your data.
 
 ### mise and aqua
 
 [mise](https://mise.jdx.dev) installs the CLI straight from the GitHub releases, on macOS, Linux and Windows. Add it to `mise.toml` (or `~/.config/mise/config.toml` for every project):
 
 ```toml
-[tools."github:AtomicBot-ai/atomic-agent"]
+[tools."github:szentigrad3/forgeworks-ai"]
 version = "latest"
-matching_regex = "^atomic-agent-"    # the release archive, not the deb or rpm
+matching_regex = "^forgeworks-ai-"    # the release archive, not the deb or rpm
 version_regex = '^v\d+\.\d+\.\d+$'  # CLI releases only; desktop-v* tags are the desktop app's
 ```
 
-then run `mise install`. [aqua](https://aquaproj.github.io) reads the registry entry in [`packaging/aqua/registry.yaml`](packaging/aqua/registry.yaml); its header shows the `aqua.yaml` lines. Both check each download against its `.sha256`. Update with `mise upgrade` or by raising the version in `aqua.yaml`, not with `atomic-agent update`, which would replace the binary behind the tool manager's back.
+then run `mise install`. [aqua](https://aquaproj.github.io) reads the registry entry in [`packaging/aqua/registry.yaml`](packaging/aqua/registry.yaml); its header shows the `aqua.yaml` lines. Both check each download against its `.sha256`. Update with `mise upgrade` or by raising the version in `aqua.yaml`, not with `forgeworks-ai update`, which would replace the binary behind the tool manager's back.
 
 > [!NOTE]
 > Developer preview. APIs, commands, config, and behavior are still moving, so pin a release if you need a stable integration point. Current builds: macOS (Apple Silicon and Intel), Linux x64 / arm64, and Windows x64. Windows on ARM runs the x64 build under emulation.
@@ -138,20 +138,20 @@ then run `mise install`. [aqua](https://aquaproj.github.io) reads the registry e
 ### Run
 
 ```bash
-atomic-agent
+forgeworks-ai
 ```
 
 Both installers also drop a short alias next to the binary, so this is the same thing:
 
 ```bash
-atag
+fai
 ```
 
 > [!TIP]
-> Need a second agent? Press **Ctrl+N** (or run `/window`) inside the TUI: it opens a new terminal window with a fresh atomic-agent in the same directory.
+> Need a second agent? Press **Ctrl+N** (or run `/window`) inside the TUI: it opens a new terminal window with a fresh forgeworks-ai in the same directory.
 
 > [!TIP]
-> Want to go through first-time setup again? Run `/onboarding` (or `/setup`) in the TUI, or start it with `atomic-agent tui --onboarding`. Your providers, keys, sessions and memory are kept.
+> Want to go through first-time setup again? Run `/onboarding` (or `/setup`) in the TUI, or start it with `forgeworks-ai tui --onboarding`. Your providers, keys, sessions and memory are kept.
 
 > [!TIP]
 > Coming from another agent? The first run offers to bring your data over: tick the sources it found and the import runs, without overwriting anything already here and without touching the source. What moves depends on the source:
@@ -164,39 +164,39 @@ atag
 > - **OpenClaw:** sessions and cron jobs
 > - **Google Jules** (its official export in `~/jules-export`): memories, setup scripts as skills, scheduled tasks (paused), session summaries, and (opt-in) environment variables. See [Migrating from Jules](docs/user/migrating-from-jules.md).
 >
-> Later, run `/import` in the TUI or `atomic-agent import <hermes|openclaw|claude-code|codex|pi|oh-my-pi|jules>` from the shell.
+> Later, run `/import` in the TUI or `forgeworks-ai import <hermes|openclaw|claude-code|codex|pi|oh-my-pi|jules>` from the shell.
 
 ### Uninstall
 
-One command removes everything: the state directory (config, memory, sessions, tasks, traces, downloaded models), the binary and its `atag` alias, the asset directories beside them, and the PATH line the installer added to your shell rc file:
+One command removes everything: the state directory (config, memory, sessions, tasks, traces, downloaded models), the binary and its `fai` alias, the asset directories beside them, and the PATH line the installer added to your shell rc file:
 
 ```bash
-atomic-agent uninstall
+forgeworks-ai uninstall
 ```
 
-It prints exactly what it will delete, with sizes, and then asks you to type the word `uninstall`. Nothing is uploaded and nothing is kept; this cannot be undone. Preview it with `atomic-agent uninstall --dry-run`, keep your data with `--keep-data`, keep the binary with `--keep-binary`, leave your shell rc file alone with `--keep-path`, or skip the prompt in a script with `--yes`. The same flow is the last entry in the TUI's own menu (**Esc → Danger zone**, or `/uninstall`). The desktop app (0.0.3 and later) shares the same `~/.atomic-agent` folder. When uninstall finds it, an interactive run asks a separate question before deleting that folder (answer no to remove only the terminal program), and a `--yes` run keeps the folder and says why; add `--include-desktop-data` to delete it in a script.
+It prints exactly what it will delete, with sizes, and then asks you to type the word `uninstall`. Nothing is uploaded and nothing is kept; this cannot be undone. Preview it with `forgeworks-ai uninstall --dry-run`, keep your data with `--keep-data`, keep the binary with `--keep-binary`, leave your shell rc file alone with `--keep-path`, or skip the prompt in a script with `--yes`. The same flow is the last entry in the TUI's own menu (**Esc → Danger zone**, or `/uninstall`). The desktop app (0.0.3 and later) shares the same `~/.forgeworks-ai` folder. When uninstall finds it, an interactive run asks a separate question before deleting that folder (answer no to remove only the terminal program), and a `--yes` run keeps the folder and says why; add `--include-desktop-data` to delete it in a script.
 
 ### Troubleshooting
 
 If something isn't working:
 
 1. Copy your error logs and system specs.
-2. Open an issue on [GitHub](https://github.com/AtomicBot-ai/atomic-agent/issues).
+2. Open an issue on [GitHub](https://github.com/szentigrad3/forgeworks-ai/issues).
 3. Or ask for help in our [Discord](https://discord.gg/DCqtG8WZX8).
 
 ## Talk to Us
 
-Building something with Atomic Agent, stuck on setup, or just want to share what you are working on? Grab a slot and talk to the team directly: **[cal.com/atomicagent/demo](https://cal.com/atomicagent/demo)**. No agenda required. Questions, feedback, feature requests, or a plain hello all count. We read every issue and every Discord message too, but sometimes a 15-minute call beats a week of comments.
+Building something with Forgeworks AI, stuck on setup, or just want to share what you are working on? Grab a slot and talk to the team directly: **[cal.com/atomicagent/demo](https://cal.com/atomicagent/demo)**. No agenda required. Questions, feedback, feature requests, or a plain hello all count. We read every issue and every Discord message too, but sometimes a 15-minute call beats a week of comments.
 
 Found a security problem? Please report it privately, not in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## Benchmarks
 
-On the public **GAIA validation Level 1** split (53 tasks), Atomic Agent and Hermes drove the **same** local `qwen-3.6-35b-a3b` (`llama-server`, UD-Q4_K_XL), with the same step budget and timeout. The only variable is the agent loop.
+On the public **GAIA validation Level 1** split (53 tasks), Forgeworks AI and Hermes drove the **same** local `qwen-3.6-35b-a3b` (`llama-server`, UD-Q4_K_XL), with the same step budget and timeout. The only variable is the agent loop.
 
-![GAIA Level 1 benchmark: Atomic Agent 69.8% vs Hermes 58.5%](assets/gaia-l1-benchmark.png)
+![GAIA Level 1 benchmark: Forgeworks AI 69.8% vs Hermes 58.5%](assets/gaia-l1-benchmark.png)
 
-| Metric | Atomic Agent | Hermes |
+| Metric | Forgeworks AI | Hermes |
 |---|---|---|
 | **Accuracy** | **37/53 = 69.8%** | 31/53 = 58.5% |
 | Avg wall / task | **~217 s** | ~351 s |
@@ -209,7 +209,7 @@ On the public **GAIA validation Level 1** split (53 tasks), Atomic Agent and Her
 %%{init: {"themeVariables": {"xyChart": {"backgroundColor": "transparent", "titleColor": "#0b63f6", "plotColorPalette": "#0b63f6"}}}}%%
 xychart-beta
     title "GAIA L1 accuracy (higher is better, %)"
-    x-axis ["Atomic Agent", "Hermes"]
+    x-axis ["Forgeworks AI", "Hermes"]
     y-axis "Accuracy (%)" 0 --> 100
     bar [69.8, 58.5]
 ```
@@ -218,7 +218,7 @@ xychart-beta
 %%{init: {"themeVariables": {"xyChart": {"backgroundColor": "transparent", "titleColor": "#0b63f6", "plotColorPalette": "#0b63f6"}}}}%%
 xychart-beta
     title "Avg wall time per task (lower is better, s)"
-    x-axis ["Atomic Agent", "Hermes"]
+    x-axis ["Forgeworks AI", "Hermes"]
     y-axis "Seconds / task" 0 --> 400
     bar [217, 351]
 ```
@@ -227,7 +227,7 @@ xychart-beta
 
 ### Model Scaling
 
-The same loop holds up as the local model shrinks. Same GAIA L1 split, Atomic Agent alone:
+The same loop holds up as the local model shrinks. Same GAIA L1 split, Forgeworks AI alone:
 
 | Chat model | Accuracy | Avg wall / task |
 |---|---|---|
@@ -235,9 +235,9 @@ The same loop holds up as the local model shrinks. Same GAIA L1 split, Atomic Ag
 | `qwen-3.5-9b` (Q4_K_M) | **28/53 = 52.8%** | ~152 s |
 | `gemma-4-12b` (it-qat UD-Q4_K_XL) | **24/53 = 45.3%** | ~423 s |
 
-Even a 9B model clears half of GAIA L1 through the same context-frugal loop. (Different Atomic Agent versions per row; see the write-up for provenance.)
+Even a 9B model clears half of GAIA L1 through the same context-frugal loop. (Different Forgeworks AI versions per row; see the write-up for provenance.)
 
-Full reproducible write-up: [`GAIA-L1-EXPERIMENT.md`](eval-agents/docs/GAIA-L1-EXPERIMENT.md) · Raw artifacts (matrices, NDJSON traces, logs): [gaia-l1-eval-2026-06-11 release](https://github.com/AtomicBot-ai/atomic-agent/releases/tag/gaia-l1-eval-2026-06-11).
+Full reproducible write-up: [`GAIA-L1-EXPERIMENT.md`](eval-agents/docs/GAIA-L1-EXPERIMENT.md) · Raw artifacts (matrices, NDJSON traces, logs): [gaia-l1-eval-2026-06-11 release](https://github.com/szentigrad3/forgeworks-ai/releases/tag/gaia-l1-eval-2026-06-11).
 
 ## Why Local-First
 
@@ -254,7 +254,7 @@ The control loop and all state run on your machine, not a hosted service:
 
 An agent is a loop: the model picks an action, something runs it, the result feeds back in, and it repeats until the job is done. The catch is cost. Every turn re-sends the growing context through the model, so a naive loop gets slower and pricier each pass, and small local models choke on it fastest.
 
-Atomic Agent keeps the loop cheap. One inference produces one JSON array of tool calls, and it runs them without re-encoding the whole world every turn:
+Forgeworks AI keeps the loop cheap. One inference produces one JSON array of tool calls, and it runs them without re-encoding the whole world every turn:
 
 ```mermaid
 flowchart LR
@@ -271,11 +271,11 @@ flowchart LR
 4. **Compress:** results and state are summarized, not pasted back in full.
 5. **Repeat:** loop again until reply, finish, or cancel. Long jobs keep going past 25-step checkpoints while they make progress, bounded by a per-task ceiling (1000 steps or 2 hours by default), and end with a summary rather than a cut-off.
 
-The model chooses actions. Atomic Agent owns the loop, the state, the approvals, the traces, the stop conditions, and the failure boundaries.
+The model chooses actions. Forgeworks AI owns the loop, the state, the approvals, the traces, the stop conditions, and the failure boundaries.
 
 ### Built to Make Local Models Work
 
-We run local models on our own TurboQuant `llama.cpp` ([`AtomicBot-ai/atomic-llama-cpp-turboquant-nightly`](https://github.com/AtomicBot-ai/atomic-llama-cpp-turboquant-nightly)):
+We run local models on our own TurboQuant `llama.cpp` ([`szentigrad3-ai/atomic-llama-cpp-turboquant-nightly`](https://github.com/szentigrad3-ai/atomic-llama-cpp-turboquant-nightly)):
 
 - **TurboQuant KV-cache:** WHT-rotated low-bit quantization compresses the KV-cache up to ~6.4× versus F16, with a fused Metal decode kernel, so long-context sessions fit in far less memory.
 - **TurboQuant weights:** Lloyd-Max weight quantization with WHT rotation and fused Metal/Vulkan kernels keeps quality usable while small models fit on consumer hardware.
@@ -284,7 +284,7 @@ We run local models on our own TurboQuant `llama.cpp` ([`AtomicBot-ai/atomic-lla
 
 ### Tuned for Small Local Models
 
-Atomic Agent's prompt is engineered so a small model never wastes tokens or breaks format:
+Forgeworks AI's prompt is engineered so a small model never wastes tokens or breaks format:
 
 - **Stable prefix:** persona, rules, tools, skills, capabilities, and instructions stay byte-stable inside a session so, on a local `llama-server`, `cache_prompt` and slot pinning can reuse KV-cache instead of re-encoding the prompt every turn.
 - **Bounded tail:** conversation, memory, world state, recalled notes, lessons, procedures, and loaded skill bodies are clipped into a predictable prompt budget.
@@ -297,7 +297,7 @@ This is why small local models can stay useful across long, tool-heavy work.
 
 ## What It Can Do
 
-Atomic Agent drives a full desktop tool surface. Dangerous actions are routed through approvals; independent read-only calls run in parallel.
+Forgeworks AI drives a full desktop tool surface. Dangerous actions are routed through approvals; independent read-only calls run in parallel.
 
 | Area | Capabilities |
 |---|---|
@@ -312,22 +312,22 @@ Atomic Agent drives a full desktop tool surface. Dangerous actions are routed th
 | **Verify** | `verify.syntax` checks files by type and never reports an unchecked file as passing; `verify.run` runs a command, a service or a page against a throwaway copy of the working directory (off macOS, build and dependency folders are linked rather than copied, and a tree over 2 GB runs in place), with checks like `exit 0` or `status 200`. |
 | **Memory** | Profile facts, notes with hybrid recall, links, lessons, procedures, voting, and reflection. |
 | **Tasks** | Durable deferred turns, cron schedules, intervals, webhooks, and agent-created reminders. A background task saves a checkpoint after every step and, after a crash or restart, continues from the last finished step (up to 3 times). Resuming an `overnight` run after a crash is not tested yet. |
-| **Overnight runs** | `atomic-agent overnight "<task>"` runs one long task with nobody watching, capped by `--budget` (dollars, estimated) and `--hours` (8 by default, up to 24). Actions that need approval are denied, printed as they happen and counted in the summary. With `--notify telegram` the report lists what was done, what failed and what needs you. In the desktop app, **Run overnight** in the composer's mode chip takes a task, a folder and a time limit; keep the app open while it runs. `/goal` in the TUI keeps working on a checklist, round after round, until every item passes. Guide: [overnight.md](docs/user/overnight.md). |
-| **Plugins** | Install Claude Code, Codex and Cursor plugin packages from a folder or a marketplace with `atomic-agent plugin install`. Their skills show up as `plugin:skill`, their MCP servers join the agent behind approval, their commands become TUI slash commands, and their PreToolUse and PostToolUse command hooks can block or annotate a tool call. A plugin's local programs and hooks run only after you allow its code. Installing stays in the terminal; the desktop app loads a plugin's skills, MCP servers and hooks, and manages installed plugins in Settings › Plugins. |
-| **Handoff** | When Claude Code or Codex stops in the middle of a task, `atag handoff --from claude-code` (or `codex`) saves its latest session in the current folder as an Atomic Agent chat and opens the TUI with a message to carry on. A long session is shortened to fit a local model's window (the local model's configured context, else 32k tokens). The desktop app has the same thing as **Continue from Claude Code / Codex**. |
-| **Share a chat** | `atag share` saves a chat as one HTML file (or Markdown with `--format md`) to send a colleague: your messages and the agent's replies only, with tool output and reasoning left out and keys, local paths, emails and IP addresses replaced. `atag share --gist` then shows what would go up and, only after you type yes, uploads it as a secret GitHub gist through `gh`. |
-| **Check a shared recipe** | A recipe is a task someone shares as an `atomicagent://recipe/open` link or a small YAML file: a title, the task text and a few fields to fill in. `atag recipe check <file or link>` shows what it will do and flags text that downloads and runs code, sends keys somewhere, tries to override the agent or hides invisible characters. It is a tripwire, not a guarantee: a clean result means no known risky pattern was found, so read the text before you send it. `atag recipe link <file>` turns a recipe file into its link. A recipe only fills a new chat's box; you send it yourself, and it never picks the model, tools or permissions. |
+| **Overnight runs** | `forgeworks-ai overnight "<task>"` runs one long task with nobody watching, capped by `--budget` (dollars, estimated) and `--hours` (8 by default, up to 24). Actions that need approval are denied, printed as they happen and counted in the summary. With `--notify telegram` the report lists what was done, what failed and what needs you. In the desktop app, **Run overnight** in the composer's mode chip takes a task, a folder and a time limit; keep the app open while it runs. `/goal` in the TUI keeps working on a checklist, round after round, until every item passes. Guide: [overnight.md](docs/user/overnight.md). |
+| **Plugins** | Install Claude Code, Codex and Cursor plugin packages from a folder or a marketplace with `forgeworks-ai plugin install`. Their skills show up as `plugin:skill`, their MCP servers join the agent behind approval, their commands become TUI slash commands, and their PreToolUse and PostToolUse command hooks can block or annotate a tool call. A plugin's local programs and hooks run only after you allow its code. Installing stays in the terminal; the desktop app loads a plugin's skills, MCP servers and hooks, and manages installed plugins in Settings › Plugins. |
+| **Handoff** | When Claude Code or Codex stops in the middle of a task, `fai handoff --from claude-code` (or `codex`) saves its latest session in the current folder as an Forgeworks AI chat and opens the TUI with a message to carry on. A long session is shortened to fit a local model's window (the local model's configured context, else 32k tokens). The desktop app has the same thing as **Continue from Claude Code / Codex**. |
+| **Share a chat** | `fai share` saves a chat as one HTML file (or Markdown with `--format md`) to send a colleague: your messages and the agent's replies only, with tool output and reasoning left out and keys, local paths, emails and IP addresses replaced. `fai share --gist` then shows what would go up and, only after you type yes, uploads it as a secret GitHub gist through `gh`. |
+| **Check a shared recipe** | A recipe is a task someone shares as an `atomicagent://recipe/open` link or a small YAML file: a title, the task text and a few fields to fill in. `fai recipe check <file or link>` shows what it will do and flags text that downloads and runs code, sends keys somewhere, tries to override the agent or hides invisible characters. It is a tripwire, not a guarantee: a clean result means no known risky pattern was found, so read the text before you send it. `fai recipe link <file>` turns a recipe file into its link. A recipe only fills a new chat's box; you send it yourself, and it never picks the model, tools or permissions. |
 | **Skills** | View and run Markdown skill playbooks (scripts are approval-gated), install more from ClawHub or GitHub skill repos. Ships with 18 starter skills (Docker, GitHub, Notion, Obsidian, PDF, and more; 15 outside macOS, where the Apple ones are skipped), auto-installed on first run. |
 | **Vision** | Optional `vision.describe` for multimodal models with `mmproj`, kept outside the text transcript. |
-| **MCP** | Connect external MCP servers; their tools, resources, and prompts join the same registry. `atag mcp-server` works the other way round: Claude Code, Codex or Cursor can search Atomic Agent's memory and read its skills (read-only by default). |
+| **MCP** | Connect external MCP servers; their tools, resources, and prompts join the same registry. `fai mcp-server` works the other way round: Claude Code, Codex or Cursor can search Forgeworks AI's memory and read its skills (read-only by default). |
 | **Fusion** | One model plans and hands the independent bulk of a job (wide reads, drafts, tests) to a pool of workers via `fusion.delegate`, then checks and merges their results. Usually a cloud orchestrator with local workers; either side can be any configured provider. You can stop, steer or escalate one running worker without stopping the rest, resume a run cut off by a crash with `/fusion resume`, and cap one Fusion turn's spend and time. Models by role, a task tree, a git worktree per worker, a judge, automatic replanning and escalation to a stronger model are options, all off by default. |
-| **Providers** | Local `llama-server` by default; OpenAI-compatible, [OpenRouter](https://openrouter.ai), AI/ML API, and Gemini providers when configured, plus one-click presets for Anthropic, Groq, DeepSeek, Mistral, xAI, Together, Ollama, LM Studio, Atomic Chat and more, with live model catalogs and mid-session switching. Your existing **Claude Code and OpenAI Codex subscriptions** work too, driven through their own signed-in CLIs with no API key. Reasoning-only completions from reasoning models are recovered instead of failing the turn. Model pickers for OpenRouter, AI/ML API, Gemini and the Claude CLI start with Cheap, Balanced and Best. When a cloud provider fails you see the reason instead of a silent move to a local model; on a 429 or 503 the agent tries up to 3 times in total, a `Retry-After` longer than 5 seconds is waited out or handed to the fallback, and with a fallback chain set it says which provider it switched to. `atomic-agent models recommend` names the best local models this machine can run. |
+| **Providers** | Local `llama-server` by default; OpenAI-compatible, [OpenRouter](https://openrouter.ai), AI/ML API, and Gemini providers when configured, plus one-click presets for Anthropic, Groq, DeepSeek, Mistral, xAI, Together, Ollama, LM Studio, szentigrad3 and more, with live model catalogs and mid-session switching. Your existing **Claude Code and OpenAI Codex subscriptions** work too, driven through their own signed-in CLIs with no API key. Reasoning-only completions from reasoning models are recovered instead of failing the turn. Model pickers for OpenRouter, AI/ML API, Gemini and the Claude CLI start with Cheap, Balanced and Best. When a cloud provider fails you see the reason instead of a silent move to a local model; on a 429 or 503 the agent tries up to 3 times in total, a `Retry-After` longer than 5 seconds is waited out or handed to the fallback, and with a fallback chain set it says which provider it switched to. `forgeworks-ai models recommend` names the best local models this machine can run. |
 | **Telegram & Discord** | Remote control from your phone: a session per chat, approval buttons, files both ways, and opt-in scheduled-task reports on Telegram. Run several bots at once from the Swarm tab (`/swarm`), each with its own token and owner. |
 | **[Composio](https://composio.dev)** | Connect 1500+ SaaS toolkits (Gmail, Slack, Notion, Linear, and more) with OAuth handled for you. Set up from the Integrations tab; tools arrive as `mcp.composio.*` and every write to a real account stays approval-gated. |
 
 ### Memory That Grows Outside the Prompt
 
-Atomic Agent's memory is not a giant chat log pasted back into the prompt. It's a local, inspectable store: durable identity, episodic notes, associations, distilled lessons, and reusable procedures. The prompt sees compact pointers, and full bodies are recalled by tool call only when the agent needs them.
+Forgeworks AI's memory is not a giant chat log pasted back into the prompt. It's a local, inspectable store: durable identity, episodic notes, associations, distilled lessons, and reusable procedures. The prompt sees compact pointers, and full bodies are recalled by tool call only when the agent needs them.
 
 - **Profile facts** render into `### profile` with contextual keyword gating; facts are versioned, with queryable history.
 - **Notes** are stored in SQLite + FTS5, optionally paired with embeddings for hybrid recall.
@@ -337,8 +337,8 @@ Atomic Agent's memory is not a giant chat log pasted back into the prompt. It's 
 - **Voting** lets useful or harmful memories, lessons, procedures, and profile facts drift up or down.
 - **Dedup and eviction** merge near-duplicate memories and evict by usefulness, not age, on by default.
 - **Reflection** runs after turns, off the main agent slot, and writes memory without blocking the reply.
-- **Obsidian export:** `atomic-agent memory export --vault <dir>` writes notes, lessons and procedures into a vault as linked Markdown files.
-- **Re-embedding:** with local embeddings on, switching the embedding model (or turning embeddings on over existing notes) gives older notes vectors for the new model in the background; `atomic-agent memory reindex` does it right away.
+- **Obsidian export:** `forgeworks-ai memory export --vault <dir>` writes notes, lessons and procedures into a vault as linked Markdown files.
+- **Re-embedding:** with local embeddings on, switching the embedding model (or turning embeddings on over existing notes) gives older notes vectors for the new model in the background; `forgeworks-ai memory reindex` does it right away.
 
 New to this? [MEMORY_GUIDE.md](docs/user/memory.md) walks the whole loop end to end: what gets stored when, where the SQLite file lives, how recall shows up in prompts, worked example transcripts, and how to inspect or wipe it all.
 
@@ -350,15 +350,15 @@ New to this? [MEMORY_GUIDE.md](docs/user/memory.md) walks the whole loop end to 
 Use the CLI for simple sessions, automation, and debugging. Use the TUI for an interactive control console: approvals, logs, models, skills, tasks, memory, MCP, channels, and traces.
 
 ```bash
-atomic-agent run --cwd /path/to/work
-atomic-agent tui --cwd /path/to/work
-atomic-agent skill list
-atomic-agent task list
-atomic-agent trace list --limit 10
-atomic-agent overnight "migrate the tests to vitest" --budget 5 --hours 8 --dir /path/to/work --detach
+forgeworks-ai run --cwd /path/to/work
+forgeworks-ai tui --cwd /path/to/work
+forgeworks-ai skill list
+forgeworks-ai task list
+forgeworks-ai trace list --limit 10
+forgeworks-ai overnight "migrate the tests to vitest" --budget 5 --hours 8 --dir /path/to/work --detach
 ```
 
-`overnight` runs one long task unattended: it stops at the `--budget` dollar cap (estimated; local models count as $0) or after `--hours` (default 8), whichever comes first, and ends with a summary of what got done. An action that needs approval is denied, since nobody is there to answer; pass `--no-approval` to allow everything. `--detach` keeps it going in the background; check it with `atomic-agent task show <id>`.
+`overnight` runs one long task unattended: it stops at the `--budget` dollar cap (estimated; local models count as $0) or after `--hours` (default 8), whichever comes first, and ends with a summary of what got done. An action that needs approval is denied, since nobody is there to answer; pass `--no-approval` to allow everything. `--detach` keeps it going in the background; check it with `forgeworks-ai task show <id>`.
 
 **Context.** The chip at the right of the composer shows the transcript against its ceiling and the model's window. History is limited in tasks, not tokens: one task is a thing you asked plus everything the agent did answering it, and `agent.conversationMaxPairs` (1-1000, default 200) sets how many the prompt carries. Click the chip or run `/context` to change the count and see the cost before you send.
 
@@ -373,9 +373,9 @@ Switch modes with `/mode`, `ctrl+g M`, or the composer chip. On an approval prom
 
 Full TUI guide: [TUI.md](docs/user/tui.md).
 
-Keep the agent running while your laptop is closed: [run it on your own server](docs/user/self-host.md) (Docker or `atag serve --no-parent-exit`).
+Keep the agent running while your laptop is closed: [run it on your own server](docs/user/self-host.md) (Docker or `fai serve --no-parent-exit`).
 
-Already use Ollama, LM Studio or the Llama app? `atomic-agent local-servers` (or `/servers`) lists, starts, loads, unloads, downloads and deletes their models, and `adopt` runs one on Atomic Agent's engine without a new download: [local-servers.md](docs/user/local-servers.md), including why the model needs at least 32K of context.
+Already use Ollama, LM Studio or the Llama app? `forgeworks-ai local-servers` (or `/servers`) lists, starts, loads, unloads, downloads and deletes their models, and `adopt` runs one on Forgeworks AI's engine without a new download: [local-servers.md](docs/user/local-servers.md), including why the model needs at least 32K of context.
 
 </details>
 
@@ -401,7 +401,7 @@ In the TUI, fusion is the last row of the composer's **Where it runs** switch (`
 
 While a fan-out runs, each worker's row shows its elapsed time, the tokens it has spent and, for a priced model, what they cost (escalations included); the line under the rows names the running workers' ids for `/worker stop <id>` (stop that worker alone) and `/worker escalate <id>` (ask the escalation model for a hint, with its cost shown in the feed).
 
-A fan-out cut off by a crash, a quit or an update is not lost: it is checkpointed after every task and wave under `~/.atomic-agent/fusion-runs/`. Opening its session (or starting the TUI) shows a one-line offer; `/fusion` lists unfinished runs, `/fusion resume [id]` continues from the unfinished wave (finished tasks are reported from the checkpoint, the rest run again, and a task whose worker had already run commands is asked about before it runs again), `/fusion discard [id]` drops it. Unfinished runs are kept for 7 days.
+A fan-out cut off by a crash, a quit or an update is not lost: it is checkpointed after every task and wave under `~/.forgeworks-ai/fusion-runs/`. Opening its session (or starting the TUI) shows a one-line offer; `/fusion` lists unfinished runs, `/fusion resume [id]` continues from the unfinished wave (finished tasks are reported from the checkpoint, the rest run again, and a task whose worker had already run commands is asked about before it runs again), `/fusion discard [id]` drops it. Unfinished runs are kept for 7 days.
 
 On the fusion route the strip gains a fourth control, **Workers** (`→` past the model, or click the worker count): it picks the worker model and the default fan-out width, and `/runmode workers N` does the same from the keyboard. The provider and model controls address the orchestrator leg. On a local worker leg the worker count also sets `localModels.managed.parallel`, so restart the local daemon to apply it. A slot count you pinned (a number other than the worker count Fusion last stored) is kept, and the notice says so.
 
@@ -416,18 +416,18 @@ Once fusion is on, the orchestrator gains one tool, `fusion.delegate`, and promp
 The CLI can manage a paired `llama.cpp` setup for chat and embeddings:
 
 ```bash
-atomic-agent models update
-atomic-agent models list
-atomic-agent models pull qwen-3.5-4b
-atomic-agent models use qwen-3.5-4b
+forgeworks-ai models update
+forgeworks-ai models list
+forgeworks-ai models pull qwen-3.5-4b
+forgeworks-ai models use qwen-3.5-4b
 
-atomic-agent models list-embeddings
-atomic-agent models pull-embedding <model>
-atomic-agent models use-embedding <model>
+forgeworks-ai models list-embeddings
+forgeworks-ai models pull-embedding <model>
+forgeworks-ai models use-embedding <model>
 
-atomic-agent models start
+forgeworks-ai models start
 
-atomic-agent tui --cwd /path/to/work
+forgeworks-ai tui --cwd /path/to/work
 ```
 
 Managed mode downloads the backend, pulls GGUF models, selects the active model, and starts detached chat / embedding daemons when configured.
@@ -435,27 +435,27 @@ Managed mode downloads the backend, pulls GGUF models, selects the active model,
 To see which local model fits this machine:
 
 ```bash
-atomic-agent models recommend           # RAM, GPU memory, free disk, and a fast, balanced and quality pick
-atomic-agent models upgrade --dry-run   # what upgrade would download, without downloading it
-atomic-agent models upgrade             # fetch the quality pick in the background; it never switches models
-atomic-agent models use <id>            # switch once the download has landed
+forgeworks-ai models recommend           # RAM, GPU memory, free disk, and a fast, balanced and quality pick
+forgeworks-ai models upgrade --dry-run   # what upgrade would download, without downloading it
+forgeworks-ai models upgrade             # fetch the quality pick in the background; it never switches models
+forgeworks-ai models use <id>            # switch once the download has landed
 ```
 
 For example, the quality pick is Qwen 3.5 9B on a 16 GB Mac, Gemma 4 26B A4B on a 32 GB Mac and Qwen 3.6 35B A3B on a 64 GB Mac. On the TUI's first run you can start right away on the 1.3 GB starter model with no key; the best model for the machine then downloads in the background and takes over when it lands. The desktop app does the same but asks first: Switch now or Later.
 
-The default engine is Atomic Chat Core, which installs and runs our TurboQuant `llama.cpp` build for your computer. The first start installs it with progress. If that fails, the error says what happened and how to retry: `atomic-agent models update` (TUI: `R` in Models). The standalone `llama.cpp` server remains a support-only fallback that the app does not show: `atomic-agent models engine llama-server` selects it and `atomic-agent models engine atomic-core` switches back; both engines use the same model files.
+The default engine is szentigrad3 Core, which installs and runs our TurboQuant `llama.cpp` build for your computer. The first start installs it with progress. If that fails, the error says what happened and how to retry: `forgeworks-ai models update` (TUI: `R` in Models). The standalone `llama.cpp` server remains a support-only fallback that the app does not show: `forgeworks-ai models engine llama-server` selects it and `forgeworks-ai models engine atomic-core` switches back; both engines use the same model files.
 
 `embeddinggemma-2` (Google's EmbeddingGemma 2, multilingual, 768-dim) runs only on the Atomic Core engine: Core serves it from its embedding module and the first `models start-embedding` installs the newer stock `llama.cpp` build it needs.
 
 Big models can download in the background, detached from the terminal that started them:
 
 ```bash
-atomic-agent models pull --background qwen-3.5-35b   # returns at once; keeps running after the terminal closes
-atomic-agent models downloads                        # list background downloads, progress, interrupted ones
-atomic-agent models pull qwen-3.5-35b                # follow a running download in the foreground (Ctrl+C detaches)
-atomic-agent models downloads pause qwen-3.5-35b     # stop it; what was fetched stays on disk
-atomic-agent models downloads resume qwen-3.5-35b    # continue a paused download from where it stopped
-atomic-agent models downloads cancel qwen-3.5-35b    # stop it and delete what was fetched
+forgeworks-ai models pull --background qwen-3.5-35b   # returns at once; keeps running after the terminal closes
+forgeworks-ai models downloads                        # list background downloads, progress, interrupted ones
+forgeworks-ai models pull qwen-3.5-35b                # follow a running download in the foreground (Ctrl+C detaches)
+forgeworks-ai models downloads pause qwen-3.5-35b     # stop it; what was fetched stays on disk
+forgeworks-ai models downloads resume qwen-3.5-35b    # continue a paused download from where it stopped
+forgeworks-ai models downloads cancel qwen-3.5-35b    # stop it and delete what was fetched
 ```
 
 The TUI runs every model download through the same worker. Quit mid-download (Ctrl+C, closing the window) and the download continues; open the TUI again and the chip picks it up where it is, and when the file lands the model is activated and the daemon started as if you had waited. A worker that died mid-way is resumed automatically on the next launch; one you paused or cancelled is not. On the LLM tab's Local pane, `p` pauses the download in flight and keeps what it fetched (Enter on the row resumes it, even after a restart), and `x` cancels it and deletes the partial file.
@@ -473,10 +473,10 @@ On Linux arm64 there is a single build and it is used on every machine. It bundl
 Cloud models are searchable from the same command: by id, vendor, or capability, across every configured cloud provider:
 
 ```bash
-atomic-agent models search claude vision
-atomic-agent models search free tools --json
-atomic-agent models search "1m cache" --provider openrouter --limit 10
-atomic-agent models search kimi --refresh   # pull live /models lists first
+forgeworks-ai models search claude vision
+forgeworks-ai models search free tools --json
+forgeworks-ai models search "1m cache" --provider openrouter --limit 10
+forgeworks-ai models search kimi --refresh   # pull live /models lists first
 ```
 
 Every term has to match (`claude vision` is not a substring of any id), a size term names a whole-unit bucket whatever the row displays (`1m` finds windows from 1M up to 2M, including the 1,048,576-token ones that render as `1.0M`; a 2M window answers to `2m`; `128k` finds 131,072), results are ranked best-first, and the same query works in the TUI Cloud pane (press `f`). If `--refresh` cannot load a live OpenRouter or AI/ML API list, the search answers from the bundled list and prints one `warning:` line on stderr with the provider, the reason (network error, timeout, HTTP status, a body that is not JSON) and how long the attempt took.
@@ -486,7 +486,7 @@ Every term has to match (`claude vision` is not a substring of any id), a size t
 <details>
 <summary><b>External <code>llama-server</code></b></summary>
 
-Already have your own `llama.cpp` process? Point `atomic-agent` at it with `localModels.url` in `<stateDir>/config.json` (external mode; the default is `http://127.0.0.1:9931`, llama-server's own default port since llama.cpp v0.7.0), or save the URL in the TUI's LLM tab, External pane:
+Already have your own `llama.cpp` process? Point `forgeworks-ai` at it with `localModels.url` in `<stateDir>/config.json` (external mode; the default is `http://127.0.0.1:9931`, llama-server's own default port since llama.cpp v0.7.0), or save the URL in the TUI's LLM tab, External pane:
 
 ```jsonc
 // <stateDir>/config.json
@@ -502,7 +502,7 @@ Already have your own `llama.cpp` process? Point `atomic-agent` at it with `loca
   --port 8080 \
   --cache-reuse 256
 
-atomic-agent tui --cwd /path/to/work
+forgeworks-ai tui --cwd /path/to/work
 ```
 
 The LLM tab in the TUI has an External pane for this setup. Saving a URL runs an honest health probe: it validates the `/health` body, reports llama.cpp's 503 answer while a model loads as loading rather than dead, and recognizes when the URL is a different OpenAI-compatible runner that should be added as a cloud provider instead.
@@ -510,18 +510,18 @@ The LLM tab in the TUI has an External pane for this setup. Saving a URL runs an
 </details>
 
 <details>
-<summary><b>Ollama, LM Studio and Atomic Chat (local)</b></summary>
+<summary><b>Ollama, LM Studio and szentigrad3 (local)</b></summary>
 
-Running models under [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai) or Atomic Chat? All three are OpenAI-compatible servers, and all three are presets in the provider wizard, so there is no base URL to type.
+Running models under [Ollama](https://ollama.com), [LM Studio](https://lmstudio.ai) or szentigrad3? All three are OpenAI-compatible servers, and all three are presets in the provider wizard, so there is no base URL to type.
 
 ```bash
 ollama serve
 ollama pull qwen2.5:0.5b
 
-atomic-agent tui --cwd /path/to/work
+forgeworks-ai tui --cwd /path/to/work
 ```
 
-In the TUI, open the LLM tab, add a provider, and pick **Ollama (local)** (or **LM Studio (local)**, **Atomic Chat (local)**). A local server has no API key, so the wizard skips the key screen and goes straight to the model choice: two screens, service then model.
+In the TUI, open the LLM tab, add a provider, and pick **Ollama (local)** (or **LM Studio (local)**, **szentigrad3 (local)**). A local server has no API key, so the wizard skips the key screen and goes straight to the model choice: two screens, service then model.
 
 Model ids are the tags the server reports, `qwen2.5:0.5b` or `llama3.2:latest` for Ollama, so use the same name you passed to `ollama pull`. The list comes from the server's own `/v1/models`, which means anything you have pulled shows up without a restart.
 
@@ -531,9 +531,9 @@ The preset is a fixed `http://localhost:11434` endpoint; it does not probe for a
 | --- | --- |
 | Ollama (local) | `http://localhost:11434` |
 | LM Studio (local) | `http://localhost:1234` |
-| Atomic Chat (local) | `http://127.0.0.1:1337` |
+| szentigrad3 (local) | `http://127.0.0.1:1337` |
 
-For Atomic Chat, the endpoint is the desktop app's Local API Server (Settings › Local API Server). The app only raises it while a model is loaded, so start a model first or the model list will not load. It needs no key unless you set one in those settings; if you did, put the same value in `ATOMIC_CHAT_API_KEY` in the state dir's `.env`. An External llama.cpp URL on `:1337` is recognized and offered this preset, the same way `:11434` is offered Ollama.
+For szentigrad3, the endpoint is the desktop app's Local API Server (Settings › Local API Server). The app only raises it while a model is loaded, so start a model first or the model list will not load. It needs no key unless you set one in those settings; if you did, put the same value in `ATOMIC_CHAT_API_KEY` in the state dir's `.env`. An External llama.cpp URL on `:1337` is recognized and offered this preset, the same way `:11434` is offered Ollama.
 
 Two things to know. Ollama's OpenAI-compatible surface lives under `/v1`, but the base URL is stored without it, since every call site appends `/v1/...` itself. And **Ollama (local)** is a different entry from **Ollama Cloud**: the first is the server on your machine and needs no key, the second is the hosted endpoint.
 
@@ -544,25 +544,25 @@ Tool calling works over this path, so the agent loop runs normally, but it is on
 <details>
 <summary><b>OpenAI-compatible HTTP</b></summary>
 
-Run `atomic-agent` as a local HTTP service:
+Run `forgeworks-ai` as a local HTTP service:
 
 ```bash
-atomic-agent serve \
+forgeworks-ai serve \
   --host 127.0.0.1 \
   --port 8787 \
   --cwd /path/to/work
 ```
 
-`serve` always requires an API key, on loopback too: any program on the machine can reach a loopback port, and whoever holds the key can run the agent and its tools. Pass your own with `--api-key`, `ATOMIC_AGENT_API_KEY`, or as the first line of stdin with `--api-key-stdin` (then it is in no argument and no environment variable, as with `docker login --password-stdin`). Without one, `serve` generates a key on the first run, keeps it in `<state dir>/serve-api.key` (owner-only, `~/.atomic-agent/serve-api.key` by default), reuses it after, and says where it is when it starts; in a terminal it also prints the phone panel address with the key in it (`http://127.0.0.1:8787/panel#key=…`). Every authenticated route wants it as `Authorization: Bearer <key>` (or `x-api-key`):
+`serve` always requires an API key, on loopback too: any program on the machine can reach a loopback port, and whoever holds the key can run the agent and its tools. Pass your own with `--api-key`, `ATOMIC_AGENT_API_KEY`, or as the first line of stdin with `--api-key-stdin` (then it is in no argument and no environment variable, as with `docker login --password-stdin`). Without one, `serve` generates a key on the first run, keeps it in `<state dir>/serve-api.key` (owner-only, `~/.forgeworks-ai/serve-api.key` by default), reuses it after, and says where it is when it starts; in a terminal it also prints the phone panel address with the key in it (`http://127.0.0.1:8787/panel#key=…`). Every authenticated route wants it as `Authorization: Bearer <key>` (or `x-api-key`):
 
 ```bash
-curl -H "Authorization: Bearer $(atomic-agent serve --print-api-key)" \
+curl -H "Authorization: Bearer $(forgeworks-ai serve --print-api-key)" \
   http://127.0.0.1:8787/api/sessions
 ```
 
 `--print-api-key` prints the key `serve` runs with and exits; delete the file to get a new one on the next start. On a host other than loopback (`0.0.0.0`, a LAN address) `serve` wants a key you chose yourself, at least 16 characters, and refuses to start with only the generated one. `/health`, `/v1/models` and the `/panel` page answer without a key.
 
-To give another person or device less than the full key, make a named token with a role: `atag http tokens add phone --role member` prints a token once (`admin` can do everything, `member` can chat and read, `viewer` can only read); `atag http tokens list` and `atag http tokens remove phone` manage them. The serve key stays the admin key, and named tokens only apply while serve has one. A token used on a route its role does not cover gets `403`. A `member` token can also answer the agent's approval prompts, so it can run anything the agent's tools can do once it approves them: shell commands, file reads and writes, config edits. That is the same as running commands on the host, so give `member` tokens only to people you would trust with the machine. `viewer` is the read-only role.
+To give another person or device less than the full key, make a named token with a role: `fai http tokens add phone --role member` prints a token once (`admin` can do everything, `member` can chat and read, `viewer` can only read); `fai http tokens list` and `fai http tokens remove phone` manage them. The serve key stays the admin key, and named tokens only apply while serve has one. A token used on a route its role does not cover gets `403`. A `member` token can also answer the agent's approval prompts, so it can run anything the agent's tools can do once it approves them: shell commands, file reads and writes, config edits. That is the same as running commands on the host, so give `member` tokens only to people you would trust with the machine. `viewer` is the read-only role.
 
 `POST /v1/chat/completions` maps one request to one full macro-turn: `user -> 0..N tool steps -> reply`. `POST /v1/messages` (Anthropic Messages, for Claude Code: `ANTHROPIC_BASE_URL=http://127.0.0.1:8787` with `ANTHROPIC_API_KEY` set to the serve key) and `POST /v1/responses` (OpenAI Responses, for Codex and the Agents SDK) run the same turn and answer in their own format; the agent uses its own tools, not the client's ([details](src/http/README.md)). Atomic-specific routes expose sessions, approvals, tasks, webhooks, events, skills, config, and capabilities.
 
@@ -572,7 +572,7 @@ To give another person or device less than the full key, make a named token with
 
 **To daemonise it, pass `--no-parent-exit`** (or set `ATOMIC_AGENT_SERVE_NO_PARENT_EXIT=1`). That is the supported way to run `serve` in the background from a shell — including under `nohup` and with `& disown`, neither of which detaches the process from the shell, so neither survives on its own. A `serve` started with no parent at all, as under `launchd` or `systemd`, needs no flag.
 
-Each server records itself under `<stateDir>/serve/` and sweeps strays left by earlier runs; `atomic-agent serve --reap` does the same sweep by hand and prints what it found. The sweep signals a process only when it has positive evidence the server was abandoned — the exact process that started it is gone — *and* `/health` on the recorded port identifies it as that same atomic-agent, reparented and idle. A server marked as a daemon is never touched, no matter how long it runs; anything still working, and anything the sweep cannot confirm, is left alone and keeps its record.
+Each server records itself under `<stateDir>/serve/` and sweeps strays left by earlier runs; `forgeworks-ai serve --reap` does the same sweep by hand and prints what it found. The sweep signals a process only when it has positive evidence the server was abandoned — the exact process that started it is gone — *and* `/health` on the recorded port identifies it as that same forgeworks-ai, reparented and idle. A server marked as a daemon is never touched, no matter how long it runs; anything still working, and anything the sweep cannot confirm, is left alone and keeps its record.
 
 </details>
 
@@ -617,9 +617,9 @@ DISCORD_BOT_TOKEN=your-discord-bot-token
 
 Both can be set up from the Integrations tab in the TUI. Each bot answers only its owner: in a DM, or in a group or server channel when you @mention it or reply to it. Every chat, forum topic, Discord channel and thread gets its own session, and both bots understand `/status`, `/sessions`, `/switch <id>`, `/new`, `/model [provider] [model-id]` and `/cancel`. In Telegram, `/cron` lists, adds, pauses, resumes and deletes scheduled tasks (`/cron add 0 9 * * * morning digest`); their results come back to the bot. Approvals arrive as buttons in the chat the turn came from; only an owner can press them. Messages and files pass through Telegram's or Discord's servers.
 
-Channels belong to the runtime, not to the TUI: `atomic-agent serve` boots them the same way, so the bots keep answering with no terminal UI open. Each bot is guarded by its own lockfile in the state dir; a second process that tries to start the same bot leaves it down with `already running in another atomic-agent (pid N)` and does not retry, so start bots from `serve` or from the TUI, not from both.
+Channels belong to the runtime, not to the TUI: `forgeworks-ai serve` boots them the same way, so the bots keep answering with no terminal UI open. Each bot is guarded by its own lockfile in the state dir; a second process that tries to start the same bot leaves it down with `already running in another forgeworks-ai (pid N)` and does not retry, so start bots from `serve` or from the TUI, not from both.
 
-**Telegram.** Pair from the TUI (**p** in Integrations, or `/telegram pair`): it shows a one-time 6-digit code, and the account that sends the bot `/start <code>` within 5 minutes becomes the owner; any other message is ignored. Replacing an existing owner asks you to confirm first, and after pairing the TUI names the new owner's @username. In groups, turn off the bot's privacy mode in @BotFather, or plain @mentions are not delivered to it. While a turn runs, the bot keeps one silent progress bubble updated with step labels only, never tool output; turn it off with `"telegram": { "progressIndicator": false }`. Files you send in the DM are saved under `<stateDir>/inbox/telegram/`, one folder per day, and the agent gets the path with your caption (albums arrive as one message; Telegram lets bots fetch up to 20 MB). Files the agent attaches to a reply follow the text, images inline and the rest as documents, up to Telegram's 50 MB bot limit. Scheduled tasks can report back: `atomic-agent task create --cron "0 9 * * *" --message "morning digest" --notify telegram` (or `notify: "telegram"` when the agent schedules it) posts each run's result to your paired DM. Reporting is per task, Telegram only; if the channel is down the report is skipped with a logged warning.
+**Telegram.** Pair from the TUI (**p** in Integrations, or `/telegram pair`): it shows a one-time 6-digit code, and the account that sends the bot `/start <code>` within 5 minutes becomes the owner; any other message is ignored. Replacing an existing owner asks you to confirm first, and after pairing the TUI names the new owner's @username. In groups, turn off the bot's privacy mode in @BotFather, or plain @mentions are not delivered to it. While a turn runs, the bot keeps one silent progress bubble updated with step labels only, never tool output; turn it off with `"telegram": { "progressIndicator": false }`. Files you send in the DM are saved under `<stateDir>/inbox/telegram/`, one folder per day, and the agent gets the path with your caption (albums arrive as one message; Telegram lets bots fetch up to 20 MB). Files the agent attaches to a reply follow the text, images inline and the rest as documents, up to Telegram's 50 MB bot limit. Scheduled tasks can report back: `forgeworks-ai task create --cron "0 9 * * *" --message "morning digest" --notify telegram` (or `notify: "telegram"` when the agent schedules it) posts each run's result to your paired DM. Reporting is per task, Telegram only; if the channel is down the report is skipped with a logged warning.
 
 **Discord.** There is no pairing: put your user id (as a string) in `ownerUserIds`; an empty list refuses every message. The bot needs no privileged intents, because Discord delivers DMs and @mentions without them. Inbound files up to 50 MB go to `<stateDir>/inbox/discord/`; reply attachments are uploaded one message each, within your server's upload limit. There is no progress bubble.
 
@@ -694,86 +694,86 @@ The TUI MCP panel supports live add / remove without restarting the process. Whe
 <details>
 <summary><b>MCP server: use the agent's memory and skills from Claude Code, Codex or Cursor</b></summary>
 
-`atag mcp-server` runs Atomic Agent as an MCP server over stdio. Add it to any MCP client:
+`fai mcp-server` runs Forgeworks AI as an MCP server over stdio. Add it to any MCP client:
 
 ```bash
-claude mcp add atomic-agent -- atag mcp-server           # Claude Code
-codex mcp add atomic-agent -- atag mcp-server            # Codex
+claude mcp add forgeworks-ai -- fai mcp-server           # Claude Code
+codex mcp add forgeworks-ai -- fai mcp-server            # Codex
 ```
 
-For Cursor or Claude Desktop, put `{"command": "atag", "args": ["mcp-server"]}` in the client's MCP config.
+For Cursor or Claude Desktop, put `{"command": "fai", "args": ["mcp-server"]}` in the client's MCP config.
 
 By default every tool is read-only: `memory_notes_recall`, `memory_lessons_recall`, `memory_procedures_recall`, `memory_profile_list`, `skills_list` and `skill_view`. No model is started; the server reads the same data folder as the terminal and the desktop app.
 
 ```bash
-atag mcp-server --allow-write                    # also memory_notes_store and memory_profile_set
-atag mcp-server --allow-exec                     # also os_shell_run, still behind approvals
-atag mcp-server --tool memory_notes_recall       # only this tool (repeatable)
-atag mcp-server --cwd ~/code/project             # working folder for project skills and shell commands
+fai mcp-server --allow-write                    # also memory_notes_store and memory_profile_set
+fai mcp-server --allow-exec                     # also os_shell_run, still behind approvals
+fai mcp-server --tool memory_notes_recall       # only this tool (repeatable)
+fai mcp-server --cwd ~/code/project             # working folder for project skills and shell commands
 ```
 
-The other client cannot show Atomic Agent's approval prompt, so with `--allow-exec` a command that would ask is refused and the client is told to ask you. Only your approval level and saved "always allow" rules can let a command run; the hardline shell guard still blocks the worst ones.
+The other client cannot show Forgeworks AI's approval prompt, so with `--allow-exec` a command that would ask is refused and the client is told to ask you. Only your approval level and saved "always allow" rules can let a command run; the hardline shell guard still blocks the worst ones.
 
-While `atag serve` runs, the same read-only tools are also at `http://127.0.0.1:8787/mcp` (MCP Streamable HTTP). With an API key on serve, the client sends it as a bearer token:
+While `fai serve` runs, the same read-only tools are also at `http://127.0.0.1:8787/mcp` (MCP Streamable HTTP). With an API key on serve, the client sends it as a bearer token:
 
 ```bash
-claude mcp add --transport http atomic-agent http://127.0.0.1:8787/mcp \
+claude mcp add --transport http forgeworks-ai http://127.0.0.1:8787/mcp \
   --header "Authorization: Bearer $ATOMIC_AGENT_API_KEY"   # Claude Code
 ```
 
-Requests from a web page on another site (a foreign `Origin`) are refused. The write and shell tools are only on `atag mcp-server`.
+Requests from a web page on another site (a foreign `Origin`) are refused. The write and shell tools are only on `fai mcp-server`.
 
 </details>
 
 <details>
-<summary><b>ACP: use Atomic Agent as the agent in Zed, JetBrains or Neovim</b></summary>
+<summary><b>ACP: use Forgeworks AI as the agent in Zed, JetBrains or Neovim</b></summary>
 
-`atag acp` runs Atomic Agent as an [Agent Client Protocol](https://agentclientprotocol.com) server over stdio. The editor starts it and shows its replies, tool calls and plan in its own agent panel; approval prompts appear there as permission buttons.
+`fai acp` runs Forgeworks AI as an [Agent Client Protocol](https://agentclientprotocol.com) server over stdio. The editor starts it and shows its replies, tool calls and plan in its own agent panel; approval prompts appear there as permission buttons.
 
 Zed, in `settings.json`:
 
 ```json
-{ "agent_servers": { "Atomic Agent": { "type": "custom", "command": "atag", "args": ["acp"] } } }
+{ "agent_servers": { "Forgeworks AI": { "type": "custom", "command": "fai", "args": ["acp"] } } }
 ```
 
 JetBrains IDEs (AI Chat, "Add Custom Agent"), in `~/.jetbrains/acp.json`, with the full path to the binary:
 
 ```json
-{ "agent_servers": { "Atomic Agent": { "command": "/full/path/to/atag", "args": ["acp"] } } }
+{ "agent_servers": { "Forgeworks AI": { "command": "/full/path/to/fai", "args": ["acp"] } } }
 ```
 
-The agent uses your configured model, tools, memory, skills and approval level, with the editor's project folder as the working folder. `atag acp --setup` runs first-time setup in a terminal; editors that support terminal sign-in offer it as the agent's auth method. Not yet supported: reopening an earlier chat (`session/load`), MCP servers passed by the editor (configure them in Atomic Agent instead) and the editor's unsaved buffers.
+The agent uses your configured model, tools, memory, skills and approval level, with the editor's project folder as the working folder. `fai acp --setup` runs first-time setup in a terminal; editors that support terminal sign-in offer it as the agent's auth method. Not yet supported: reopening an earlier chat (`session/load`), MCP servers passed by the editor (configure them in Forgeworks AI instead) and the editor's unsaved buffers.
 
 </details>
 
 <details>
 <summary><b>Overnight runs, handoff and plugins</b></summary>
 
-**Overnight runs.** `atomic-agent overnight` (shown under TUI and CLI above) runs one long task with a money cap and a time cap and nobody there to answer. [overnight.md](docs/user/overnight.md) covers what happens at each limit, what the Telegram report says, how a crashed background task resumes and how `/goal` works.
+**Overnight runs.** `forgeworks-ai overnight` (shown under TUI and CLI above) runs one long task with a money cap and a time cap and nobody there to answer. [overnight.md](docs/user/overnight.md) covers what happens at each limit, what the Telegram report says, how a crashed background task resumes and how `/goal` works.
 
-**Handoff from Claude Code or Codex.** When Claude Code or Codex stops in the middle of a task, carry on in Atomic Agent:
+**Handoff from Claude Code or Codex.** When Claude Code or Codex stops in the middle of a task, carry on in Forgeworks AI:
 
 ```bash
-atag handoff --from claude-code                   # newest Claude Code session in this folder, opened in the TUI
-atag handoff --from codex --list                  # pick from recent Codex sessions instead
-atag handoff --from claude-code --session <id> --note "run the tests before you commit"
-atag handoff --from claude-code --context 65536   # fit the history into a 64k window (default: the local model's context, else 32k)
-atag handoff --from claude-code --no-open         # save the chat and print how to open it
+fai handoff --from claude-code                   # newest Claude Code session in this folder, opened in the TUI
+fai handoff --from codex --list                  # pick from recent Codex sessions instead
+fai handoff --from claude-code --session <id> --note "run the tests before you commit"
+fai handoff --from claude-code --context 65536   # fit the history into a 64k window (default: the local model's context, else 32k)
+fai handoff --from claude-code --no-open         # save the chat and print how to open it
 ```
 
-The session becomes a new Atomic Agent chat with its history, and the TUI opens with a message to carry on. A tool call that never got its result is marked as such, so the agent checks before it relies on it. History longer than the window is shortened without a model call: the newest steps stay word for word and the older part becomes a short extract.
+The session becomes a new Forgeworks AI chat with its history, and the TUI opens with a message to carry on. A tool call that never got its result is marked as such, so the agent checks before it relies on it. History longer than the window is shortened without a model call: the newest steps stay word for word and the older part becomes a short extract.
 
 **Claude Code plugins.** The agent reads Claude Code, Codex and Cursor plugin packages as they are:
 
 ```bash
-atomic-agent plugin install ./my-plugin                                  # from a folder
-atomic-agent plugin marketplace add anthropics/claude-plugins-official   # add a marketplace
-atomic-agent plugin install <name>                                       # install from it by name
-atomic-agent plugin list
-atomic-agent plugin update <name>
-atomic-agent plugin allow-code <name>                                    # let its MCP servers and hooks run
-atomic-agent plugin disable <name>
-atomic-agent plugin remove <name>
+forgeworks-ai plugin install ./my-plugin                                  # from a folder
+forgeworks-ai plugin marketplace add anthropics/claude-plugins-official   # add a marketplace
+forgeworks-ai plugin install <name>                                       # install from it by name
+forgeworks-ai plugin list
+forgeworks-ai plugin update <name>
+forgeworks-ai plugin allow-code <name>                                    # let its MCP servers and hooks run
+forgeworks-ai plugin disable <name>
+forgeworks-ai plugin remove <name>
 ```
 
 Skills show up as `plugin:skill`. MCP servers join the agent and always ask before a tool runs. Commands become TUI slash commands (`/plugin:command`, with `$ARGUMENTS` and `$1` to `$9`, where quotes group words into one argument). Hooks follow Claude's `hooks.json` format: a PreToolUse hook can block a tool call and a PostToolUse hook can add a note after it, with matchers such as `Bash`, `Read`, `Write`, `Edit` and `mcp__server__tool`. Your own hooks go in `<stateDir>/hooks.json`.
@@ -784,13 +784,13 @@ Installing never runs plugin code. Every install and update is scanned, and a pl
 
 ## Safety and Observability
 
-Everything Atomic Agent does is inspectable and interruptible:
+Everything Forgeworks AI does is inspectable and interruptible:
 
 - **Approval gates:** shell, filesystem writes, patches, archive extraction, process kill, HTTP requests, skill scripts, untrusted MCP tools (except ones the server marks read-only), git writes and remote sync, move, trash and restore, GitHub and e-mail sends, reads outside the working scope, Fusion fan-out, and non-web browser navigation are gated by policy.
 - **Append-only traces:** prompts, completions, tool invocations, outcomes, failure categories, votes, and lifecycle events recorded as local NDJSON.
-- **Prompt drift replay:** `atomic-agent trace replay <sessionId>` compares current stable-prefix hashes against recorded traces.
+- **Prompt drift replay:** `forgeworks-ai trace replay <sessionId>` compares current stable-prefix hashes against recorded traces.
 - **Failure taxonomy:** transport, grammar, model, tool, and cancellation failures classified across events, traces, metrics, TUI, sidecar, and HTTP.
-- **Allow always:** where a rule can be saved, every place that asks (TUI, CLI, Telegram, Discord, the desktop app) offers a third answer that saves it, for example `Always allow "git status" in this project` (`ctrl+n` twice in the TUI: the first press only arms it; `w` in the CLI). Rules live in `<stateDir>/approval-rules.json` (allow, ask, deny) and in a project's `.atomic-agent/approval-rules.json`, where only ask and deny count, so a project cannot grant itself anything. Deny wins over ask, and ask wins over allow. A shell allow rule covers simple commands only (no pipes, `&&` or redirects), while deny and ask rules apply to every command in a chain. Shell rules are saved by program and subcommand. Dangerous commands and secret files never get an allow rule. The desktop app lists saved rules in Settings › Privacy.
+- **Allow always:** where a rule can be saved, every place that asks (TUI, CLI, Telegram, Discord, the desktop app) offers a third answer that saves it, for example `Always allow "git status" in this project` (`ctrl+n` twice in the TUI: the first press only arms it; `w` in the CLI). Rules live in `<stateDir>/approval-rules.json` (allow, ask, deny) and in a project's `.forgeworks-ai/approval-rules.json`, where only ask and deny count, so a project cannot grant itself anything. Deny wins over ask, and ask wins over allow. A shell allow rule covers simple commands only (no pipes, `&&` or redirects), while deny and ask rules apply to every command in a chain. Shell rules are saved by program and subcommand. Dangerous commands and secret files never get an allow rule. The desktop app lists saved rules in Settings › Privacy.
 - **Dangerous commands ask every time:** `rm -rf`, `git reset --hard`, force pushes (including `--force-with-lease` and `git push origin +main`), `git clean -fdx`, `git checkout -- .`, `git branch -D`, `find -delete`, `sudo`, `bash -c`, `eval`, `chmod 777` and similar fall in the `shell_dangerous` category. A session grant for the shell never covers them, and approving a Fusion fan-out does not let workers run them; only the top approval level skips the question.
 - **HTTP requests ask per host:** "allow for this session" on an `os.http.request` prompt covers that origin (scheme, host and port) only, so a POST to another host asks again. A redirect that would carry a POST body to another host is not followed; the agent has to make a new request there. Credential headers (`Authorization`, `Cookie`, API keys) are masked in the prompt and are not sent on a redirect to another host. Keys in the URL (`?api_key=`, `token=`, `sig=` and the like) and secrets in the body are masked in the prompt too. "Allow always" on an HTTP prompt is saved for that origin only, so a POST to another host still asks. A POST asks as its own category, `http_write`, until approval level 4, and an "allow" given for a GET never covers it. A GET runs without asking by default (`http.approvalMode: "writes"`), and a GET can still carry data out in its URL and headers; set `http.approvalMode` to `"always"` or use `http.hostAllowlist` if that matters to you.
 - **Risk check (opt-in):** with `agent.smartApproval` set to `true` in `config.json` (off by default), a small model rates actions you could grant for the whole session before you are asked. Low-risk actions run; the rest come to you as usual. Categories that cannot be granted, such as `trust_config`, and reads outside the working scope are not rated and always ask. If the check does not answer in 8 seconds, you are asked.
@@ -810,9 +810,9 @@ Everything Atomic Agent does is inspectable and interruptible:
 
 ### Privacy and Egress
 
-By default, Atomic Agent does not require a hosted agent provider. Model calls go to your configured backend, and local artifacts stay under `<stateDir>`.
+By default, Forgeworks AI does not require a hosted agent provider. Model calls go to your configured backend, and local artifacts stay under `<stateDir>`.
 
-Anonymous usage analytics is on by default. Every event carries a random install id shared by the terminal and desktop apps on the same machine (stored in `~/.atomic-agent-install-id`; the desktop app reuses the terminal's existing id unless analytics is off in the terminal's config), your OS platform and CPU architecture, the app version, the desktop app version when it comes from the desktop app, which surface sent it (terminal UI, command line, or desktop), and the install channel (the install script, a Linux `deb`, `rpm` or AUR package, or the desktop `dmg`, `exe`, `AppImage`, or `deb` package), and the install source: one word from a fixed list (`x`, `reddit`, `github`, `email`, `site`, `discord`, `hn`, `youtube`, `other`) taken from the `?from=` tag on the install link you used, or `unknown` when the link had none. It sends the provider and model names exactly as configured, including a custom provider's name and, for a model added from Hugging Face, its repository id, plus turn-shape numbers (latency, step count, outcome, token counts, estimated cost). It also records that the app launched, which first-run screen was reached (a fixed list of screen names, never anything you typed), and that a backend was set up: the provider name and whether it is local or cloud, never the key, the URL, or the host. The desktop app adds these event groups: launch and health (startup timings, agent start failures and restarts, window crashes, app close), onboarding screens, model downloads and backend start, chat turn timing, approval answers, button and menu usage by action id only, and feature usage counts (settings panes, sessions, voice, tasks, skills, MCP servers, Telegram setup, import). If you turn analytics off, one last event records that it was switched off and how many days after install. Message content, file paths, tool arguments, full URLs, keys, and your IP address are never sent.
+Anonymous usage analytics is on by default. Every event carries a random install id shared by the terminal and desktop apps on the same machine (stored in `~/.forgeworks-ai-install-id`; the desktop app reuses the terminal's existing id unless analytics is off in the terminal's config), your OS platform and CPU architecture, the app version, the desktop app version when it comes from the desktop app, which surface sent it (terminal UI, command line, or desktop), and the install channel (the install script, a Linux `deb`, `rpm` or AUR package, or the desktop `dmg`, `exe`, `AppImage`, or `deb` package), and the install source: one word from a fixed list (`x`, `reddit`, `github`, `email`, `site`, `discord`, `hn`, `youtube`, `other`) taken from the `?from=` tag on the install link you used, or `unknown` when the link had none. It sends the provider and model names exactly as configured, including a custom provider's name and, for a model added from Hugging Face, its repository id, plus turn-shape numbers (latency, step count, outcome, token counts, estimated cost). It also records that the app launched, which first-run screen was reached (a fixed list of screen names, never anything you typed), and that a backend was set up: the provider name and whether it is local or cloud, never the key, the URL, or the host. The desktop app adds these event groups: launch and health (startup timings, agent start failures and restarts, window crashes, app close), onboarding screens, model downloads and backend start, chat turn timing, approval answers, button and menu usage by action id only, and feature usage counts (settings panes, sessions, voice, tasks, skills, MCP servers, Telegram setup, import). If you turn analytics off, one last event records that it was switched off and how many days after install. Message content, file paths, tool arguments, full URLs, keys, and your IP address are never sent.
 
 Crash reports go to Sentry on the same switch. They carry path-stripped stack frames, the error type and category, safe scalar codes, a bounded tool name, the surface, install channel and app versions as tags, and, for a failed connection, only the class of the endpoint host (`localhost`, `private`, `known_cloud`, or `other`), never the host itself. A failed model turn also reports the provider id when it is a built-in one, which local engine served it (`atomic-core`, `llama-server`, or `external`), how long and how many times the turn waited for the provider, and, for the engine the agent manages, whether its process was alive (`alive`, `dead`, `no_pid`, or `unknown`). No native memory dumps are sent. Turn both off with `/privacy analytics off` in the TUI, the Privacy switch in the desktop app, or `"analytics": { "enabled": false }` in `config.json`. The TUI toggle applies live; an edit to `config.json` applies to processes started after it. In the desktop app the switch stops the app's own reporting at once, and the bundled agent stops after its runtime restarts. Setting `ATOMIC_AGENT_ANALYTICS=off` or the standard `DO_NOT_TRACK=1` in the environment turns both off for that process whatever the config says.
 
@@ -830,7 +830,7 @@ Local-first bounds where control lives, not where packets go. Network egress hap
 - the GitHub tools open issues or pull requests, or `git.remoteSync` is on and a repository syncs;
 - managed mode downloads a model from Hugging Face or the `llama.cpp` backend from GitHub Releases;
 - you search for or install a skill from ClawHub, skills.sh or a GitHub skill repo (a search sends the query to ClawHub and skills.sh);
-- the TUI checks GitHub Releases for a newer version at startup (set `ATOMIC_AGENT_UPDATE_CHECK_ON_STARTUP=false` to skip), or `atomic-agent update` fetches the installer;
+- the TUI checks GitHub Releases for a newer version at startup (set `ATOMIC_AGENT_UPDATE_CHECK_ON_STARTUP=false` to skip), or `forgeworks-ai update` fetches the installer;
 - analytics or crash reporting is enabled, as described above.
 
 > [!NOTE]
@@ -844,17 +844,17 @@ The promise is not magic secrecy. The promise is that the agent control plane do
 <summary><b>Requirements</b> (Node, llama-server, browser, git) + Linux notes</summary>
 
 - Node.js for development; release bundles ship as Node SEA binaries.
-- A reachable `llama-server`, either managed by `atomic-agent models` or launched externally.
+- A reachable `llama-server`, either managed by `forgeworks-ai models` or launched externally.
 - Managed mode picks the GPU backend automatically: Metal on Apple Silicon, CUDA on Windows when `nvidia-smi` reports a supported driver (including the reworked driver 610+ headers) with Vulkan as the fallback, Vulkan on Linux, a single CUDA-enabled build on Linux arm64 (tuned for the NVIDIA GB10 in DGX Spark) that uses the GPU when an NVIDIA driver is present and the CPU otherwise, CPU when no GPU is usable.
 - Chrome, Microsoft Edge, or another configured Chromium-family executable. Browser binaries are not bundled.
 - `git` for git tools.
 - macOS workflows may need Accessibility, Screen Recording, Automation, or Reminders permissions.
 
 **Linux notes:**
-- **libatomic:** the install script and the release archive need the system's libatomic (minimal Docker and CI images often lack it). If `atomic-agent` fails with "libatomic.so.1: cannot open shared object file", install it: `sudo apt-get install libatomic1` (Debian, Ubuntu), `sudo dnf install libatomic` (Fedora, RHEL); the deb, rpm and AUR packages pull it in themselves.
+- **libatomic:** the install script and the release archive need the system's libatomic (minimal Docker and CI images often lack it). If `forgeworks-ai` fails with "libatomic.so.1: cannot open shared object file", install it: `sudo apt-get install libatomic1` (Debian, Ubuntu), `sudo dnf install libatomic` (Fedora, RHEL); the deb, rpm and AUR packages pull it in themselves.
 - **Desktop tools** (install via your package manager): `ripgrep` (file search; bundled binary used when present), `xclip`/`xsel` (X11) or `wl-clipboard` (Wayland) for clipboard, `libnotify-bin` for notifications, `wmctrl` for window control (X11/XWayland only), `gio` (glib2) or `trash-cli` for `fs.trash`.
 - **Browser:** Chromium-family sandboxing can fail under some Linux setups (containers, certain kernels). If Chrome refuses to launch, set `ATOMIC_AGENT_BROWSER_NO_SANDBOX=1` so the agent starts it with `--no-sandbox` (containers and CI only).
-- **GPU acceleration (managed mode):** the backend always starts and falls back to CPU when no GPU driver is available. For GPU offload install a Vulkan driver. Intel/AMD: `mesa-vulkan-drivers` (+ `vulkan-loader`/`libvulkan1`); NVIDIA: the stock proprietary driver bundles its Vulkan ICD. Device auto-selected at start; override with `atomic-agent models use-device <auto|cpu|Vulkan0>`, inspect with `atomic-agent models devices`, or press `G` on the TUI LLM tab's Local pane. Multi-GPU: set `localModels.managed.tensorSplit` in `config.json` (e.g. `[3, 1]` for a 75%/25% layer split) to launch llama-server with `--split-mode layer --tensor-split` across every visible GPU; combine with `use-device Vulkan0,Vulkan1` to restrict which devices join the split.
+- **GPU acceleration (managed mode):** the backend always starts and falls back to CPU when no GPU driver is available. For GPU offload install a Vulkan driver. Intel/AMD: `mesa-vulkan-drivers` (+ `vulkan-loader`/`libvulkan1`); NVIDIA: the stock proprietary driver bundles its Vulkan ICD. Device auto-selected at start; override with `forgeworks-ai models use-device <auto|cpu|Vulkan0>`, inspect with `forgeworks-ai models devices`, or press `G` on the TUI LLM tab's Local pane. Multi-GPU: set `localModels.managed.tensorSplit` in `config.json` (e.g. `[3, 1]` for a 75%/25% layer split) to launch llama-server with `--split-mode layer --tensor-split` across every visible GPU; combine with `use-device Vulkan0,Vulkan1` to restrict which devices join the split.
 
 </details>
 
@@ -915,7 +915,7 @@ It applies to every chat completion the entry makes (turns, memory sub-calls and
 User-facing configuration lives in `<stateDir>/config.json`.
 
 Useful environment variables:
-- `ATOMIC_AGENT_STATE_DIR`: state, config, skills, browser profile, memory, tasks, traces. Default: `~/.atomic-agent`.
+- `ATOMIC_AGENT_STATE_DIR`: state, config, skills, browser profile, memory, tasks, traces. Default: `~/.forgeworks-ai`.
 - `ATOMIC_AGENT_LLAMA_API_KEY`: optional bearer token for `llama-server`. It does not apply to Atomic Core: Core issues and rotates its own key, and the agent reads it from Core, so there is nothing to set. With the legacy managed `llama-server` engine the daemon is launched with this key; when it is unset, a key is generated once and kept in `<models dir>/llama-server.key` (mode 0600), so a web page in a local browser cannot call the daemon. The same key is used in external mode when `localModels.url` points at the managed port. Anything else that calls the managed daemon directly (scripts, other apps) must send `Authorization: Bearer <key>` with that key.
 - `ATOMIC_AGENT_LLAMA_MAX_TOKENS`: completion cap, clamped to 64-131072.
 - `ATOMIC_AGENT_BROWSER_CHANNEL`: `chrome`, `msedge`, or `chromium`.
@@ -939,7 +939,7 @@ OBSIDIAN_VAULT_PATH=/Users/me/Documents/Obsidian Vault
 
 Shell-exported variables win over `.env`. The built-in parser intentionally supports only simple `KEY=VALUE` lines.
 
-Commands the agent runs (`os.shell.run`, `os.git.*`, skill scripts) do not inherit these secrets: every variable named like a key, token, secret or password, and every known provider key, is removed from the command's environment, so a command slipped in through a web page or a file cannot read `OPENAI_API_KEY` or `TELEGRAM_BOT_TOKEN`. The agent itself still uses them. The names in `tools.shell.envPassthrough` in `config.json` are passed to shell commands anyway; the default is `["GITHUB_TOKEN", "NOTION_API_KEY"]`, which the bundled `github` and `notion` skills read through the shell. Add a name there when a command of yours needs one, or set `[]` to keep those two out as well. Reading the files themselves asks too: an agent tool reading `.env`, `config.json` or the local server key in the state folder, or a shell command that names one (`cat ~/.atomic-agent/.env`, `sed -i … config.json`), asks for approval at every level below 5, even where shell commands otherwise run unasked, and "allow for this session" is never offered for it. The shell check reads the command line for those paths; a command that builds the path at run time is not caught, so it is a guard, not a sandbox.
+Commands the agent runs (`os.shell.run`, `os.git.*`, skill scripts) do not inherit these secrets: every variable named like a key, token, secret or password, and every known provider key, is removed from the command's environment, so a command slipped in through a web page or a file cannot read `OPENAI_API_KEY` or `TELEGRAM_BOT_TOKEN`. The agent itself still uses them. The names in `tools.shell.envPassthrough` in `config.json` are passed to shell commands anyway; the default is `["GITHUB_TOKEN", "NOTION_API_KEY"]`, which the bundled `github` and `notion` skills read through the shell. Add a name there when a command of yours needs one, or set `[]` to keep those two out as well. Reading the files themselves asks too: an agent tool reading `.env`, `config.json` or the local server key in the state folder, or a shell command that names one (`cat ~/.forgeworks-ai/.env`, `sed -i … config.json`), asks for approval at every level below 5, even where shell commands otherwise run unasked, and "allow for this session" is never offered for it. The shell check reads the command line for those paths; a command that builds the path at run time is not caught, so it is a guard, not a sandbox.
 
 `EXA_API_KEY` is optional. Without it, web search uses Exa's free keyless tier, which runs out quickly, and then DuckDuckGo. When the free limit is reached, or no search provider answers, the search result says so and asks for a free key from <https://dashboard.exa.ai/api-keys>. Apps get the same request as `details.keyRequired` on the `os.web.search` result (`{ provider: "exa", reason: "rate_limited" | "unreachable" | "missing", getKeyUrl, envVar }`); the HTTP stream forwards it as `key_required` on the `tool_result` event. In the TUI, the **Web search (Exa)** entry of the Integrations tab saves the key (as `EXA_API_KEY`), and the next search uses it without a restart; the search error there points at `/integrations` instead of the `.env` file. The entry always writes `EXA_API_KEY`: when `web.search.exa.apiKeyEnv` names another variable, or Exa is neither `web.search.provider` nor in `web.search.fallback`, it says the key will not be used, and the search advice falls back to the `.env` file. A search site that cannot be reached from your network (DNS, refused, no answer to the connection within 5 s) is skipped by the searches that start after the failure, for two minutes, instead of each of them waiting for it again. That skip lives only in the running agent, and when every search site was unreachable the first site is tried again at most every 30 s.
 

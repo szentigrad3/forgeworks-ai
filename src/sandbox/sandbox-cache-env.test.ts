@@ -10,7 +10,7 @@ import {
   withSandboxCacheEnv,
 } from "./sandbox-cache-env.js";
 
-const ROOT = "/var/tmp-op/atomic-agent-sandbox-cache-501";
+const ROOT = "/var/tmp-op/forgeworks-ai-sandbox-cache-501";
 
 // ATO-1651: inside the sandbox every package tool writes its cache to a
 // private folder under temp, never the shared one in the home folder.

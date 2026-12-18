@@ -6,7 +6,7 @@ import type { DesktopSharing } from "./detect-desktop-sharing.js";
  * No em dashes in user-facing text.
  */
 export const DESKTOP_SHARED_WARNING =
-  "The Atomic Agent desktop app uses this same folder. Its chats, memory, settings, API keys and models will be deleted too.";
+  "The Forgeworks AI desktop app uses this same folder. Its chats, memory, settings, API keys and models will be deleted too.";
 
 /**
  * The separate question an interactive run asks, after the typed word,
@@ -14,7 +14,7 @@ export const DESKTOP_SHARED_WARNING =
  * answer (keep) is the default.
  */
 export const DESKTOP_DATA_QUESTION =
-  "The Atomic Agent desktop app uses this same folder. Delete its chats, memory, settings, API keys and models too?";
+  "The Forgeworks AI desktop app uses this same folder. Delete its chats, memory, settings, API keys and models too?";
 
 /**
  * Why the state directory stayed: the desktop app uses it, and nobody
@@ -22,7 +22,7 @@ export const DESKTOP_DATA_QUESTION =
  * DESKTOP_DATA_QUESTION). Only the terminal program goes.
  */
 export function desktopDataKeptNotice(dir: string): string {
-  return `Keeping ${dir} because the Atomic Agent desktop app uses it. Only the terminal program is removed.`;
+  return `Keeping ${dir} because the Forgeworks AI desktop app uses it. Only the terminal program is removed.`;
 }
 
 /** The "not removed" line for a desktop directory from before 0.0.3. */

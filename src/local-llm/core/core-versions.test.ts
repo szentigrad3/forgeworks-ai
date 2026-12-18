@@ -16,7 +16,7 @@ it("pins 0.24.16 as the install target and keeps 0.11.2, 0.13.6, 0.16.0, 0.18.6 
   expect(CORE_VERSIONS).toEqual(["0.11.2", "0.13.6", "0.16.0", "0.18.6", "0.24.10", "0.24.16"]);
 });
 
-// ATO-4595: Core 0.24.10 fetches its backend index from AtomicBot-ai/atomic-engine,
+// ATO-4595: Core 0.24.10 fetches its backend index from szentigrad3-ai/atomic-engine,
 // which is now another project with no index.json (HTTP 404). An install sitting on
 // 0.24.10 must be offered 0.24.16 by `models update`, not told it needs a newer Agent.
 it("offers an installed 0.24.10 the move to 0.24.16 without asking for a newer Agent", async () => {

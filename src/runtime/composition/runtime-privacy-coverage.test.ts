@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { isShieldedProviderEntry, privacyShieldCoverage } from "./runtime-privacy-coverage.js";
 import { createPrivacyShieldControl } from "./runtime-privacy-shield.js";
 
-function activeIs(entry: Record<string, unknown>): AtomicAgentConfig {
+function activeIs(entry: Record<string, unknown>): ForgeworksAIConfig {
   const base = getConfig();
   return {
     ...base,
@@ -14,7 +14,7 @@ function activeIs(entry: Record<string, unknown>): AtomicAgentConfig {
       providers: [entry],
       toolTransport: "auto",
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 const openai = { id: "openai", kind: "openai-compatible", baseUrl: "https://api.example.invalid/v1", model: "m" };
@@ -67,12 +67,12 @@ describe("Privacy Shield coverage of the active provider (ATO-2808, ATO-3029)", 
 });
 
 describe("Privacy Shield coverage of the fallback chain (ATO-3947)", () => {
-  function withFallback(fallback?: Record<string, unknown>): AtomicAgentConfig {
+  function withFallback(fallback?: Record<string, unknown>): ForgeworksAIConfig {
     const config = activeIs(openai);
     return {
       ...config,
       llm: { ...config.llm, providers: [openai, claudeCli], ...(fallback ? { fallback } : {}) },
-    } as unknown as AtomicAgentConfig;
+    } as unknown as ForgeworksAIConfig;
   }
 
   it("names a vendor CLI fallback behind a covered active provider", () => {
@@ -96,13 +96,13 @@ describe("Privacy Shield coverage of the fallback chain (ATO-3947)", () => {
 
 describe("Privacy Shield coverage of a llama-server off this machine (review round 1, F7)", () => {
   const llama = { id: "local-llama", kind: "llama-server" };
-  function withLlama(localModelsUrl: string, entry: Record<string, unknown> = llama): AtomicAgentConfig {
+  function withLlama(localModelsUrl: string, entry: Record<string, unknown> = llama): ForgeworksAIConfig {
     const config = activeIs(openai);
     return {
       ...config,
       localModels: { ...config.localModels, url: localModelsUrl },
       llm: { ...config.llm, providers: [openai, entry], fallback: { chain: ["openai", "local-llama"] } },
-    } as unknown as AtomicAgentConfig;
+    } as unknown as ForgeworksAIConfig;
   }
 
   it("covers a llama-server on this machine (the shield has nothing to mask for it)", () => {

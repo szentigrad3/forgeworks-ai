@@ -101,7 +101,7 @@ describe("image.generate", () => {
 
   it("answers plainly for local models and a missing key, without touching Core", async () => {
     const withCore = vi.fn() as unknown as typeof withImageCore;
-    expect((await tool({ withCore }).built.run({ prompt: "a fox", model: "local" }, ctx())).summary).toMatch(/not available in Atomic Agent yet/);
+    expect((await tool({ withCore }).built.run({ prompt: "a fox", model: "local" }, ctx())).summary).toMatch(/not available in Forgeworks AI yet/);
     expect((await tool({ withCore, openRouterKey: () => undefined }).built.run({ prompt: "a fox" }, ctx())).summary).toMatch(/needs an OpenRouter API key/);
     expect(withCore).not.toHaveBeenCalled();
   });

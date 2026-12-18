@@ -28,9 +28,9 @@ export interface PolicyLoaderDeps {
 
 /** The machine-wide file an administrator (MDM, Ansible, GPO) puts in place. */
 export function systemPolicyPath(platform: NodeJS.Platform, env: NodeJS.ProcessEnv): string {
-  if (platform === "darwin") return "/Library/Application Support/AtomicAgent/policy.json";
-  if (platform === "win32") return win32.join(env.ProgramData ?? "C:\\ProgramData", "AtomicAgent", "policy.json");
-  return posix.join("/etc", "atomic-agent", "policy.json");
+  if (platform === "darwin") return "/Library/Application Support/ForgeworksAI/policy.json";
+  if (platform === "win32") return win32.join(env.ProgramData ?? "C:\\ProgramData", "ForgeworksAI", "policy.json");
+  return posix.join("/etc", "forgeworks-ai", "policy.json");
 }
 
 export function userPolicyPath(stateDir: string): string {

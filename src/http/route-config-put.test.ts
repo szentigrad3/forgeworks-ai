@@ -7,7 +7,7 @@ import { USER_CONFIG_DEFAULTS, USER_CONFIG_VERSION } from "../config/index.js";
 
 import { startTestHarness, type Harness } from "./test-harness.js";
 
-/** ATO-1022: the desktop's whole-file read and write, over HTTP instead of an `atag config` process each. */
+/** ATO-1022: the desktop's whole-file read and write, over HTTP instead of an `fai config` process each. */
 describe("GET + PUT /api/config", () => {
   let harness: Harness;
   let configPath: string;

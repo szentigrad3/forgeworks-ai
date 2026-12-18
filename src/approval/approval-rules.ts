@@ -25,7 +25,7 @@ import { isInside } from "./fanout-scope.js";
  *    optionally scoped to one project (`project`). It is part of the
  *    agent's trust surface, so a write to it asks as `trust_config` and a
  *    read as `state_secret`, like `config.json`.
- *  - project `<workdir>/.atomic-agent/approval-rules.json`: only `ask` and
+ *  - project `<workdir>/.forgeworks-ai/approval-rules.json`: only `ask` and
  *    `deny` are honoured. The model can write files in the workspace at
  *    level 2, so an `allow` there would let it grant itself permissions.
  */

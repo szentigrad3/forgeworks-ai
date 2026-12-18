@@ -62,7 +62,7 @@ describe("ChatOrchestrator: managed daemon restarts refresh the local model prof
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "chat-orch-daemon-restart-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     vi.mocked(localLlm.getDaemonStatus)
       .mockReset()
@@ -87,7 +87,7 @@ describe("ChatOrchestrator: managed daemon restarts refresh the local model prof
   afterEach(async () => {
     for (const fn of cleanups.splice(0)) fn();
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

@@ -1,5 +1,5 @@
 /**
- * The command line of `atag launch` (ATO-2172): its help and its parser.
+ * The command line of `fai launch` (ATO-2172): its help and its parser.
  */
 
 import { findLaunchIntegration, LAUNCH_INTEGRATIONS, type LaunchIntegration } from "./launch-integrations.js";
@@ -11,37 +11,37 @@ import { parsePrintEnvShell, PRINT_ENV_SHELLS, type PrintEnvShell } from "./prin
  * - `local`: the bare local model through serve's `/local/v1` routes; the
  *   CLI sends its own tools and runs them itself. The default, as in
  *   `ollama launch`.
- * - `agent`: an Atomic Agent turn through `/v1/messages`, `/v1/responses`
+ * - `agent`: an Forgeworks AI turn through `/v1/messages`, `/v1/responses`
  *   and `/v1/chat/completions`; the agent answers with its own tools and
  *   memory, the CLI is a chat window onto it (the first slice, `--agent`).
  */
 export type LaunchMode = "local" | "agent";
 
 export const LAUNCH_HELP = [
-  "Usage: atomic-agent launch [<agent>] [--agent] [--model <id>] [--print-env [--shell <s>]] [-- <agent args>]",
-  "       atomic-agent launch <agent> --config [--agent] [--model <id>]   |   launch <agent> --revert",
+  "Usage: forgeworks-ai launch [<agent>] [--agent] [--model <id>] [--print-env [--shell <s>]] [-- <agent args>]",
+  "       forgeworks-ai launch <agent> --config [--agent] [--model <id>]   |   launch <agent> --revert",
   "",
-  "Start another coding CLI on this machine's local model, through `atag serve`",
+  "Start another coding CLI on this machine's local model, through `fai serve`",
   "(a running one is reused, else one is started for this run and stopped after).",
   "",
   "Agents:",
   ...LAUNCH_INTEGRATIONS.map((i) => `  ${i.id.padEnd(9)} ${i.displayName} (${i.installHint})`),
   "",
   "Options:",
-  "  --agent        Talk to Atomic Agent instead of the bare model: the agent answers with its",
+  "  --agent        Talk to Forgeworks AI instead of the bare model: the agent answers with its",
   "                 own tools and memory, and the CLI's own tool calls are not offered to the model.",
-  "  --model <id>   Model name the CLI sends (default: the loaded local model; atomic-agent with --agent)",
+  "  --model <id>   Model name the CLI sends (default: the loaded local model; forgeworks-ai with --agent)",
   "  --print-env    Print the environment and command instead of running it (keys masked)",
   "  --shell <s>    Syntax for --print-env: posix, powershell or cmd (default powershell on",
   "                 Windows, posix elsewhere)",
   "  --config       Write a lasting setting into the CLI's own config file instead of running it,",
-  "                 so plain `claude` / `codex` / `opencode` / `qwen` use atag serve on port 8787 afterwards",
+  "                 so plain `claude` / `codex` / `opencode` / `qwen` use fai serve on port 8787 afterwards",
   "                 (a backup of the file is kept; the key itself is not written there)",
   "  --revert       Take that setting out again",
-  "  -- <args>      Passed to the agent unchanged, e.g. atag launch codex -- exec \"fix the tests\"",
+  "  -- <args>      Passed to the agent unchanged, e.g. fai launch codex -- exec \"fix the tests\"",
   "",
   "By default the CLI gets the local model itself (/local/v1 on serve), sends its own tools and",
-  "runs them in this folder, as with `ollama launch`. Start the model first: atag models start.",
+  "runs them in this folder, as with `ollama launch`. Start the model first: fai models start.",
   "",
   "With --agent, approvals: a serve started here refuses every approval prompt at once (the CLI",
   "cannot show one), so the turn answers in text; a reused serve asks in its /panel page.",
@@ -50,7 +50,7 @@ export const LAUNCH_HELP = [
 ].join("\n");
 
 export interface LaunchArgs {
-  /** `null`: no agent named, so `atag launch` lists them and asks (ATO-2737). */
+  /** `null`: no agent named, so `fai launch` lists them and asks (ATO-2737). */
   readonly integration: LaunchIntegration | null;
   readonly mode: LaunchMode;
   readonly model: string | null;

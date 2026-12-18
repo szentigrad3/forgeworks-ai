@@ -79,7 +79,7 @@ describe("checkJavaScriptFile", () => {
 
 describe("nodeCheck in a release build", () => {
   it("uses node from PATH when this process is the release binary", () => {
-    expect(nodeForSyntaxCheck(true, "/opt/atomic-agent/atomic-agent")).toBe("node");
+    expect(nodeForSyntaxCheck(true, "/opt/forgeworks-ai/forgeworks-ai")).toBe("node");
     expect(nodeForSyntaxCheck(false, "/usr/local/bin/node")).toBe("/usr/local/bin/node");
   });
 

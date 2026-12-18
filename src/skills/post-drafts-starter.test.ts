@@ -70,7 +70,7 @@ describe("the post-drafts starter skill", () => {
 
   it("uses brand-context.md and asks before saving one", () => {
     expect(body).toMatch(/`brand-context.md` in the workspace root/);
-    expect(body).toMatch(/~\/\.atomic-agent\/brand-context\.md/);
+    expect(body).toMatch(/~\/\.forgeworks-ai\/brand-context\.md/);
     expect(body).toMatch(/only after the user says yes/);
   });
 

@@ -74,7 +74,7 @@ describe("resolveDraftCandidate", () => {
   });
   it("says how to get a draft that is not downloaded", () => {
     expect(resolveDraftCandidate("gemma-4-12b", paired, deps)).toEqual({
-      skip: "draft model gemma-4-12b is not downloaded; run 'atomic-agent models pull gemma-4-12b'",
+      skip: "draft model gemma-4-12b is not downloaded; run 'forgeworks-ai models pull gemma-4-12b'",
     });
   });
   it("takes an operator's file and refuses a missing one or the model itself", () => {

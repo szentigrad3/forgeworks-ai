@@ -26,7 +26,7 @@ describe("TaskRunner budgets", () => {
   let session: SessionState;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-runner-budget-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-runner-budget-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-budget", workingDir: "/tmp/work" });
   });

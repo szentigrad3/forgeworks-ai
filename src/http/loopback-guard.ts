@@ -17,7 +17,7 @@ import { getHeader, sendError } from "./request-context.js";
  * - name a loopback host in `Host` (rebinding sends the attacker's name);
  * - carry no `Origin`, or a loopback one (browsers add `Origin` to every
  *   cross-site POST and every CORS request; curl and CLI clients send none).
- *   No setting widens this: `ATOMIC_AGENT_ALLOWED_ORIGINS` is read by
+ *   No setting widens this: `FORGEWORKS_ALLOWED_ORIGINS` is read by
  *   `/mcp` alone, on top of the key (mcp-origin.ts, ATO-2475);
  * - send its body as JSON (`application/json` is not a CORS "simple"
  *   type, so a browser cannot send it cross-site without a preflight,

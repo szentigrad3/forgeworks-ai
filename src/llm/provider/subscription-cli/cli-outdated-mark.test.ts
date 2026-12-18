@@ -21,7 +21,7 @@ const outdated: CliVersionVerdict = {
   version: "2.1.0",
   minimum: "2.1.22",
   outdated: true,
-  message: "Claude Code 2.1.0 is older than 2.1.22, the oldest version Atomic Agent works with. Update it with `claude update`, then retry.",
+  message: "Claude Code 2.1.0 is older than 2.1.22, the oldest version Forgeworks AI works with. Update it with `claude update`, then retry.",
 };
 const current: CliVersionVerdict = { version: "2.1.300", minimum: "2.1.22", outdated: false, message: null };
 const SUCCESS = JSON.stringify({ subtype: "success", is_error: false, result: "hi", usage: {} });

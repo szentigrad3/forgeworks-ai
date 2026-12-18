@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { registerBuiltInProviderKinds } from "../registry/register-built-in-providers.js";
 import { getProviderFactory } from "../registry/provider-types.js";
 import {
@@ -56,7 +56,7 @@ describe("the Gemini factory says when a saved model is redirected (ATO-4600)", 
     if (!factory) throw new Error("gemini is not registered");
     const warn = vi.fn();
     await factory({
-      config: {} as AtomicAgentConfig,
+      config: {} as ForgeworksAIConfig,
       entry: { id: "gemini", kind: "gemini", apiKey: "k", defaultChatModel },
       logger: { debug: vi.fn(), info: vi.fn(), warn, error: vi.fn() } as never,
     });

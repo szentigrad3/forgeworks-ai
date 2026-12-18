@@ -118,7 +118,7 @@ describe("download-spawn", () => {
       argv: ["/opt/node/bin/node", "/repo/dist/cli/index.js", "models", "pull"],
       execArgv: [],
       sea: false,
-      env: { ATOMIC_AGENT_STATE_DIR: "/state" },
+      env: { FORGEWORKS_STATE_DIR: "/state" },
     });
 
     expect(result.outcome).toBe("spawned");
@@ -138,7 +138,7 @@ describe("download-spawn", () => {
     ]);
     expect(opts.detached).toBe(true);
     expect(opts.stdio[0]).toBe("ignore");
-    expect(opts.env.ATOMIC_AGENT_STATE_DIR).toBe("/state");
+    expect(opts.env.FORGEWORKS_STATE_DIR).toBe("/state");
     // The record exists before the worker has written a byte.
     const seeded = readDownloadJob(
       dataDir,
@@ -160,7 +160,7 @@ describe("download-spawn", () => {
       mode: "gguf-only",
       spawn: spawn as unknown as typeof nodeSpawn,
       sea: true,
-      execPath: "/bin/atag",
+      execPath: "/bin/fai",
     });
     expect(result.outcome).toBe("already-running");
     expect(spawn).not.toHaveBeenCalled();
@@ -177,7 +177,7 @@ describe("download-spawn", () => {
       mode: "gguf-only",
       spawn: spawn as unknown as typeof nodeSpawn,
       sea: true,
-      execPath: "/bin/atag",
+      execPath: "/bin/fai",
     });
     expect(result.outcome).toBe("spawned");
     if (result.outcome !== "spawned") return;

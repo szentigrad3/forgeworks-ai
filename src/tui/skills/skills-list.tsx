@@ -25,7 +25,7 @@ export function SkillsList(props: SkillsListProps): ReactElement {
     return (
       <Box flexDirection="column" paddingY={1}>
         <Text color={theme.colors.muted}>
-          no skills match the current filter — install one with `atomic-agent
+          no skills match the current filter — install one with `forgeworks-ai
           skill install`, or press `f` to cycle filter / `r` to refresh.
         </Text>
       </Box>

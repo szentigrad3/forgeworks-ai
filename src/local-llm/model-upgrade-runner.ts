@@ -1,7 +1,7 @@
 /**
  * ATO-1043 / ATO-1045 — read the machine and the config once, decide the
  * upgrade, and start its background download. Shared by
- * `atomic-agent models recommend|upgrade` and the TUI, which starts it
+ * `forgeworks-ai models recommend|upgrade` and the TUI, which starts it
  * when the starter model lands (the no-key path).
  */
 

@@ -1,5 +1,5 @@
 /**
- * What `atag data export-dataset` takes out of a chat before it writes it
+ * What `fai data export-dataset` takes out of a chat before it writes it
  * to the training file (ATO-1104).
  *
  * The file is meant to leave the chat history and go somewhere else (a

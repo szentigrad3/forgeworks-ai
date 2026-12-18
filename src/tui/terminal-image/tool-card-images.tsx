@@ -21,7 +21,7 @@ interface ToolCardImagesProps {
  * The pictures a finished `image.generate` card saved, drawn right under
  * it in kitty and Ghostty (ATO-660). Renders nothing — the card keeps
  * its path line — for every other terminal, for anything but a PNG
- * under 5 MB, and unless `ATOMIC_AGENT_INLINE_IMAGES=1` is set.
+ * under 5 MB, and unless `FORGEWORKS_INLINE_IMAGES=1` is set.
  *
  * The strip is placeholder text (see `kitty-graphics.ts`), so Ink lays
  * it out and repaints it like the rest of the card: no escape is

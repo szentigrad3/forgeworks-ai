@@ -2,7 +2,7 @@ import type { TurnCheckpointOptions } from "./turn-checkpoints.js";
 import type { InterruptedTurns } from "./interrupted-turns.js";
 import type { CompactionResult, SessionCompaction } from "../session/session-compaction.js";
 import type { BuiltPrompt } from "../prompt/build-prompt-types.js";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { LlmStreamParams } from "../agent/step/step-contract.js";
 import type { TurnController } from "./turn-controller.js";
 import type { SteeringInbox } from "./steering-inbox.js";
@@ -158,7 +158,7 @@ export interface CreateAgentRuntimeOptions {
   loopbackReset?: LoopbackResetPolicy;
   /**
    * Analytics `surface` of the entry point (the TUI passes `tui`).
-   * Headless entry points leave it unset so `ATOMIC_AGENT_SURFACE` from
+   * Headless entry points leave it unset so `FORGEWORKS_SURFACE` from
    * the desktop app applies, else `cli`.
    */
   analyticsSurface?: AnalyticsSurface;
@@ -292,7 +292,7 @@ export interface PrivacyShieldStats {
 }
 
 export interface AgentRuntime {
-  readonly config: AtomicAgentConfig;
+  readonly config: ForgeworksAIConfig;
   readonly loop: AgentLoop;
   readonly toolRegistry: ToolRegistry;
   readonly skillRegistry: SkillRegistry;

@@ -43,7 +43,7 @@ describe("heredocFeeds (ATO-3982)", () => {
 
 describe("shellRunsUnreadableScript with a heredoc (ATO-3982)", () => {
   const nested = (body: string, quote = "'EOF'") =>
-    `bash -c "cd ~/.atomic-agent && python3 - <<${quote}\n${body}\nEOF"`;
+    `bash -c "cd ~/.forgeworks-ai && python3 - <<${quote}\n${body}\nEOF"`;
 
   it("a quoted heredoc fed to an interpreter is a script on the line", () => {
     expect(shellRunsUnreadableScript(`python3 - <<'EOF'\n${PY_READ}\nEOF`, [], true)).toBe(false);

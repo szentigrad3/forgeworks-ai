@@ -286,7 +286,7 @@ export function resolveChips(
       onClick: (mouse) =>
         mouse.dispatch({ type: "composer_switch_opened", kind: "backend" }),
     },
-    // A fresh OS terminal window running another atomic-agent in the
+    // A fresh OS terminal window running another forgeworks-ai in the
     // same working dir (`/window` is the slash spelling). This strip is
     // the only place the key is written down, but it is still a luxury
     // next to the editor basics — it sheds right after the chips whose

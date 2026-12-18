@@ -770,7 +770,7 @@ export const MENU: readonly MenuNode[] = [
     group: "session",
     slash: {
       name: "window",
-      description: "open a new terminal window running atomic-agent (ctrl+n)",
+      description: "open a new terminal window running forgeworks-ai (ctrl+n)",
       aliases: ["newwindow"],
       rank: 36,
     },
@@ -1043,7 +1043,7 @@ export const MENU: readonly MenuNode[] = [
     slash: {
       name: "dump",
       description:
-        "write debug zip (TUI snapshot + recent trace NDJSON) to ~/Documents/atomic-agent-debug",
+        "write debug zip (TUI snapshot + recent trace NDJSON) to ~/Documents/forgeworks-ai-debug",
       rank: 0,
     },
   },
@@ -1098,7 +1098,7 @@ export const MENU: readonly MenuNode[] = [
     chord: "q",
     slash: {
       name: "quit",
-      description: "exit atomic-agent",
+      description: "exit forgeworks-ai",
       aliases: ["exit"],
       rank: 7,
     },
@@ -1106,7 +1106,7 @@ export const MENU: readonly MenuNode[] = [
   {
     kind: "action",
     id: "danger.uninstall",
-    label: "Uninstall atomic-agent…",
+    label: "Uninstall forgeworks-ai…",
     group: "danger",
     // No chord. Every other verb here is one leader-plus-key away, and
     // that is exactly the property this one must not have: a chord is
@@ -1115,7 +1115,7 @@ export const MENU: readonly MenuNode[] = [
     slash: {
       name: "uninstall",
       description:
-        "remove atomic-agent and all of its data from this machine — permanent, no undo",
+        "remove forgeworks-ai and all of its data from this machine — permanent, no undo",
       // Last in the palette too: an empty `/` lists the registry in
       // rank order, and this is the entry that belongs at the bottom
       // of that list rather than fuzzy-matching next to `/update`.

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { ApprovalRequest } from "../../approval/approval-gate.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
 import { StructuredLogger } from "../../tracing/structured-logger.js";
 
@@ -92,7 +92,7 @@ function runtimeWith(setHandler: ReturnType<typeof vi.fn>): AgentRuntime {
   } as unknown as AgentRuntime;
 }
 
-function config(stateDir: string): AtomicAgentConfig {
+function config(stateDir: string): ForgeworksAIConfig {
   return {
     paths: { stateDir },
     telegram: {
@@ -101,7 +101,7 @@ function config(stateDir: string): AtomicAgentConfig {
       parseMode: "plain",
       allowedUsers: [{ userId: GUEST, role: "guest" }],
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 function request(approvalId: string, sessionId: string): ApprovalRequest {

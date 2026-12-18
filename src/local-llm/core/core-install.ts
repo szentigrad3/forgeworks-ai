@@ -146,7 +146,7 @@ interface CoreReleaseCheckCache { checkedAt: number; latestVersion: string; fail
 
 async function fetchLatestCoreVersion(request: typeof fetch): Promise<string> {
   const response = await request(`https://api.github.com/repos/${CORE_REPO}/releases/latest`, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "atomic-agent" },
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "forgeworks-ai" },
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) throw new Error(`Could not check Atomic Core updates (${response.status}).`);

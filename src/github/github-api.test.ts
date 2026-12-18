@@ -57,7 +57,7 @@ describe("GithubApi", () => {
     expect(calls[0]?.url).toBe("https://api.github.com/user");
     expect(calls[0]?.headers.Authorization).toBe(`Bearer ${TOKEN}`);
     expect(calls[0]?.headers["X-GitHub-Api-Version"]).toBe("2022-11-28");
-    expect(calls[0]?.headers["User-Agent"]).toBe("atomic-agent");
+    expect(calls[0]?.headers["User-Agent"]).toBe("forgeworks-ai");
   });
 
   it("reads an empty scopes header as no scopes (fine-grained PAT)", async () => {

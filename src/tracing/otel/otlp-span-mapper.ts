@@ -109,7 +109,7 @@ const DEFAULT_MAX_EVENTS = 128;
 const DEFAULT_MAX_CONTENT = 16_384;
 
 export function createOtlpSpanMapper(options: OtlpSpanMapperOptions): OtlpSpanMapper {
-  const agentName = options.agentName ?? "atomic-agent";
+  const agentName = options.agentName ?? "forgeworks-ai";
   const maxOpenTurns = options.maxOpenTurns ?? DEFAULT_MAX_OPEN_TURNS;
   const maxEvents = options.maxEventsPerSpan ?? DEFAULT_MAX_EVENTS;
   const maxContent = options.maxContentChars ?? DEFAULT_MAX_CONTENT;

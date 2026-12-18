@@ -42,7 +42,7 @@ export interface ImessageInboundContext {
 }
 
 export const IMESSAGE_HELP_TEXT = [
-  "atomic-agent over iMessage",
+  "forgeworks-ai over iMessage",
   "",
   "Text me and I'll act on it. Commands:",
   "/help: this message",

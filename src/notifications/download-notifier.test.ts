@@ -62,7 +62,7 @@ describe("formatDownloadNotification", () => {
     expect(text).toContain("✅ Model ready: Qwen 3.5 4B");
     expect(text).not.toContain("(gguf)");
     expect(text).toContain("4.1 GB downloaded");
-    expect(text).toContain("open Atomic Agent");
+    expect(text).toContain("open Forgeworks AI");
   });
 
   it("tells a resumable failure apart from a dead one", () => {

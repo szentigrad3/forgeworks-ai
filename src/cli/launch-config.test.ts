@@ -5,7 +5,7 @@ import { applyLaunchConfig, BACKUP_SUFFIX, configRecordPath, revertLaunchConfig,
 import { persistSpecFor, type PersistInput } from "./launch-config-targets.js";
 import { TOML_DISABLED, withOurEdits, withoutOurEdits } from "./launch-config-toml.js";
 
-/** ATO-2448: `atag launch <agent> --config` and `--revert`, on an in-memory disk. */
+/** ATO-2448: `fai launch <agent> --config` and `--revert`, on an in-memory disk. */
 
 function memoryFs(initial: Record<string, string> = {}) {
   const files = new Map(Object.entries(initial));
@@ -23,7 +23,7 @@ const input = (over: Partial<PersistInput> = {}): PersistInput => ({
   baseUrl: "http://127.0.0.1:8787/local",
   model: "qwen-local",
   modelGiven: true,
-  keyCommand: '"/usr/local/bin/atag" launch --print-key',
+  keyCommand: '"/usr/local/bin/fai" launch --print-key',
   keyFile: "/state/launch-client.key",
   env: {},
   home: "/home/u",
@@ -49,7 +49,7 @@ describe("launch --config for Claude Code", () => {
     const written = JSON.parse(files.get(CLAUDE) ?? "{}");
     expect(written).toMatchObject({
       theme: "dark",
-      apiKeyHelper: '"/usr/local/bin/atag" launch --print-key',
+      apiKeyHelper: '"/usr/local/bin/fai" launch --print-key',
       env: { FOO: "1", ANTHROPIC_BASE_URL: "http://127.0.0.1:8787/local", ANTHROPIC_MODEL: "qwen-local" },
     });
     expect(files.get(CLAUDE)).not.toMatch(/atag_|serve-key/);
@@ -123,12 +123,12 @@ describe("launch --config for Codex", () => {
   it("adds the provider in marked blocks, disables the old top-level model, and --revert restores the file", () => {
     const { fs, files } = memoryFs({ [CODEX]: original });
     const r = applyLaunchConfig("/state", "codex", spec("codex"), fs);
-    expect(r.ok && r.lines.join("\n")).toContain("export ATOMIC_AGENT_TOKEN=");
+    expect(r.ok && r.lines.join("\n")).toContain("export FORGEWORKS_TOKEN=");
     const text = files.get(CODEX) ?? "";
     expect(text.indexOf('model_provider = "atomic"')).toBeLessThan(text.indexOf("[mcp_servers.x]"));
     expect(text).toContain(`${TOML_DISABLED}model = "gpt-5"`);
     expect(text).toContain('base_url = "http://127.0.0.1:8787/local/v1"');
-    expect(text).toContain('env_key = "ATOMIC_AGENT_TOKEN"');
+    expect(text).toContain('env_key = "FORGEWORKS_TOKEN"');
     revertLaunchConfig("/state", "codex", fs);
     expect(files.get(CODEX)).toBe(original);
   });
@@ -159,10 +159,10 @@ describe("launch --config for Qwen Code (ATO-2449)", () => {
     const before = { modelProviders: { openai: [{ id: "gpt", baseUrl: "https://api.openai.com/v1", envKey: "OPENAI_API_KEY" }] }, theme: "x" };
     const { fs, files } = memoryFs({ [QWEN]: JSON.stringify(before) });
     const r = applyLaunchConfig("/state", "qwen", spec("qwen"), fs);
-    expect(r.ok && r.lines.join("\n")).toContain("export ATOMIC_AGENT_TOKEN=");
+    expect(r.ok && r.lines.join("\n")).toContain("export FORGEWORKS_TOKEN=");
     const written = JSON.parse(files.get(QWEN) ?? "{}");
     expect(written.modelProviders.openai.map((p: { id: string }) => p.id)).toEqual(["qwen-local", "gpt"]);
-    expect(written.modelProviders.openai[0]).toMatchObject({ baseUrl: "http://127.0.0.1:8787/local/v1", envKey: "ATOMIC_AGENT_TOKEN" });
+    expect(written.modelProviders.openai[0]).toMatchObject({ baseUrl: "http://127.0.0.1:8787/local/v1", envKey: "FORGEWORKS_TOKEN" });
     expect(written.security.auth.selectedType).toBe("openai");
     expect(written.model.name).toBe("qwen-local");
     revertLaunchConfig("/state", "qwen", fs);

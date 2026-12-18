@@ -1,6 +1,6 @@
 /**
  * The options of the usage report (ATO-2352, ATO-2442), shared by
- * `atomic-agent usage` and the TUI's `/usage`, so both take the same
+ * `forgeworks-ai usage` and the TUI's `/usage`, so both take the same
  * words. Precedent: OpenCode `stats --days N --tools --models
  * --project`, `ccusage daily --json`.
  */

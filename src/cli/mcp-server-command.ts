@@ -1,5 +1,5 @@
 /**
- * `atomic-agent mcp-server` (ATO-549): the agent as an MCP server over
+ * `forgeworks-ai mcp-server` (ATO-549): the agent as an MCP server over
  * stdio, so Claude Code, Codex, Cursor and other MCP clients can search
  * its memory and read its skills.
  *
@@ -12,7 +12,7 @@
 import { join } from "node:path";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { getConfig } from "../config/index.js";
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import { ApprovalGate } from "../approval/approval-gate.js";
 import { ApprovalRulesStore } from "../approval/approval-rules-store.js";
 import { MemoryStore } from "../memory/memory-store.js";
@@ -53,8 +53,8 @@ import {
  */
 export function buildMcpServeApprovals(
   config: {
-    agent: Pick<AtomicAgentConfig["agent"], "approvalLevel">;
-    paths: Pick<AtomicAgentConfig["paths"], "stateDir">;
+    agent: Pick<ForgeworksAIConfig["agent"], "approvalLevel">;
+    paths: Pick<ForgeworksAIConfig["paths"], "stateDir">;
   },
   warn: (message: string) => void = () => undefined,
   policy: () => EffectivePolicy = activePolicy,
@@ -87,7 +87,7 @@ export async function mcpServerCommand(args: string[]): Promise<number> {
 
   const config = getConfig();
   const warn = (message: string): void => {
-    process.stderr.write(`atomic-agent mcp-server: ${message}\n`);
+    process.stderr.write(`forgeworks-ai mcp-server: ${message}\n`);
   };
   const closers: Array<() => void> = [];
   try {

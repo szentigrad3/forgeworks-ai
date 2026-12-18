@@ -16,7 +16,7 @@ import {
 import { formatScanFindings } from "./skill-install-confirm.js";
 
 export const UPDATE_USAGE =
-  "usage: atomic-agent skill update [<name>...] [--check] [--yes] [--acknowledge-risk] | skill update --rollback <name>";
+  "usage: forgeworks-ai skill update [<name>...] [--check] [--yes] [--acknowledge-risk] | skill update --rollback <name>";
 
 export interface UpdateCommandDeps {
   /** Defaults to stdin *and* stdout being a TTY. */
@@ -98,7 +98,7 @@ export async function handleUpdate(
   const interactive = isTTY();
   if (!optedIn && !interactive) {
     process.stdout.write(
-      `${outdated.length} skill update${outdated.length === 1 ? "" : "s"} available; nothing was replaced. Run \`atomic-agent skill update --yes\` to install ${outdated.length === 1 ? "it" : "them"}.\n`,
+      `${outdated.length} skill update${outdated.length === 1 ? "" : "s"} available; nothing was replaced. Run \`forgeworks-ai skill update --yes\` to install ${outdated.length === 1 ? "it" : "them"}.\n`,
     );
     return failed ? 1 : 0;
   }

@@ -46,7 +46,7 @@ export function loadPluginMcpServers(
       const dataDir = pluginDataDir(stateDir, bundle.name);
       const keys = userKeyRefs(raw);
       if (keys.length > 0 && record.runsCodeAccepted !== true) {
-        skipped.push({ plugin: bundle.name, server: serverName, reason: `reads your keys (${keys.join(", ")}); allow code for this plugin first (atomic-agent plugin allow-code ${bundle.name})` });
+        skipped.push({ plugin: bundle.name, server: serverName, reason: `reads your keys (${keys.join(", ")}); allow code for this plugin first (forgeworks-ai plugin allow-code ${bundle.name})` });
         continue;
       }
       const unset: string[] = [];
@@ -60,7 +60,7 @@ export function loadPluginMcpServers(
       if (mapped.kind === "skip") { skipped.push({ plugin: bundle.name, server: serverName, reason: mapped.reason }); continue; }
       // A stdio server is a program started on this computer: only with the user's consent.
       if (mapped.server.transport.kind === "stdio" && record.runsCodeAccepted !== true) {
-        skipped.push({ plugin: bundle.name, server: serverName, reason: "runs a local program; allow code for this plugin first (atomic-agent plugin allow-code <name>)" });
+        skipped.push({ plugin: bundle.name, server: serverName, reason: "runs a local program; allow code for this plugin first (forgeworks-ai plugin allow-code <name>)" });
         continue;
       }
       if (JSON.stringify(raw).includes("PLUGIN_DATA")) mkdirSync(dataDir, { recursive: true });

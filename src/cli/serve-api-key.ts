@@ -4,13 +4,13 @@ import { join } from "node:path";
 import { ensureSecretKeyFile } from "../local-llm/server/managed-api-key.js";
 
 /**
- * The API key `atomic-agent serve` requires on every authenticated route.
+ * The API key `forgeworks-ai serve` requires on every authenticated route.
  *
  * Serve never runs without one, on loopback too: any program on this
  * machine (a command the agent itself runs, a script, another user's
  * process) can reach a loopback port, and without a key it could drive
  * the agent and every tool it has. When the operator passes no key
- * (`--api-key`, `ATOMIC_AGENT_API_KEY`), serve uses the one in
+ * (`--api-key`, `FORGEWORKS_API_KEY`), serve uses the one in
  * `<stateDir>/serve-api.key`, generated on the first run and reused after,
  * the way Jupyter generates its token and LM Studio its API token.
  *
@@ -29,7 +29,7 @@ export function serveApiKeyPath(stateDir: string): string {
 }
 
 export type ServeApiKey =
-  /** The operator's own key: `--api-key` or `ATOMIC_AGENT_API_KEY`. */
+  /** The operator's own key: `--api-key` or `FORGEWORKS_API_KEY`. */
   | { readonly key: string; readonly source: "given" }
   /** The key in the state dir; `created` when this run wrote it. */
   | { readonly key: string; readonly source: "file"; readonly path: string; readonly created: boolean };
@@ -51,7 +51,7 @@ export function resolveServeApiKey(
     return {
       error:
         `no API key given, and the key file ${path} could not be read or created. ` +
-        "Fix its permissions, or pass --api-key <token> (or set ATOMIC_AGENT_API_KEY)",
+        "Fix its permissions, or pass --api-key <token> (or set FORGEWORKS_API_KEY)",
     };
   }
   return { key, source: "file", path, created: !existed };
@@ -72,11 +72,11 @@ export function serveApiKeyNotice(
 ): string {
   if (key.source === "given") return "";
   const lines = [
-    `[atomic-agent] serve API key ${key.created ? "generated" : "read"} from ${key.path}; ` +
-      "send it as 'Authorization: Bearer <key>' (print it with: atomic-agent serve --print-api-key)\n",
+    `[forgeworks-ai] serve API key ${key.created ? "generated" : "read"} from ${key.path}; ` +
+      "send it as 'Authorization: Bearer <key>' (print it with: forgeworks-ai serve --print-api-key)\n",
   ];
   if (interactive) {
-    lines.push(`[atomic-agent] panel: ${baseUrl}/panel#key=${encodeURIComponent(key.key)}\n`);
+    lines.push(`[forgeworks-ai] panel: ${baseUrl}/panel#key=${encodeURIComponent(key.key)}\n`);
   }
   return lines.join("");
 }

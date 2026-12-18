@@ -11,10 +11,10 @@ import { CodexSource, type CodexSessionMeta } from "../codex/codex-source.js";
 import { mapCodexSession } from "../codex/map-session.js";
 
 /**
- * Read side of `atag handoff`: find the fresh sessions of another coding
+ * Read side of `fai handoff`: find the fresh sessions of another coding
  * agent and turn one into a native `SessionState`. It reuses the import
  * readers (`ClaudeCodeSource`, `CodexSource`) and mappers unchanged, so a
- * handoff and an `atag import` see the same transcript.
+ * handoff and an `fai import` see the same transcript.
  */
 
 /** Agents a task can be handed off from. */
@@ -34,7 +34,7 @@ export function isHandoffAgent(value: string): value is HandoffAgent {
 
 /**
  * The agent's state dir: `--source` wins, then the same env vars
- * `atag import` reads, then the home default.
+ * `fai import` reads, then the home default.
  */
 export function defaultHandoffSourceDir(
   agent: HandoffAgent,

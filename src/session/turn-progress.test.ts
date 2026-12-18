@@ -67,7 +67,7 @@ describe("SessionStore turn checkpoints", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-progress-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-progress-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file, turnOwnerProbe: probe(100) });
   });

@@ -12,7 +12,7 @@
  */
 
 /** Env var the child git process reads the token from. Never exported to `process.env`. */
-export const GIT_CREDENTIAL_ENV = "ATOMIC_AGENT_GIT_CREDENTIAL";
+export const GIT_CREDENTIAL_ENV = "FORGEWORKS_GIT_CREDENTIAL";
 
 /** The hub's env var for the token — the name `gh` and the skills hub read too. */
 export const GITHUB_TOKEN_ENV = "GITHUB_TOKEN";

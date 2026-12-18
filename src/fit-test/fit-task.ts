@@ -12,7 +12,7 @@
  * change bumps {@link FIT_TASK_SET_VERSION}.
  */
 
-export const FIT_TASK_SET_KIND = "atomic-agent.fit-task-set";
+export const FIT_TASK_SET_KIND = "forgeworks-ai.fit-task-set";
 export const FIT_TASK_SET_VERSION = 1;
 
 /** A subset of the eval harness's `EvalCategory`. */

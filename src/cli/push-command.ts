@@ -10,14 +10,14 @@ import {
 } from "../notifications/index.js";
 
 /**
- * ATO-1129 — `atomic-agent push`: phone notifications through ntfy, no
+ * ATO-1129 — `forgeworks-ai push`: phone notifications through ntfy, no
  * bot to set up. `on` mints a random topic (kept on later `on`s), the
  * operator subscribes to it in the ntfy app, and finished long turns,
  * failed turns, waiting approvals, `--notify push` tasks and downloads
  * ping the phone.
  */
 const HELP = [
-  "Usage: atomic-agent push <command>",
+  "Usage: forgeworks-ai push <command>",
   "",
   "Phone notifications through ntfy (https://ntfy.sh or your own server).",
   "Install the ntfy app on the phone and subscribe to the topic `on` prints.",
@@ -32,7 +32,7 @@ const HELP = [
   "waiting, and `task create` / `overnight` / `models pull --background` with",
   "--notify push. Each carries a title and the first 200 characters of the answer,",
   "never tool output. A protected topic takes an access token: put NTFY_TOKEN=<token>",
-  "in the .env of the data folder (`atomic-agent data path`).",
+  "in the .env of the data folder (`forgeworks-ai data path`).",
 ].join("\n");
 
 export interface PushCommandDeps {
@@ -78,7 +78,7 @@ export async function pushCommand(
         `push on${setup.newTopic ? " with a new topic" : ""}`,
         `  subscribe in the ntfy app: ${setup.subscribeUrl}`,
         `  ${pushPrivacyNote(setup.push)}`,
-        "  send a test ping: atomic-agent push test",
+        "  send a test ping: forgeworks-ai push test",
         "",
       ].join("\n"),
     );
@@ -95,7 +95,7 @@ export async function pushCommand(
     write(
       isPushReady(push)
         ? `push on → ${url}\n`
-        : `push off${url ? ` (topic kept: ${url})` : ""} · turn it on with: atomic-agent push on\n`,
+        : `push off${url ? ` (topic kept: ${url})` : ""} · turn it on with: forgeworks-ai push on\n`,
     );
     return 0;
   }
@@ -103,7 +103,7 @@ export async function pushCommand(
     const result = await sendPush({
       push,
       message: {
-        title: "Atomic Agent: test ping",
+        title: "Forgeworks AI: test ping",
         body: "Phone push works. Long turns, approvals and --notify push tasks will ping here.",
         tags: ["bell"],
       },

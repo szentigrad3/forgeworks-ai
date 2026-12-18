@@ -65,13 +65,13 @@ describe("IntegrationsOrchestrator — Web search (Exa), ATO-345", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "integrations-exa-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.EXA_API_KEY;
     resetConfigCache();
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.EXA_API_KEY;
     resetConfigCache();
     vi.restoreAllMocks();

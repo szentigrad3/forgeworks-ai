@@ -6,7 +6,7 @@ import { EMPTY_SECRET_SOURCES } from "../config/secret-refs.js";
 import type { DoctorContext } from "./doctor-checks.js";
 import { createSecretRefsCheck } from "./doctor-secret-refs.js";
 
-// ATO-2530: atag doctor resolves each saved reference and reports by name.
+// ATO-2530: fai doctor resolves each saved reference and reports by name.
 // op and bw are faked; nothing real runs.
 const VALUE = "Doctor9Secret8Value7";
 const ctx = { stateDir: "/state" } as DoctorContext;

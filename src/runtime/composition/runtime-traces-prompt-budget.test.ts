@@ -21,7 +21,7 @@ describe("llm_failure report carries the last prompt's budget (ATO-1678)", () =>
   let stateDir: string;
   beforeEach(async () => {
     stateDir = await mkdtemp(join(tmpdir(), "atomic-traces-budget-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     resetConfigCache();
   });
   afterEach(async () => {

@@ -22,7 +22,7 @@ describe("models start: a model newer than the engine", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-too-old-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     useModel("qwen-3.5-4b");
     stderr = [];
@@ -32,13 +32,13 @@ describe("models start: a model newer than the engine", () => {
     });
   });
 
-  /** The failure line only: a first run may print "[atomic-agent] created default config…" ahead of it. */
+  /** The failure line only: a first run may print "[forgeworks-ai] created default config…" ahead of it. */
   const failureLine = () => stderr.join("").split("\n").find((l) => l.startsWith("models start failed: "));
 
   afterEach(() => {
     vi.restoreAllMocks();
     vi.mocked(runLocalModelsStart).mockReset();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -54,7 +54,7 @@ describe("models start: a model newer than the engine", () => {
     writeFileSync(log, text);
   }
 
-  const RUN = "[atomic-agent] launch: model qwen-3.5-4b (qwen35, 32 layers, trained context 262144)\n";
+  const RUN = "[forgeworks-ai] launch: model qwen-3.5-4b (qwen35, 32 layers, trained context 262144)\n";
   const QWEN4 = "llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'\n";
 
   /** The start writes its run to the log, then fails with Core's words, which do not repeat llama.cpp's line. */

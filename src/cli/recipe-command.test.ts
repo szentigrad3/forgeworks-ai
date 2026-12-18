@@ -25,11 +25,11 @@ function run(args: string[], files: Record<string, string> = {}, stdin = "") {
   return code.then((c) => ({ code: c, out, err, read }));
 }
 
-describe("atag recipe (ATO-1070)", () => {
+describe("fai recipe (ATO-1070)", () => {
   it("prints help", async () => {
     const r = await run(["--help"]);
     expect(r.code).toBe(0);
-    expect(r.out).toContain("atomic-agent recipe check <file|-|atomicagent://recipe/open?...> [--json]");
+    expect(r.out).toContain("forgeworks-ai recipe check <file|-|atomicagent://recipe/open?...> [--json]");
   });
 
   it("checks a clean recipe and says what it will do", async () => {

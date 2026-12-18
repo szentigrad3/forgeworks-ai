@@ -20,7 +20,7 @@ describe("runtime trace ownership and deferred event routing", () => {
   let stateDir: string;
   beforeEach(async () => {
     stateDir = await mkdtemp(join(tmpdir(), "atomic-runtime-traces-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     resetConfigCache();
   });
   afterEach(async () => {

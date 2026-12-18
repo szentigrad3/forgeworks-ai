@@ -63,8 +63,8 @@ export const INSTALL_CHANNELS = [
 ] as const;
 export type InstallChannel = (typeof INSTALL_CHANNELS)[number];
 
-export const INSTALL_CHANNEL_ENV = "ATOMIC_AGENT_INSTALL_CHANNEL";
-export const DESKTOP_VERSION_ENV = "ATOMIC_AGENT_DESKTOP_VERSION";
+export const INSTALL_CHANNEL_ENV = "FORGEWORKS_INSTALL_CHANNEL";
+export const DESKTOP_VERSION_ENV = "FORGEWORKS_DESKTOP_VERSION";
 /** Marker file written by `scripts/install.sh` / `install.ps1`. */
 export const INSTALL_CHANNEL_FILE = "install-channel";
 
@@ -90,7 +90,7 @@ export const INSTALL_SOURCE_TAGS = [
 ] as const;
 export type InstallSourceTag = (typeof INSTALL_SOURCE_TAGS)[number];
 
-export const INSTALL_SOURCE_ENV = "ATOMIC_AGENT_INSTALL_SOURCE";
+export const INSTALL_SOURCE_ENV = "FORGEWORKS_INSTALL_SOURCE";
 /**
  * Marker file written by the install scripts in the state dir. Not to be
  * confused with the Linux package marker of the same name beside the
@@ -201,12 +201,12 @@ export function resolveAnalyticsDimensions(options: {
  * Whether the *other* surface has ever run on this machine, judged by a
  * separate state dir: the desktop agent looks for the terminal state
  * dir's `analytics.json`, the terminal looks for the desktop's legacy
- * `~/.atomic-agent-desktop` one (desktop builds before 0.0.3). Only a
+ * `~/.forgeworks-ai-desktop` one (desktop builds before 0.0.3). Only a
  * boolean leaves the machine. Uses the home-based default dirs; always
  * `false` under the test runner so the suite never depends on the
  * developer's home.
  *
- * Since Desktop 0.0.3 both surfaces share `~/.atomic-agent`, so for the
+ * Since Desktop 0.0.3 both surfaces share `~/.forgeworks-ai`, so for the
  * desktop the "other" dir is usually its own: pass `ownStateDir` and a
  * dir equal to it is never counted (it would always read `true`). The
  * shared-folder case is answered by the per-surface flags in the state
@@ -230,7 +230,7 @@ export function otherSurfaceAnalyticsExists(
 ): boolean {
   const otherDir = join(
     home,
-    surface === "desktop" ? ".atomic-agent" : ".atomic-agent-desktop",
+    surface === "desktop" ? ".forgeworks-ai" : ".forgeworks-ai-desktop",
   );
   if (ownStateDir !== undefined && resolve(ownStateDir) === resolve(otherDir)) {
     return false;

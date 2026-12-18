@@ -19,7 +19,7 @@ const realClock: IdleClock = {
 export function idlePromptInput(base: Record<string, unknown>): Record<string, unknown> {
   return {
     ...base,
-    message: "Atomic Agent is waiting for your input",
+    message: "Forgeworks AI is waiting for your input",
     title: "Waiting for input",
     notification_type: IDLE_PROMPT_TYPE,
   };

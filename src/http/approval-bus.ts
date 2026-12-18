@@ -5,7 +5,7 @@ import type { ApprovalRequest } from "../approval/approval-gate.js";
  * `runtime.handlers.onApprovalRequest` to `ApprovalBus.publish` and any
  * number of subscribers (SSE connections, test probes, loggers) can
  * observe those events via `subscribe`. Single-process, single-writer —
- * approvals do not need cross-worker coordination in atomic-agent.
+ * approvals do not need cross-worker coordination in forgeworks-ai.
  */
 export type ApprovalListener = (request: ApprovalRequest) => void;
 

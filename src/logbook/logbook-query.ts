@@ -2,7 +2,7 @@ import { dayKey, dayKeyOffset, isDayKey, minuteOfDay, type LogbookEntry } from "
 
 /**
  * Reading the logbook back: which day, which part of it, which words.
- * Shared by the `logbook.query` tool and `atomic-agent logbook today|show`,
+ * Shared by the `logbook.query` tool and `forgeworks-ai logbook today|show`,
  * so "what did I do yesterday afternoon" means the same window in both.
  */
 export const DAY_PARTS: Readonly<Record<string, readonly [number, number]>> = {

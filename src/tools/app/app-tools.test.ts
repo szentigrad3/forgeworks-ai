@@ -38,7 +38,7 @@ function gate(approved: boolean) {
 // install: fs_write_home for a write, fs_trash for a delete.
 function options(extra: Partial<AppToolOptions> = {}): AppToolOptions {
   const homeDir = mkdtempSync(join(tmpdir(), "atomic-app-tools-home-"));
-  const stateDir = join(homeDir, ".atomic-agent");
+  const stateDir = join(homeDir, ".forgeworks-ai");
   mkdirSync(stateDir);
   return { stateDir, homeDir, approvals: gate(true), approvalRequired: true, now: () => Date.UTC(2026, 10, 27), ...extra };
 }

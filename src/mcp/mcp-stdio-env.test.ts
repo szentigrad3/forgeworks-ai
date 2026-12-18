@@ -10,7 +10,7 @@ const AGENT_ENV: NodeJS.ProcessEnv = {
   EXA_API_KEY: "leak-exa",
   TELEGRAM_BOT_TOKEN: "leak-telegram",
   ANTHROPIC_API_KEY: "leak-anthropic",
-  ATOMIC_AGENT_STATE_DIR: "/home/op/.atomic-agent",
+  FORGEWORKS_STATE_DIR: "/home/op/.forgeworks-ai",
 };
 
 describe("buildMcpStdioEnv (ATO-346)", () => {

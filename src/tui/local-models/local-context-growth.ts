@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import {
   decideContextGrowth,
   readLaunchRecord,
@@ -27,7 +27,7 @@ export interface LocalContextGrowthStep {
  * down or was started by an older build is never grown.
  */
 export function planLocalContextGrowth(
-  cfg: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  cfg: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   promptTokens: number | null | undefined,
   readRecord: (dataDir: string) => LaunchRecord | null = (dataDir) =>
     readLaunchRecord(dataDir, readRunningPid(dataDir)),

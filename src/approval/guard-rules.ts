@@ -1,6 +1,6 @@
 /**
  * Plain-text security rules (ATO-2111): `<stateDir>/guard.md`, written by
- * the person, and `<workdir>/.atomic-agent/guard.md` for one project. A
+ * the person, and `<workdir>/.forgeworks-ai/guard.md` for one project. A
  * file that exists (and holds rule text) turns the guard on; the
  * reviewer (`guard-review.ts`) then checks every call of a listed tool
  * against the rules before it runs.
@@ -149,7 +149,7 @@ export function getGuardPath(stateDir: string): string {
 }
 
 export function getProjectGuardPath(workdir: string): string {
-  return join(workdir, ".atomic-agent", GUARD_FILE_NAME);
+  return join(workdir, ".forgeworks-ai", GUARD_FILE_NAME);
 }
 
 interface CachedFile {

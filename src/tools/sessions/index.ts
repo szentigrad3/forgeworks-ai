@@ -32,7 +32,7 @@ export interface RegisterSessionToolsOptions extends DangerousToolOptions {
   createSession(input?: { metadata?: Record<string, unknown>; workingDir?: string }): SessionState;
   defaultMaxAttempts: number;
   /**
-   * `tasks.sessionToolsEnabled` (env `ATOMIC_AGENT_SESSION_TOOLS_ENABLED`,
+   * `tasks.sessionToolsEnabled` (env `FORGEWORKS_SESSION_TOOLS_ENABLED`,
    * default off) and `tasks.enabled`: a send is a queued task, so without
    * the task queue there is nothing to deliver it.
    */

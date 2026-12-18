@@ -4,7 +4,7 @@ import { originAllowed } from "./loopback-guard.js";
 
 /**
  * The `Origin` check of `/mcp` (route-mcp-endpoint.ts), the only place
- * that reads `ATOMIC_AGENT_ALLOWED_ORIGINS` (ATO-2475).
+ * that reads `FORGEWORKS_ALLOWED_ORIGINS` (ATO-2475).
  *
  * The MCP Streamable HTTP spec says a server must validate `Origin` to
  * stop DNS rebinding, and the official SDK transport takes an
@@ -20,7 +20,7 @@ import { originAllowed } from "./loopback-guard.js";
  *   `*`, are ignored: `https://app.example*` would also match
  *   `https://app.example.evil.test`, and `*` would turn the spec's check off.
  */
-export const ALLOWED_ORIGINS_ENV = "ATOMIC_AGENT_ALLOWED_ORIGINS";
+export const ALLOWED_ORIGINS_ENV = "FORGEWORKS_ALLOWED_ORIGINS";
 
 function normalize(origin: string): string {
   return origin.trim().replace(/\/$/, "").toLowerCase();
@@ -34,7 +34,7 @@ function wildcardPrefix(entry: string): string | null {
   return prefix;
 }
 
-/** Whether `ATOMIC_AGENT_ALLOWED_ORIGINS` in `env` lists `origin`. */
+/** Whether `FORGEWORKS_ALLOWED_ORIGINS` in `env` lists `origin`. */
 export function listedOrigin(origin: string, env: NodeJS.ProcessEnv): boolean {
   const raw = env[ALLOWED_ORIGINS_ENV];
   if (!raw) return false;
@@ -52,7 +52,7 @@ export function listedOrigin(origin: string, env: NodeJS.ProcessEnv): boolean {
   return false;
 }
 
-/** No `Origin`, a loopback one, or one `ATOMIC_AGENT_ALLOWED_ORIGINS` lists. */
+/** No `Origin`, a loopback one, or one `FORGEWORKS_ALLOWED_ORIGINS` lists. */
 export function mcpOriginAllowed(
   origin: string | null,
   env: NodeJS.ProcessEnv = process.env,

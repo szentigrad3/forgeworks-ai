@@ -17,7 +17,7 @@ describe("/api/project-trust", () => {
   afterEach(async () => { await harness.cleanup(); });
 
   function projectSkill(name: string): void {
-    const dir = join(harness.workingDir, ".atomic-agent", "skills", name);
+    const dir = join(harness.workingDir, ".forgeworks-ai", "skills", name);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "SKILL.md"), `---\nname: ${name}\ndescription: "${name}"\nversion: 0.1.0\n---\nBody`);
   }

@@ -154,10 +154,10 @@ describe("vision.describe follows the model, not the provider", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-vision-model-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-vision-model-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
     writeFileSync(join(workingDir, "shot.png"), PNG);
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
     resetModelVisionRejections();
     traffic = installFetch();
@@ -167,8 +167,8 @@ describe("vision.describe follows the model, not the provider", () => {
     vi.unstubAllGlobals();
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
     resetModelVisionRejections();
   });

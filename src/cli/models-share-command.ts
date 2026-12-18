@@ -12,7 +12,7 @@ import { readServeRecords, type ServeRecord } from "./serve-reaper.js";
 export { formatShareSummary } from "./models-share-reach.js";
 
 /**
- * `atomic-agent models share [--rotate] [--off] [--port <p>] [--json]`
+ * `forgeworks-ai models share [--rotate] [--off] [--port <p>] [--json]`
  * (ATO-2336): let other apps and devices use the local model.
  *
  * Turns `localModels.managed.share` on, makes the share key on first use
@@ -25,14 +25,14 @@ export { formatShareSummary } from "./models-share-reach.js";
 
 export const SHARE_HELP =
   [
-    "atomic-agent models share: let other apps and devices use the local model",
+    "forgeworks-ai models share: let other apps and devices use the local model",
     "",
     "Usage:",
-    "  atomic-agent models share [--local | --network] [--rotate] [--port <p>] [--json]",
-    "  atomic-agent models share --off",
+    "  forgeworks-ai models share [--local | --network] [--rotate] [--port <p>] [--json]",
+    "  forgeworks-ai models share --off",
     "",
     "Turns sharing on and prints the base URL and the key to paste into an",
-    `OpenAI-compatible app. \`atomic-agent serve\` then answers ${RAW_MODEL_PREFIX}/models and`,
+    `OpenAI-compatible app. \`forgeworks-ai serve\` then answers ${RAW_MODEL_PREFIX}/models and`,
     `${RAW_MODEL_PREFIX}/chat/completions with the bare model (no agent, no tools), only`,
     "for that key, one request at a time.",
     "",
@@ -44,7 +44,7 @@ export const SHARE_HELP =
     "  --port <p>   The shared model's port, saved as localModels.managed.sharePort (default 8787)",
     "  --json       Print { enabled, mode, listening, key, urls, keyPath } instead",
     "",
-    "It answers only while atomic-agent serve (or the desktop app) runs.",
+    "It answers only while forgeworks-ai serve (or the desktop app) runs.",
     "A serve that itself listens on <port> answers there. In --local mode only apps on",
     "this computer get an answer, also from a serve started with --host 0.0.0.0.",
   ].join("\n") + "\n";

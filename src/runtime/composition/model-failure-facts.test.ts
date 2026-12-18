@@ -1,21 +1,21 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { repeatedEmptyCompletionError } from "../../agent/empty-completion-recovery.js";
 import { ModelError } from "../../llm/index.js";
 import { describeLlmFailure } from "./llm-failure-context.js";
 import { readCompletionFacts, serverKindOf } from "./model-failure-facts.js";
 
 /** Only the fields the description reads. */
-function config(providers: Array<{ id: string; kind: string; baseUrl?: string; url?: string }>, active: string): AtomicAgentConfig {
+function config(providers: Array<{ id: string; kind: string; baseUrl?: string; url?: string }>, active: string): ForgeworksAIConfig {
   return {
     llm: { activeTextProvider: active, providers, activeEmbeddingProvider: "local-llama-embed", toolTransport: "auto" },
     localModels: { mode: "managed", url: "http://127.0.0.1:8080", managed: { engine: "atomic-core" } },
     paths: { localModelsDataDir: "/state/models" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
-function deps(cfg: AtomicAgentConfig) {
+function deps(cfg: ForgeworksAIConfig) {
   return { readConfig: () => cfg, readDaemonPidState: vi.fn(() => "alive" as const) };
 }
 

@@ -19,7 +19,7 @@ const DEFAULT_LAST = 10;
 const SESSIONS_SCANNED = 50;
 
 const USAGE =
-  "usage: atomic-agent models tasks collect [--last <n>] [--out <file>] [--json]\n";
+  "usage: forgeworks-ai models tasks collect [--last <n>] [--out <file>] [--json]\n";
 
 export function parseLastFlag(args: string[]): number | "invalid" {
   const raw = readCliOption(args, "--last");

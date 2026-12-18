@@ -3,7 +3,7 @@
  * is not this file's code: a JSON catalog the operator drops in the
  * state directory, and/or one fetched from a URL. The URL defaults to
  * our own hosted JSON (`DEFAULT_EXTERNAL_CATALOG_URL`, this format);
- * `ATOMIC_AGENT_MODEL_CATALOG_URL` overrides it. Until the site hosts
+ * `FORGEWORKS_MODEL_CATALOG_URL` overrides it. Until the site hosts
  * that file the default answers 404, and a refresh then keeps what it
  * had (the curated list) without reporting an error.
  *
@@ -53,12 +53,12 @@ export const EXTERNAL_CATALOG_FILENAME = "models-catalog.json";
 /** Last good answer of the configured URL, in the state directory. */
 export const EXTERNAL_CATALOG_CACHE_FILENAME = "models-catalog.cache.json";
 /** Overrides the default catalog URL. */
-export const EXTERNAL_CATALOG_URL_ENV = "ATOMIC_AGENT_MODEL_CATALOG_URL";
+export const EXTERNAL_CATALOG_URL_ENV = "FORGEWORKS_MODEL_CATALOG_URL";
 /**
  * Our own hosted catalog, in the format above (ATO-27). Hosted by the
- * site (atomicagent.io); a 404 or 410 from it means "not published yet".
+ * site (forgeworks.ai); a 404 or 410 from it means "not published yet".
  */
-export const DEFAULT_EXTERNAL_CATALOG_URL = "https://atomicagent.io/models-catalog.json";
+export const DEFAULT_EXTERNAL_CATALOG_URL = "https://forgeworks.ai/models-catalog.json";
 /** Ids of catalog entries; the `custom-` prefix keeps the typed id wall. */
 export const EXTERNAL_ID_PREFIX = "custom-catalog-";
 
@@ -243,7 +243,7 @@ export function loadExternalCatalog(stateDir: string): ExternalCatalog {
 }
 
 /**
- * The catalog URL: the override in `ATOMIC_AGENT_MODEL_CATALOG_URL`, or
+ * The catalog URL: the override in `FORGEWORKS_MODEL_CATALOG_URL`, or
  * our own when it is unset or blank. An override that is not https is
  * refused (`null`) rather than silently swapped for the default.
  */

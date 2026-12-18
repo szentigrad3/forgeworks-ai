@@ -279,7 +279,7 @@ export function mcpAppsClientExtension(): Record<string, { mimeTypes: string[] }
  * nothing to draw a page in, so it stays off there. `1`, `true`, `yes` and
  * `on` (any case) turn it on; anything else, or unset, leaves it off.
  */
-export const MCP_APPS_UI_ENV = "ATOMIC_AGENT_MCP_APPS_UI";
+export const MCP_APPS_UI_ENV = "FORGEWORKS_MCP_APPS_UI";
 
 /** True when `env` asks for MCP Apps pages (`McpClientDeps.appsUi`). */
 export function mcpAppsUiFromEnv(env: NodeJS.ProcessEnv = process.env): boolean {

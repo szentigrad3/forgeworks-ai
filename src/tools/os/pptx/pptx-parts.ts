@@ -208,7 +208,7 @@ export function appPropsXml(slideCount: number, notesCount: number): string {
   return (
     XML_HEAD +
     '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">' +
-    "<Application>Atomic Agent</Application>" +
+    "<Application>Forgeworks AI</Application>" +
     "<PresentationFormat>Widescreen</PresentationFormat>" +
     `<Slides>${slideCount}</Slides><Notes>${notesCount}</Notes>` +
     "</Properties>"

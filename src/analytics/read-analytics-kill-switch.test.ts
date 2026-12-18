@@ -7,11 +7,11 @@ describe("isAnalyticsKilledByEnv", () => {
     expect(isAnalyticsKilledByEnv({})).toBe(false);
   });
 
-  it("honours ATOMIC_AGENT_ANALYTICS=off and its synonyms", () => {
+  it("honours FORGEWORKS_ANALYTICS=off and its synonyms", () => {
     for (const v of ["off", "0", "false", "no", "disabled", " OFF "]) {
-      expect(isAnalyticsKilledByEnv({ ATOMIC_AGENT_ANALYTICS: v }), v).toBe(true);
+      expect(isAnalyticsKilledByEnv({ FORGEWORKS_ANALYTICS: v }), v).toBe(true);
     }
-    expect(isAnalyticsKilledByEnv({ ATOMIC_AGENT_ANALYTICS: "on" })).toBe(false);
+    expect(isAnalyticsKilledByEnv({ FORGEWORKS_ANALYTICS: "on" })).toBe(false);
   });
 
   // ATO-1189: the cross-tool DO_NOT_TRACK convention turns both off too.
@@ -27,14 +27,14 @@ describe("isAnalyticsKilledByEnv", () => {
     }
   });
 
-  it("DO_NOT_TRACK wins over ATOMIC_AGENT_ANALYTICS=on", () => {
-    expect(isAnalyticsKilledByEnv({ DO_NOT_TRACK: "1", ATOMIC_AGENT_ANALYTICS: "on" })).toBe(true);
+  it("DO_NOT_TRACK wins over FORGEWORKS_ANALYTICS=on", () => {
+    expect(isAnalyticsKilledByEnv({ DO_NOT_TRACK: "1", FORGEWORKS_ANALYTICS: "on" })).toBe(true);
   });
 });
 
 describe("isDoNotTrackSet", () => {
   it("reads only DO_NOT_TRACK", () => {
     expect(isDoNotTrackSet({ DO_NOT_TRACK: "1" })).toBe(true);
-    expect(isDoNotTrackSet({ ATOMIC_AGENT_ANALYTICS: "off" })).toBe(false);
+    expect(isDoNotTrackSet({ FORGEWORKS_ANALYTICS: "off" })).toBe(false);
   });
 });

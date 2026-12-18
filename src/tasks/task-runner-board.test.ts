@@ -45,7 +45,7 @@ describe("TaskRunner and the task board", () => {
 
   beforeEach(() => {
     calls = [];
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-runner-board-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-runner-board-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-1", workingDir: "/tmp/work" });
     onTurn = async () => "reply";

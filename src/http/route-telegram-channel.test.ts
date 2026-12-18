@@ -48,7 +48,7 @@ describe("GET /api/telegram/channel bot identity (ATO-2520)", () => {
 });
 
 describe("otherPollerOf (ATO-758)", () => {
-  it("names the other atomic-agent on this computer from the lock", () => {
+  it("names the other forgeworks-ai on this computer from the lock", () => {
     expect(otherPollerOf(formatChannelLockHeld(4242))).toEqual({ where: "this_computer", pid: 4242 });
   });
 

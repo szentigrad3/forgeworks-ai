@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { recordProjectTrust } from "../config/skill-policy-commands.js";
 import type { ProjectTrustRecord } from "../config/skills-config.js";
 import { commandTrust, instructionTrust, projectTrustHint, skillTrust, trustKey, type ProjectItemTrust } from "../skills/project-trust.js";
@@ -64,7 +64,7 @@ interface Inventory {
  * a name a global skill shadows is not loaded from the project and is not
  * asked about. Skills count only while project skills are switched on.
  */
-function inventory(config: AtomicAgentConfig, workingDir: string): Inventory {
+function inventory(config: ForgeworksAIConfig, workingDir: string): Inventory {
   const scan = loadWorkspaceSkills(workingDir, { globalDir: config.paths.globalSkillsDir, projectDirName: config.paths.projectSkillsDirName,
     configFile: config.paths.userConfigFile, defaults: config.skills }, true);
   const skills = scan.projectSkillsEnabled ? scan.entries.filter(e => e.record.source === "project").map(e => e.record.manifest.name) : [];
@@ -131,7 +131,7 @@ export function describeProjectTrustQuestion(
   return `This folder has ${list}. Trust ${total === 1 ? "it" : "them"}?`;
 }
 
-export function inspectProjectTrust(config: AtomicAgentConfig, workingDir: string): ProjectTrustStatus {
+export function inspectProjectTrust(config: ForgeworksAIConfig, workingDir: string): ProjectTrustStatus {
   return status(inventory(config, workingDir));
 }
 
@@ -139,7 +139,7 @@ export function inspectProjectTrust(config: AtomicAgentConfig, workingDir: strin
  * Answer the pending question. Only the items it asked about are recorded;
  * `questionId` must match the current pending set or nothing is written.
  */
-export function answerProjectTrust(config: AtomicAgentConfig, workingDir: string, answer: ProjectTrustAnswer, questionId: string): ProjectTrustStatus {
+export function answerProjectTrust(config: ForgeworksAIConfig, workingDir: string, answer: ProjectTrustAnswer, questionId: string): ProjectTrustStatus {
   const { status: current, pendingCommandKeys } = evaluate(inventory(config, workingDir));
   if (current.questionId === null) return current;
   if (current.questionId !== questionId) throw new ProjectTrustConflictError(current);
@@ -152,7 +152,7 @@ export function answerProjectTrust(config: AtomicAgentConfig, workingDir: string
  * `skill project on|off --workspace`: an explicit operator decision about
  * everything the folder ships now, including items answered earlier.
  */
-export function setProjectTrust(config: AtomicAgentConfig, workingDir: string, trusted: boolean): ProjectTrustStatus {
+export function setProjectTrust(config: ForgeworksAIConfig, workingDir: string, trusted: boolean): ProjectTrustStatus {
   const found = inventory(config, workingDir);
   recordProjectTrust(found.workingDir, trusted ? "trusted" : "declined",
     { skills: found.skills, instructions: found.instructions, commands: found.commands });

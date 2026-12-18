@@ -11,7 +11,7 @@ import {
 } from "../recipes/index.js";
 
 /**
- * ATO-1070 — `atag recipe check|link`: look at a recipe before it is used,
+ * ATO-1070 — `fai recipe check|link`: look at a recipe before it is used,
  * and turn a recipe file into the `atomicagent://recipe/open` link the
  * desktop opens. Read-only: nothing is run, sent or downloaded. A web
  * address is refused on purpose: a v1 recipe travels inside its link, so
@@ -19,8 +19,8 @@ import {
  */
 const HELP = [
   "Usage:",
-  "  atomic-agent recipe check <file|-|atomicagent://recipe/open?...> [--json]",
-  "  atomic-agent recipe link <file|->",
+  "  forgeworks-ai recipe check <file|-|atomicagent://recipe/open?...> [--json]",
+  "  forgeworks-ai recipe link <file|->",
   "",
   "A recipe is a shareable task: a title, an optional description, the task text",
   "with {{key}} placeholders, and up to 16 params, as YAML or JSON. Opening one puts",

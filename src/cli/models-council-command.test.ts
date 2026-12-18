@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { CompletionRequest, CompletionResult } from "../llm/provider/completion-types.js";
 import { fakeProvider } from "../llm/provider/fake-provider.fixture.js";
 import type { LlmProvider } from "../llm/provider/llm-provider.js";
@@ -15,7 +15,7 @@ const CONFIG = {
     providers: [{ id: "or", kind: "openrouter" }],
     toolTransport: "auto",
   },
-} as unknown as AtomicAgentConfig;
+} as unknown as ForgeworksAIConfig;
 
 const JUDGE_REPLY = [
   "## Agree",
@@ -66,7 +66,7 @@ function harness(providers: Record<string, LlmProvider>, refused: BuiltSpecs["re
     asked,
     deps: {
       config: CONFIG,
-      build: async (_config: AtomicAgentConfig, specs: ReadonlyArray<{ spec: string }>) => {
+      build: async (_config: ForgeworksAIConfig, specs: ReadonlyArray<{ spec: string }>) => {
         asked.push(specs.map((s) => s.spec));
         const map = new Map(Object.entries(providers).filter(([spec]) => specs.some((s) => s.spec === spec)));
         return { providers: map, refused };

@@ -10,13 +10,13 @@ import {
 import { formatUsageReportText } from "../session/usage-report-format.js";
 
 /**
- * ATO-2352, ATO-2442: `atag usage`: tokens and cloud cost per day,
+ * ATO-2352, ATO-2442: `fai usage`: tokens and cloud cost per day,
  * across every session, from `<stateDir>/usage-history.json`, with the
  * tool, project and session splits and the "saved by local" estimate.
  * Read-only. Precedent: `ccusage daily`, Claude Code `/usage`, OpenCode
  * `stats --days --tools --models --project`.
  */
-const HELP = usageHelp("atomic-agent usage");
+const HELP = usageHelp("forgeworks-ai usage");
 
 export interface UsageCommandDeps {
   write?: (text: string) => void;

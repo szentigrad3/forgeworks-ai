@@ -41,7 +41,7 @@ export const ru: Readonly<Record<MessageKey, string>> = {
 
   "onboarding.intro.pressAnyKey": "[ нажмите любую клавишу ]",
 
-  "onboarding.choose.explainer1": "atomic-agent работает с моделями тремя способами. Выбор не навсегда:",
+  "onboarding.choose.explainer1": "forgeworks-ai работает с моделями тремя способами. Выбор не навсегда:",
   "onboarding.choose.explainer2": "остальные можно добавить в любой момент через меню.",
   "onboarding.choose.local.label": "Локальные модели",
   "onboarding.choose.local.detail1": "На этом компьютере. Приватно, без ключа и платы за токены.",

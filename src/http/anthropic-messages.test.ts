@@ -43,7 +43,7 @@ describe("anthropicToChatRequest", () => {
   it("asks the inner stream for usage when streaming", () => {
     const mapped = anthropicToChatRequest({ stream: true, messages: [{ role: "user", content: "x" }] });
     expect(mapped.ok && mapped.body.stream_options).toEqual({ include_usage: true });
-    expect(mapped.ok && mapped.model).toBe("atomic-agent");
+    expect(mapped.ok && mapped.model).toBe("forgeworks-ai");
   });
 
   it("accepts client tools without passing them on", () => {

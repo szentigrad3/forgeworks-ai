@@ -38,7 +38,7 @@ import {
  *   `incomplete_details.reason: "max_output_tokens"`.
  */
 
-export const DEFAULT_RESPONSES_MODEL = "atomic-agent";
+export const DEFAULT_RESPONSES_MODEL = "forgeworks-ai";
 
 export interface ResponsesItem {
   type?: unknown;

@@ -1,5 +1,5 @@
 /**
- * The Agent Client Protocol server behind `atomic-agent acp` (ATO-543):
+ * The Agent Client Protocol server behind `forgeworks-ai acp` (ATO-543):
  * Zed, JetBrains, Neovim and other ACP clients start the agent as a
  * subprocess and drive it over JSON-RPC on stdio. This file holds the
  * protocol state (sessions, turns, cancels, permission round trips);
@@ -37,7 +37,7 @@ import {
 export const ACP_PROTOCOL_VERSION = 1;
 
 /** The id of the one auth method `initialize` lists. */
-export const ACP_SETUP_METHOD_ID = "atomic-agent-setup";
+export const ACP_SETUP_METHOD_ID = "forgeworks-ai-setup";
 
 /** What the server needs from an agent runtime; `AgentRuntime` fits. */
 export interface AcpRuntime {
@@ -73,7 +73,7 @@ export interface AcpServerOptions {
   version: string;
   /**
    * The command line a client runs in a terminal for the setup method
-   * (`atomic-agent acp --setup`), for clients that still read the
+   * (`forgeworks-ai acp --setup`), for clients that still read the
    * `_meta["terminal-auth"]` form.
    */
   setupCommand: { command: string; args: string[] };
@@ -153,7 +153,7 @@ export class AcpServer {
         promptCapabilities: { image: false, audio: false, embeddedContext: true },
         mcpCapabilities: { http: false, sse: false },
       },
-      agentInfo: { name: "atomic-agent", title: "Atomic Agent", version: this.options.version },
+      agentInfo: { name: "forgeworks-ai", title: "Forgeworks AI", version: this.options.version },
       // The ACP registry requires one `agent` or `terminal` method. Like
       // the other registry agents that sign in from a terminal, ours runs
       // the agent's own first-run setup (pick a local model or connect a
@@ -161,11 +161,11 @@ export class AcpServer {
       authMethods: [
         {
           id: ACP_SETUP_METHOD_ID,
-          name: "Set up Atomic Agent",
+          name: "Set up Forgeworks AI",
           description: "Pick a local model or connect a provider in the terminal",
           type: "terminal",
           args: ["--setup"],
-          _meta: { "terminal-auth": { label: "Atomic Agent setup", command, args } },
+          _meta: { "terminal-auth": { label: "Forgeworks AI setup", command, args } },
         },
       ],
     };
@@ -187,7 +187,7 @@ export class AcpServer {
     const workingDir = params.cwd;
     if (Array.isArray(params.mcpServers) && params.mcpServers.length > 0) {
       this.options.log?.(
-        `ignoring ${params.mcpServers.length} MCP server(s) from the client; configure them in atomic-agent instead`,
+        `ignoring ${params.mcpServers.length} MCP server(s) from the client; configure them in forgeworks-ai instead`,
       );
     }
     const runtime = await this.runtimeFor(workingDir);

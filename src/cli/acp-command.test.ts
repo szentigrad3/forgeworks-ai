@@ -102,7 +102,7 @@ describe("acpCommand", () => {
     expect(stderr.text()).toContain("banner while loading config");
     expect(stderr.text()).toContain("banner while booting the runtime");
     expect(stderr.text()).toContain("raw stdout write during boot");
-    expect(stderr.text()).toContain("atomic-agent acp: ready");
+    expect(stderr.text()).toContain("forgeworks-ai acp: ready");
   });
 
   it("prints help on stdout and rejects unknown options on stderr", async () => {

@@ -33,14 +33,14 @@ export const BROWSER_CONNECT_MODES: readonly BrowserConnectMode[] = [
  *   launching. Loopback only (`127.0.0.1`, `localhost`, `[::1]`): a CDP
  *   endpoint is full control of a browser, signed-in sessions included,
  *   so the file never points the agent at another machine. Env
- *   `ATOMIC_AGENT_BROWSER_CDP_URL` still wins.
+ *   `FORGEWORKS_BROWSER_CDP_URL` still wins.
  * - `userDataDir` (default `null`): the user's Chrome data directory for
  *   `"user-chrome"`, when it is not one of the standard locations.
  * - `headless` (default `"auto"`, ATO-959): `true` / `false` always / never
  *   run the agent's own Chrome without a window; `"auto"` runs it without
  *   one for turns nobody watches (scheduled tasks, Telegram, Discord,
  *   webhooks) and with one for the TUI and the desktop app. Env
- *   `ATOMIC_AGENT_BROWSER_HEADLESS`, when set, wins.
+ *   `FORGEWORKS_BROWSER_HEADLESS`, when set, wins.
  * - `profile` (default `"agent"`, ATO-959): `"temp"` makes every chat
  *   browse in its own throwaway, logged-out profile instead of the
  *   agent's (`../tools/browser/temp-profiles.ts`).

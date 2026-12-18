@@ -84,7 +84,7 @@ describe("session search backfill and a concurrent writer", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-sess-search-lock-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-sess-search-lock-"));
     file = join(tmp, "sessions.sqlite");
     store = new SessionStore({ dbFile: file });
   });

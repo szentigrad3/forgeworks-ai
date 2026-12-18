@@ -11,7 +11,7 @@ describe("summary pages and the Trash list", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-trash-list-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-trash-list-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

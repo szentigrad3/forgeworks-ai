@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { createCompactionDefaults } from "../../config/agent/compaction-config.js";
 import { EMPTY_CONTEXT_USAGE } from "../../session/context-usage.js";
 import { estimateTokens } from "../../prompt/token-budget.js";
@@ -21,7 +21,7 @@ function config(overrides: { completionMaxTokens?: number; auto?: boolean; conve
       thinking: "off",
       reasoningBudgetTokens: 0,
     },
-  } as unknown as Pick<AtomicAgentConfig, "agent" | "localModels">;
+  } as unknown as Pick<ForgeworksAIConfig, "agent" | "localModels">;
 }
 
 describe("fitsLocalWindow (ATO-2537)", () => {

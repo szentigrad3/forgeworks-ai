@@ -84,8 +84,8 @@ describe("POST /api/context-preview", () => {
    * whole window; it reports the budget's reservation and the cap apart.
    */
   it("reports a cap past half the window as half the window, and the cap itself as replyCap", async () => {
-    const before = process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS;
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "96000";
+    const before = process.env.FORGEWORKS_LLAMA_MAX_TOKENS;
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "96000";
     resetConfigCache();
     try {
       harness = await startTestHarness({
@@ -101,8 +101,8 @@ describe("POST /api/context-preview", () => {
       expect(json.reservedForReply).toBe(16_384);
       expect(json.usage.replyReserve).toBe(16_384);
     } finally {
-      if (before === undefined) delete process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS;
-      else process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = before;
+      if (before === undefined) delete process.env.FORGEWORKS_LLAMA_MAX_TOKENS;
+      else process.env.FORGEWORKS_LLAMA_MAX_TOKENS = before;
       resetConfigCache();
     }
   });

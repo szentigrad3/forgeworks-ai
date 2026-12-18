@@ -109,7 +109,7 @@ describe("McpOAuthFlow", () => {
     redirect.searchParams.set("state", authUrl.searchParams.get("state")!);
     const res = await fetch(redirect);
     expect(res.status).toBe(200);
-    expect(await res.text()).toMatch(/You can close this tab and return to Atomic Agent/);
+    expect(await res.text()).toMatch(/You can close this tab and return to Forgeworks AI/);
     await vi.waitFor(() => expect(reconnect).toHaveBeenCalledWith("monid"));
     expect(f.status("monid")).toEqual({ state: "signed_in" });
     expect(createMcpOAuthStore(stateDir).load("monid", URL_A).tokens?.access_token).toBe("tok-abc");

@@ -3,7 +3,7 @@
 Status: current
 Owner: src/channels/msteams/
 
-The Teams channel ([msteams-channel](../msteams/msteams-channel.ts), ATO-506) talks to your own Azure Bot. Atomic Agent runs no relay: Microsoft's Bot Framework calls a small endpoint on your machine, and you choose how that endpoint is reachable from the internet. The channel is off by default and only answers the Entra (Azure AD) users you list as owners.
+The Teams channel ([msteams-channel](../msteams/msteams-channel.ts), ATO-506) talks to your own Azure Bot. Forgeworks AI runs no relay: Microsoft's Bot Framework calls a small endpoint on your machine, and you choose how that endpoint is reachable from the internet. The channel is off by default and only answers the Entra (Azure AD) users you list as owners.
 
 ## 1. Register an Azure Bot
 
@@ -12,9 +12,9 @@ The Teams channel ([msteams-channel](../msteams/msteams-channel.ts), ATO-506) ta
 3. Under **Channels** add **Microsoft Teams**.
 4. Set **Messaging endpoint** to your public tunnel URL plus `/api/messages` (step 3 below), for example `https://agent-yourname.example.com/api/messages`.
 
-## 2. Configure Atomic Agent
+## 2. Configure Forgeworks AI
 
-Secrets go in `<stateDir>/.env` (normally `~/.atomic-agent/.env`), never in `config.json`:
+Secrets go in `<stateDir>/.env` (normally `~/.forgeworks-ai/.env`), never in `config.json`:
 
 ```
 MSTEAMS_APP_ID=00000000-0000-0000-0000-000000000000
@@ -39,7 +39,7 @@ Then in `config.json`:
 
 ## 3. Expose the endpoint with your own tunnel
 
-Bot Framework must reach `http://127.0.0.1:3978/api/messages` over public HTTPS. Atomic Agent does not provide a tunnel; use one you control, for example:
+Bot Framework must reach `http://127.0.0.1:3978/api/messages` over public HTTPS. Forgeworks AI does not provide a tunnel; use one you control, for example:
 
 - Cloudflare Tunnel: `cloudflared tunnel --url http://127.0.0.1:3978` (a named tunnel keeps the URL stable).
 - ngrok: `ngrok http 3978`.
@@ -57,9 +57,9 @@ Create a Teams app package (a zip with `manifest.json`, `color.png` 192x192 and 
   "manifestVersion": "1.17",
   "version": "1.0.0",
   "id": "<Microsoft App ID>",
-  "developer": { "name": "You", "websiteUrl": "https://atomicagent.io", "privacyUrl": "https://atomicagent.io", "termsOfUseUrl": "https://atomicagent.io" },
-  "name": { "short": "Atomic Agent" },
-  "description": { "short": "My local Atomic Agent", "full": "Talks to the Atomic Agent running on my computer." },
+  "developer": { "name": "You", "websiteUrl": "https://forgeworks.ai", "privacyUrl": "https://forgeworks.ai", "termsOfUseUrl": "https://forgeworks.ai" },
+  "name": { "short": "Forgeworks AI" },
+  "description": { "short": "My local Forgeworks AI", "full": "Talks to the Forgeworks AI running on my computer." },
   "icons": { "color": "color.png", "outline": "outline.png" },
   "accentColor": "#FFFFFF",
   "bots": [{ "botId": "<Microsoft App ID>", "scopes": ["personal", "team", "groupChat"], "supportsFiles": false }],

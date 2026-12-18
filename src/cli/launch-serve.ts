@@ -1,5 +1,5 @@
 /**
- * ATO-2172: the `atag serve` a launched coding CLI talks to.
+ * ATO-2172: the `fai serve` a launched coding CLI talks to.
  *
  * Reuse first: a serve on record (`<stateDir>/serve/<pid>.json`, see
  * serve-reaper.ts) whose process is alive, whose `GET /health` names that
@@ -10,7 +10,7 @@
  *
  * Otherwise a new serve is started in the background on a free loopback
  * port with `--cwd <folder>`. It is NOT started with `--no-parent-exit`:
- * its parent is the `atag launch` process, which lives exactly as long as
+ * its parent is the `fai launch` process, which lives exactly as long as
  * the CLI, so the serve's orphan guard stops it when the CLI exits. It
  * gets its own process group (`detached`), so a Ctrl+C meant for the CLI
  * does not reach it.
@@ -49,7 +49,7 @@ export interface LaunchServeDeps {
   readonly readyTimeoutMs?: number;
 }
 
-/** The port `atag serve` listens on without `--port` (serve-args.ts). */
+/** The port `fai serve` listens on without `--port` (serve-args.ts). */
 export const DEFAULT_SERVE_PORT = 8787;
 
 const LOOPBACK_HOSTS = new Set(["127.0.0.1", "localhost", "0.0.0.0"]);
@@ -91,12 +91,12 @@ export async function findReusableServe(
   const folder = cwd === null ? null : resolve(cwd);
   for (const record of records) {
     if (!LOOPBACK_HOSTS.has(record.host) || !alive(record.pid)) continue;
-    // A serve another `atag launch` started stops when that run's CLI
+    // A serve another `fai launch` started stops when that run's CLI
     // exits (its orphan guard), which would take this CLI down with it.
     if (record.launched === true) continue;
     const baseUrl = loopbackBaseUrl(record.port);
     const health = await readServeHealth(baseUrl, deps.fetch);
-    if (health?.runtime !== "atomic-agent" || health.pid !== record.pid) continue;
+    if (health?.runtime !== "forgeworks-ai" || health.pid !== record.pid) continue;
     if (folder !== null && (typeof health.workingDir !== "string" || resolve(health.workingDir) !== folder)) continue;
     return { baseUrl, port: record.port, started: false };
   }
@@ -164,15 +164,15 @@ export async function startLaunchServe(
   child.on("error", () => { exited = true; });
   child.on("exit", () => { exited = true; });
   child.unref();
-  if (child.pid == null) return { error: `could not start atag serve (log: ${logPath})` };
+  if (child.pid == null) return { error: `could not start fai serve (log: ${logPath})` };
 
   const baseUrl = loopbackBaseUrl(port);
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const deadline = Date.now() + (deps.readyTimeoutMs ?? READY_TIMEOUT_MS);
   while (Date.now() < deadline) {
-    if (exited) return { error: `atag serve stopped while starting (log: ${logPath})` };
+    if (exited) return { error: `fai serve stopped while starting (log: ${logPath})` };
     const health = await readServeHealth(baseUrl, deps.fetch);
-    if (health?.runtime === "atomic-agent" && health.pid === child.pid) {
+    if (health?.runtime === "forgeworks-ai" && health.pid === child.pid) {
       return { baseUrl, port, started: true };
     }
     await sleep(300);
@@ -182,7 +182,7 @@ export async function startLaunchServe(
   } catch {
     // Already gone.
   }
-  return { error: `atag serve did not answer on port ${port} in time (log: ${logPath})` };
+  return { error: `fai serve did not answer on port ${port} in time (log: ${logPath})` };
 }
 
 /**

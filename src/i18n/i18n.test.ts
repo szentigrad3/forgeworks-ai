@@ -88,26 +88,26 @@ describe("languageFromLocale", () => {
 describe("resolveUiLanguage", () => {
   it("prefers the config setting over the env var and the locale", () => {
     expect(resolveUiLanguage({
-      setting: "en", env: { ATOMIC_AGENT_LANG: "ru", LANG: "ru_RU.UTF-8" },
+      setting: "en", env: { FORGEWORKS_LANG: "ru", LANG: "ru_RU.UTF-8" },
     })).toBe("en");
     expect(resolveUiLanguage({
-      setting: "ru", env: { ATOMIC_AGENT_LANG: "en", LANG: "en_US.UTF-8" },
+      setting: "ru", env: { FORGEWORKS_LANG: "en", LANG: "en_US.UTF-8" },
     })).toBe("ru");
   });
 
   it("treats auto, unset and unknown settings as no setting", () => {
     for (const setting of ["auto", undefined, null, "de"]) {
-      expect(resolveUiLanguage({ setting, env: { ATOMIC_AGENT_LANG: "ru" } }), String(setting)).toBe("ru");
+      expect(resolveUiLanguage({ setting, env: { FORGEWORKS_LANG: "ru" } }), String(setting)).toBe("ru");
     }
   });
 
-  it("prefers ATOMIC_AGENT_LANG over the system locale", () => {
-    expect(resolveUiLanguage({ env: { ATOMIC_AGENT_LANG: "en", LANG: "ru_RU.UTF-8" } })).toBe("en");
-    expect(resolveUiLanguage({ env: { ATOMIC_AGENT_LANG: "ru", LANG: "en_US.UTF-8" } })).toBe("ru");
+  it("prefers FORGEWORKS_LANG over the system locale", () => {
+    expect(resolveUiLanguage({ env: { FORGEWORKS_LANG: "en", LANG: "ru_RU.UTF-8" } })).toBe("en");
+    expect(resolveUiLanguage({ env: { FORGEWORKS_LANG: "ru", LANG: "en_US.UTF-8" } })).toBe("ru");
   });
 
-  it("skips an unsupported ATOMIC_AGENT_LANG", () => {
-    expect(resolveUiLanguage({ env: { ATOMIC_AGENT_LANG: "de", LANG: "ru_RU.UTF-8" } })).toBe("ru");
+  it("skips an unsupported FORGEWORKS_LANG", () => {
+    expect(resolveUiLanguage({ env: { FORGEWORKS_LANG: "de", LANG: "ru_RU.UTF-8" } })).toBe("ru");
   });
 
   it("reads the locale in POSIX order: LC_ALL, LC_MESSAGES, LANG", () => {

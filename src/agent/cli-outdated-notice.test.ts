@@ -15,14 +15,14 @@ const CLAUDE = {
 describe("cliOutdatedNotice", () => {
   it("names the CLI, its version, the command and the minimum", () => {
     expect(cliOutdatedNotice(CLAUDE)).toBe(
-      "Claude Code 2.1.0 is out of date: run `claude update` (Atomic Agent needs 2.1.22 or newer).",
+      "Claude Code 2.1.0 is out of date: run `claude update` (Forgeworks AI needs 2.1.22 or newer).",
     );
   });
 
   it("offers each command on a platform with two, and only npm on Windows", () => {
     expect(
       cliOutdatedNotice({ productName: "Codex", version: "0.121.0", minimum: "0.122.0", updateCommands: ["npm install -g @openai/codex@latest", "brew upgrade codex"] }),
-    ).toBe("Codex 0.121.0 is out of date: run `npm install -g @openai/codex@latest` or `brew upgrade codex` (Atomic Agent needs 0.122.0 or newer).");
+    ).toBe("Codex 0.121.0 is out of date: run `npm install -g @openai/codex@latest` or `brew upgrade codex` (Forgeworks AI needs 0.122.0 or newer).");
     expect(
       cliOutdatedNotice({ productName: "Codex", version: "0.121.0", minimum: "0.122.0", updateCommands: ["npm install -g @openai/codex@latest"] }),
     ).not.toContain("brew");

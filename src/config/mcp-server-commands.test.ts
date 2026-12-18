@@ -19,7 +19,7 @@ import {
 } from "./mcp-server-commands.js";
 import { resetConfigCache } from "./index.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 describe("parseAddServerJson — bare object", () => {
   it("accepts a minimal stdio config", () => {

@@ -20,7 +20,7 @@ const ON_STRINGS = new Set(["1", "true", "yes", "on"]);
  * raw JSON itself. A missing, unreadable or malformed file means "not
  * asked for" and the command runs as before. Only a value that
  * `network.offline` would parse as true turns the mode on; this never
- * turns it off (`ATOMIC_AGENT_OFFLINE` is read by the guard itself).
+ * turns it off (`FORGEWORKS_OFFLINE` is read by the guard itself).
  *
  * Returns whether the file asked for offline mode.
  */

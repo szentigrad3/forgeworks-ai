@@ -10,7 +10,7 @@ import type { TaskSchedule } from "../tasks/task-types.js";
 /**
  * Declarative binding between an inbound webhook URL path and the task
  * it materialises. Per-webhook config lets operators point external
- * systems (e.g. a GitHub hook, a cron-like SaaS) at atomic-agent
+ * systems (e.g. a GitHub hook, a cron-like SaaS) at forgeworks-ai
  * without writing code — the HTTP layer turns each hit into a task.
  *
  * `sessionMode` drives session continuity across repeated hits:

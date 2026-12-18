@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ENGINE_TOO_OLD_SENTENCE, withEngineTooOldHint, withEngineTooOldHintFor } from "./engine-too-old-hint.js";
 
 /** ATO-4601: a model newer than the engine is named as that, not as a raw start error. */
-const LAUNCH = "[atomic-agent] launch: model qwen4-35b (qwen35, 40 layers, trained context 262144)\n";
+const LAUNCH = "[forgeworks-ai] launch: model qwen4-35b (qwen35, 40 layers, trained context 262144)\n";
 const QWEN4 = "llama_model_load: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'\n";
 
 describe("withEngineTooOldHint", () => {
@@ -25,7 +25,7 @@ describe("withEngineTooOldHint", () => {
   });
 
   it("reads only the current run: an earlier run's line does not count", () => {
-    expect(withEngineTooOldHint("x", LAUNCH + QWEN4 + "[atomic-agent] launch: model gemma\n")).toBe("x");
+    expect(withEngineTooOldHint("x", LAUNCH + QWEN4 + "[forgeworks-ai] launch: model gemma\n")).toBe("x");
   });
 });
 

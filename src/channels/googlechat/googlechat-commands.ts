@@ -19,7 +19,7 @@ export interface GoogleChatCommandContext {
 }
 
 export const GOOGLE_CHAT_HELP_TEXT = [
-  "atomic-agent: Google Chat remote control",
+  "forgeworks-ai: Google Chat remote control",
   "",
   "Write to me here and I'll act on it. Every space is its own conversation.",
   "",

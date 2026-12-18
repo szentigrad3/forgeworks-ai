@@ -205,7 +205,7 @@ describe("LocalModelsOrchestrator — pulls through the download worker", () => 
   beforeEach(() => {
     turnRunning = false;
     stateDir = mkdtempSync(join(tmpdir(), "local-models-orch-dl-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     previousFetch = globalThis.fetch;
     actions = [];
@@ -236,7 +236,7 @@ describe("LocalModelsOrchestrator — pulls through the download worker", () => 
 
   afterEach(() => {
     globalThis.fetch = previousFetch;
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });
@@ -1339,7 +1339,7 @@ describe("LocalModelsOrchestrator — tell me when it lands", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-notify-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.TELEGRAM_BOT_TOKEN;
     resetConfigCache();
     stubBackendInstalled(getConfig().paths.localModelsDataDir);
@@ -1370,7 +1370,7 @@ describe("LocalModelsOrchestrator — tell me when it lands", () => {
     await orchestrator.shutdown();
     globalThis.fetch = previousFetch;
     delete process.env.TELEGRAM_BOT_TOKEN;
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

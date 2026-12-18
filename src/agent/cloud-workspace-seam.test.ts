@@ -36,7 +36,7 @@ describe("cloud session workspace integration", () => {
   let base: string; let a: string; let b: string;
   beforeEach(() => {
     base = realpathSync(mkdtempSync(join(tmpdir(), "cloud-workspace-"))); a = join(base, "a"); b = join(base, "b");
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(base, "state")); resetConfigCache();
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(base, "state")); resetConfigCache();
     for (const [dir, marker] of [[a, "ALPHA"], [b, "BETA"]]) {
       mkdirSync(join(dir!, ".agents/skills/guide"), { recursive: true });
       writeFileSync(join(dir!, "AGENTS.md"), `${marker} RULE`);
@@ -138,8 +138,8 @@ describe("cloud session workspace integration", () => {
       resolveToolTransport: () => "native_tools", resolveModelMode: () => cloud, resolveCatalogContextWindow: () => 200000, prepareWorkspace: loader });
     expect(preview({ sessionId: b }).text).toContain("BETA RULE"); expect(preview({ sessionId: b }).text).not.toContain("ALPHA");
     expect(ca.session.cloudContext).toBeUndefined(); expect(cb.session.cloudContext).toBeUndefined();
-    mkdirSync(join(b, ".atomic-agent/skills/native"), { recursive: true });
-    writeFileSync(join(b, ".atomic-agent/skills/native/SKILL.md"), "---\nname: native\ndescription: NATIVE GUIDE\nversion: 1.0.0\n---\nNATIVE BODY");
+    mkdirSync(join(b, ".forgeworks-ai/skills/native"), { recursive: true });
+    writeFileSync(join(b, ".forgeworks-ai/skills/native/SKILL.md"), "---\nname: native\ndescription: NATIVE GUIDE\nversion: 1.0.0\n---\nNATIVE BODY");
     cb.session.inheritedWorkspace = true;
     const inherited = prepareStepInference(cb, { ...deps(), modelMode: { ...cloud, mode: "local" } });
     expect(inherited.prompt.text).toContain("NATIVE GUIDE"); expect(inherited.prompt.text).not.toContain("BETA GUIDE"); expect(inherited.prompt.text).not.toContain("BETA RULE");

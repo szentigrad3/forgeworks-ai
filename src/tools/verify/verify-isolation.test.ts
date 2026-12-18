@@ -21,14 +21,14 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { runVerify } from "./run-verify.js";
 import { verifySyntax } from "./verify-syntax.js";
 import { createVerifyWorkspace, type VerifyWorkspace } from "./verify-workspace-copy.js";
 
 const NODE = process.execPath;
 const REAL_TSC = realpathSync(resolve(process.cwd(), "node_modules/.bin/tsc"));
-const CONFIG: Pick<AtomicAgentConfig, "browser"> = {
+const CONFIG: Pick<ForgeworksAIConfig, "browser"> = {
   browser: { enabled: false, channel: "chrome", headless: true, cdpUrl: null, connect: "agent", userChromeDataDir: null, executablePath: null, noSandbox: false, launchTimeoutMs: 1_000, blockedDomains: [], allowedDomains: [] },
 };
 

@@ -102,7 +102,7 @@ describe("a closed SessionStore", () => {
   let tmp: string;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-rail-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-rail-"));
   });
 
   afterEach(() => {

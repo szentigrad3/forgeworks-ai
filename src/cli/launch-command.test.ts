@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { launchApprovalNote, MASKED, parseLaunchArgs } from "./launch-command.js";
 import { fakeSpawn, run, SERVE } from "./launch-command-test-helpers.js";
 
-describe("atag launch (ATO-2172)", () => {
+describe("fai launch (ATO-2172)", () => {
   it("parses the agent, --model and the args after --", () => {
     const parsed = parseLaunchArgs(["codex", "--model", "qwen", "--", "exec", "--json"]);
     expect(parsed).toMatchObject({ model: "qwen", printEnv: false, extraArgs: ["exec", "--json"] });
@@ -39,7 +39,7 @@ describe("atag launch (ATO-2172)", () => {
 
   it("--print-env for codex masks the token variable too", async () => {
     const r = await run(["codex", "--print-env"]);
-    expect(r.out).toContain(`export ATOMIC_AGENT_TOKEN='${MASKED}'`);
+    expect(r.out).toContain(`export FORGEWORKS_TOKEN='${MASKED}'`);
     expect(r.out).not.toContain("the-lasting-token");
     expect(r.out).toContain("/usr/local/bin/codex -c");
   });
@@ -93,10 +93,10 @@ describe("atag launch (ATO-2172)", () => {
     const r = await run(["codex"], {
       spawn,
       findServe: async () => null,
-      startServe: async () => ({ error: "atag serve stopped while starting (log: x)" }),
+      startServe: async () => ({ error: "fai serve stopped while starting (log: x)" }),
     });
     expect(r.code).toBe(1);
-    expect(r.err).toContain("atag serve stopped while starting");
+    expect(r.err).toContain("fai serve stopped while starting");
     expect(calls).toHaveLength(0);
   });
 
@@ -116,26 +116,26 @@ describe("atag launch (ATO-2172)", () => {
     expect(r.code).toBe(2);
   });
 
-  it("bare `atag launch` without a terminal lists the CLIs and exits 0 without the help (ATO-2737)", async () => {
+  it("bare `fai launch` without a terminal lists the CLIs and exits 0 without the help (ATO-2737)", async () => {
     const { spawn, calls } = fakeSpawn(0);
     const r = await run([], { spawn, isTTY: () => false, findBinary: (b) => (b === "claude" ? "/usr/local/bin/claude" : null) });
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/1\. claude\s+Claude Code\s+installed/);
     expect(r.out).toContain("not installed (npm install -g @openai/codex)");
-    expect(r.out).toContain("atag launch <name>");
+    expect(r.out).toContain("fai launch <name>");
     expect(r.err).not.toContain("missing agent name");
     expect(r.err).not.toContain("Usage:");
     expect(calls).toHaveLength(0);
   });
 
-  it("bare `atag launch` in a terminal starts the CLI picked by number (ATO-2737)", async () => {
+  it("bare `fai launch` in a terminal starts the CLI picked by number (ATO-2737)", async () => {
     const { spawn, calls } = fakeSpawn(0);
     const r = await run([], { spawn, isTTY: () => true, ask: async () => "2" });
     expect(r.code).toBe(0);
     expect(calls[0]?.cmd).toBe("/usr/local/bin/codex");
   });
 
-  it("bare `atag launch` in a terminal: Enter starts nothing, a wrong answer is a usage error (ATO-2737)", async () => {
+  it("bare `fai launch` in a terminal: Enter starts nothing, a wrong answer is a usage error (ATO-2737)", async () => {
     const { spawn, calls } = fakeSpawn(0);
     expect((await run([], { spawn, isTTY: () => true, ask: async () => "" })).code).toBe(0);
     expect((await run([], { spawn, isTTY: () => true, ask: async () => "vim" })).code).toBe(2);

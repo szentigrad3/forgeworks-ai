@@ -41,7 +41,7 @@ describe("messageTextsForNames (ATO-2394)", () => {
   it("reads every message but the system prompt, parts included", () => {
     expect(
       messageTextsForNames([
-        { role: "system", content: "You are Atomic Agent." },
+        { role: "system", content: "You are Forgeworks AI." },
         { role: "user", content: "Hi, I am Anna Lee" },
         { role: "user", content: [{ type: "text", text: "from Acme" }, { type: "image_url", image_url: { url: "x" } }] },
         { role: "tool", content: "Bob Ray replied" },

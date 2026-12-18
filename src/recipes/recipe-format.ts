@@ -110,7 +110,7 @@ export function recipeFromObject(data: Record<string, unknown>): RecipeParseResu
   }
   const unknown = keys.find((k) => !TOP_KEYS.has(k));
   if (unknown !== undefined) {
-    return { ok: false, error: `The recipe has a key Atomic Agent does not read ("${unknown.slice(0, 40)}"). Recipe keys are version, title, description, prompt and params.` };
+    return { ok: false, error: `The recipe has a key Forgeworks AI does not read ("${unknown.slice(0, 40)}"). Recipe keys are version, title, description, prompt and params.` };
   }
   if (data.version !== undefined && data.version !== RECIPE_VERSION) {
     return { ok: false, error: `This app reads recipe version ${RECIPE_VERSION}; the file says ${JSON.stringify(data.version)}.` };
@@ -169,7 +169,7 @@ function readParams(raw: unknown): Checked<RecipeParam[]> {
     }
     const entry = item as Record<string, unknown>;
     const odd = Object.keys(entry).find((k) => !PARAM_KEYS.has(k));
-    if (odd !== undefined) return { ok: false, error: `A param has a key Atomic Agent does not read ("${odd.slice(0, 40)}"); use key, default and description.` };
+    if (odd !== undefined) return { ok: false, error: `A param has a key Forgeworks AI does not read ("${odd.slice(0, 40)}"); use key, default and description.` };
     const key = typeof entry.key === "string" ? entry.key.trim() : "";
     if (!RECIPE_PARAM_KEY_RE.test(key)) {
       return { ok: false, error: `The parameter name ${JSON.stringify(String(entry.key ?? "").slice(0, 40))} can use lowercase letters, digits and _ (up to 32, starting with a letter).` };

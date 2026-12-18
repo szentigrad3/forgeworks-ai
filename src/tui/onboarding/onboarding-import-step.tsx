@@ -35,7 +35,7 @@ import {
 
 const PICK_EXPLAINER: readonly string[] = [
   "Other agents keep skills, memory, sessions and keys on this machine.",
-  "Tick which ones to bring into atomic-agent — nothing is ever removed",
+  "Tick which ones to bring into forgeworks-ai — nothing is ever removed",
   "from the source, and anything already here is kept as it is.",
 ];
 

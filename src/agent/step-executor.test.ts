@@ -1124,13 +1124,13 @@ describe("executeStep batch handling", () => {
       // (enforced in full since ATO-607), so the expected cap does not
       // depend on the config default.
       const BUDGET = 1500;
-      const previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
+      const previousStateDir = process.env.FORGEWORKS_STATE_DIR;
       const stateDir = mkdtempSync(join(tmpdir(), "repair-think-"));
       writeFileSync(
         join(stateDir, "config.json"),
         JSON.stringify({ localModels: { reasoningBudgetTokens: BUDGET } }),
       );
-      process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+      process.env.FORGEWORKS_STATE_DIR = stateDir;
       resetConfigCache();
       try {
         const registry = makeRegistry();
@@ -1231,8 +1231,8 @@ describe("executeStep batch handling", () => {
         expect(maxTokensSeen[1]).toBe(REPAIR_MAX_TOKENS + BUDGET);
         expect(REPAIR_MAX_TOKENS).toBeLessThanOrEqual(1024);
       } finally {
-        if (previousStateDir === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-        else process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+        if (previousStateDir === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+        else process.env.FORGEWORKS_STATE_DIR = previousStateDir;
         resetConfigCache();
       }
     },
@@ -1661,7 +1661,7 @@ describe("executeStep pure-read wave splitting (#111)", () => {
   });
 
   it("wave-splits into 14 single-call waves when the cap is 1", async () => {
-    process.env.ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS = "1";
+    process.env.FORGEWORKS_MAX_PARALLEL_TOOL_CALLS = "1";
     resetConfigCache();
     try {
       const { outcome, events, llmCalls } = await runWithBody(
@@ -1678,7 +1678,7 @@ describe("executeStep pure-read wave splitting (#111)", () => {
         boundaries: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
       });
     } finally {
-      delete process.env.ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS;
+      delete process.env.FORGEWORKS_MAX_PARALLEL_TOOL_CALLS;
       resetConfigCache();
     }
   });
@@ -3293,10 +3293,10 @@ describe("executeStep unparseable-completion fallback", () => {
 });
 
 describe("parallelToolCalls derivation (issue #104)", () => {
-  const originalEnv = process.env.ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS;
+  const originalEnv = process.env.FORGEWORKS_MAX_PARALLEL_TOOL_CALLS;
 
   beforeEach(() => {
-    process.env.ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS = originalEnv;
+    process.env.FORGEWORKS_MAX_PARALLEL_TOOL_CALLS = originalEnv;
     resetConfigCache();
   });
 
@@ -3329,7 +3329,7 @@ describe("parallelToolCalls derivation (issue #104)", () => {
     strictTools?: boolean;
   }) {
     if (deps?.maxParallelToolCallsEnv !== undefined) {
-      process.env.ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS =
+      process.env.FORGEWORKS_MAX_PARALLEL_TOOL_CALLS =
         deps.maxParallelToolCallsEnv;
       resetConfigCache();
     }
@@ -6723,14 +6723,14 @@ describe("executeStep reasoning budget and thinking: off (F49)", () => {
   function withLocalModelsConfig(
     localModels: Record<string, unknown>,
   ): () => void {
-    const previous = process.env.ATOMIC_AGENT_STATE_DIR;
+    const previous = process.env.FORGEWORKS_STATE_DIR;
     const dir = mkdtempSync(join(tmpdir(), "f49-"));
     writeFileSync(join(dir, "config.json"), JSON.stringify({ localModels }));
-    process.env.ATOMIC_AGENT_STATE_DIR = dir;
+    process.env.FORGEWORKS_STATE_DIR = dir;
     resetConfigCache();
     return () => {
-      if (previous === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-      else process.env.ATOMIC_AGENT_STATE_DIR = previous;
+      if (previous === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+      else process.env.FORGEWORKS_STATE_DIR = previous;
       resetConfigCache();
     };
   }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ApprovalGate } from "../../approval/approval-gate.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ToolSecretSource } from "../../config/tool-secrets.js";
 import { resetResolvedSecretValues } from "../../sandbox/resolved-secret-values.js";
 import { ToolRegistry, type ToolContext } from "../tool-registry.js";
@@ -16,7 +16,7 @@ import { buildVerifyRunTool } from "./verify-run.js";
 
 const VALUE = "Verify1Secret2Value3Q";
 
-const CONFIG: Pick<AtomicAgentConfig, "browser"> = {
+const CONFIG: Pick<ForgeworksAIConfig, "browser"> = {
   browser: {
     enabled: true,
     channel: "chrome",

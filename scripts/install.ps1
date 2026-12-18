@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Install a released atomic-agent CLI (Node SEA) from GitHub Releases on Windows.
+  Install a released forgeworks-ai CLI (Node SEA) from GitHub Releases on Windows.
 
 .DESCRIPTION
   Windows counterpart of scripts/install.sh. Downloads the release zip, verifies
@@ -9,17 +9,17 @@
   that directory to the user PATH.
 
 .EXAMPLE
-  irm https://atomicagent.io/install.ps1 | iex
+  irm https://forgeworks.ai/install.ps1 | iex
 
 .NOTES
   Environment overrides (mirrors install.sh):
-    ATOMIC_AGENT_REPO         owner/atomic-agent   (default: AtomicBot-ai/atomic-agent)
-    ATOMIC_AGENT_VERSION      v0.1.0               (optional: pin a tag; default: latest)
-    ATOMIC_AGENT_INSTALL_DIR  path                 (default: %LOCALAPPDATA%\atomic-agent)
-    ATOMIC_AGENT_NO_PATH      1                    (optional: skip user PATH update)
-    ATOMIC_AGENT_EXPECTED_SHA256  hex              (set by `atomic-agent update` from the
+    FORGEWORKS_REPO         owner/forgeworks-ai   (default: szentigrad3/forgeworks-ai)
+    FORGEWORKS_VERSION      v0.1.0               (optional: pin a tag; default: latest)
+    FORGEWORKS_INSTALL_DIR  path                 (default: %LOCALAPPDATA%\forgeworks-ai)
+    FORGEWORKS_NO_PATH      1                    (optional: skip user PATH update)
+    FORGEWORKS_EXPECTED_SHA256  hex              (set by `forgeworks-ai update` from the
                                                    release's signed SHA256SUMS)
-    ATOMIC_AGENT_INSTALL_FROM reddit               (optional: where the install link
+    FORGEWORKS_INSTALL_FROM reddit               (optional: where the install link
                                                    was found, for anonymous analytics)
 #>
 
@@ -38,20 +38,20 @@ try {
   # Older frameworks may not expose Tls12 by name — best effort.
 }
 
-$RepoDefault = "AtomicBot-ai/atomic-agent"
-$Repo = if ($env:ATOMIC_AGENT_REPO) { $env:ATOMIC_AGENT_REPO } else { $RepoDefault }
-$Version = $env:ATOMIC_AGENT_VERSION
+$RepoDefault = "szentigrad3/forgeworks-ai"
+$Repo = if ($env:FORGEWORKS_REPO) { $env:FORGEWORKS_REPO } else { $RepoDefault }
+$Version = $env:FORGEWORKS_VERSION
 
 # Where the install link was found, for anonymous analytics
 # (`install_source`). `irm ... | iex` cannot see its own URL, so
-# atomicagent.io/install.ps1?from=<tag> fills in the empty value on the next
+# forgeworks.ai/install.ps1?from=<tag> fills in the empty value on the next
 # line before serving this script. Keep that line exactly as it is.
 $InstallFromTag = ""
-$InstallFrom = if ($env:ATOMIC_AGENT_INSTALL_FROM) { $env:ATOMIC_AGENT_INSTALL_FROM } else { $InstallFromTag }
-$InstallDir = if ($env:ATOMIC_AGENT_INSTALL_DIR) {
-  $env:ATOMIC_AGENT_INSTALL_DIR
+$InstallFrom = if ($env:FORGEWORKS_INSTALL_FROM) { $env:FORGEWORKS_INSTALL_FROM } else { $InstallFromTag }
+$InstallDir = if ($env:FORGEWORKS_INSTALL_DIR) {
+  $env:FORGEWORKS_INSTALL_DIR
 } else {
-  Join-Path $env:LOCALAPPDATA "atomic-agent"
+  Join-Path $env:LOCALAPPDATA "forgeworks-ai"
 }
 
 function Write-Info($msg) { Write-Host $msg }
@@ -224,12 +224,12 @@ function Undo-TreeTransaction($journal) {
   if ($stranded.Count -gt 0) {
     Write-Info "warning: could not restore $($stranded.Count) file(s):"
     foreach ($path in $stranded) { Write-Info "  $path" }
-    Write-Info "close atomic-agent and re-run the installer to repair the install"
+    Write-Info "close forgeworks-ai and re-run the installer to repair the install"
   }
 }
 
 # Drop the displaced originals a committed transaction no longer needs. The
-# ones the live process still maps (its own atomic-agent.exe, the loaded
+# ones the live process still maps (its own forgeworks-ai.exe, the loaded
 # better_sqlite3.node) cannot be deleted while it runs — they keep their
 # .old-<stamp> name and Remove-StaleBackups collects them on a later update.
 function Remove-TransactionBackups($journal) {
@@ -300,7 +300,7 @@ function Copy-TreeTransactional($src, $dst) {
           Move-Item -LiteralPath $target -Destination $backup -Force -ErrorAction Stop
         } catch {
           Fail ("failed to displace $target (locked and could not be moved aside). " +
-            "Close atomic-agent and re-run the installer.`n  $($_.Exception.Message)")
+            "Close forgeworks-ai and re-run the installer.`n  $($_.Exception.Message)")
         }
       }
       [void]$journal.Add([pscustomobject]@{ Target = $target; Backup = $backup })
@@ -322,7 +322,7 @@ if ($archRaw -and $archRaw -ne "AMD64") {
   Write-Info "      it will run through the Windows x64 emulation layer."
 }
 $Slug = "win32-x64"
-$ArchiveName = "atomic-agent-$Slug.zip"
+$ArchiveName = "forgeworks-ai-$Slug.zip"
 
 $Base = "https://github.com/$Repo"
 if ($Version) {
@@ -335,7 +335,7 @@ if ($Version) {
 
 Write-Info "downloading $ArchiveName from $Repo ..."
 
-$Work = Join-Path ([System.IO.Path]::GetTempPath()) ("atomic-agent-install-" + [System.Guid]::NewGuid().ToString("N"))
+$Work = Join-Path ([System.IO.Path]::GetTempPath()) ("forgeworks-ai-install-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $Work -Force | Out-Null
 
 try {
@@ -357,10 +357,10 @@ try {
   Write-Info "checksum verified"
 
   # The .sha256 lives in the same release as the zip, so whoever can replace
-  # one can replace both. `atomic-agent update` checks the release's signed
+  # one can replace both. `forgeworks-ai update` checks the release's signed
   # SHA256SUMS first (Node has Ed25519; Windows PowerShell 5.1 does not, so a
   # fresh install here relies on the .sha256 alone) and passes the digest down.
-  $signedSha = $env:ATOMIC_AGENT_EXPECTED_SHA256
+  $signedSha = $env:FORGEWORKS_EXPECTED_SHA256
   if ($signedSha) {
     if ($actual -ne $signedSha.Trim().ToLower()) {
       Fail "checksum mismatch for $ArchiveName against the signed SHA256SUMS`n  expected: $($signedSha.Trim().ToLower())`n  actual:   $actual"
@@ -374,9 +374,9 @@ try {
   New-Item -ItemType Directory -Path $Stage -Force | Out-Null
   Expand-Zip $ZipPath $Stage
 
-  $BinaryPath = Join-Path $Stage "atomic-agent.exe"
+  $BinaryPath = Join-Path $Stage "forgeworks-ai.exe"
   if (-not (Test-Path $BinaryPath)) {
-    Fail "binary atomic-agent.exe not found in archive $ArchiveName"
+    Fail "binary forgeworks-ai.exe not found in archive $ArchiveName"
   }
 
   New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
@@ -389,20 +389,20 @@ try {
   Remove-StaleBackups $InstallDir
   Copy-TreeTransactional $Stage $InstallDir
 
-  # Short alias: `atag` is the same CLI under a shorter name. A .cmd shim
+  # Short alias: `fai` is the same CLI under a shorter name. A .cmd shim
   # rather than a copy of the (large) SEA binary, and rather than a symlink,
   # which needs an elevated shell or Developer Mode. %~dp0 resolves to the
-  # directory of the shim, so it always launches the atomic-agent.exe sitting
+  # directory of the shim, so it always launches the forgeworks-ai.exe sitting
   # next to it and asset resolution is unaffected. Rewritten on every install,
   # so it self-heals and needs no place in the transactional copy.
-  Set-Content -LiteralPath (Join-Path $InstallDir "atag.cmd") -Encoding ASCII -Value @(
+  Set-Content -LiteralPath (Join-Path $InstallDir "fai.cmd") -Encoding ASCII -Value @(
     "@echo off",
-    "`"%~dp0atomic-agent.exe`" %*"
+    "`"%~dp0forgeworks-ai.exe`" %*"
   )
 
   Write-Info ""
-  Write-Info "installed atomic-agent to $InstallDir\atomic-agent.exe"
-  Write-Info "(plus the short alias 'atag' next to it)"
+  Write-Info "installed forgeworks-ai to $InstallDir\forgeworks-ai.exe"
+  Write-Info "(plus the short alias 'fai' next to it)"
 }
 catch {
   # A bare PowerShell error record is unreadable when the in-app updater
@@ -428,7 +428,7 @@ function Add-ToUserPath($dir) {
       return
     }
   }
-  if ($env:ATOMIC_AGENT_NO_PATH -eq "1") {
+  if ($env:FORGEWORKS_NO_PATH -eq "1") {
     Write-Info "add to PATH manually (PowerShell):"
     Write-Info "  [Environment]::SetEnvironmentVariable('Path', `"$dir;`$([Environment]::GetEnvironmentVariable('Path','User'))`", 'User')"
     $script:PathStatus = "manual"
@@ -437,7 +437,7 @@ function Add-ToUserPath($dir) {
   $sep = if ($current.Length -gt 0 -and -not $current.EndsWith(';')) { ";" } else { "" }
   $updated = "$current$sep$dir"
   [Environment]::SetEnvironmentVariable("Path", $updated, "User")
-  # Reflect in the current session too so `atomic-agent` works right away.
+  # Reflect in the current session too so `forgeworks-ai` works right away.
   $env:Path = "$env:Path;$dir"
   Write-Info "added $dir to user PATH"
   $script:PathStatus = "added"
@@ -449,10 +449,10 @@ function Add-ToUserPath($dir) {
 # alone. Best effort: a failure here never fails the install.
 function Write-InstallChannel {
   try {
-    $stateDir = if ($env:ATOMIC_AGENT_STATE_DIR) {
-      $env:ATOMIC_AGENT_STATE_DIR
+    $stateDir = if ($env:FORGEWORKS_STATE_DIR) {
+      $env:FORGEWORKS_STATE_DIR
     } else {
-      Join-Path $HOME ".atomic-agent"
+      Join-Path $HOME ".forgeworks-ai"
     }
     $channelFile = Join-Path $stateDir "install-channel"
     if (Test-Path -LiteralPath $channelFile) {
@@ -478,10 +478,10 @@ function Write-InstallSource {
     $sources = @("x", "reddit", "github", "email", "site", "discord", "hn", "youtube", "other")
     $from = "$InstallFrom".Trim().ToLowerInvariant()
     if ($sources -notcontains $from) { return }
-    $stateDir = if ($env:ATOMIC_AGENT_STATE_DIR) {
-      $env:ATOMIC_AGENT_STATE_DIR
+    $stateDir = if ($env:FORGEWORKS_STATE_DIR) {
+      $env:FORGEWORKS_STATE_DIR
     } else {
-      Join-Path $HOME ".atomic-agent"
+      Join-Path $HOME ".forgeworks-ai"
     }
     $sourceFile = Join-Path $stateDir "install-source"
     if (Test-Path -LiteralPath $sourceFile) {
@@ -498,7 +498,7 @@ function Write-InstallSource {
 Write-InstallSource
 
 # Install page marker for anonymous analytics (`install_page`, sent on
-# `app_installed` only): which atomicagent.io article the install came from.
+# `app_installed` only): which forgeworks.ai article the install came from.
 # The file holds one path of the form /blog/<slug>/ or /compare/<slug>/ and
 # nothing else (the rule in src/analytics/resolve-install-page.ts); any other
 # value is never written. The first recorded page is kept.
@@ -506,16 +506,16 @@ Write-InstallSource
 function Write-InstallPage {
   try {
     $pattern = '^/(blog|compare)/[a-z0-9-]{1,80}/\z'
-    $page = "$env:ATOMIC_AGENT_INSTALL_PAGE".TrimStart([char]0xFEFF).Trim().ToLowerInvariant()
+    $page = "$env:FORGEWORKS_INSTALL_PAGE".TrimStart([char]0xFEFF).Trim().ToLowerInvariant()
     $page = ($page -split '[?#]', 2)[0]
-    $origin = "https://atomicagent.io"
+    $origin = "https://forgeworks.ai"
     if ($page.StartsWith($origin, [StringComparison]::Ordinal)) { $page = $page.Substring($origin.Length) }
     if (-not $page.EndsWith("/")) { $page += "/" }
     if ($page -cnotmatch $pattern) { return }
-    $stateDir = if ($env:ATOMIC_AGENT_STATE_DIR) {
-      $env:ATOMIC_AGENT_STATE_DIR
+    $stateDir = if ($env:FORGEWORKS_STATE_DIR) {
+      $env:FORGEWORKS_STATE_DIR
     } else {
-      Join-Path $HOME ".atomic-agent"
+      Join-Path $HOME ".forgeworks-ai"
     }
     $pageFile = Join-Path $stateDir "install-page"
     if (Test-Path -LiteralPath $pageFile) {
@@ -537,19 +537,19 @@ Write-Info ""
 switch ($script:PathStatus) {
   "present" {
     Write-Info "to run:"
-    Write-Info "  atomic-agent"
-    Write-Info "  atag           # same thing, shorter"
+    Write-Info "  forgeworks-ai"
+    Write-Info "  fai           # same thing, shorter"
   }
   "manual" {
-    Write-Info "atomic-agent is NOT on your PATH yet."
+    Write-Info "forgeworks-ai is NOT on your PATH yet."
     Write-Info "add $InstallDir to your PATH, then run:"
-    Write-Info "  atomic-agent"
-    Write-Info "  atag           # same thing, shorter"
+    Write-Info "  forgeworks-ai"
+    Write-Info "  fai           # same thing, shorter"
   }
   default {
-    Write-Info "atomic-agent was added to your PATH."
+    Write-Info "forgeworks-ai was added to your PATH."
     Write-Info "it works in THIS terminal now; open a NEW terminal elsewhere, then run:"
-    Write-Info "  atomic-agent"
-    Write-Info "  atag           # same thing, shorter"
+    Write-Info "  forgeworks-ai"
+    Write-Info "  fai           # same thing, shorter"
   }
 }

@@ -7,16 +7,16 @@ import {
 } from "./cloudflared.js";
 
 /**
- * ATO-2308: `atag pair --remote`, a phone that is not on the same Wi-Fi.
+ * ATO-2308: `fai pair --remote`, a phone that is not on the same Wi-Fi.
  * Like OpenCode's `pair --remote` (MIT), which prints its REMOTE_WARNING
  * before it opens anything: the warning comes first, then a Cloudflare
  * quick tunnel (no account, a random trycloudflare.com address) in front
- * of serve. cloudflared has to be on PATH; atomic-agent never downloads it.
+ * of serve. cloudflared has to be on PATH; forgeworks-ai never downloads it.
  *
- * Unlike `atag serve --tunnel` (webhooks only, its own gateway), this
+ * Unlike `fai serve --tunnel` (webhooks only, its own gateway), this
  * tunnel reaches the whole API, because the panel needs chat and
  * approvals. Every route still needs the serve key, a named token or a
- * paired device cookie. The tunnel lives as long as `atag pair` runs.
+ * paired device cookie. The tunnel lives as long as `fai pair` runs.
  */
 export const REMOTE_WARNING = [
   "WARNING: --remote puts this agent on the public internet through a Cloudflare quick tunnel.",
@@ -41,7 +41,7 @@ export type RemoteTunnel =
 export async function openRemoteTunnel(originUrl: string, deps: RemoteTunnelDeps = {}): Promise<RemoteTunnel> {
   const binary = (deps.findBinary ?? ((name: string) => findOnPath(name)))("cloudflared");
   if (!binary) {
-    const hint = cloudflaredInstallHint("atag pair --remote", deps.platform);
+    const hint = cloudflaredInstallHint("fai pair --remote", deps.platform);
     return { ok: false, error: `--remote needs cloudflared, and it is not on PATH. ${hint}` };
   }
   const handle = (deps.start ?? startCloudflared)({ binary, request: { mode: "quick" }, originUrl });

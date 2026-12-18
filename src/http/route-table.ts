@@ -216,7 +216,7 @@ export interface RouteTableOptions {
 }
 
 /**
- * Build the full atomic-agent HTTP route table. All handlers are
+ * Build the full forgeworks-ai HTTP route table. All handlers are
  * instantiated here so the serve command only needs to hand the
  * runtime to `createHttpServer`. Unauthenticated routes are the
  * minimum set an OpenAI SDK probes before attempting auth: `/health`
@@ -265,7 +265,7 @@ export function buildRouteTable(options: RouteTableOptions = {}): RouteDefinitio
     { method: "GET", path: "/panel/manifest.webmanifest", handler: createPanelManifestHandler(), requiresAuth: false },
     { method: "GET", path: "/panel/icon.svg", handler: createPanelIconSvgHandler(), requiresAuth: false },
     { method: "GET", path: "/panel/icon-180.png", handler: createPanelIconPngHandler(), requiresAuth: false },
-    // ATO-2308: the QR link of `atag pair`; the one-time token in the path is the credential.
+    // ATO-2308: the QR link of `fai pair`; the one-time token in the path is the credential.
     { method: "GET", path: "/pair/{token}", handler: createPairPageHandler(options.devices ?? null), requiresAuth: false },
     { method: "POST", path: "/pair/{token}", handler: createPairRedeemHandler(options.devices ?? null), requiresAuth: false },
     // ATO-2494: the same pairing by its short code, for the iPhone home-screen app.
@@ -295,7 +295,7 @@ export function buildRouteTable(options: RouteTableOptions = {}): RouteDefinitio
     { method: "POST", path: "/v1/messages", handler: createAnthropicMessagesHandler() },
     { method: "POST", path: "/v1/messages/count_tokens", handler: createAnthropicCountTokensHandler() },
     { method: "POST", path: "/v1/responses", handler: createResponsesHandler() },
-    // ATO-2447: the bare local model for `atag launch`, behind the serve key (route-local-model.ts).
+    // ATO-2447: the bare local model for `fai launch`, behind the serve key (route-local-model.ts).
     { method: "GET", path: `${LOCAL_MODEL_PREFIX}/models`, handler: localModel.models },
     { method: "POST", path: `${LOCAL_MODEL_PREFIX}/chat/completions`, handler: localModel.chatCompletions },
     { method: "POST", path: `${LOCAL_MODEL_PREFIX}/responses`, handler: localModel.responses },
@@ -320,7 +320,7 @@ export function buildRouteTable(options: RouteTableOptions = {}): RouteDefinitio
       path: "/api/config",
       handler: createPatchConfigHandler(),
     },
-    // ATO-1022: the desktop's whole-file write, without an `atag config set` process.
+    // ATO-1022: the desktop's whole-file write, without an `fai config set` process.
     { method: "PUT", path: "/api/config", handler: createPutConfigHandler() },
     // ATO-1639: the desktop saves keys wherever the agent keeps them (.env or the OS keychain).
     { method: "GET", path: "/api/secrets", handler: createGetSecretsHandler() },

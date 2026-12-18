@@ -1,6 +1,6 @@
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
 import type { ChannelStatus } from "../../runtime/channel-status.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
 import type { AgentMetrics } from "../../tracing/agent-metrics.js";
 
@@ -106,7 +106,7 @@ export type BotFactory = (
 
 export interface TelegramChannelDeps {
   runtime: AgentRuntime;
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   /**
    * Bot token. Three forms:
    *   - `string`  — explicit token (production wiring rarely uses this; tests do).

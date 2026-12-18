@@ -3,7 +3,7 @@ import { createInterface } from "node:readline/promises";
 import { listLogbookDays, readLogbookDay } from "../logbook/index.js";
 
 /**
- * The question before `atomic-agent logbook clear --all` (ATO-2770).
+ * The question before `forgeworks-ai logbook clear --all` (ATO-2770).
  * Deleting every note cannot be undone, so a person at a terminal is
  * asked first and a script must say `--yes`, as `gh repo delete --yes`
  * and `docker system prune` do. Without a terminal and without `--yes`
@@ -25,7 +25,7 @@ export async function confirmClearAll(env: ClearConfirmEnv): Promise<number | nu
   if (!env.isTty) {
     env.writeErr(
       "clear --all deletes every logbook note and cannot be undone.\n" +
-        "Nothing was deleted. To confirm without a question: atomic-agent logbook clear --all --yes\n",
+        "Nothing was deleted. To confirm without a question: forgeworks-ai logbook clear --all --yes\n",
     );
     return 1;
   }

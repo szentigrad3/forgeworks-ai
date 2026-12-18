@@ -6,13 +6,13 @@ import {
 } from "../llm/provider/subscription-oauth/index.js";
 
 /**
- * ATO-2510: what `atag login chatgpt` prints, as sentences for a person or,
+ * ATO-2510: what `fai login chatgpt` prints, as sentences for a person or,
  * with `--json`, one JSON object per line for a program (the desktop app).
  * The desktop used to read the English sentences to learn whether the
  * sign-in worked and which provider entry it used; with `--json` it reads
  * the `type` of each line instead, so rewording a sentence breaks nothing.
  *
- * Line shapes (same `type` key as `atag run --json`):
+ * Line shapes (same `type` key as `fai run --json`):
  *  - `authorization_url` {url, opened}: the browser sign-in link.
  *  - `device_code` {verificationUrl, userCode, expiresInMinutes}: `--device`.
  *  - `signed_in` {providerId, providerAdded, model, modelSource, plan}.

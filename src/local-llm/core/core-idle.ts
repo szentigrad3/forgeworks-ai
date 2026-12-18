@@ -10,7 +10,7 @@ import type { CoreControlClient } from "./core-client.js";
  * never signal a PID. The caller holds the engine operation lock.
  */
 export async function shutdownIdleCoreClient(client: CoreControlClient): Promise<boolean> {
-  const lease = await client.call<{ client: { id: string } }>("/clients", { name: "Atomic Agent", pid: process.pid });
+  const lease = await client.call<{ client: { id: string } }>("/clients", { name: "Forgeworks AI", pid: process.pid });
   const id = lease.client.id;
   let stopping = false;
   try {

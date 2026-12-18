@@ -26,7 +26,7 @@ export type KeepAwakeMode = "off" | "while-working";
 export const KEEP_AWAKE_MODES: readonly KeepAwakeMode[] = ["off", "while-working"];
 
 /**
- * Parse `ATOMIC_AGENT_TASKS_KEEP_AWAKE`; unknown or empty is `null`
+ * Parse `FORGEWORKS_TASKS_KEEP_AWAKE`; unknown or empty is `null`
  * (the removed `always` is unknown too).
  */
 export function parseKeepAwakeMode(raw: string | undefined | null): KeepAwakeMode | null {
@@ -60,7 +60,7 @@ export function inhibitorCommand(platform: NodeJS.Platform, pid: number): Inhibi
       command: "systemd-inhibit",
       args: [
         "--what=idle:sleep",
-        "--who=Atomic Agent",
+        "--who=Forgeworks AI",
         "--why=Running a scheduled task",
         "--mode=block",
         "tail",

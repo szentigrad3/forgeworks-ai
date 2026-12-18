@@ -2,7 +2,7 @@
  * MCP sampling handler.
  *
  * MCP servers can request the **client's** LLM to generate text on
- * their behalf via `sampling/createMessage`. atomic-agent forwards
+ * their behalf via `sampling/createMessage`. forgeworks-ai forwards
  * those requests to the same `LlamaServerClient` that drives the
  * agent loop — but always on `slotId: -1` so the request never
  * collides with the main agent slot or the reflection slot.

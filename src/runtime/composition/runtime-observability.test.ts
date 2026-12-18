@@ -30,7 +30,7 @@ describe("runtime observability construction phases", () => {
 
   beforeEach(async () => {
     stateDir = await mkdtemp(join(tmpdir(), "atomic-runtime-observability-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", stateDir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", stateDir);
     resetConfigCache();
   });
   afterEach(async () => {
@@ -188,7 +188,7 @@ describe("runtime observability construction phases", () => {
     const events: string[] = [];
     vi.spyOn(analytics, "buildRuntimeTelemetry").mockImplementation(() => clients(events, "c"));
     const installed = vi.spyOn(analytics, "captureAppInstalled").mockResolvedValue(undefined);
-    vi.stubEnv("ATOMIC_AGENT_INSTALL_PAGE", "");
+    vi.stubEnv("FORGEWORKS_INSTALL_PAGE", "");
     const config = getConfig();
     config.analytics.enabled = true;
 

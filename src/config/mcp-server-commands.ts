@@ -288,7 +288,7 @@ function extractServerObject(
 
 /**
  * Normalise the Claude Desktop / Cursor "shortcut" shape into the
- * canonical atomic-agent `transport: { kind, ... }` envelope.
+ * canonical forgeworks-ai `transport: { kind, ... }` envelope.
  *
  * The shortcut convention used by every common MCP client looks like:
  *

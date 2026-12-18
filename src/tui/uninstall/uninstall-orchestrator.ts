@@ -105,7 +105,7 @@ export async function performUninstall(
 ): Promise<number> {
   const write =
     options.write ?? ((text: string) => void process.stdout.write(text));
-  write("uninstalling atomic-agent…\n");
+  write("uninstalling forgeworks-ai…\n");
   let plan: ResolvedUninstallPlan;
   try {
     plan = await resolveUninstallPlan({ stateDir: options.stateDir });
@@ -147,6 +147,6 @@ export async function performUninstall(
     );
     return 1;
   }
-  write("atomic-agent is uninstalled. Thanks for trying it.\n");
+  write("forgeworks-ai is uninstalled. Thanks for trying it.\n");
   return 0;
 }

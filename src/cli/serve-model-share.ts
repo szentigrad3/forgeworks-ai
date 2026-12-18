@@ -8,7 +8,7 @@ import type { AgentRuntime } from "../runtime/bootstrap.js";
  * (http/model-share-listener.ts). One set of raw handlers for both the
  * main listener and the share listener; the listener opens as the config
  * file says once serve listens, and follows the file every few seconds,
- * so `atomic-agent models share --network` in a terminal reaches a serve
+ * so `forgeworks-ai models share --network` in a terminal reaches a serve
  * the desktop started. `POST /api/model-share` applies a change at once.
  */
 

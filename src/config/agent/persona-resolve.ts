@@ -52,7 +52,7 @@ export function findProjectBinding(
 /**
  * Pick the persona for a session started in `workingDir`.
  *
- * Precedence: the `ATOMIC_AGENT_PERSONA` env override, then the project
+ * Precedence: the `FORGEWORKS_PERSONA` env override, then the project
  * binding, then `agent.personas.active`. `default` at any level means
  * "no persona" and stops the search, so an env `default` turns a bound
  * persona off for one run. A name with no definition resolves to no

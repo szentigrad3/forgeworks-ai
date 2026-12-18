@@ -161,7 +161,7 @@ export function parseAgentProfilesConfig(
   const { profiles, skipped } = readAgentProfiles(raw as Record<string, unknown>, field);
   for (const entry of skipped) {
     emitConfigNoticeOnce(
-      `[atomic-agent] ${entry.field}: ${entry.reason}; this profile is skipped and kept in the file as written`,
+      `[forgeworks-ai] ${entry.field}: ${entry.reason}; this profile is skipped and kept in the file as written`,
     );
   }
   return profiles;

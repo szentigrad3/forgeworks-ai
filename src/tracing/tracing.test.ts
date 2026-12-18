@@ -35,7 +35,7 @@ describe("StructuredLogger", () => {
 });
 
 describe("createStderrSink", () => {
-  // The desktop app labels each line of `atag serve`'s stderr by the
+  // The desktop app labels each line of `fai serve`'s stderr by the
   // level in it (desktop/main/agent-output.ts), so this shape is what it
   // reads: `[ISO time] LEVEL message`, then the context as one JSON
   // object, one record per line.

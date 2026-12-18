@@ -34,8 +34,8 @@ it.each([
   { queued: false, cancel: true },
 ])("renders compaction through real TUI and runtime (queued: $queued, cancel: $cancel)", async ({ queued, cancel }) => {
   const dir = mkdtempSync(join(tmpdir(), "tui-compaction-live-"));
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
-  vi.stubEnv("ATOMIC_AGENT_GRAMMARS_DIR", join(process.cwd(), "grammars"));
+  vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
+  vi.stubEnv("FORGEWORKS_GRAMMARS_DIR", join(process.cwd(), "grammars"));
   resetConfigCache();
   const config = getConfig();
   config.agent.compaction.auto = false;

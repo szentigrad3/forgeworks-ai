@@ -52,7 +52,7 @@ function notTyped(id: number, label: string, why: string): CompressedToolResult 
     output:
       `os.shell.run: nothing was typed into job ${id}: ${why}. ` +
       `Do not type ${label} yourself or ask for it in the chat. Ask the user to type it ` +
-      `(Atomic Agent terminal or desktop window), or {"kill": ${id}} and go on another way.`,
+      `(Forgeworks AI terminal or desktop window), or {"kill": ${id}} and go on another way.`,
     details: { jobId: id, write: true, secret: true, typed: false },
   });
 }

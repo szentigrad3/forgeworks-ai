@@ -404,7 +404,7 @@ export const DEFAULT_TOOL_DESCRIPTORS_B: readonly ToolDescriptor[] = [
       '{ path: string, language?: string /* ISO code like en|ru, default auto */, model?: string /* tiny|base|small|medium|large-v3-turbo; default base */, translate?: boolean /* into English */, make_default?: boolean /* save model as the default for later calls */ }',
     tier: "rare",
     examples: [
-      '{"path":"/Users/me/.atomic-agent/inbox/telegram/2026-11-12/voice-101500.ogg"}',
+      '{"path":"/Users/me/.forgeworks-ai/inbox/telegram/2026-11-12/voice-101500.ogg"}',
       '{"path":"meeting.m4a","language":"ru","model":"small"}',
     ],
   },

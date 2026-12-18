@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { AgentLoopEvent } from "../../agent/agent-contract.js";
 import type { LlmStreamParams } from "../../agent/step/step-contract.js";
 import type { CompletionResult } from "../../llm/llama-server-client.js";
@@ -30,7 +30,7 @@ import type { TurnOrigin } from "../turn-controller.js";
  * read-modify-write against the store when the answer arrives.
  */
 export interface NextStepSuggesterDeps {
-  getConfig: () => AtomicAgentConfig;
+  getConfig: () => ForgeworksAIConfig;
   sessionStore: Pick<SessionStore, "save" | "load">;
   llmComplete: (params: LlmStreamParams) => Promise<CompletionResult>;
   slotManager: Pick<SlotManager, "sideCallSlotId">;

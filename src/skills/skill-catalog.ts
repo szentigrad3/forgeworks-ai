@@ -53,7 +53,7 @@ export interface BuildCatalogOptions {
   maxChars?: number;
   /**
    * `skills.catalogTokenBudget` from config (env
-   * `ATOMIC_AGENT_SKILLS_CATALOG_BUDGET`). Converted to a char cap at
+   * `FORGEWORKS_SKILLS_CATALOG_BUDGET`). Converted to a char cap at
    * {@link SKILL_CATALOG_CHARS_PER_TOKEN} chars/token; ignored when
    * `maxChars` is given explicitly. The shipped default of 512 maps to
    * the historical 4096-char cap.

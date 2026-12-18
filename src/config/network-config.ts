@@ -10,7 +10,7 @@ import { ConfigValidationError } from "./config-validation-error.js";
  *   pool, the web/HTTP tools, the browser tools, remote MCP servers,
  *   subscription CLI providers, the Telegram bot and anonymous
  *   analytics / crash reports. Local models keep working. Env
- *   `ATOMIC_AGENT_OFFLINE=1` turns it on for one process whatever the
+ *   `FORGEWORKS_OFFLINE=1` turns it on for one process whatever the
  *   file says; neither can be turned off for a process already running.
  *   Shell commands and stdio MCP servers are separate programs and are
  *   not network-isolated (see src/llm/docs/offline-network.md).
@@ -18,10 +18,10 @@ import { ConfigValidationError } from "./config-validation-error.js";
  *   for the agent's web traffic. See `NetworkProxyConfig`.
  */
 /** Env switch: `1` / `true` / `yes` / `on` turns offline mode on for the process. */
-export const OFFLINE_ENV = "ATOMIC_AGENT_OFFLINE";
+export const OFFLINE_ENV = "FORGEWORKS_OFFLINE";
 
 /** Env override of `network.proxy.url`: wins over the file for one process. */
-export const PROXY_ENV = "ATOMIC_AGENT_PROXY";
+export const PROXY_ENV = "FORGEWORKS_PROXY";
 
 /** Schemes `network.proxy.url` accepts. SOCKS is not one (see below). */
 export const PROXY_SCHEMES: readonly string[] = ["http:", "https:"];
@@ -40,11 +40,11 @@ export const PROXY_SCHEMES: readonly string[] = ["http:", "https:"];
  *   style (`example.com` also covers its subdomains). This machine
  *   (`localhost`, `127.0.0.1`, `::1`) always goes direct.
  *
- * Env `ATOMIC_AGENT_PROXY` sets `url` for one process. Offline mode wins
+ * Env `FORGEWORKS_PROXY` sets `url` for one process. Offline mode wins
  * over a proxy: nothing is sent at all.
  */
 export interface NetworkProxyConfig {
-  /** Your own HTTP(S) proxy for the agent's web traffic (ATO-87), `http://host:port` or `https://host:port`, with `user:password@` if needed; `null` is off. `ATOMIC_AGENT_PROXY` sets it for one process. */
+  /** Your own HTTP(S) proxy for the agent's web traffic (ATO-87), `http://host:port` or `https://host:port`, with `user:password@` if needed; `null` is off. `FORGEWORKS_PROXY` sets it for one process. */
   url: string | null;
   /** Hosts that bypass `network.proxy.url` (`example.com` also covers its subdomains). This machine always goes direct. */
   noProxy: string[];

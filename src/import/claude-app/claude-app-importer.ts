@@ -93,7 +93,7 @@ export function claudeAppProjectKey(uuid: string): string {
 }
 
 /**
- * Claude app export → Atomic Agent. Conversations become chats (same
+ * Claude app export → Forgeworks AI. Conversations become chats (same
  * re-import rule as every importer, reconcile-session.ts). A project
  * comes in as a chat Folder of its name (a Claude project is not a folder
  * on disk, so it cannot be a desktop Project): its chats go into it when

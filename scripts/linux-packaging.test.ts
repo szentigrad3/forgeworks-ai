@@ -35,45 +35,45 @@ import {
 } from "./linux-packaging.js";
 
 describe("package assets", () => {
-  it("names one deb and one rpm per architecture, none matching the bundles' atomic-agent-* glob", () => {
+  it("names one deb and one rpm per architecture, none matching the bundles' forgeworks-ai-* glob", () => {
     const names = packageAssets("0.7.0");
     expect(names).toEqual([
-      "atomic-agent_0.7.0_amd64.deb",
-      "atomic-agent_0.7.0_arm64.deb",
-      "atomic-agent_0.7.0_x86_64.rpm",
-      "atomic-agent_0.7.0_aarch64.rpm",
+      "forgeworks-ai_0.7.0_amd64.deb",
+      "forgeworks-ai_0.7.0_arm64.deb",
+      "forgeworks-ai_0.7.0_x86_64.rpm",
+      "forgeworks-ai_0.7.0_aarch64.rpm",
     ]);
     for (const name of names) {
-      expect(name.startsWith("atomic-agent-")).toBe(false);
+      expect(name.startsWith("forgeworks-ai-")).toBe(false);
       expect(isPackageFile(name)).toBe(true);
     }
-    expect(isPackageFile("atomic-agent_0.7.0_amd64.deb.sha256")).toBe(false);
-    expect(isPackageFile("atomic-agent-linux-x64.tar.gz")).toBe(false);
+    expect(isPackageFile("forgeworks-ai_0.7.0_amd64.deb.sha256")).toBe(false);
+    expect(isPackageFile("forgeworks-ai-linux-x64.tar.gz")).toBe(false);
   });
 
   it("knows the desktop's packages by electron-builder's names, and nothing else of that release", () => {
     const [x64, arm64] = PACKAGE_TARGETS as [(typeof PACKAGE_TARGETS)[number], (typeof PACKAGE_TARGETS)[number]];
-    expect(desktopPackageFileName("0.0.6", "deb", x64)).toBe("Atomic-Agent-0.0.6-amd64.deb");
-    expect(desktopPackageFileName("0.0.6", "deb", arm64)).toBe("Atomic-Agent-0.0.6-arm64.deb");
-    expect(desktopPackageFileName("0.0.6", "rpm", x64)).toBe("Atomic-Agent-0.0.6-x86_64.rpm");
+    expect(desktopPackageFileName("0.0.6", "deb", x64)).toBe("ForgeworksAI-0.0.6-amd64.deb");
+    expect(desktopPackageFileName("0.0.6", "deb", arm64)).toBe("ForgeworksAI-0.0.6-arm64.deb");
+    expect(desktopPackageFileName("0.0.6", "rpm", x64)).toBe("ForgeworksAI-0.0.6-x86_64.rpm");
     for (const name of [
-      "Atomic-Agent-0.0.6-amd64.deb",
-      "Atomic-Agent-0.0.6-arm64.deb",
-      "Atomic-Agent-0.0.6-x86_64.rpm",
-      "Atomic-Agent-0.0.6-aarch64.rpm",
+      "ForgeworksAI-0.0.6-amd64.deb",
+      "ForgeworksAI-0.0.6-arm64.deb",
+      "ForgeworksAI-0.0.6-x86_64.rpm",
+      "ForgeworksAI-0.0.6-aarch64.rpm",
     ]) {
       expect(productOfFile(name)?.id).toBe("desktop");
     }
     for (const name of [
-      "Atomic-Agent-0.0.6-x86_64.AppImage",
-      "Atomic-Agent-0.0.6-arm64.dmg",
-      "Atomic-Agent-Setup-0.0.6-x64.exe",
+      "ForgeworksAI-0.0.6-x86_64.AppImage",
+      "ForgeworksAI-0.0.6-arm64.dmg",
+      "ForgeworksAI-Setup-0.0.6-x64.exe",
       "SHA256SUMS.txt",
       "stable-linux.yml",
     ]) {
       expect(productOfFile(name)).toBeUndefined();
     }
-    expect(productOfFile("atomic-agent_0.7.0_amd64.deb")?.id).toBe("cli");
+    expect(productOfFile("forgeworks-ai_0.7.0_amd64.deb")?.id).toBe("cli");
   });
 
   it("maps release tags to products and plain versions", () => {
@@ -89,8 +89,8 @@ describe("package assets", () => {
   it("packages the Linux bundle targets and nothing else", () => {
     const linux = BUNDLE_TARGETS.filter((t) => t.platform === "linux").map((t) => t.slug);
     expect(PACKAGE_TARGETS.map((t) => t.slug)).toEqual(linux);
-    expect(archiveAsset(PACKAGE_TARGETS[0]!)).toBe("atomic-agent-linux-x64.tar.gz");
-    expect(archiveAsset(PACKAGE_TARGETS[1]!)).toBe("atomic-agent-linux-arm64.tar.gz");
+    expect(archiveAsset(PACKAGE_TARGETS[0]!)).toBe("forgeworks-ai-linux-x64.tar.gz");
+    expect(archiveAsset(PACKAGE_TARGETS[1]!)).toBe("forgeworks-ai-linux-arm64.tar.gz");
   });
 
   it("puts the tree where src/update/install-source.ts expects it", () => {
@@ -191,10 +191,10 @@ describe("archPkgver", () => {
 describe("parseSha256File", () => {
   const hash = "a".repeat(64);
   it("reads the digest package-bundle.ts writes", () => {
-    expect(parseSha256File(`${hash}  atomic-agent-linux-x64.tar.gz\n`, "atomic-agent-linux-x64.tar.gz")).toBe(hash);
+    expect(parseSha256File(`${hash}  forgeworks-ai-linux-x64.tar.gz\n`, "forgeworks-ai-linux-x64.tar.gz")).toBe(hash);
   });
   it("refuses a digest of another file", () => {
-    expect(() => parseSha256File(`${hash}  other.tar.gz\n`, "atomic-agent-linux-x64.tar.gz")).toThrow(
+    expect(() => parseSha256File(`${hash}  other.tar.gz\n`, "forgeworks-ai-linux-x64.tar.gz")).toThrow(
       "not a sha256 digest",
     );
   });
@@ -226,10 +226,10 @@ describe("renderPkgbuild", () => {
     expect(text).toContain("_version=0.7.0\n");
     expect(text).toContain("_base='https://dl/v0.7.0'");
     expect(text).toContain(
-      'source_x86_64=("atomic-agent-${_version}-linux-x64.tar.gz::${_base}/atomic-agent-linux-x64.tar.gz")',
+      'source_x86_64=("forgeworks-ai-${_version}-linux-x64.tar.gz::${_base}/forgeworks-ai-linux-x64.tar.gz")',
     );
     expect(text).toContain(
-      'source_aarch64=("atomic-agent-${_version}-linux-arm64.tar.gz::${_base}/atomic-agent-linux-arm64.tar.gz")',
+      'source_aarch64=("forgeworks-ai-${_version}-linux-arm64.tar.gz::${_base}/forgeworks-ai-linux-arm64.tar.gz")',
     );
     expect(text).toContain(`sha256sums_x86_64=('${"4".repeat(64)}')`);
     expect(text).toContain(`sha256sums_aarch64=('${"5".repeat(64)}')`);
@@ -251,31 +251,31 @@ describe("renderPkgbuild", () => {
   it("fills the desktop template from the release's debs and their SHA256SUMS digests", () => {
     const desktop = readFileSync("packaging/PKGBUILD-desktop.in", "utf8");
     const debSums = {
-      "Atomic-Agent-0.0.6-amd64.deb": "6".repeat(64),
-      "Atomic-Agent-0.0.6-arm64.deb": "7".repeat(64),
+      "ForgeworksAI-0.0.6-amd64.deb": "6".repeat(64),
+      "ForgeworksAI-0.0.6-arm64.deb": "7".repeat(64),
     };
     const text = renderPkgbuild(desktop, { version: "0.0.6", sums: debSums, sourceBase: "https://dl/desktop-v0.0.6" });
     expect(text).not.toMatch(/@[A-Z0-9_]+@/);
-    expect(text).toContain("pkgname=atomic-agent-desktop-bin\n");
+    expect(text).toContain("pkgname=forgeworks-ai-desktop-bin\n");
     expect(text).toContain("pkgver=0.0.6\n");
     expect(text).toContain("_base='https://dl/desktop-v0.0.6'");
-    expect(text).toContain('source_x86_64=("${_base}/Atomic-Agent-0.0.6-amd64.deb")');
-    expect(text).toContain('source_aarch64=("${_base}/Atomic-Agent-0.0.6-arm64.deb")');
+    expect(text).toContain('source_x86_64=("${_base}/ForgeworksAI-0.0.6-amd64.deb")');
+    expect(text).toContain('source_aarch64=("${_base}/ForgeworksAI-0.0.6-arm64.deb")');
     expect(text).toContain(`sha256sums_x86_64=('${"6".repeat(64)}')`);
     expect(text).toContain(`sha256sums_aarch64=('${"7".repeat(64)}')`);
-    expect(text).toContain("noextract=('Atomic-Agent-0.0.6-amd64.deb' 'Atomic-Agent-0.0.6-arm64.deb')");
+    expect(text).toContain("noextract=('ForgeworksAI-0.0.6-amd64.deb' 'ForgeworksAI-0.0.6-arm64.deb')");
     // The CLI's digests are not demanded by a template that does not use them.
-    expect(() => renderPkgbuild(desktop, { version: "0.0.6", sums: { "Atomic-Agent-0.0.6-amd64.deb": "6".repeat(64) }, sourceBase: "x" }))
-      .toThrow("no sha256 for Atomic-Agent-0.0.6-arm64.deb");
+    expect(() => renderPkgbuild(desktop, { version: "0.0.6", sums: { "ForgeworksAI-0.0.6-amd64.deb": "6".repeat(64) }, sourceBase: "x" }))
+      .toThrow("no sha256 for ForgeworksAI-0.0.6-arm64.deb");
   });
 });
 
 describe("selectReleases", () => {
-  const release = (tag: string, over: Partial<GithubRelease> = {}): GithubRelease => ({
+    const release = (tag: string, over: Partial<GithubRelease> = {}): GithubRelease => ({
     tag_name: tag,
     draft: false,
     prerelease: false,
-    assets: [{ name: `atomic-agent_${tag.slice(1)}_amd64.deb` }],
+    assets: [{ name: `forgeworks-ai_${tag.slice(1)}_amd64.deb` }],
     ...over,
   });
 
@@ -285,7 +285,7 @@ describe("selectReleases", () => {
       release("v0.10.0"),
       release("v0.11.0", { draft: true }),
       release("v0.11.0-rc.1", { prerelease: true }),
-      release("v0.2.0", { assets: [{ name: "atomic-agent-linux-x64.tar.gz" }] }),
+      release("v0.2.0", { assets: [{ name: "forgeworks-ai-linux-x64.tar.gz" }] }),
       release("v0.8.0"),
     ];
     expect(selectReleases(releases, 2)).toEqual([
@@ -300,7 +300,7 @@ describe("selectReleases", () => {
       tag_name: tag,
       draft: false,
       prerelease: false,
-      assets: [{ name: `Atomic-Agent-${tag.slice("desktop-v".length)}-amd64.deb` }],
+      assets: [{ name: `ForgeworksAI-${tag.slice("desktop-v".length)}-amd64.deb` }],
       ...over,
     });
     const releases = [
@@ -308,7 +308,7 @@ describe("selectReleases", () => {
       release("v0.9.0"),
       desktop("desktop-v0.0.6"),
       desktop("desktop-latest", { prerelease: true }),
-      desktop("desktop-v0.0.1", { assets: [{ name: "Atomic-Agent-0.0.1-x86_64.AppImage" }] }),
+      desktop("desktop-v0.0.1", { assets: [{ name: "ForgeworksAI-0.0.1-x86_64.AppImage" }] }),
       release("v0.10.0"),
     ];
     expect(selectReleases(releases, 10, PRODUCTS.desktop)).toEqual([
@@ -321,14 +321,14 @@ describe("selectReleases", () => {
 
 describe("repository layout", () => {
   it("puts debs in the pool by package name and rpms beside the dnf metadata", () => {
-    expect(repoPath("atomic-agent_0.7.0_amd64.deb")).toBe(
-      "deb/pool/main/a/atomic-agent/atomic-agent_0.7.0_amd64.deb",
+    expect(repoPath("forgeworks-ai_0.7.0_amd64.deb")).toBe(
+      "deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_amd64.deb",
     );
-    expect(repoPath("atomic-agent_0.7.0_x86_64.rpm")).toBe("rpm/packages/atomic-agent_0.7.0_x86_64.rpm");
-    expect(repoPath("Atomic-Agent-0.0.6-amd64.deb")).toBe(
-      "deb/pool/main/a/atomic-agent-desktop/Atomic-Agent-0.0.6-amd64.deb",
+    expect(repoPath("forgeworks-ai_0.7.0_x86_64.rpm")).toBe("rpm/packages/forgeworks-ai_0.7.0_x86_64.rpm");
+    expect(repoPath("ForgeworksAI-0.0.6-amd64.deb")).toBe(
+      "deb/pool/main/a/forgeworks-ai-desktop/ForgeworksAI-0.0.6-amd64.deb",
     );
-    expect(repoPath("Atomic-Agent-0.0.6-x86_64.rpm")).toBe("rpm/packages/Atomic-Agent-0.0.6-x86_64.rpm");
+    expect(repoPath("ForgeworksAI-0.0.6-x86_64.rpm")).toBe("rpm/packages/ForgeworksAI-0.0.6-x86_64.rpm");
     expect(() => repoPath("SHA256SUMS.txt")).toThrow("not a package");
   });
 
@@ -336,23 +336,23 @@ describe("repository layout", () => {
     const stanza = (pkg: string, arch: string, file: string): string =>
       `Package: ${pkg}\nVersion: 1\nArchitecture: ${arch}\nFilename: ${file}\nDescription: x\n  more\n`;
     const all = [
-      stanza("atomic-agent", "amd64", "pool/main/a/atomic-agent/atomic-agent_0.7.0_amd64.deb"),
-      stanza("atomic-agent", "arm64", "pool/main/a/atomic-agent/atomic-agent_0.7.0_arm64.deb"),
-      stanza("atomic-agent-desktop", "amd64", "pool/main/a/atomic-agent-desktop/Atomic-Agent-0.0.8-amd64.deb"),
-      stanza("atomic-agent-desktop", "arm64", "pool/main/a/atomic-agent-desktop/Atomic-Agent-0.0.8-arm64.deb"),
+      stanza("forgeworks-ai", "amd64", "pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_amd64.deb"),
+      stanza("forgeworks-ai", "arm64", "pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_arm64.deb"),
+      stanza("forgeworks-ai-desktop", "amd64", "pool/main/a/forgeworks-ai-desktop/ForgeworksAI-0.0.8-amd64.deb"),
+      stanza("forgeworks-ai-desktop", "arm64", "pool/main/a/forgeworks-ai-desktop/ForgeworksAI-0.0.8-arm64.deb"),
       stanza("some-docs", "all", "pool/main/s/some-docs/some-docs_1_all.deb"),
     ].join("\n");
     const amd64 = packagesIndexForArch(all, "amd64");
     expect(amd64.match(/^Package: .*$/gm)).toEqual([
-      "Package: atomic-agent",
-      "Package: atomic-agent-desktop",
+      "Package: forgeworks-ai",
+      "Package: forgeworks-ai-desktop",
       "Package: some-docs",
     ]);
-    expect(amd64).toContain("Filename: pool/main/a/atomic-agent-desktop/Atomic-Agent-0.0.8-amd64.deb\n");
+    expect(amd64).toContain("Filename: pool/main/a/forgeworks-ai-desktop/ForgeworksAI-0.0.8-amd64.deb\n");
     expect(amd64).not.toContain("arm64");
     expect(amd64.endsWith("\n\n")).toBe(true);
-    expect(packagesIndexForArch(all, "arm64")).toContain("Atomic-Agent-0.0.8-arm64.deb");
-    expect(packagesIndexForArch(all.replaceAll("\n", "\r\n"), "arm64")).toContain("Package: atomic-agent-desktop");
+    expect(packagesIndexForArch(all, "arm64")).toContain("ForgeworksAI-0.0.8-arm64.deb");
+    expect(packagesIndexForArch(all.replaceAll("\n", "\r\n"), "arm64")).toContain("Package: forgeworks-ai-desktop");
     expect(packagesIndexForArch("", "amd64")).toBe("");
   });
 
@@ -364,7 +364,7 @@ describe("repository layout", () => {
 
   it("writes a .repo that checks the metadata and, when signed, the packages", () => {
     const repo = renderRepoFile({ baseUrl: "https://repo.example" });
-    expect(repo).toContain("[atomic-agent]\n");
+    expect(repo).toContain("[forgeworks-ai]\n");
     expect(repo).toContain("baseurl=https://repo.example/rpm\n");
     expect(repo).toContain("gpgcheck=1\nrepo_gpgcheck=1\n");
     expect(repo).toContain("gpgkey=https://repo.example/atomic-chat.asc\n");
@@ -372,10 +372,10 @@ describe("repository layout", () => {
   });
 
   it.each([
-    ["deb/pool/main/a/atomic-agent/atomic-agent_0.7.0_amd64.deb", "immutable", "application/vnd.debian.binary-package"],
-    ["rpm/packages/atomic-agent_0.7.0_x86_64.rpm", "immutable", "application/x-rpm"],
-    ["deb/pool/main/a/atomic-agent-desktop/Atomic-Agent-0.0.6-arm64.deb", "immutable", "application/vnd.debian.binary-package"],
-    ["rpm/packages/Atomic-Agent-0.0.6-aarch64.rpm", "immutable", "application/x-rpm"],
+    ["deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_amd64.deb", "immutable", "application/vnd.debian.binary-package"],
+    ["rpm/packages/forgeworks-ai_0.7.0_x86_64.rpm", "immutable", "application/x-rpm"],
+    ["deb/pool/main/a/forgeworks-ai-desktop/ForgeworksAI-0.0.6-arm64.deb", "immutable", "application/vnd.debian.binary-package"],
+    ["rpm/packages/ForgeworksAI-0.0.6-aarch64.rpm", "immutable", "application/x-rpm"],
     ["deb/dists/stable/InRelease", "no-cache", "text/plain; charset=utf-8"],
     ["deb/dists/stable/Release.gpg", "no-cache", "application/pgp-signature"],
     ["deb/dists/stable/main/binary-amd64/Packages.gz", "no-cache", "application/gzip"],
@@ -395,25 +395,25 @@ describe("syncPlan", () => {
       "atomic-chat.asc",
       "deb/dists/stable/InRelease",
       "deb/dists/stable/main/binary-amd64/Packages",
-      "deb/pool/main/a/atomic-agent/atomic-agent_0.8.0_amd64.deb",
-      "deb/pool/main/a/atomic-agent/atomic-agent_0.7.0_amd64.deb",
+      "deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.8.0_amd64.deb",
+      "deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_amd64.deb",
       "rpm/repodata/repomd.xml",
       "rpm/repodata/bbb-primary.xml.gz",
     ];
     const remote = [
-      "deb/pool/main/a/atomic-agent/atomic-agent_0.7.0_amd64.deb",
-      "deb/pool/main/a/atomic-agent/atomic-agent_0.1.0_amd64.deb",
+      "deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.7.0_amd64.deb",
+      "deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.1.0_amd64.deb",
       "rpm/repodata/aaa-primary.xml.gz",
       "rpm/repodata/repomd.xml",
     ];
     expect(syncPlan(local, remote).map((s) => `${s.op} ${s.path}`)).toEqual([
-      "put deb/pool/main/a/atomic-agent/atomic-agent_0.8.0_amd64.deb",
+      "put deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.8.0_amd64.deb",
       "put deb/dists/stable/main/binary-amd64/Packages",
       "put rpm/repodata/bbb-primary.xml.gz",
       "put atomic-chat.asc",
       "put deb/dists/stable/InRelease",
       "put rpm/repodata/repomd.xml",
-      "delete deb/pool/main/a/atomic-agent/atomic-agent_0.1.0_amd64.deb",
+      "delete deb/pool/main/a/forgeworks-ai/forgeworks-ai_0.1.0_amd64.deb",
       "delete rpm/repodata/aaa-primary.xml.gz",
     ]);
   });
@@ -421,14 +421,14 @@ describe("syncPlan", () => {
 
 describe("readmeInstallBlock", () => {
   it("returns the shell block after the marker", () => {
-    const readme = "x\n<!-- install:apt -->\n\n```bash\nsudo apt install atomic-agent\n```\n";
-    expect(readmeInstallBlock(readme, "apt")).toBe("sudo apt install atomic-agent\n");
+    const readme = "x\n<!-- install:apt -->\n\n```bash\nsudo apt install forgeworks-ai\n```\n";
+    expect(readmeInstallBlock(readme, "apt")).toBe("sudo apt install forgeworks-ai\n");
     expect(() => readmeInstallBlock(readme, "dnf")).toThrow("no <!-- install:dnf -->");
   });
 
   it("reads a CRLF checkout (Windows) as plain lines", () => {
-    const readme = "<!-- install:apt -->\r\n\r\n```sh\r\nsudo apt install atomic-agent\r\n```\r\n";
-    expect(readmeInstallBlock(readme, "apt")).toBe("sudo apt install atomic-agent\n");
+    const readme = "<!-- install:apt -->\r\n\r\n```sh\r\nsudo apt install forgeworks-ai\r\n```\r\n";
+    expect(readmeInstallBlock(readme, "apt")).toBe("sudo apt install forgeworks-ai\n");
   });
 
   it.each(["apt", "dnf"])("finds the %s instructions in README.md, on the repository URL", (name) => {

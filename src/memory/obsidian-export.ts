@@ -50,7 +50,7 @@ import { join, resolve, sep } from "node:path";
 import type Database from "better-sqlite3";
 import { Database as DatabaseCtor } from "../native/load-better-sqlite3.js";
 
-export const DEFAULT_EXPORT_FOLDER = "atomic-agent";
+export const DEFAULT_EXPORT_FOLDER = "forgeworks-ai";
 
 /**
  * Invalid-argument errors (bad `folder`, …) — the CLI maps these to
@@ -66,7 +66,7 @@ export interface ObsidianExportOptions {
   vaultDir: string;
   /**
    * Subfolder of the vault that the export owns. Default
-   * `atomic-agent`. Must stay inside the vault and must not be the
+   * `forgeworks-ai`. Must stay inside the vault and must not be the
    * vault root itself — the pruning pass only runs inside this
    * folder's `notes/` / `lessons/` / `procedures/` subfolders.
    */

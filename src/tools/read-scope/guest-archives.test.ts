@@ -48,7 +48,7 @@ function binaryCpio(order: "le" | "be", name: string): Buffer {
 let home: string;
 let work: string;
 const guest = () => ({ guest: true as const, workingDir: work });
-const options = () => ({ home, stateDir: join(home, ".atomic-agent") });
+const options = () => ({ home, stateDir: join(home, ".forgeworks-ai") });
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "guest-archives-"));

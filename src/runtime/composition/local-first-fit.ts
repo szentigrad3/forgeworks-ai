@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ContextUsageState } from "../../session/index.js";
 import {
   CONVERSATION_CAP_AUTO,
@@ -70,7 +70,7 @@ export function localFirstSessionSize(
 export function fitsLocalWindow(
   size: LocalFirstSessionSize | null,
   contextWindow: number | null,
-  config: Pick<AtomicAgentConfig, "agent" | "localModels">,
+  config: Pick<ForgeworksAIConfig, "agent" | "localModels">,
 ): boolean {
   if (size === null) return true;
   const compaction = config.agent.compaction;

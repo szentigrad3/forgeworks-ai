@@ -1,7 +1,7 @@
 import { isIP } from "node:net";
 
 /**
- * The rules an API key must meet before `atomic-agent serve` runs with it
+ * The rules an API key must meet before `forgeworks-ai serve` runs with it
  * (ATO-760, ATO-1126, ATO-693). Moved out of serve-args.ts so a key read
  * from stdin after the parse (`--api-key-stdin`, ATO-2538) meets exactly
  * the same ones.
@@ -22,7 +22,7 @@ export function serveApiKeyError(
   // every request.
   const servesNothing = opts.reapOnly || opts.printApiKey;
   if (!servesNothing && apiKey !== null && apiKey.trim().length === 0) {
-    return "the API key is only whitespace (--api-key or ATOMIC_AGENT_API_KEY); set a real token";
+    return "the API key is only whitespace (--api-key or FORGEWORKS_API_KEY); set a real token";
   }
   if (!servesNothing && apiKey === null && !isLoopbackListenHost(host)) {
     return missingKeyOnNetworkError(host);
@@ -31,14 +31,14 @@ export function serveApiKeyError(
   if (!servesNothing && apiKey !== null && apiKey.length < MIN_NETWORK_KEY_LENGTH && !isLoopbackListenHost(host)) {
     return (
       `--host ${host} accepts connections from other machines, and an API key of ${apiKey.length} characters can be guessed. ` +
-      `Use at least ${MIN_NETWORK_KEY_LENGTH} (for example: export ATOMIC_AGENT_API_KEY=$(openssl rand -hex 24)).`
+      `Use at least ${MIN_NETWORK_KEY_LENGTH} (for example: export FORGEWORKS_API_KEY=$(openssl rand -hex 24)).`
     );
   }
   // ATO-693: A2A hands the agent and its tools to other programs; never without a key, even on loopback.
   if (!opts.reapOnly && opts.a2a && apiKey === null) {
     return (
-      "--a2a lets other agents run tasks here and needs an API key: set --api-key <token> or ATOMIC_AGENT_API_KEY " +
-      "(for example: export ATOMIC_AGENT_API_KEY=$(openssl rand -hex 24))"
+      "--a2a lets other agents run tasks here and needs an API key: set --api-key <token> or FORGEWORKS_API_KEY " +
+      "(for example: export FORGEWORKS_API_KEY=$(openssl rand -hex 24))"
     );
   }
   return null;
@@ -86,8 +86,8 @@ function missingKeyOnNetworkError(host: string): string {
   return (
     `--host ${host} accepts connections from other machines, and whoever holds the API key ` +
     "can run the agent and its tools there. " +
-    "Choose the key yourself with --api-key <token> or the ATOMIC_AGENT_API_KEY environment variable " +
-    "(for example: export ATOMIC_AGENT_API_KEY=$(openssl rand -hex 24)), " +
+    "Choose the key yourself with --api-key <token> or the FORGEWORKS_API_KEY environment variable " +
+    "(for example: export FORGEWORKS_API_KEY=$(openssl rand -hex 24)), " +
     "or listen on 127.0.0.1"
   );
 }

@@ -1,14 +1,14 @@
 /**
- * Write and check atomic-agent's ACP registry entry (ATO-689). The entry's
+ * Write and check forgeworks-ai's ACP registry entry (ATO-689). The entry's
  * content and the checks are in acp-registry-manifest.ts; how to submit it is
  * in packaging/acp-registry/README.md.
  *
  *   npx tsx scripts/acp-registry.ts manifest --version X.Y.Z [--archives bundle] [--out dist/acp-registry]
- *   npx tsx scripts/acp-registry.ts check [--dir dist/acp-registry/atomic-agent]
+ *   npx tsx scripts/acp-registry.ts check [--dir dist/acp-registry/forgeworks-ai]
  *
  * `manifest` reads the release archives' `.sha256` digests (package-bundle.ts
  * writes them next to each archive; `gh release download vX.Y.Z -p '*.sha256'`
- * fetches a published release's) and writes `<out>/atomic-agent/agent.json`
+ * fetches a published release's) and writes `<out>/forgeworks-ai/agent.json`
  * and `icon.svg`: the folder to copy into a fork of
  * agentclientprotocol/registry. A platform whose digest is missing is left
  * out. It checks what it wrote and fails on a problem.

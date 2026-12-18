@@ -62,7 +62,7 @@ export class SkillsShClient {
     let res: Response;
     try {
       res = await this.fetchImpl(url, {
-        headers: { Accept: "application/json", "User-Agent": "atomic-agent" },
+        headers: { Accept: "application/json", "User-Agent": "forgeworks-ai" },
         signal: AbortSignal.timeout(this.timeoutMs),
       });
     } catch (err) {

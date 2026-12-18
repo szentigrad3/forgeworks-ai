@@ -101,7 +101,7 @@ describe("shapePullReport", () => {
   ].join("\n");
   const stderr = [
     FETCH_PROGRESS,
-    "From https://github.com/AtomicBot-ai/atomic-agent",
+    "From https://github.com/szentigrad3/forgeworks-ai",
     " * branch            main       -> FETCH_HEAD",
     "   3e1a2b4..9f0c7d1  main       -> origin/main",
   ].join("\n");
@@ -162,7 +162,7 @@ describe("shapePullReport", () => {
 describe("shapeFetchReport", () => {
   const stderr = [
     FETCH_PROGRESS,
-    "From https://github.com/AtomicBot-ai/atomic-agent",
+    "From https://github.com/szentigrad3/forgeworks-ai",
     " * [new branch]      fix/git-report -> origin/fix/git-report",
     " + a1b2c3d...d4e5f6a main           -> origin/main  (forced update)",
     " - [deleted]         (none)         -> origin/old-topic",
@@ -170,7 +170,7 @@ describe("shapeFetchReport", () => {
 
   it("keeps the refs that moved", () => {
     const summary = summaryOf("git fetch --no-progress --prune origin", shapeFetchReport(stderr), FETCH_REPORT_LIMITS);
-    expect(summary).toContain("From https://github.com/AtomicBot-ai/atomic-agent");
+    expect(summary).toContain("From https://github.com/szentigrad3/forgeworks-ai");
     expect(summary).toContain("* [new branch]      fix/git-report -> origin/fix/git-report");
     expect(summary).toContain("+ a1b2c3d...d4e5f6a main           -> origin/main  (forced update)");
     expect(summary).toContain("- [deleted]         (none)         -> origin/old-topic");
@@ -183,7 +183,7 @@ describe("shapeFetchReport", () => {
       (_, i) => ` * [new branch]      topic-${i} -> origin/topic-${i}`,
     );
     const report = shapeFetchReport(
-      ["From https://github.com/AtomicBot-ai/atomic-agent", ...many].join("\n"),
+      ["From https://github.com/szentigrad3/forgeworks-ai", ...many].join("\n"),
     );
     expect(report).toContain("… [omitted 281 lines]");
     expect(report).toContain("* [new branch]      topic-0 -> origin/topic-0");
@@ -205,7 +205,7 @@ describe("shapeCloneReport", () => {
   // A clone buries its warnings under the meter: they are the last
   // thing it says, which is why this report is weighted the other way.
   const stderr = [
-    "Cloning into 'atomic-agent'...",
+    "Cloning into 'forgeworks-ai'...",
     FETCH_PROGRESS,
     "warning: remote HEAD refers to nonexistent ref, unable to checkout",
     "warning: You appear to have cloned an empty repository.",

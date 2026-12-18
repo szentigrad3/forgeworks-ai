@@ -10,7 +10,7 @@ import { sendJson, type HttpHandler } from "./request-context.js";
  * whether it is held off by another poller of the same bot (ATO-758).
  *
  * A second agent on one bot token cannot start its channel: another
- * atomic-agent on this computer holds `telegram.lock` (a desktop agent left
+ * forgeworks-ai on this computer holds `telegram.lock` (a desktop agent left
  * running, the terminal agent), or Telegram itself answers 409 because the
  * bot is polled from somewhere else. The desktop's Telegram tab said
  * nothing of either; this is what it reads to say so.

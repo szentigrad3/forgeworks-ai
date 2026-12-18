@@ -71,7 +71,7 @@ describe("describeServerFault", () => {
 });
 
 describe("only the current daemon's run counts", () => {
-  const LAUNCH = "[atomic-agent] launch: model gemma-4-31b (gemma4, 60 layers)";
+  const LAUNCH = "[forgeworks-ai] launch: model gemma-4-31b (gemma4, 60 layers)";
 
   it("ignores a fault from an earlier launch", () => {
     // The log is append-only across restarts. Reporting a dead
@@ -108,7 +108,7 @@ describe("only the current daemon's run counts", () => {
 });
 
 describe("classifyLocalFault (ATO-1279)", () => {
-  const LAUNCH = "[atomic-agent] launch: model qwen3.6-27b (qwen3, 64 layers)";
+  const LAUNCH = "[forgeworks-ai] launch: model qwen3.6-27b (qwen3, 64 layers)";
 
   it("reads out of memory first, as the restart path does", () => {
     const log = [

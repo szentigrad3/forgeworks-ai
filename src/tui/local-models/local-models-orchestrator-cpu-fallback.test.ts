@@ -68,7 +68,7 @@ describe("LocalModelsOrchestrator CPU-backend fallback", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-cpufb-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     // The fallback is Windows-only; the real eligibility gate must see
     // win32 or these tests would silently assert nothing.
     vi.spyOn(process, "platform", "get").mockReturnValue("win32");
@@ -92,7 +92,7 @@ describe("LocalModelsOrchestrator CPU-backend fallback", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     setConfiguredBackendVariant("auto");
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

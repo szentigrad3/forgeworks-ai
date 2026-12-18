@@ -57,7 +57,7 @@ export function channelEnabledInConfig(id: string): boolean {
  * Slack, Signal, ...), so every channel in the registry is stopped when
  * it turns on and started again when it turns off if its config asks
  * for it. `ChannelRegistry.startInBackground` refuses to start any of
- * them while offline. With `ATOMIC_AGENT_OFFLINE=1` the process stays
+ * them while offline. With `FORGEWORKS_OFFLINE=1` the process stays
  * offline whatever is set here; `isEnabled` says so.
  */
 export function createOfflineModeControl(deps: OfflineModeDeps): OfflineModeControl {

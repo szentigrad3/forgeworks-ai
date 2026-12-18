@@ -43,7 +43,7 @@ describe("TaskRunner heartbeats", () => {
   let now: Date;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-runner-heartbeat-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-runner-heartbeat-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-heartbeat", workingDir: "/tmp/work" });
     heartbeats = new MemoryHeartbeatStore();
@@ -151,7 +151,7 @@ describe("TaskRunner heartbeats", () => {
     await settle();
     expect(reports).toHaveLength(1);
     expect(reports[0]).toMatchObject({ taskId: id, replyText: "The nightly build failed." });
-    expect(desktop).toEqual([{ title: "Atomic Agent", message: "The nightly build failed." }]);
+    expect(desktop).toEqual([{ title: "Forgeworks AI", message: "The nightly build failed." }]);
     expect(heartbeats.outcomes).toEqual([{ taskId: id, outcome: "delivered" }]);
   });
 

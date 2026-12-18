@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { readLaunchRecord, readRunningPid } from "../local-llm/index.js";
 
 /** The built-in managed local link (`LlamaServerProvider`'s default id). */
@@ -9,7 +9,7 @@ export interface LocalFirstWindowDeps {
   liveWindow: () => number | null | undefined;
   /** The catalogue's (or a probe's) window for this link, or null. */
   catalogWindow: (providerId: string) => number | null;
-  readConfig: () => Pick<AtomicAgentConfig, "localModels" | "paths">;
+  readConfig: () => Pick<ForgeworksAIConfig, "localModels" | "paths">;
   /** The `--ctx-size` the running managed model was launched with, or null. */
   launchContextSize?: (dataDir: string) => number | null;
 }

@@ -14,7 +14,7 @@ import { describeToolCall } from "../../tools/describe-tool-call.js";
 
 /**
  * `/export [md|docx|pdf|html] [path]` (ATO-1054): save the open chat as a
- * file with the same exporter as `atomic-agent export`.
+ * file with the same exporter as `forgeworks-ai export`.
  *
  * Modelled on Claude Code's `/export <filename>`, which writes the
  * conversation to that file in the current folder and says where: bare

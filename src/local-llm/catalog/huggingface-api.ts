@@ -35,7 +35,7 @@ async function fetchHfJson(
   try {
     res = await fetch(`${resolveHuggingFaceEndpoint()}/api${path}`, {
       headers: {
-        "User-Agent": "atomic-agent/local-llm",
+        "User-Agent": "forgeworks-ai/local-llm",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       signal: opts?.signal ? AbortSignal.any([opts.signal, timeout]) : timeout,
@@ -156,7 +156,7 @@ export async function fetchHuggingFaceGenerationConfig(
   try {
     const res = await fetch(url, {
       headers: {
-        "User-Agent": "atomic-agent/local-llm",
+        "User-Agent": "forgeworks-ai/local-llm",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       signal: opts?.signal ? AbortSignal.any([opts.signal, timeout]) : timeout,

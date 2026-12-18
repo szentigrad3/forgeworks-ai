@@ -37,7 +37,7 @@ describe("models catalog (ATO-27)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-catalog-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     out = [];
   });
@@ -73,9 +73,9 @@ describe("models catalog (ATO-27)", () => {
   });
 
   it("refuses --refresh when the override is not https", async () => {
-    const env = { ATOMIC_AGENT_MODEL_CATALOG_URL: "http://catalog.test/models.json" };
+    const env = { FORGEWORKS_MODEL_CATALOG_URL: "http://catalog.test/models.json" };
     expect(await runModelsCatalog(["--refresh"], { probe: machine, write, env })).toBe(1);
-    expect(out.join("")).toContain("ATOMIC_AGENT_MODEL_CATALOG_URL");
+    expect(out.join("")).toContain("FORGEWORKS_MODEL_CATALOG_URL");
   });
 
   it("refreshes from our own catalog when no URL is set, and says nothing while it is not hosted", async () => {
@@ -100,7 +100,7 @@ describe("models catalog (ATO-27)", () => {
     const code = await runModelsCatalog(["--refresh"], {
       probe: machine,
       write,
-      env: { ATOMIC_AGENT_MODEL_CATALOG_URL: "https://catalog.test/models.json" },
+      env: { FORGEWORKS_MODEL_CATALOG_URL: "https://catalog.test/models.json" },
       refresh: async ({ url, stateDir: dir }) => {
         asked = url;
         writeFileSync(join(dir, "models-catalog.cache.json"), JSON.stringify({ version: 1, models: [ENTRY] }));

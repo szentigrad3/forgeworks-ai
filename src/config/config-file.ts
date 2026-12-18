@@ -100,7 +100,7 @@ function getStateCredentialFiles(stateDir: string): string[] {
     join(stateDir, "serve-api.key"),
     // ATO-2336: the key other apps use the shared model with.
     join(stateDir, "model-share.key"),
-    // ATO-2451: the lasting `atag launch --config` token (`launchClientKeyPath`).
+    // ATO-2451: the lasting `fai launch --config` token (`launchClientKeyPath`).
     join(stateDir, "launch-client.key"),
   ];
 }
@@ -206,7 +206,7 @@ export function writeUserConfigFileSync(
   const version = raised ? (onDisk as number) : data.version;
   if (raised) {
     process.stderr.write(
-      `[atomic-agent] kept config version ${onDisk} (this build writes v${data.version}) at ${path}\n`,
+      `[forgeworks-ai] kept config version ${onDisk} (this build writes v${data.version}) at ${path}\n`,
     );
   }
   const carried = diskTree ? carryUnknownConfigKeys(keepSetAsideConfigValues(data, diskTree, opts.chosen), diskTree) : data;
@@ -258,7 +258,7 @@ export function ensureUserConfigFileSync(path: string): UserConfigFile {
   const raw = readRawUserConfigFileSync(path);
   if (!raw) {
     writeUserConfigFileSync(path, USER_CONFIG_DEFAULTS);
-    emitConfigNotice(`[atomic-agent] created default config at ${path}`);
+    emitConfigNotice(`[forgeworks-ai] created default config at ${path}`);
     return USER_CONFIG_DEFAULTS;
   }
   const parsed = withConfigPathInError(path, () =>
@@ -274,7 +274,7 @@ export function ensureUserConfigFileSync(path: string): UserConfigFile {
   ) {
     writeUserConfigFileSync(path, parsed);
     emitConfigNotice(
-      `[atomic-agent] migrated config v${raw.originalVersion} → v${USER_CONFIG_VERSION} at ${path}`,
+      `[forgeworks-ai] migrated config v${raw.originalVersion} → v${USER_CONFIG_VERSION} at ${path}`,
     );
   }
   return parsed;
@@ -361,7 +361,7 @@ function withConfigPathInError<T>(path: string, read: () => T): T {
     if (!(err instanceof ConfigValidationError)) throw err;
     throw new ConfigValidationError(
       err.field,
-      `${err.reason} (in ${path}) — edit or delete that file to start from defaults, or point ATOMIC_AGENT_STATE_DIR elsewhere`,
+      `${err.reason} (in ${path}) — edit or delete that file to start from defaults, or point FORGEWORKS_STATE_DIR elsewhere`,
     );
   }
 }

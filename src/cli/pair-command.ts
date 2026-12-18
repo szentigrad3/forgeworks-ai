@@ -8,7 +8,7 @@ import { isAlive } from "./serve-orphan-guard.js";
 import { readServeRecords, type ServeRecord } from "./serve-reaper.js";
 
 /**
- * ATO-2308: `atag pair`, connect a phone to the panel by a QR code. The
+ * ATO-2308: `fai pair`, connect a phone to the panel by a QR code. The
  * code holds a one-time link (5 minutes); the phone opens it, taps
  * Connect, and gets a device session (a cookie) with the member role, so
  * no API key is typed on the phone. Modelled on OpenCode's `pair`
@@ -16,18 +16,18 @@ import { readServeRecords, type ServeRecord } from "./serve-reaper.js";
  * tunnel behind a warning. `--list` and `--revoke` manage the devices.
  */
 export const PAIR_HELP = [
-  "Usage: atomic-agent pair [--remote | --url <address>]",
-  "       atomic-agent pair --list",
-  "       atomic-agent pair --revoke <id|all>",
+  "Usage: forgeworks-ai pair [--remote | --url <address>]",
+  "       forgeworks-ai pair --list",
+  "       forgeworks-ai pair --revoke <id|all>",
   "",
-  "Show a QR code that connects a phone to the panel of the running atag serve, without",
+  "Show a QR code that connects a phone to the panel of the running fai serve, without",
   "typing the API key. The link in it works once, for 5 minutes. A paired phone can chat and",
   "answer the agent's questions and approvals one at a time. It cannot change settings, save",
   "an Always allow rule, or move a chat to another folder. It is signed out after 30 days",
   "without use. The short code printed under the QR does the same as the link, typed at",
   "<address>/panel/pair (for an app added to the iPhone home screen, which keeps its own sign-in).",
   "",
-  "  (no option)        Same Wi-Fi: needs atag serve --host 0.0.0.0",
+  "  (no option)        Same Wi-Fi: needs fai serve --host 0.0.0.0",
   "  --remote           Through a Cloudflare quick tunnel (needs cloudflared); stays open until Ctrl+C",
   "  --url <address>    Put this address in the code instead (a VPN name, your own proxy)",
   "  --list             Paired devices: id, name, when paired, last seen",
@@ -124,7 +124,7 @@ export async function pairCommand(args: string[], deps: PairCommandDeps = {}): P
       return 1;
     }
     if (read.data.devices.length === 0) {
-      write("No paired devices. Pair a phone with: atag pair\n");
+      write("No paired devices. Pair a phone with: fai pair\n");
       return 0;
     }
     const now = (deps.now ?? (() => new Date()))();
@@ -183,9 +183,9 @@ export async function pairCommand(args: string[], deps: PairCommandDeps = {}): P
     write(`Scan this with your phone's camera, or open: ${link}\n`);
     // ATO-2494: an iPhone home-screen app has its own cookies; it types this at <address>/panel/pair.
     write(`Or type this code at ${baseUrl}/panel/pair (an app on the iPhone home screen): ${formatPairingCode(pairing.code)}\n`);
-    write(`The link works once, for ${Math.round(PAIRING_TTL_MS / 60_000)} minutes. See devices with: atag pair --list\n`);
+    write(`The link works once, for ${Math.round(PAIRING_TTL_MS / 60_000)} minutes. See devices with: fai pair --list\n`);
     if (target.kind === "lan" && target.others.length > 0) {
-      write(`If the phone cannot open it, this computer also answers at: ${target.others.join(", ")} (atag pair --url <address>)\n`);
+      write(`If the phone cannot open it, this computer also answers at: ${target.others.join(", ")} (fai pair --url <address>)\n`);
     }
     if (!stopTunnel) return 0;
     write(`Tunnel open at ${baseUrl}. Keep this running while you use the phone; Ctrl+C closes it.\n`);

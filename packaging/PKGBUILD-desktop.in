@@ -1,24 +1,24 @@
-# Maintainer: Atomic Chat <support@atomic.chat>
+# Maintainer: szentigrad3 <support@forgeworks.ai>
 #
-# Generated from packaging/PKGBUILD-desktop.in in https://github.com/AtomicBot-ai/atomic-agent by
+# Generated from packaging/PKGBUILD-desktop.in in https://github.com/szentigrad3/forgeworks-ai by
 # the linux-repo workflow (scripts/linux-packages.ts pkgbuild --product desktop); change the
 # template there, not this copy.
 
-pkgname=atomic-agent-desktop-bin
+pkgname=forgeworks-ai-desktop-bin
 pkgver=@PKGVER@
 _version=@VERSION@
 pkgrel=1
-pkgdesc='Desktop app for Atomic Agent: starts the bundled agent locally and gives it a chat window (https://atomicagent.io)'
+pkgdesc='Desktop app for Forgeworks AI: starts the bundled agent locally and gives it a chat window (https://forgeworks.ai)'
 arch=('x86_64' 'aarch64')
-url='https://github.com/AtomicBot-ai/atomic-agent'
+url='https://github.com/szentigrad3/forgeworks-ai'
 license=('MIT')
 # The deb's Depends by their Arch names (gtk3, libnotify, nss, libxss, libxtst, xdg-utils,
 # at-spi2-core, libuuid, libsecret) plus what Electron loads at run time.
 depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs'
          'libsecret' 'alsa-lib' 'mesa')
 optdepends=('libappindicator-gtk3: tray icon')
-provides=('atomic-agent-desktop')
-conflicts=('atomic-agent-desktop')
+provides=('forgeworks-ai-desktop')
+conflicts=('forgeworks-ai-desktop')
 # A prebuilt Electron app with the agent's Node SEA binary inside; stripping breaks both.
 options=('!strip' '!debug')
 
@@ -38,7 +38,7 @@ package() {
     aarch64) deb='@DEB_AARCH64@' ;;
   esac
 
-  # The deb's data archive as it is: /opt/Atomic Agent (electron-builder's layout, which the app's
+  # The deb's data archive as it is: /opt/Forgeworks AI (electron-builder's layout, which the app's
   # own paths assume), the .desktop file and the icons. Debian's changelog is not for pacman.
   mkdir -p "${srcdir}/deb"
   bsdtar -xf "${srcdir}/${deb}" -C "${srcdir}/deb"
@@ -48,9 +48,9 @@ package() {
   # What the deb's postinst does: the command on PATH, and chrome-sandbox without SUID, since an
   # Arch kernel has user namespaces (the postinst makes the same choice on such kernels).
   install -dm755 "${pkgdir}/usr/bin"
-  ln -s '/opt/Atomic Agent/atomic-agent-desktop' "${pkgdir}/usr/bin/atomic-agent-desktop"
-  chmod 755 "${pkgdir}/opt/Atomic Agent/chrome-sandbox"
+  ln -s '/opt/Forgeworks AI/forgeworks-ai-desktop' "${pkgdir}/usr/bin/forgeworks-ai-desktop"
+  chmod 755 "${pkgdir}/opt/Forgeworks AI/chrome-sandbox"
 
-  install -Dm644 "${pkgdir}/opt/Atomic Agent/resources/LICENSE.txt" \
+  install -Dm644 "${pkgdir}/opt/Forgeworks AI/resources/LICENSE.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

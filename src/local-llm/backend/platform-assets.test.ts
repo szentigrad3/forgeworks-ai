@@ -93,7 +93,7 @@ describe("platform-assets", () => {
     ]) {
       expect(backendReleaseSource(asset)).toEqual({ repo: STABLE_BACKEND_REPO, stableOnly: true });
     }
-    expect(STABLE_BACKEND_REPO).toBe("AtomicBot-ai/atomic-llama-cpp-turboquant");
+    expect(STABLE_BACKEND_REPO).toBe("szentigrad3-ai/atomic-llama-cpp-turboquant");
   });
 
   it("keeps the Windows on ARM build on the nightly repo, which alone publishes it", () => {

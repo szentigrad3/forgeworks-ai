@@ -303,7 +303,7 @@ function replaceAll(
 async function atomicWrite(target: string, content: string): Promise<void> {
   const dir = dirname(target);
   const suffix = randomBytes(6).toString("hex");
-  const temp = resolve(dir, `.${suffix}.atomic-agent.tmp`);
+  const temp = resolve(dir, `.${suffix}.forgeworks-ai.tmp`);
   try {
     await writeFile(temp, content, "utf8");
     await rename(temp, target);

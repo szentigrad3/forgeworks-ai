@@ -1,12 +1,12 @@
 /**
- * The Linux packages (deb, rpm, the AUR's atomic-agent-bin) and their apt/dnf
+ * The Linux packages (deb, rpm, the AUR's forgeworks-ai-bin) and their apt/dnf
  * repository, the pure part: which release bundle goes into which package,
  * where a package puts the tree, the package and AUR versions, the PKGBUILD,
  * which releases the repository carries, its layout and the order it is
  * uploaded in. `linux-packages.ts` and `linux-repo.ts` do the file system and
  * the tools; this module has no I/O so `linux-packaging.test.ts` can cover it.
  *
- * A package carries the very bundle the release ships (`atomic-agent-<slug>.tar.gz`):
+ * A package carries the very bundle the release ships (`forgeworks-ai-<slug>.tar.gz`):
  * the SEA binary and the directories the runtime resolves next to it
  * (grammars, starter-skills, assets, vendor/rg, node_modules). Those cannot
  * go under /usr/bin, so the whole tree lives in INSTALL_DIR and /usr/bin holds
@@ -16,16 +16,16 @@
  */
 import { BUNDLE_TARGETS } from "./bundle-targets.js";
 
-export const PACKAGE_NAME = "atomic-agent";
-export const AUR_PACKAGE = "atomic-agent-bin";
-export const GITHUB_REPO = "AtomicBot-ai/atomic-agent";
+export const PACKAGE_NAME = "forgeworks-ai";
+export const AUR_PACKAGE = "forgeworks-ai-bin";
+export const GITHUB_REPO = "szentigrad3/forgeworks-ai";
 
 /**
  * The repository carries two products, released apart: the CLI from `vX.Y.Z`
  * releases, whose packages this repository builds, and the desktop app from
  * `desktop-vX.Y.Z` releases, whose deb and rpm electron-builder makes in the
  * desktop workflow (`Atomic-Agent-<version>-<arch>.<deb|rpm>`, package name
- * `atomic-agent-desktop`, under /opt; it never touches /usr/bin/atomic-agent).
+ * `forgeworks-ai-desktop`, under /opt; it never touches /usr/bin/forgeworks-ai).
  * The desktop's rpm arrives unsigned and `linux-repo.ts build` signs it.
  */
 export interface Product {
@@ -48,7 +48,7 @@ export interface Product {
 
 export type ProductId = "cli" | "desktop";
 
-export const DESKTOP_PACKAGE_NAME = "atomic-agent-desktop";
+export const DESKTOP_PACKAGE_NAME = "forgeworks-ai-desktop";
 export const SHA256SUMS_FILE = "SHA256SUMS.txt";
 
 export const PRODUCTS: Readonly<Record<ProductId, Product>> = {
@@ -56,7 +56,7 @@ export const PRODUCTS: Readonly<Record<ProductId, Product>> = {
     id: "cli",
     name: PACKAGE_NAME,
     tagPrefix: "v",
-    file: /^atomic-agent_.+\.(deb|rpm)$/,
+    file: /^forgeworks-ai_.+\.(deb|rpm)$/,
     patterns: [`${PACKAGE_NAME}_*`],
     digests: "sha256-files",
     aur: AUR_PACKAGE,
@@ -66,10 +66,10 @@ export const PRODUCTS: Readonly<Record<ProductId, Product>> = {
     id: "desktop",
     name: DESKTOP_PACKAGE_NAME,
     tagPrefix: "desktop-v",
-    file: /^Atomic-Agent-\d+\.\d+\.\d+-(amd64|arm64|x86_64|aarch64)\.(deb|rpm)$/,
-    patterns: ["Atomic-Agent-*.deb", "Atomic-Agent-*.rpm", SHA256SUMS_FILE],
+    file: /^ForgeworksAI-\d+\.\d+\.\d+-(amd64|arm64|x86_64|aarch64)\.(deb|rpm)$/,
+    patterns: ["ForgeworksAI-*.deb", "ForgeworksAI-*.rpm", SHA256SUMS_FILE],
     digests: "sha256sums",
-    aur: "atomic-agent-desktop-bin",
+    aur: "forgeworks-ai-desktop-bin",
     pkgbuild: "PKGBUILD-desktop.in",
   },
 };
@@ -100,10 +100,10 @@ export function desktopPackageFileName(
   format: PackageFormat,
   target: PackageTarget,
 ): string {
-  return `Atomic-Agent-${version}-${target[format]}.${format}`;
+  return `ForgeworksAI-${version}-${target[format]}.${format}`;
 }
 /** Where a package puts the bundle; `src/update/install-source.ts` agrees. */
-export const INSTALL_DIR = "/usr/lib/atomic-agent";
+export const INSTALL_DIR = "/usr/lib/forgeworks-ai";
 
 export interface PackageTarget {
   /** The bundle slug (`scripts/bundle-targets.ts`). */
@@ -136,10 +136,10 @@ export type PackageFormat = (typeof PACKAGE_FORMATS)[number];
  * README.md's install commands name the same URL (a test keeps them equal).
  */
 export const REPOSITORY = {
-  bucket: "atomic-agent-packages",
+  bucket: "forgeworks-ai-packages",
   region: "fsn1",
   endpoint: "https://fsn1.your-objectstorage.com",
-  baseUrl: "https://atomic-agent-packages.fsn1.your-objectstorage.com",
+  baseUrl: "https://forgeworks-ai-packages.fsn1.your-objectstorage.com",
 } as const;
 
 /** The published key's file names, in the bucket and in the README. */
@@ -159,8 +159,8 @@ export type SyncStep =
 const STABLE = /^(\d+)\.(\d+)\.(\d+)$/;
 
 /**
- * `atomic-agent_<version>_<arch>.<format>`: an underscore, so no
- * `atomic-agent-*` glob of the release workflow or the installer ever matches
+ * `forgeworks-ai_<version>_<arch>.<format>`: an underscore, so no
+ * `forgeworks-ai-*` glob of the release workflow or the installer ever matches
  * a package.
  */
 export function packageFileName(
@@ -395,7 +395,7 @@ export function renderRepoFile(options: {
   const packageSignatures = options.packageSignatures ?? true;
   return [
     `[${PACKAGE_NAME}]`,
-    "name=Atomic Agent",
+    "name=Forgeworks AI",
     `baseurl=${options.baseUrl}/rpm`,
     "enabled=1",
     `gpgcheck=${packageSignatures ? 1 : 0}`,

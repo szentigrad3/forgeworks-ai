@@ -66,7 +66,7 @@ export function resolveLlmProviderApiKey(
       process.env.OPENAI_COMPAT_API_KEY ??
       (mayReceiveOpenAiKey(entry.baseUrl)
         ? (process.env.OPENAI_API_KEY ??
-          process.env.ATOMIC_AGENT_OPENAI_API_KEY)
+          process.env.FORGEWORKS_OPENAI_API_KEY)
         : undefined);
     return key && key.length > 0 ? key : undefined;
   }
@@ -78,11 +78,11 @@ const OPENAI_ORIGIN = "https://api.openai.com";
 /** The variables that usually hold the operator's real OpenAI key (ATO-1703). */
 export const OPENAI_KEY_VARIABLES: ReadonlySet<string> = new Set([
   "OPENAI_API_KEY",
-  "ATOMIC_AGENT_OPENAI_API_KEY",
+  "FORGEWORKS_OPENAI_API_KEY",
 ]);
 
 /**
- * ATO-1703: whether `OPENAI_API_KEY` / `ATOMIC_AGENT_OPENAI_API_KEY` may be
+ * ATO-1703: whether `OPENAI_API_KEY` / `FORGEWORKS_OPENAI_API_KEY` may be
  * sent to a compat entry's `baseUrl`. Only OpenAI's own API and this
  * machine qualify, by literal loopback address: a `*.localhost` name can
  * still be answered by the network's DNS. No `baseUrl` answers `true`: the

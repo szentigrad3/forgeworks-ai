@@ -130,7 +130,7 @@ export function ensureManagedApiKey(dataDir: string): string | null {
  * random bytes, hex). The same rules as the managed llama-server key
  * above: reused while the file holds a usable key, healed when it holds
  * an unusable one, never overwritten when it cannot be read, and `null`
- * when it can be neither read nor written. `atomic-agent serve` keeps its
+ * when it can be neither read nor written. `forgeworks-ai serve` keeps its
  * own API key this way (`src/cli/serve-api-key.ts`).
  */
 export function ensureSecretKeyFile(path: string): string | null {
@@ -461,7 +461,7 @@ export function isLoopbackUrlOnPort(
 }
 
 export interface LocalLlamaApiKeyInputs {
-  /** `ATOMIC_AGENT_LLAMA_API_KEY`, when set. */
+  /** `FORGEWORKS_LLAMA_API_KEY`, when set. */
   envKey: string | undefined;
   mode: "managed" | "external";
   /** `localModels.url` — the server this key is sent to. */
@@ -477,7 +477,7 @@ export interface LocalLlamaApiKeyInputs {
  * sends. The operator's key wins. Otherwise the managed daemons' key
  * whenever the agent talks to them: in managed mode, and in external mode
  * when the chat URL is a managed port on loopback — the documented way to
- * drive a daemon started with `atomic-agent models start`, which launches with
+ * drive a daemon started with `forgeworks-ai models start`, which launches with
  * the same key whatever the mode. The key is generated there too rather
  * than only read, so a process that loads its config before the daemon's
  * first launch (in another process) already holds the key that launch
@@ -515,7 +515,7 @@ export function resolveEmbeddingApiKey(inputs: {
 }
 
 /** The env var an operator sets to give every local llama-server client a key. */
-export const OPERATOR_LLAMA_API_KEY_ENV = "ATOMIC_AGENT_LLAMA_API_KEY";
+export const OPERATOR_LLAMA_API_KEY_ENV = "FORGEWORKS_LLAMA_API_KEY";
 
 /** The parts of the live config `apiKeyForUrl` reads. */
 export interface ApiKeyForUrlConfig {
@@ -539,7 +539,7 @@ function stripTrailingSlashes(url: string): string {
  * configured URL only, and in managed mode it is the managed daemons' key,
  * which must never reach another host.
  *
- * - The operator's `ATOMIC_AGENT_LLAMA_API_KEY` goes wherever they point
+ * - The operator's `FORGEWORKS_LLAMA_API_KEY` goes wherever they point
  *   the agent, as it always has.
  * - For the configured URL itself, `localModels.apiKey` (resolved for it).
  * - The managed daemons' key only for a managed port on loopback.

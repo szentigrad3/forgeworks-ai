@@ -1,51 +1,51 @@
-# The atomic-agent deb and rpm. scripts/linux-packages.ts runs nfpm once per format and
+# The forgeworks-ai deb and rpm. scripts/linux-packages.ts runs nfpm once per format and
 # architecture and sets the ${...} values: VERSION (package.json), ARCH (amd64 | arm64), TREE (the
-# release bundle atomic-agent-<slug>.tar.gz, extracted: the SEA binary and the directories the
+# release bundle forgeworks-ai-<slug>.tar.gz, extracted: the SEA binary and the directories the
 # runtime resolves next to it), GLIBC (the newest glibc version the binary and its native addon
 # require, read from the ELF files), STAGE (the install-source marker it wrote) and
 # RPM_SIGNING_KEY_FILE (empty: unsigned).
 #
-# The tree cannot go under /usr/bin, so it lives whole under /usr/lib/atomic-agent and /usr/bin
+# The tree cannot go under /usr/bin, so it lives whole under /usr/lib/forgeworks-ai and /usr/bin
 # holds symlinks; Node resolves process.execPath through /proc/self/exe, so the runtime finds its
 # assets as it does under ~/.local/bin. src/update/install-source.ts reads the marker.
-name: atomic-agent
+name: forgeworks-ai
 arch: ${ARCH}
 platform: linux
 version: ${VERSION}
 release: '1'
 section: utils
 priority: optional
-maintainer: Atomic Chat <support@atomic.chat>
-vendor: Atomic Chat
-homepage: https://atomicagent.io
+maintainer: szentigrad3 <support@forgeworks.ai>
+vendor: szentigrad3
+homepage: https://forgeworks.ai
 license: MIT
 description: |-
-  Local-first AI agent for the terminal (Atomic Agent)
-  atomic-agent runs the agent loop and all its state on this machine: it browses the
+  Local-first AI agent for the terminal (Forgeworks AI)
+  forgeworks-ai runs the agent loop and all its state on this machine: it browses the
   web, reads and edits files, runs approved shell commands, remembers context across
   sessions and calls tools over MCP, on a local model, a cloud model, or both.
 
 contents:
   - src: ${TREE}
-    dst: /usr/lib/atomic-agent
+    dst: /usr/lib/forgeworks-ai
     type: tree
     expand: true
-  # Tells `atomic-agent update` and `atomic-agent uninstall` that the package manager owns
-  # /usr/lib/atomic-agent (src/update/install-source.ts).
+  # Tells `forgeworks-ai update` and `forgeworks-ai uninstall` that the package manager owns
+  # /usr/lib/forgeworks-ai (src/update/install-source.ts).
   - src: ${STAGE}/install-source
-    dst: /usr/lib/atomic-agent/install-source
+    dst: /usr/lib/forgeworks-ai/install-source
     expand: true
     file_info:
       mode: 0644
-  - src: /usr/lib/atomic-agent/atomic-agent
-    dst: /usr/bin/atomic-agent
+  - src: /usr/lib/forgeworks-ai/forgeworks-ai
+    dst: /usr/bin/forgeworks-ai
     type: symlink
   # The short alias install.sh also creates.
-  - src: /usr/lib/atomic-agent/atomic-agent
-    dst: /usr/bin/atag
+  - src: /usr/lib/forgeworks-ai/forgeworks-ai
+    dst: /usr/bin/fai
     type: symlink
   - src: ./LICENSE
-    dst: /usr/share/licenses/atomic-agent/LICENSE
+    dst: /usr/share/licenses/forgeworks-ai/LICENSE
     file_info:
       mode: 0644
 

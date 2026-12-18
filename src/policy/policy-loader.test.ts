@@ -11,7 +11,7 @@ import {
 import { evaluatePolicy, mcpServerVerdict } from "./policy-evaluator.js";
 
 const STATE = "/state";
-const SYSTEM = "/etc/atomic-agent/policy.json";
+const SYSTEM = "/etc/forgeworks-ai/policy.json";
 const USER = "/state/policy.json";
 const CACHE = `/state/${POLICY_CACHE_FILE}`;
 const URL_ = "https://policy.example.com/org.json?token=abc";
@@ -31,10 +31,10 @@ const rule = (resource: string, effect: string) => ({ action: "shell", resource,
 
 describe("systemPolicyPath", () => {
   it("names the machine-wide file per platform", () => {
-    expect(systemPolicyPath("darwin", {})).toBe("/Library/Application Support/AtomicAgent/policy.json");
+    expect(systemPolicyPath("darwin", {})).toBe("/Library/Application Support/ForgeworksAI/policy.json");
     expect(systemPolicyPath("linux", {})).toBe(SYSTEM);
-    expect(systemPolicyPath("win32", { ProgramData: "D:\\PD" })).toBe("D:\\PD\\AtomicAgent\\policy.json");
-    expect(systemPolicyPath("win32", {})).toBe("C:\\ProgramData\\AtomicAgent\\policy.json");
+    expect(systemPolicyPath("win32", { ProgramData: "D:\\PD" })).toBe("D:\\PD\\ForgeworksAI\\policy.json");
+    expect(systemPolicyPath("win32", {})).toBe("C:\\ProgramData\\ForgeworksAI\\policy.json");
   });
 });
 

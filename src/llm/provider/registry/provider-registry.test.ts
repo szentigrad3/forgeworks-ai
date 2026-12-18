@@ -6,7 +6,7 @@ import {
   knownProviderKinds,
 } from "./provider-registry.js";
 import { registerBuiltInProviderKinds } from "./register-built-in-providers.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { getConfig } from "../../../config/index.js";
 import { GeminiProvider } from "../gemini/gemini-provider.js";
 
@@ -45,7 +45,7 @@ describe("ProviderRegistry", () => {
           },
         ],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
 
     const registry = await ProviderRegistry.fromConfig(fakeConfig, {
       config: fakeConfig,
@@ -72,7 +72,7 @@ describe("ProviderRegistry", () => {
         toolTransport: "auto" as const,
         providers: [{ id: "bad", kind: "nonexistent-kind" }],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     await expect(
       ProviderRegistry.fromConfig(fakeConfig, {
         config: fakeConfig,
@@ -118,7 +118,7 @@ describe("ProviderRegistry", () => {
           },
         ],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     const registry = await ProviderRegistry.fromConfig(fakeConfig, {
       config: fakeConfig,
       llamaClient: {} as never,
@@ -155,7 +155,7 @@ describe("ProviderRegistry", () => {
         },
       ],
     });
-    const before = { ...getConfig(), llm: llm({}) } as AtomicAgentConfig;
+    const before = { ...getConfig(), llm: llm({}) } as ForgeworksAIConfig;
     const registry = await ProviderRegistry.fromConfig(before, {
       config: before,
       llamaClient: {} as never,
@@ -171,7 +171,7 @@ describe("ProviderRegistry", () => {
     const after = {
       ...getConfig(),
       llm: llm({ defaultChatModel: "qwen3-8b" }),
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     await registry.replaceProviderFromConfig("embed-only", after, {
       config: after,
       logger,
@@ -203,7 +203,7 @@ describe("ProviderRegistry", () => {
           },
         ],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     const registry = await ProviderRegistry.fromConfig(fakeConfig, {
       config: fakeConfig,
       llamaClient: {} as never,
@@ -236,7 +236,7 @@ describe("ProviderRegistry", () => {
           },
         ],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     await expect(
       ProviderRegistry.fromConfig(fakeConfig, {
         config: fakeConfig,
@@ -281,7 +281,7 @@ describe("ProviderRegistry with an incomplete provider entry", () => {
           },
         ],
       },
-    }) as AtomicAgentConfig;
+    }) as ForgeworksAIConfig;
 
   it("skips and warns when the broken entry is not active", async () => {
     const cfg = configWith("gemini");
@@ -323,7 +323,7 @@ describe("ProviderRegistry with an incomplete provider entry", () => {
         toolTransport: "auto" as const,
         providers: [{ id: "gemini", kind: "gemini", apiKey: "test-key" }],
       },
-    } as AtomicAgentConfig;
+    } as ForgeworksAIConfig;
     const { logger, warnings } = silent();
     const registry = await ProviderRegistry.fromConfig(base, {
       config: base,

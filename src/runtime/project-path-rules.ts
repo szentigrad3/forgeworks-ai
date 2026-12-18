@@ -1,6 +1,6 @@
 /**
  * Frontmatter of path-scoped rule files (ATO-2247): which files a rule is for.
- * `.atomic-agent/rules/*.md` uses `paths:` (Qwen Code, Claude Code); Cursor's
+ * `.forgeworks-ai/rules/*.md` uses `paths:` (Qwen Code, Claude Code); Cursor's
  * `.cursor/rules/*.mdc` uses `globs:`. Both keys are read in both folders.
  * Accepted forms: an inline list (`paths: ["*.sql", "db/**"]`), a
  * comma-separated value (`globs: *.ts, *.tsx`) and a YAML block list

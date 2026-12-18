@@ -19,7 +19,7 @@ describe("formatTurnPush", () => {
       stepCount: 12,
       durationMs: 95_000,
     });
-    expect(done.title).toBe("Atomic Agent: turn done");
+    expect(done.title).toBe("Forgeworks AI: turn done");
     expect(done.body).toBe("The build is green and the PR is open.");
   });
 
@@ -43,7 +43,7 @@ describe("formatTurnPush", () => {
       stepCount: 3,
       durationMs: 4_000,
     });
-    expect(failed.title).toBe("Atomic Agent: turn failed");
+    expect(failed.title).toBe("Forgeworks AI: turn failed");
     expect(failed.body).toBe("provider unreachable · 3 steps · 4s");
     expect(failed.priority).toBe(4);
   });
@@ -53,7 +53,7 @@ describe("formatApprovalPush", () => {
   it("names the tool only, never the preview", () => {
     const note = formatApprovalPush("os.shell.run");
     expect(note.title).toMatch(/needs your approval/);
-    expect(note.body).toBe("Waiting on os.shell.run. Open Atomic Agent to answer.");
+    expect(note.body).toBe("Waiting on os.shell.run. Open Forgeworks AI to answer.");
   });
 });
 

@@ -141,7 +141,7 @@ process.exit(1);`;
       );
       const message = await connectError(client);
       expect(message).toContain("cache-report");
-      expect(message).toContain("atomic-agent-sandbox-cache");
+      expect(message).toContain("forgeworks-ai-sandbox-cache");
       expect(message).not.toContain(join(homedir(), ".npm"));
       expect(message).toContain('"wrote":"ok"');
     });

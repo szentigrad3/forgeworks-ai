@@ -75,7 +75,7 @@ function compactionStub(): {
 
 describe("AgentLoop overflow compaction (ATO-1028)", () => {
   let workingDir: string;
-  beforeEach(() => { workingDir = mkdtempSync(join(tmpdir(), "atomic-agent-overflow-")); });
+  beforeEach(() => { workingDir = mkdtempSync(join(tmpdir(), "forgeworks-ai-overflow-")); });
   afterEach(() => { rmSync(workingDir, { recursive: true, force: true }); });
 
   function loopWith(llmComplete: () => Promise<CompletionResult>, extra: {

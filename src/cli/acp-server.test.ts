@@ -82,7 +82,7 @@ function server(createRuntime: ReturnType<typeof fakeRuntime>["createRuntime"]) 
   return new AcpServer({
     createRuntime,
     version: "1.2.3",
-    setupCommand: { command: "/usr/local/bin/atomic-agent", args: ["acp", "--setup"] },
+    setupCommand: { command: "/usr/local/bin/forgeworks-ai", args: ["acp", "--setup"] },
   });
 }
 
@@ -107,7 +107,7 @@ describe("AcpServer (ATO-543)", () => {
       authMethods: Array<{ id: string; type?: string; args?: string[]; _meta?: Record<string, unknown> }>;
     };
     expect(result.protocolVersion).toBe(1);
-    expect(result.agentInfo).toMatchObject({ name: "atomic-agent", version: "1.2.3" });
+    expect(result.agentInfo).toMatchObject({ name: "forgeworks-ai", version: "1.2.3" });
     expect(result.agentCapabilities.loadSession).toBe(false);
     // The registry's check: at least one method of type agent or terminal.
     expect(result.authMethods.some((m) => m.type === "agent" || m.type === "terminal")).toBe(true);
@@ -115,7 +115,7 @@ describe("AcpServer (ATO-543)", () => {
       id: ACP_SETUP_METHOD_ID,
       type: "terminal",
       args: ["--setup"],
-      _meta: { "terminal-auth": { command: "/usr/local/bin/atomic-agent", args: ["acp", "--setup"] } },
+      _meta: { "terminal-auth": { command: "/usr/local/bin/forgeworks-ai", args: ["acp", "--setup"] } },
     });
     await expect(s.handleRequest("authenticate", { methodId: ACP_SETUP_METHOD_ID })).resolves.toEqual({});
     await expect(s.handleRequest("authenticate", { methodId: "other" })).rejects.toMatchObject({ code: -32602 });

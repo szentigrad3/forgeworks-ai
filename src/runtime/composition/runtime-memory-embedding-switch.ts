@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import type { MemoryStore } from "../../memory/memory-store.js";
 import type { AgentMetrics } from "../../tracing/agent-metrics.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
@@ -8,7 +8,7 @@ import {
   type EmbeddingBackfillHandle,
 } from "./runtime-memory-stores.js";
 
-type EmbeddingConfig = Pick<AtomicAgentConfig, "paths" | "memory" | "localModels">;
+type EmbeddingConfig = Pick<ForgeworksAIConfig, "paths" | "memory" | "localModels">;
 
 /** The model memory should embed with under `config`, or `null` when embeddings are off. */
 function desiredModelId(config: EmbeddingConfig): string | null {

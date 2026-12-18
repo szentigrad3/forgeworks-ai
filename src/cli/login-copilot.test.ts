@@ -22,7 +22,7 @@ const CODE: DeviceAuthorization = {
   intervalMs: 5_000,
 };
 
-describe("atomic-agent login / logout copilot (ATO-462)", () => {
+describe("forgeworks-ai login / logout copilot (ATO-462)", () => {
   let dir: string;
   let store: FileTokenStore;
   let out: string;

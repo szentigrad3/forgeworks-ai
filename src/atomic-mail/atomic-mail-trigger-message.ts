@@ -205,13 +205,13 @@ export function buildMailReply(input: {
   if (input.outcome !== "completed") {
     return {
       subject,
-      text: "Atomic Agent could not finish the task from your message. The operator can see the details in the agent.",
+      text: "Forgeworks AI could not finish the task from your message. The operator can see the details in the agent.",
     };
   }
   const reply = (input.replyText ?? "").trim();
   const body =
     reply.length === 0
-      ? "Atomic Agent finished the task from your message."
+      ? "Forgeworks AI finished the task from your message."
       : reply.length > REPLY_TEXT_MAX_CHARS
         ? `${reply.slice(0, REPLY_TEXT_MAX_CHARS)}\n\n[... cut]`
         : reply;

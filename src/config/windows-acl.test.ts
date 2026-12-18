@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { restrictWindowsAcl, type WindowsAclDeps } from "./windows-acl.js";
 
-const PATH = "C:\\Users\\u\\.atomic-agent\\.env";
+const PATH = "C:\\Users\\u\\.forgeworks-ai\\.env";
 
 function makeDeps(overrides: Partial<WindowsAclDeps> = {}): {
   deps: WindowsAclDeps;

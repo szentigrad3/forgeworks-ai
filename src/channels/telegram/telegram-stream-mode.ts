@@ -3,7 +3,7 @@ import type { TelegramStreamReplies } from "../../config/channel-config.js";
 export type { TelegramStreamReplies };
 
 /** Environment override for `telegram.streamReplies` (ATO-634). */
-export const TELEGRAM_STREAM_REPLIES_ENV = "ATOMIC_AGENT_TELEGRAM_STREAM_REPLIES";
+export const TELEGRAM_STREAM_REPLIES_ENV = "FORGEWORKS_TELEGRAM_STREAM_REPLIES";
 
 /**
  * Streaming is on in the owner's DM by default. Groups and forum topics

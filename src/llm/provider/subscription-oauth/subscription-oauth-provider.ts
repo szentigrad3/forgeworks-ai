@@ -27,7 +27,7 @@ import type { TokenRefresher } from "./token-refresh.js";
 
 /**
  * EXPERIMENTAL (ATO-1448 / ATO-1453): a ChatGPT plan as an LLM backend
- * without the Codex CLI. Signs requests with the tokens `atag login
+ * without the Codex CLI. Signs requests with the tokens `fai login
  * chatgpt` stored (`auth/chatgpt.json`) and sends them, as the Codex CLI
  * does, to the ChatGPT backend's Responses endpoint with
  * `Authorization: Bearer` and `chatgpt-account-id`.
@@ -44,7 +44,7 @@ import type { TokenRefresher } from "./token-refresh.js";
 export const SUBSCRIPTION_OAUTH_DISPLAY_NAME = "ChatGPT subscription (sign in, experimental)";
 /**
  * The model used when an entry names none: Codex's bundled default
- * (`chatgpt-default-model.ts`). `atag login chatgpt` writes Codex's live
+ * (`chatgpt-default-model.ts`). `fai login chatgpt` writes Codex's live
  * default into the entry instead, so this is only the offline fallback.
  */
 export const CHATGPT_DEFAULT_MODEL = CHATGPT_FALLBACK_DEFAULT_MODEL;
@@ -247,7 +247,7 @@ export class SubscriptionOAuthProvider implements LlmProvider {
       return {
         reachable: ok,
         status: null,
-        error: ok ? null : "not signed in: run `atag login chatgpt`",
+        error: ok ? null : "not signed in: run `fai login chatgpt`",
         latencyMs: this.now() - started,
       };
     } catch (err) {

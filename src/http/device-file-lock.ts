@@ -2,8 +2,8 @@ import { closeSync, openSync, rmSync, statSync } from "node:fs";
 
 /**
  * ATO-2308: a tiny cross-process lock for `http-devices.json`. Two
- * processes write that file: `atag serve` (a phone redeems its pairing
- * link, a device is seen) and `atag pair` (a new link, a revoke). Without
+ * processes write that file: `fai serve` (a phone redeems its pairing
+ * link, a device is seen) and `fai pair` (a new link, a revoke). Without
  * a lock, a read-modify-write in one could overwrite the other's change,
  * and a lost revoke would leave a phone signed in.
  *

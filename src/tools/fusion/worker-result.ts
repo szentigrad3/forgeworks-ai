@@ -759,7 +759,7 @@ const CREDIT_OR_QUOTA =
  * message is not one of the recognised classes.
  *
  * Matched on the message text because that is what survives: the
- * llama-server body (`Context size has been exceeded`), atag's own
+ * llama-server body (`Context size has been exceeded`), fai's own
  * transport deadlines (`sent no first token within …`), and a cloud
  * gateway's 402 / 429.
  */

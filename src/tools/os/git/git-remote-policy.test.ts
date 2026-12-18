@@ -105,9 +105,9 @@ describe("requireGitRemoteApproval", () => {
  * that tells the model to pull first. Copied out of a real rejected
  * push against a bare repository.
  */
-const REJECTED_PUSH = `To github.com:AtomicBot-ai/atomic-agent.git
+const REJECTED_PUSH = `To github.com:szentigrad3/forgeworks-ai.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to 'github.com:AtomicBot-ai/atomic-agent.git'
+error: failed to push some refs to 'github.com:szentigrad3/forgeworks-ai.git'
 hint: Updates were rejected because the remote contains work that you do not
 hint: have locally. This is usually caused by another repository pushing to
 hint: the same ref. If you want to integrate the remote changes, use
@@ -134,7 +134,7 @@ describe("gitFailureResult", () => {
     const result = gitFailureResult("os.git.push", rejectedPush(), { remote: "origin" });
     expect(result.status).toBe("error");
     expect(result.summary.split("\n")[0]).toBe(
-      "key: error: failed to push some refs to 'github.com:AtomicBot-ai/atomic-agent.git'",
+      "key: error: failed to push some refs to 'github.com:szentigrad3/forgeworks-ai.git'",
     );
     expect(result.summary).toContain("os.git.push: git exited with 1");
     expect(result.summary).toContain(

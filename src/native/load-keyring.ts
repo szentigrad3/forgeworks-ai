@@ -13,7 +13,7 @@
  * bootstrap. It never throws: a missing package, a platform without a
  * prebuild or a `.node` file the OS refuses to load all return `null`,
  * and the caller keeps secrets in `.env`. The keychain is opt-in
- * (`atomic-agent config secrets keychain`), so default installs never
+ * (`forgeworks-ai config secrets keychain`), so default installs never
  * reach this file.
  *
  * Only the surface the secrets store uses is typed here, so the agent

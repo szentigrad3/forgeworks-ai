@@ -12,7 +12,7 @@ import type { OAuthTokens, TokenStore } from "./oauth-types.js";
  *
  * One file per service under `<stateDir>/auth/` (`auth/chatgpt.json`),
  * never in `config.json`: the config is read, printed and exported by
- * many paths (`atag config`, `doctor`, `share`, the desktop's settings),
+ * many paths (`fai config`, `doctor`, `share`, the desktop's settings),
  * the token file by this module only.
  *
  * Written through `writeOwnerOnlyFileAtomicSync`, so the file is 0600

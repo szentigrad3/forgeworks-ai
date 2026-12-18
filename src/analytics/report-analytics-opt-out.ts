@@ -15,10 +15,10 @@ const FLUSH_TIMEOUT_MS = 2000;
 
 /**
  * Send `analytics_disabled` from a process that has no live runtime —
- * `atomic-agent config set analytics.enabled false`. Builds a one-shot
+ * `forgeworks-ai config set analytics.enabled false`. Builds a one-shot
  * client, captures the event, and waits for the flush. Call it BEFORE the
  * new config is written. Never throws. A no-op under
- * `ATOMIC_AGENT_ANALYTICS=off`, and under the test runner unless a fake
+ * `FORGEWORKS_ANALYTICS=off`, and under the test runner unless a fake
  * `posthog` is injected (so the suite never writes `analytics.json` into
  * a real state dir).
  */

@@ -18,7 +18,7 @@ import {
 
 /**
  * ATO-2352: tokens and spend per day and model, kept on disk across
- * sessions and processes, for `atomic-agent usage`.
+ * sessions and processes, for `forgeworks-ai usage`.
  */
 function tempPath(): string {
   return join(mkdtempSync(join(tmpdir(), "usage-history-")), "usage-history.json");

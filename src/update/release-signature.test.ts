@@ -15,8 +15,8 @@ import {
 const SHA_A = "a".repeat(64);
 const SHA_B = "B".repeat(64);
 const SUMS_TEXT =
-  `${SHA_A}  atomic-agent-linux-x64.tar.gz\n` +
-  `${SHA_B} *./atomic-agent-win32-x64.zip\n` +
+  `${SHA_A}  forgeworks-ai-linux-x64.tar.gz\n` +
+  `${SHA_B} *./forgeworks-ai-win32-x64.zip\n` +
   "not a digest line\n";
 
 function keypair(): { publicKeyPem: string; privateKey: KeyObject } {
@@ -33,8 +33,8 @@ describe("parseSha256Sums", () => {
   it("reads sha256sum lines, binary markers and ./ prefixes", () => {
     const map = parseSha256Sums(SUMS_TEXT);
     expect(map.size).toBe(2);
-    expect(map.get("atomic-agent-linux-x64.tar.gz")).toBe(SHA_A);
-    expect(map.get("atomic-agent-win32-x64.zip")).toBe(SHA_B.toLowerCase());
+    expect(map.get("forgeworks-ai-linux-x64.tar.gz")).toBe(SHA_A);
+    expect(map.get("forgeworks-ai-win32-x64.zip")).toBe(SHA_B.toLowerCase());
   });
 });
 
@@ -51,7 +51,7 @@ describe("verifySha256Sums", () => {
     const result = verifySha256Sums({ sums, signature, publicKeyPem });
     expect(result.status).toBe("verified");
     if (result.status === "verified") {
-      expect(result.sums.get("atomic-agent-linux-x64.tar.gz")).toBe(SHA_A);
+      expect(result.sums.get("forgeworks-ai-linux-x64.tar.gz")).toBe(SHA_A);
     }
   });
 
@@ -110,9 +110,9 @@ describe("signatureRequired", () => {
 
 describe("releaseArchiveName", () => {
   it("matches the installers' slugs", () => {
-    expect(releaseArchiveName("darwin", "arm64")).toBe("atomic-agent-darwin-arm64.tar.gz");
-    expect(releaseArchiveName("linux", "x64")).toBe("atomic-agent-linux-x64.tar.gz");
-    expect(releaseArchiveName("win32", "arm64")).toBe("atomic-agent-win32-x64.zip");
+    expect(releaseArchiveName("darwin", "arm64")).toBe("forgeworks-ai-darwin-arm64.tar.gz");
+    expect(releaseArchiveName("linux", "x64")).toBe("forgeworks-ai-linux-x64.tar.gz");
+    expect(releaseArchiveName("win32", "arm64")).toBe("forgeworks-ai-win32-x64.zip");
     expect(releaseArchiveName("linux", "ia32")).toBeNull();
     expect(releaseArchiveName("freebsd", "x64")).toBeNull();
   });
@@ -133,7 +133,7 @@ function fakeFetch(assets: Assets, seen: string[] = []): typeof fetch {
 }
 
 describe("resolveSignedArchiveSha256", () => {
-  const base = { repo: "AtomicBot-ai/atomic-agent", platform: "linux" as const, arch: "x64" };
+  const base = { repo: "szentigrad3/forgeworks-ai", platform: "linux" as const, arch: "x64" };
 
   it("does not touch the network without a key", async () => {
     const seen: string[] = [];
@@ -237,7 +237,7 @@ describe("resolveSignedArchiveSha256", () => {
         publicKeyPem,
         fetchImpl: fakeFetch({ SHA256SUMS: sums, "SHA256SUMS.sig": sign(null, sums, privateKey) }),
       }),
-    ).rejects.toThrow("does not list atomic-agent-linux-arm64.tar.gz");
+    ).rejects.toThrow("does not list forgeworks-ai-linux-arm64.tar.gz");
   });
 
   it("throws when the signature is there but SHA256SUMS is not, or a fetch fails", async () => {

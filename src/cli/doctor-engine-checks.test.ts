@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { runEngineChecks, verifyTargetForEntry, type EngineProbes } from "./doctor-engine-checks.js";
 
 // resolveLlmProviderApiKey (src/config/resolve-llm-api-key.ts) falls back to
@@ -13,7 +13,7 @@ const PROVIDER_KEY_ENV_VARS = [
   "GEMINI_API_KEY",
   "OPENAI_COMPAT_API_KEY",
   "OPENAI_API_KEY",
-  "ATOMIC_AGENT_OPENAI_API_KEY",
+  "FORGEWORKS_OPENAI_API_KEY",
 ] as const;
 const savedProviderKeyEnv = new Map<string, string | undefined>();
 beforeAll(() => {
@@ -29,7 +29,7 @@ afterAll(() => {
   }
 });
 
-function cfg(over: { mode?: string; modelId?: string | null; active?: string; providers?: unknown[] } = {}): AtomicAgentConfig {
+function cfg(over: { mode?: string; modelId?: string | null; active?: string; providers?: unknown[] } = {}): ForgeworksAIConfig {
   return {
     paths: { localModelsDataDir: "/data/models" },
     localModels: {
@@ -42,7 +42,7 @@ function cfg(over: { mode?: string; modelId?: string | null; active?: string; pr
       activeEmbeddingProvider: "local-llama",
       providers: over.providers ?? [{ id: "local-llama", kind: "llama-server", url: "http://127.0.0.1:19091" }],
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 function probes(over: Partial<EngineProbes> = {}): EngineProbes {
@@ -70,8 +70,8 @@ describe("doctor engine checks (ATO-577)", () => {
 
   it("a missing engine, model and a taken port fail with the command that fixes them", async () => {
     const fs = await runEngineChecks(cfg(), probes({ backendInstalled: () => false, modelDownloaded: () => false, portFree: async () => false }));
-    expect(by(fs, "engine")).toMatchObject({ status: "fail", message: expect.stringContaining("atag models update") });
-    expect(by(fs, "model")).toMatchObject({ status: "fail", message: expect.stringContaining("atag models pull qwen-3.5-4b") });
+    expect(by(fs, "engine")).toMatchObject({ status: "fail", message: expect.stringContaining("fai models update") });
+    expect(by(fs, "model")).toMatchObject({ status: "fail", message: expect.stringContaining("fai models pull qwen-3.5-4b") });
     expect(by(fs, "server")).toMatchObject({ status: "fail", message: expect.stringContaining("taken by another program") });
   });
 

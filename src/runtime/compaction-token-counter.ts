@@ -1,11 +1,11 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { resolveLlmConfig } from "../llm/provider/index.js";
 import { createLlamaTokenizeCounter } from "../llm/llama-tokenize-counter.js";
 import { byteEstimateCounter, type TokenCounter } from "../llm/token-counter.js";
 import { apiKeyForUrl } from "../local-llm/server/managed-api-key.js";
 
 export interface CompactionTokenCounterDependencies {
-  config(): AtomicAgentConfig;
+  config(): ForgeworksAIConfig;
   /** The compaction route's provider and whether it is a llama-server. */
   route(sessionId: string, providerId?: string): { providerId: string; local?: boolean };
   /** Overrides `fetch` for the counters (tests). */

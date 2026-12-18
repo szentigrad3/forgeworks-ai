@@ -108,7 +108,7 @@ export interface SlashDispatchResult {
   readonly triggerRewindPicker?: boolean;
   /** `/export [format] [path]` (ATO-1054): the orchestrator writes the open chat. */
   readonly chatExport?: ChatExportRequest;
-  /** `/servers [action ...]` (ATO-2490): the words after `/servers`, run like `atomic-agent local-servers`. */
+  /** `/servers [action ...]` (ATO-2490): the words after `/servers`, run like `forgeworks-ai local-servers`. */
   readonly localServersArgs?: readonly string[];
   /** When true the caller should ask the orchestrator to start a fresh session. */
   readonly triggerSessionNew: boolean;
@@ -298,7 +298,7 @@ export interface SlashDispatchResult {
   };
   /**
    * `/usage [options]` (ATO-2442): the per-day history over every chat,
-   * with the same options as `atomic-agent usage`. The file is read on
+   * with the same options as `forgeworks-ai usage`. The file is read on
    * the submit path (`usage-history-command.ts`), not here.
    */
   readonly usageHistoryArgs?: string;

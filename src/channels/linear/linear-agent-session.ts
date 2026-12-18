@@ -1,7 +1,7 @@
 /**
  * Linear agent sessions (Linear Agents API, ATO-2464).
  *
- * When Atomic Agent is installed in the workspace as a Linear app
+ * When Forgeworks AI is installed in the workspace as a Linear app
  * (OAuth `actor=app`), people mention it or delegate an issue to it like
  * a teammate, and Linear sends an `AgentSessionEvent` instead of a plain
  * comment: `created` when a session starts, `prompted` for every
@@ -25,7 +25,7 @@ import type { LinearInboundContext, LinearJob } from "./linear-inbound-handler.j
 import { rememberOnce, type LinearActivityKind, type LinearTarget, type LinearWebhookPayload } from "./linear-types.js";
 
 export const LINEAR_AGENT_NOT_OWNER =
-  "I only take requests from the people set as owners in Atomic Agent. Ask one of them to add you.";
+  "I only take requests from the people set as owners in Forgeworks AI. Ask one of them to add you.";
 
 const str = (v: unknown): string | undefined => (typeof v === "string" && v.trim().length > 0 ? v : undefined);
 

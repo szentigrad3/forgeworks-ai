@@ -21,7 +21,7 @@ import { activeCoreVersion, CORE_VERSION } from "../core/core-state.js";
 import { CoreUnavailableError } from "../core/core-errors.js";
 import { maybeAutoUpdateBackend } from "./ensure-latest-backend.js";
 
-const DATA = "/nonexistent/atomic-agent-test";
+const DATA = "/nonexistent/forgeworks-ai-test";
 beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(activeCoreVersion).mockReturnValue(CORE_VERSION);
@@ -83,7 +83,7 @@ it("reports a computer without a Core build as non-retryable, for the start to f
   vi.mocked(downloadBackend).mockRejectedValue(new CoreUnavailableError({ stage: "backend", reasonCode: "no_backend", detail: "Atomic Core found no compatible inference backend for this computer" }));
   const result = await maybeAutoUpdateBackend(DATA, { engine: "atomic-core", enabled: true });
   expect(result).toMatchObject({ action: "update_failed", backendUsable: false, coreFailure: { reasonCode: "no_backend", retryable: false } });
-  expect(result.action === "update_failed" && result.error).not.toContain("atomic-agent models update");
+  expect(result.action === "update_failed" && result.error).not.toContain("forgeworks-ai models update");
 });
 
 it("reports a failed install with what to offer next instead of throwing", async () => {
@@ -95,7 +95,7 @@ it("reports a failed install with what to offer next instead of throwing", async
     backendUsable: false,
     coreFailure: { stage: "download", reasonCode: "network", retryable: true },
   });
-  expect(result.action === "update_failed" && result.error).toContain("atomic-agent models update");
+  expect(result.action === "update_failed" && result.error).toContain("forgeworks-ai models update");
   expect(result.action === "update_failed" && result.error).not.toMatch(/llama/i);
 });
 

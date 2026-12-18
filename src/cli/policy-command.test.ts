@@ -7,7 +7,7 @@ import { policyCommand } from "./policy-command.js";
 const policy = mergePolicySources([
   { status: { kind: "user", location: "/s/policy.json", state: "missing" } },
   {
-    status: { kind: "system", location: "/etc/atomic-agent/policy.json", state: "loaded" },
+    status: { kind: "system", location: "/etc/forgeworks-ai/policy.json", state: "loaded" },
     file: parsePolicyFile({
       rules: [{ action: "shell", resource: "rm *", effect: "deny", note: "ask IT" }],
       mcpAllowlist: { servers: ["github"], warnOnly: true },
@@ -27,12 +27,12 @@ async function run(args: string[]) {
   return { code, out, err };
 }
 
-describe("atag policy show (ATO-587)", () => {
+describe("fai policy show (ATO-587)", () => {
   it("prints each source, the rules and the MCP allowlist", async () => {
     const { code, out } = await run(["show"]);
     expect(code).toBe(0);
     expect(out).toContain("user   missing     /s/policy.json");
-    expect(out).toContain("system loaded      /etc/atomic-agent/policy.json");
+    expect(out).toContain("system loaded      /etc/forgeworks-ai/policy.json");
     expect(out).toContain("url    cached      https://p.test/o.json?… (fetched 2026-11-17T00:00:00.000Z): timeout");
     expect(out).toContain('system policy rule 1: deny shell "rm *" (ask IT)');
     expect(out).toContain("MCP allowlist (system policy, warn only):");

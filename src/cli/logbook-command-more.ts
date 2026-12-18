@@ -34,7 +34,7 @@ export function appListAddRefusal(list: "exclude" | "title-only", others: readon
     return `An app name or bundle id can be at most ${MAX_APP_NAME_LENGTH} characters; this one has ${app.length}. Nothing was changed.\n`;
   }
   if (others.length >= MAX_EXCLUDED_APPS) {
-    return `${list} can hold at most ${MAX_EXCLUDED_APPS} apps. Remove one first: atomic-agent logbook ${list} remove <app>\n`;
+    return `${list} can hold at most ${MAX_EXCLUDED_APPS} apps. Remove one first: forgeworks-ai logbook ${list} remove <app>\n`;
   }
   return null;
 }
@@ -54,7 +54,7 @@ export function titleOnlyCommand(env: MoreEnv, args: readonly string[]): number 
   }
   const app = words.join(" ").trim();
   if (!app || (verb !== "add" && verb !== "remove")) {
-    env.write("usage: atomic-agent logbook title-only add|remove <app name or id> | title-only list\n");
+    env.write("usage: forgeworks-ai logbook title-only add|remove <app name or id> | title-only list\n");
     return 2;
   }
   const others = settings.titleOnlyApps.filter((item) => item.toLowerCase() !== app.toLowerCase());
@@ -80,20 +80,20 @@ export function standupScheduleCommand(env: MoreEnv, args: readonly string[]): n
   const settings = readLogbookSettings(env.stateDir);
   if (off) {
     writeLogbookSettings(env.stateDir, { ...settings, standupAt: null });
-    env.write("The morning standup is off; its scheduled task is removed within a minute while Atomic Agent runs.\n");
+    env.write("The morning standup is off; its scheduled task is removed within a minute while Forgeworks AI runs.\n");
     return 0;
   }
   const at = args[i + 1];
   if (!isStandupClock(at)) {
-    env.write("usage: atomic-agent logbook standup --every-morning HH:MM (24-hour, like 09:00) | standup --off\n");
+    env.write("usage: forgeworks-ai logbook standup --every-morning HH:MM (24-hour, like 09:00) | standup --off\n");
     return 2;
   }
   writeLogbookSettings(env.stateDir, { ...settings, standupAt: at });
   env.write(
     [
       `The standup will be written every day at ${at} from yesterday's notes, as a scheduled task.`,
-      settings.enabled ? "It is filed within a minute while Atomic Agent runs." : "It starts once the logbook is on: atomic-agent logbook start.",
-      "Turn it off: atomic-agent logbook standup --off",
+      settings.enabled ? "It is filed within a minute while Forgeworks AI runs." : "It starts once the logbook is on: forgeworks-ai logbook start.",
+      "Turn it off: forgeworks-ai logbook standup --off",
     ].join("\n") + "\n",
   );
   return 0;

@@ -8,7 +8,7 @@ import {
   windowsArgQuote,
 } from "./print-env-format.js";
 
-/** ATO-2758: `atag launch --print-env` lines per shell. */
+/** ATO-2758: `fai launch --print-env` lines per shell. */
 describe("print-env format", () => {
   it("defaults to PowerShell on Windows and a POSIX shell elsewhere", () => {
     expect(defaultPrintEnvShell("win32")).toBe("powershell");

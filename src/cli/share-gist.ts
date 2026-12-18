@@ -4,7 +4,7 @@ import { createInterface } from "node:readline/promises";
 import type { ChatExport } from "../session/chat-export/index.js";
 
 /**
- * The upload half of `atomic-agent share --gist` (ATO-581). Nothing here
+ * The upload half of `forgeworks-ai share --gist` (ATO-581). Nothing here
  * runs on its own: the command calls it only after writing the file,
  * printing what is in it and getting a typed "yes" in a terminal.
  *

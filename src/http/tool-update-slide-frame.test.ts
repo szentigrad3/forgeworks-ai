@@ -14,7 +14,7 @@ describe("tool_update over SSE: slide", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "s-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     } as never;
     buildStreamEventHook(sse as never, env)(event as never);
     return written.filter((w) => w.name === "tool_update").map((w) => w.payload);

@@ -280,14 +280,14 @@ export class GithubSkillClient implements SkillHubClient {
     const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "atomic-agent",
+      "User-Agent": "forgeworks-ai",
     };
     if (this.token) headers.Authorization = `Bearer ${this.token}`;
     return this.guardedFetch(`${this.apiBase}${path}`, headers);
   }
 
   private async rawFetch(url: string): Promise<Response> {
-    const headers: Record<string, string> = { "User-Agent": "atomic-agent" };
+    const headers: Record<string, string> = { "User-Agent": "forgeworks-ai" };
     if (this.token) headers.Authorization = `Bearer ${this.token}`;
     return this.guardedFetch(url, headers);
   }

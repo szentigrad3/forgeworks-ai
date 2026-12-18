@@ -12,7 +12,7 @@ import {
 } from "./port-reclaim.js";
 import type { PortHolder } from "./port-holder.js";
 
-const OWN = "/home/op/.atomic-agent/models";
+const OWN = "/home/op/.forgeworks-ai/models";
 const QA = "/tmp/aa-qa-before/models";
 
 const req: ReclaimRequest = {
@@ -81,17 +81,17 @@ describe("reclaimManagedPort", () => {
     }
   });
 
-  it("never stops a server that is not atomic-agent's; moves past the embedding port", async () => {
+  it("never stops a server that is not forgeworks-ai's; moves past the embedding port", async () => {
     const d = deps({ holder: holder(null) });
     const out = await reclaimManagedPort(req, d);
     expect(out).toEqual({
       kind: "moved",
       port: 19093,
-      why: "port 19091 is held by pid 46051 (llama-server), which is not an atomic-agent server",
+      why: "port 19091 is held by pid 46051 (llama-server), which is not an forgeworks-ai server",
     });
     expect(d.stopped).toEqual([]);
     expect(describeReclaim(out, "chat server", 19091)).toBe(
-      "local-llm: chat server on port 19093 (saved to config) — port 19091 is held by pid 46051 (llama-server), which is not an atomic-agent server",
+      "local-llm: chat server on port 19093 (saved to config) — port 19091 is held by pid 46051 (llama-server), which is not an forgeworks-ai server",
     );
   });
 
@@ -144,7 +144,7 @@ describe("reclaimManagedPort with move: false (models start, ATO-2458)", () => {
     const out = await reclaimManagedPort(keep, d);
     expect(out).toEqual({
       kind: "held",
-      why: "port 19091 is held by pid 46051 (llama-server), which is not an atomic-agent server",
+      why: "port 19091 is held by pid 46051 (llama-server), which is not an forgeworks-ai server",
     });
     expect(d.stopped).toEqual([]);
     expect(probed.every((p) => p === 19091)).toBe(true);

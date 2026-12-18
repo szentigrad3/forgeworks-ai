@@ -123,7 +123,7 @@ function firstSocketCode(links: readonly object[]): string | undefined {
  * Read by its registry key, so this module imports nothing from the LLM
  * layer. It is the only proof a raw read reset can carry.
  */
-const LOOPBACK_PEER_MARK = Symbol.for("atomic-agent.loopbackPeer");
+const LOOPBACK_PEER_MARK = Symbol.for("forgeworks-ai.loopbackPeer");
 
 function hasLoopbackMark(link: object): boolean {
   return (link as Record<symbol, unknown>)[LOOPBACK_PEER_MARK] === true;

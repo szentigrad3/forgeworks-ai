@@ -136,7 +136,7 @@ describe("ApprovalRulesStore", () => {
 
   it("honours only ask and deny from a project's own file", () => {
     const path = getProjectApprovalRulesPath(projectDir);
-    mkdirSync(join(projectDir, ".atomic-agent"), { recursive: true });
+    mkdirSync(join(projectDir, ".forgeworks-ai"), { recursive: true });
     writeFileSync(
       path,
       JSON.stringify({

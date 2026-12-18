@@ -38,7 +38,7 @@ export type SubscriptionOAuthService = (typeof SUBSCRIPTION_OAUTH_SERVICES)[numb
  * The experimental `subscription-oauth` kind is keyless the same way
  * (ATO-1453): its sign-in lives in its own token file, and like the
  * CLI's it is not read here; a missing or expired sign-in surfaces on
- * the first completion as "run `atag login chatgpt`".
+ * the first completion as "run `fai login chatgpt`".
  */
 export function usesExternalCliAuth(
   entry: Pick<UserLlmProviderEntry, "kind" | "subscriptionCli">,

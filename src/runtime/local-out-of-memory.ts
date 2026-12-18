@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { ApprovalGate } from "../approval/index.js";
 import type {
   LocalOutOfMemoryChoice,
@@ -61,7 +61,7 @@ const fileReaders: LocalOutOfMemoryReaders = {
  */
 export function readLocalOutOfMemory(
   providerId: string | undefined,
-  cfg: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  cfg: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   activeTextProvider: string,
   readers: LocalOutOfMemoryReaders = fileReaders,
 ): { contextWindow: number } | null {
@@ -79,7 +79,7 @@ export function readLocalOutOfMemory(
 }
 
 export interface LocalOutOfMemoryPortDeps {
-  readConfig: () => Pick<AtomicAgentConfig, "localModels" | "paths">;
+  readConfig: () => Pick<ForgeworksAIConfig, "localModels" | "paths">;
   activeTextProvider: () => string;
   approvals: Pick<ApprovalGate, "request">;
   /** The restarter registered right now, or `null`. */

@@ -14,8 +14,8 @@ afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(
 
 it("correlates compaction controls and reloads the checkpoint inside send_message's lock", async () => {
   const dir = mkdtempSync(join(tmpdir(), "sidecar-compaction-"));
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
-  vi.stubEnv("ATOMIC_AGENT_GRAMMARS_DIR", join(process.cwd(), "grammars"));
+  vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
+  vi.stubEnv("FORGEWORKS_GRAMMARS_DIR", join(process.cwd(), "grammars"));
   resetConfigCache();
   const config = getConfig();
   config.agent.compaction.auto = false;

@@ -30,7 +30,7 @@ describe("createMentionServices", () => {
       expect(services.expandNow("look @.ENV", root) ?? "").not.toContain("sk-test");
       expect(await services.expand("look @.ENV:1-5 @diff", root)).not.toContain("sk-test");
     }
-    expect(protectedPathCheck(["/Users/me/.atomic-agent/.env"], "darwin")("/Users/me/.atomic-agent/.ENV")).toBe(true);
+    expect(protectedPathCheck(["/Users/me/.forgeworks-ai/.env"], "darwin")("/Users/me/.forgeworks-ai/.ENV")).toBe(true);
   });
 
   it("answers at once for plain files and leaves the rest to expand", () => {

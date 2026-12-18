@@ -299,7 +299,7 @@ describe("buildVisionDescribeTool", () => {
     const path = join(tmp, "image.png");
     await writeFile(path, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
     const paragraphs = [
-      "The screenshot shows the Atomic Agent settings window.",
+      "The screenshot shows the Forgeworks AI settings window.",
       ...Array.from(
         { length: 40 },
         (_, i) => `Row ${i}: a labelled control. ${"z".repeat(40)}`,
@@ -320,7 +320,7 @@ describe("buildVisionDescribeTool", () => {
     expect(result.status).toBe("ok");
     expect(
       result.summary.startsWith(
-        "The screenshot shows the Atomic Agent settings window.",
+        "The screenshot shows the Forgeworks AI settings window.",
       ),
     ).toBe(true);
     expect(result.summary).toContain("Row 0:");

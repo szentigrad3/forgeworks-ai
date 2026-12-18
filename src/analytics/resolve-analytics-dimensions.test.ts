@@ -39,23 +39,23 @@ describe("analytics dimensions", () => {
     writeFileSync(join(dir, "install-channel"), "curl_sh\n", "utf8");
     const packaged = {
       platform: "linux" as const,
-      execPath: "/usr/lib/atomic-agent/atomic-agent",
+      execPath: "/usr/lib/forgeworks-ai/forgeworks-ai",
       readFile: (path: string) =>
-        path === "/usr/lib/atomic-agent/install-source" ? "rpm\n" : undefined,
+        path === "/usr/lib/forgeworks-ai/install-source" ? "rpm\n" : undefined,
     };
     expect(resolveInstallChannel(dir, {}, packaged)).toBe("rpm");
     expect(resolveInstallChannel(dir, {}, { ...packaged, readFile: () => undefined })).toBe(
       "curl_sh",
     );
     expect(
-      resolveInstallChannel(dir, {}, { ...packaged, execPath: "/home/op/.local/bin/atomic-agent" }),
+      resolveInstallChannel(dir, {}, { ...packaged, execPath: "/home/op/.local/bin/forgeworks-ai" }),
     ).toBe("curl_sh");
   });
 
   it("lets the env set by the desktop app win over the marker", () => {
     writeFileSync(join(dir, "install-channel"), "curl_sh\n", "utf8");
     expect(
-      resolveInstallChannel(dir, { ATOMIC_AGENT_INSTALL_CHANNEL: "dmg" }),
+      resolveInstallChannel(dir, { FORGEWORKS_INSTALL_CHANNEL: "dmg" }),
     ).toBe("dmg");
   });
 
@@ -63,7 +63,7 @@ describe("analytics dimensions", () => {
     expect(resolveInstallChannel(dir, {})).toBe("unknown");
     writeFileSync(join(dir, "install-channel"), "/Users/me/x\n", "utf8");
     expect(
-      resolveInstallChannel(dir, { ATOMIC_AGENT_INSTALL_CHANNEL: "brew?" }),
+      resolveInstallChannel(dir, { FORGEWORKS_INSTALL_CHANNEL: "brew?" }),
     ).toBe("unknown");
   });
 
@@ -89,18 +89,18 @@ describe("analytics dimensions", () => {
       expect(resolveInstallSource(dir, {})).toBe("unknown");
     }
     expect(
-      resolveInstallSource(dir, { ATOMIC_AGENT_INSTALL_SOURCE: "/Users/me" }),
+      resolveInstallSource(dir, { FORGEWORKS_INSTALL_SOURCE: "/Users/me" }),
     ).toBe("unknown");
   });
 
   it("lets the env set by the desktop app win over the install source marker", () => {
     writeFileSync(join(dir, "install-source"), "reddit\n", "utf8");
     expect(
-      resolveInstallSource(dir, { ATOMIC_AGENT_INSTALL_SOURCE: "site" }),
+      resolveInstallSource(dir, { FORGEWORKS_INSTALL_SOURCE: "site" }),
     ).toBe("site");
     // An env value outside the allowlist falls through to the marker.
     expect(
-      resolveInstallSource(dir, { ATOMIC_AGENT_INSTALL_SOURCE: "spam" }),
+      resolveInstallSource(dir, { FORGEWORKS_INSTALL_SOURCE: "spam" }),
     ).toBe("reddit");
   });
 
@@ -113,11 +113,11 @@ describe("analytics dimensions", () => {
   });
 
   it("keeps only version-shaped desktop versions", () => {
-    expect(resolveDesktopVersion({ ATOMIC_AGENT_DESKTOP_VERSION: "0.6.7" })).toBe(
+    expect(resolveDesktopVersion({ FORGEWORKS_DESKTOP_VERSION: "0.6.7" })).toBe(
       "0.6.7",
     );
     expect(
-      resolveDesktopVersion({ ATOMIC_AGENT_DESKTOP_VERSION: "/opt/app" }),
+      resolveDesktopVersion({ FORGEWORKS_DESKTOP_VERSION: "/opt/app" }),
     ).toBeUndefined();
     expect(resolveDesktopVersion({})).toBeUndefined();
   });
@@ -126,9 +126,9 @@ describe("analytics dimensions", () => {
     const dims = resolveAnalyticsDimensions({
       stateDir: dir,
       env: {
-        ATOMIC_AGENT_SURFACE: "desktop",
-        ATOMIC_AGENT_INSTALL_CHANNEL: "exe",
-        ATOMIC_AGENT_DESKTOP_VERSION: "0.6.7",
+        FORGEWORKS_SURFACE: "desktop",
+        FORGEWORKS_INSTALL_CHANNEL: "exe",
+        FORGEWORKS_DESKTOP_VERSION: "0.6.7",
       },
     });
     expect(dims).toEqual({
@@ -156,19 +156,19 @@ describe("analytics dimensions", () => {
 
   it("checks the other surface's state dir for analytics.json", () => {
     expect(otherSurfaceAnalyticsExists("tui", dir)).toBe(false);
-    mkdirSync(join(dir, ".atomic-agent-desktop"), { recursive: true });
-    writeFileSync(join(dir, ".atomic-agent-desktop", "analytics.json"), "{}");
+    mkdirSync(join(dir, ".forgeworks-ai-desktop"), { recursive: true });
+    writeFileSync(join(dir, ".forgeworks-ai-desktop", "analytics.json"), "{}");
     expect(otherSurfaceAnalyticsExists("tui", dir)).toBe(true);
     expect(otherSurfaceAnalyticsExists("desktop", dir)).toBe(false);
   });
 
   it("does not count the shared folder as the other surface (ATO-1227)", () => {
-    mkdirSync(join(dir, ".atomic-agent"), { recursive: true });
-    writeFileSync(join(dir, ".atomic-agent", "analytics.json"), "{}");
-    // Desktop 0.0.3+ uses ~/.atomic-agent itself: its own file is not
+    mkdirSync(join(dir, ".forgeworks-ai"), { recursive: true });
+    writeFileSync(join(dir, ".forgeworks-ai", "analytics.json"), "{}");
+    // Desktop 0.0.3+ uses ~/.forgeworks-ai itself: its own file is not
     // evidence of the terminal.
     expect(
-      otherSurfaceAnalyticsExists("desktop", dir, join(dir, ".atomic-agent")),
+      otherSurfaceAnalyticsExists("desktop", dir, join(dir, ".forgeworks-ai")),
     ).toBe(false);
     // A desktop on its own state dir still sees the terminal's.
     expect(
@@ -177,8 +177,8 @@ describe("analytics dimensions", () => {
   });
 
   it("never looks at the home dir under the test runner", () => {
-    mkdirSync(join(dir, ".atomic-agent"), { recursive: true });
-    writeFileSync(join(dir, ".atomic-agent", "analytics.json"), "{}");
+    mkdirSync(join(dir, ".forgeworks-ai"), { recursive: true });
+    writeFileSync(join(dir, ".forgeworks-ai", "analytics.json"), "{}");
     expect(detectOtherSurfaceInstalled("desktop", dir, { VITEST: "1" })).toBe(
       false,
     );

@@ -240,7 +240,7 @@ describe("os.fs.edit", () => {
     );
     const remaining = await readdir(dir);
     expect(
-      remaining.filter((name) => name.endsWith(".atomic-agent.tmp")),
+      remaining.filter((name) => name.endsWith(".forgeworks-ai.tmp")),
     ).toEqual([]);
   });
 

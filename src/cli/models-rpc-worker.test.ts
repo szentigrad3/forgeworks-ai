@@ -35,7 +35,7 @@ describe("parseRpcWorkerArgs", () => {
 describe("resolveRpcServerBinary", () => {
   const base = { env: { PATH: "/usr/local/bin:/opt/bin" }, backendDir: "/d/backend", platform: "darwin" as const };
   it("prefers the override, then the backend folder, then PATH", () => {
-    expect(resolveRpcServerBinary({ ...base, env: { ...base.env, ATOMIC_AGENT_RPC_SERVER: "/x/rpc" }, exists: () => true })).toBe("/x/rpc");
+    expect(resolveRpcServerBinary({ ...base, env: { ...base.env, FORGEWORKS_RPC_SERVER: "/x/rpc" }, exists: () => true })).toBe("/x/rpc");
     expect(resolveRpcServerBinary({ ...base, exists: (p) => p === "/d/backend/rpc-server" })).toBe("/d/backend/rpc-server");
     expect(resolveRpcServerBinary({ ...base, exists: (p) => p === "/opt/bin/rpc-server" })).toBe("/opt/bin/rpc-server");
     expect(resolveRpcServerBinary({ ...base, exists: () => false })).toBeNull();
@@ -55,8 +55,8 @@ describe("resolveRpcServerBinary", () => {
   it("looks for rpc-server.exe with Windows paths and a Path variable of any case", () => {
     const win = {
       env: { Path: "C:\\llama;D:\\tools" },
-      backendDir: "C:\\Users\\u\\.atomic-agent\\local-models\\backend",
-      coreBackendDir: "C:\\Users\\u\\.atomic-agent\\core\\backends\\x\\build\\bin",
+      backendDir: "C:\\Users\\u\\.forgeworks-ai\\local-models\\backend",
+      coreBackendDir: "C:\\Users\\u\\.forgeworks-ai\\core\\backends\\x\\build\\bin",
       platform: "win32" as const,
     };
     expect(resolveRpcServerBinary({ ...win, exists: (p) => p === `${win.backendDir}\\rpc-server.exe` })).toBe(

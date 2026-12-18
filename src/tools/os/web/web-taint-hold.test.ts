@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ApprovalGate, type ApprovalRequest } from "../../../approval/approval-gate.js";
 import { ApprovalDeniedError } from "../../../approval/dangerous-tool.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { CommandResult } from "../../../sandbox/command-runner.js";
 import type { ToolContext, ToolDefinition } from "../../tool-registry.js";
 import { buildOsHttpRequestTool } from "./http-request.js";
@@ -29,8 +29,8 @@ function ctx(): ToolContext {
 }
 
 function httpConfig(
-  overrides: Partial<AtomicAgentConfig["http"]> = {},
-): Pick<AtomicAgentConfig, "http"> {
+  overrides: Partial<ForgeworksAIConfig["http"]> = {},
+): Pick<ForgeworksAIConfig, "http"> {
   return {
     http: {
       enabled: true,
@@ -78,7 +78,7 @@ async function settle(): Promise<void> {
 type Build = (
   gate: ApprovalGate,
   calls: string[][],
-  config?: Pick<AtomicAgentConfig, "http">,
+  config?: Pick<ForgeworksAIConfig, "http">,
 ) => ToolDefinition;
 
 const tools: Array<[string, Build]> = [

@@ -32,7 +32,7 @@ describe("tool_result over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "s-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
   const result = (over: Partial<CompressedToolResult> = {}): CompressedToolResult => ({
     tool: "os.fs.write",
@@ -75,7 +75,7 @@ describe("tool_result over SSE", () => {
         id: "cmpl-1",
         object: "chat.completion.tool_result",
         created: 0,
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         session_id: "s-1",
         call_id: "3:0",
         tool: "os.fs.write",

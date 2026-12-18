@@ -14,7 +14,7 @@ import {
 /**
  * One saved secret at a time, for clients outside this process (ATO-1639):
  * the desktop app saves and reads provider keys through
- * `atomic-agent config secrets set|get|unset` and `PUT /api/secrets/{name}`
+ * `forgeworks-ai config secrets set|get|unset` and `PUT /api/secrets/{name}`
  * instead of writing `<stateDir>/.env` itself, so a key lands wherever the
  * agent keeps keys (`.env`, the default, or the opt-in OS keychain from
  * ATO-474) and both apps read the same one.

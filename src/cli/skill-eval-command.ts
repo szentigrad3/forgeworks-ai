@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { resolveBootApprovalLevel } from "../approval/approval-level.js";
-import { getConfig, type AtomicAgentConfig } from "../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../config/index.js";
 import { resolveLlmConfig } from "../llm/provider/registry/provider-types.js";
 import { estimateUsageCostUsd } from "../llm/provider/usage-cost.js";
 import { createAgentRuntime } from "../runtime/bootstrap.js";
@@ -37,7 +37,7 @@ import { formatSkillEvalOverview, formatSkillEvalSummary } from "./skill-eval-fo
 export { formatSkillEvalOverview, formatSkillEvalSummary } from "./skill-eval-format.js";
 
 export const SKILL_EVAL_USAGE =
-  "usage: atomic-agent skill eval <skill> [--tasks <tasks.yaml>] | --all  [--check-tasks] [--repeat <n>] [--only with|without] [--max-steps <n>] [--no-approval] [--json] [--keep-workdir] [--judge-url <url>] [--judge-model <id>]\n";
+  "usage: forgeworks-ai skill eval <skill> [--tasks <tasks.yaml>] | --all  [--check-tasks] [--repeat <n>] [--only with|without] [--max-steps <n>] [--no-approval] [--json] [--keep-workdir] [--judge-url <url>] [--judge-model <id>]\n";
 
 export interface SkillEvalArgs {
   /** Null with `--all`. */
@@ -54,7 +54,7 @@ export interface SkillEvalArgs {
   noApproval: boolean;
   json: boolean;
   keepWorkdir: boolean;
-  /** `--judge-url` / `--judge-model`; null falls back to ATOMIC_AGENT_JUDGE_URL / _MODEL. */
+  /** `--judge-url` / `--judge-model`; null falls back to FORGEWORKS_JUDGE_URL / _MODEL. */
   judgeUrl: string | null;
   judgeModel: string | null;
 }
@@ -142,7 +142,7 @@ interface EvalTarget {
 }
 
 /** The skills to evaluate and their task sets, or an exit-2 message. */
-async function resolveTargets(parsed: SkillEvalArgs, config: AtomicAgentConfig): Promise<EvalTarget[] | { error: string }> {
+async function resolveTargets(parsed: SkillEvalArgs, config: ForgeworksAIConfig): Promise<EvalTarget[] | { error: string }> {
   const roots = { starterDir: resolveStarterSkillsSourceDir(), globalSkillsDir: config.paths.globalSkillsDir };
   let files: Array<{ skill: string; tasksFile: string }>;
   if (parsed.all) {
@@ -179,7 +179,7 @@ async function resolveTargets(parsed: SkillEvalArgs, config: AtomicAgentConfig):
 }
 
 /**
- * `atomic-agent skill eval <skill> [--tasks tasks.yaml]` (ATO-1098): run
+ * `forgeworks-ai skill eval <skill> [--tasks tasks.yaml]` (ATO-1098): run
  * each task with the skill visible to the model and with it hidden, in a
  * fresh temp folder per run, check the answers, and save the result to
  * `<stateDir>/skill-evals/<skill>/<runId>.json`. Without `--tasks` the
@@ -322,7 +322,7 @@ export async function skillEvalCommand(args: string[]): Promise<number> {
 }
 
 /** `--all --json` prints one object of this schema: `{ schema, results: SkillEvalResult[], missing: string[] }`. */
-export const SKILL_EVAL_BATCH_SCHEMA = "atomic-agent.skill-eval-batch/1";
+export const SKILL_EVAL_BATCH_SCHEMA = "forgeworks-ai.skill-eval-batch/1";
 
 /** The runtime surface the driver needs; narrow so tests can fake it. */
 export type SkillEvalRuntime = Pick<AgentRuntime, "skillRegistry" | "refreshSkills" | "createSession" | "runTurn" | "sessionStore">;
@@ -396,7 +396,7 @@ export function createRuntimeSkillEvalDriver(
 /** The judge's settings: flags and env first, then `skills.eval.judgeProvider`, then the active cloud provider. */
 export function resolveSkillEvalJudge(
   parsed: Pick<SkillEvalArgs, "judgeUrl" | "judgeModel">,
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   env: NodeJS.ProcessEnv = process.env,
 ): SkillEvalJudgeConfig | { error: string } {
   return resolveJudgeConfig(
@@ -411,7 +411,7 @@ export function resolveSkillEvalJudge(
 export function buildSkillEvalJudge(
   judgeConfig: SkillEvalJudgeConfig,
   runtime: Pick<AgentRuntime, "providerRegistry">,
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
 ): SkillEvalJudge | { error: string } {
   if (judgeConfig.kind === "http") return createSkillEvalJudge(judgeConfig);
   const provider = runtime.providerRegistry.getProvider(judgeConfig.providerId);
@@ -426,7 +426,7 @@ export function buildSkillEvalJudge(
   });
 }
 
-function activeModel(config: AtomicAgentConfig): { provider: string | null; model: string | null } {
+function activeModel(config: ForgeworksAIConfig): { provider: string | null; model: string | null } {
   const llm = resolveLlmConfig(config);
   const entry = llm.providers.find((p) => p.id === llm.activeTextProvider);
   return {

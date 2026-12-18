@@ -12,7 +12,7 @@ describe("nonInteractiveStdinError", () => {
   it("refuses a piped stdin with an actionable sentence", () => {
     const message = nonInteractiveStdinError({ isTTY: undefined });
     expect(message).toContain("needs an interactive terminal");
-    expect(message).toContain("atomic-agent run");
+    expect(message).toContain("forgeworks-ai run");
   });
 
   it("stays silent on a real terminal", () => {
@@ -154,13 +154,13 @@ describe("parseTuiArgs --models (ATO-2500)", () => {
 });
 
 describe("selfUpdateRelaunchArgs", () => {
-  // `atag handoff` opens the TUI in-process with these args (ATO-1413).
-  const handoffArgv = ["/usr/bin/node", "/opt/atag/cli.js", "handoff", "--from", "claude"];
+  // `fai handoff` opens the TUI in-process with these args (ATO-1413).
+  const handoffArgv = ["/usr/bin/node", "/opt/fai/cli.js", "handoff", "--from", "claude"];
   const handoffTuiArgs = ["--cwd", "/work", "--session", "s-abc", "--send", "- continue the task"];
 
   it("relaunches into the saved chat instead of re-running the handoff", () => {
     expect(selfUpdateRelaunchArgs(handoffArgv, handoffTuiArgs, false)).toEqual([
-      "/opt/atag/cli.js",
+      "/opt/fai/cli.js",
       "tui",
       "--cwd",
       "/work",
@@ -170,7 +170,7 @@ describe("selfUpdateRelaunchArgs", () => {
   });
 
   it("drops the script slot under SEA", () => {
-    const seaArgv = ["/usr/local/bin/atag", "/usr/local/bin/atag", "handoff", "--from", "claude"];
+    const seaArgv = ["/usr/local/bin/fai", "/usr/local/bin/fai", "handoff", "--from", "claude"];
     expect(selfUpdateRelaunchArgs(seaArgv, handoffTuiArgs, true)).toEqual([
       "tui",
       "--cwd",
@@ -183,10 +183,10 @@ describe("selfUpdateRelaunchArgs", () => {
   it("keeps a plain tui launch as is, including a dash-led value", () => {
     expect(
       selfUpdateRelaunchArgs(
-        ["/usr/bin/node", "/opt/atag/cli.js"],
+        ["/usr/bin/node", "/opt/fai/cli.js"],
         ["--cwd", "--send", "--fake-update", "9.9.9", "--no-mouse"],
         false,
       ),
-    ).toEqual(["/opt/atag/cli.js", "tui", "--cwd", "--send", "--fake-update", "9.9.9", "--no-mouse"]);
+    ).toEqual(["/opt/fai/cli.js", "tui", "--cwd", "--send", "--fake-update", "9.9.9", "--no-mouse"]);
   });
 });

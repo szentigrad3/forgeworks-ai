@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { CreateAgentRuntimeOptions } from "../runtime-contract.js";
 import type { AgentLoopEvent } from "../../agent/agent-contract.js";
 import {
@@ -34,7 +34,7 @@ import { isUnregisteredToolStreak } from "../../llm/reliability/unregistered-too
 import { isRepeatedModelLoop } from "../../llm/reliability/repeated-loop-failure.js";
 
 export function createRuntimeTraces(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   options: Pick<CreateAgentRuntimeOptions, "traceDefault" | "handlers">,
   logger: StructuredLogger,
 ) {
@@ -353,7 +353,7 @@ function resolveTraceEnabled(
 
 /**
  * Wire trace sinks into a fan-out bus. With traces on, the on-disk
- * NDJSON sink is always first so `atomic-agent trace show` can read the
+ * NDJSON sink is always first so `forgeworks-ai trace show` can read the
  * session back, followed by the host's `handlers.traceSinks` (sidecar
  * relay, …). The OTLP exporter, when configured, comes last and works
  * with traces on or off.
@@ -385,7 +385,7 @@ function buildTraceBus(args: {
  * logged and leaves export off; it never stops the runtime from starting.
  */
 function buildOtlpSink(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   logger: StructuredLogger,
 ): OtlpTraceSink | null {
   const resolved = resolveOtlpExportSettings(config.tracing.otel);

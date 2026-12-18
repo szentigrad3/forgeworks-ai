@@ -113,11 +113,11 @@ const which = (...names: string[]) => ({ stdout: names.map((name) => `${name}\n`
 
 describe("Windows capture", () => {
   it("runs the constant PowerShell script as -EncodedCommand with the path in the environment", () => {
-    const call = windowsCaptureInvocation("C:\\Temp\\atomic-agent-screens\\s1\\screen-1.png", WINDOWS_ENV);
+    const call = windowsCaptureInvocation("C:\\Temp\\forgeworks-ai-screens\\s1\\screen-1.png", WINDOWS_ENV);
     expect(call.command).toBe("powershell.exe");
     expect(call.args.slice(0, 5)).toEqual(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand"]);
     expect(Buffer.from(call.args[5]!, "base64").toString("utf16le")).toBe(WINDOWS_CAPTURE_SCRIPT);
-    expect(call.env[WINDOWS_CAPTURE_OUT_ENV]).toBe("C:\\Temp\\atomic-agent-screens\\s1\\screen-1.png");
+    expect(call.env[WINDOWS_CAPTURE_OUT_ENV]).toBe("C:\\Temp\\forgeworks-ai-screens\\s1\\screen-1.png");
     expect(call.env[WINDOWS_CAPTURE_MAX_SIDE_ENV]).toBe("1280");
     expect(call.env.SystemRoot).toBe("C:\\Windows");
     expect(call.env.OPENROUTER_API_KEY).toBeUndefined();
@@ -130,7 +130,7 @@ describe("Windows capture", () => {
     expect(dpi).toBeLessThan(metrics);
     expect(WINDOWS_CAPTURE_SCRIPT).toContain("CopyFromScreen");
     expect(WINDOWS_CAPTURE_SCRIPT).toContain("$env:ATOMIC_SCREEN_OUT");
-    expect(WINDOWS_CAPTURE_SCRIPT).not.toContain("atomic-agent-screens");
+    expect(WINDOWS_CAPTURE_SCRIPT).not.toContain("forgeworks-ai-screens");
   });
 
   it("parses the report and refuses output without a usable size", () => {
@@ -161,7 +161,7 @@ describe("Windows capture", () => {
     expect(host.prompts[0]).toMatchObject({ tool: "os.screen.capture", category: "screen_capture" });
     expect(String(host.prompts[0]!.preview)).toContain("whole screen");
     const path = host.calls[0]!.env?.[WINDOWS_CAPTURE_OUT_ENV];
-    expect(path).toMatch(/atomic-agent-screens[\\/]s1[\\/]screen-20261025-142233-417\.png$/);
+    expect(path).toMatch(/forgeworks-ai-screens[\\/]s1[\\/]screen-20261025-142233-417\.png$/);
     expect(result.details).toMatchObject({ path, imageWidth: 1280, imageHeight: 411, originX: -1920, originY: 0, captureTool: "powershell" });
     expect(host.geometry.get("s1")?.scale).toBeCloseTo(1280 / 4480, 6);
     expect(result.summary).toContain("vision.describe");
@@ -225,7 +225,7 @@ describe("Linux capture", () => {
   });
 
   it("builds a fixed argv per tool with the path as the only variable", () => {
-    const path = "/tmp/t/atomic-agent-screens/s1/screen.png";
+    const path = "/tmp/t/forgeworks-ai-screens/s1/screen.png";
     expect(linuxCaptureArgs("grim", path)).toEqual(["-t", "png", path]);
     expect(linuxCaptureArgs("gnome-screenshot", path)).toEqual(["-f", path]);
     expect(linuxCaptureArgs("spectacle", path)).toEqual(["-b", "-n", "-f", "-o", path]);
@@ -254,7 +254,7 @@ describe("Linux capture", () => {
       args: ["-c", LINUX_WHICH_SCRIPT, "sh", "gnome-screenshot", "spectacle", "scrot", "import", "magick", "convert"],
     });
     expect(host.calls[1]!.command).toBe("scrot");
-    expect(host.calls[1]!.args[0]).toMatch(/atomic-agent-screens\/s1\/screen-20261025-142233-417\.png$/);
+    expect(host.calls[1]!.args[0]).toMatch(/forgeworks-ai-screens\/s1\/screen-20261025-142233-417\.png$/);
     expect(host.calls).toHaveLength(2);
     expect(host.calls[1]!.env?.DISPLAY).toBe(":0");
     expect(host.calls[1]!.env?.GITHUB_TOKEN).toBeUndefined();
@@ -389,20 +389,20 @@ describe("ensurePrivateDir (shared /tmp on Linux)", () => {
     return { fs, chmods, mkdirs };
   }
 
-  const dir = "/tmp/atomic-agent-screens/s1";
+  const dir = "/tmp/forgeworks-ai-screens/s1";
 
   it("creates 0700 and tightens both levels", async () => {
     const { fs, chmods, mkdirs } = fakeFs({});
     await ensurePrivateDir(dir, fs);
     expect(mkdirs).toEqual([[dir, 0o700]]);
     expect(chmods).toEqual([
-      ["/tmp/atomic-agent-screens", 0o700],
+      ["/tmp/forgeworks-ai-screens", 0o700],
       [dir, 0o700],
     ]);
   });
 
   it("refuses a parent another user created", async () => {
-    const { fs } = fakeFs({ "/tmp/atomic-agent-screens": { uid: 1001 } });
+    const { fs } = fakeFs({ "/tmp/forgeworks-ai-screens": { uid: 1001 } });
     await expect(ensurePrivateDir(dir, fs)).rejects.toThrow(/another user/);
   });
 
@@ -412,7 +412,7 @@ describe("ensurePrivateDir (shared /tmp on Linux)", () => {
   });
 
   it("only checks for symlinks where there is no uid (Windows)", async () => {
-    const { fs, chmods } = fakeFs({ "/tmp/atomic-agent-screens": { uid: 5 } }, null);
+    const { fs, chmods } = fakeFs({ "/tmp/forgeworks-ai-screens": { uid: 5 } }, null);
     await ensurePrivateDir(dir, fs);
     expect(chmods).toEqual([]);
   });

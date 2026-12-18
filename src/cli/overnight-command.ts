@@ -1,5 +1,5 @@
 /**
- * `atomic-agent overnight "<task>"` (ATO-1113): hand the agent one long
+ * `forgeworks-ai overnight "<task>"` (ATO-1113): hand the agent one long
  * job with a money cap and a time cap, then walk away. The run is a
  * durable one-shot task (origin `cli`) carrying `maxCostUsd` /
  * `maxDurationMs` (ATO-1108), so `task show` / `task cancel` and the
@@ -43,9 +43,9 @@ import {
 } from "./overnight-progress.js";
 
 const HELP = [
-  "atomic-agent overnight - run one long task unattended, with a money and a time cap",
+  "forgeworks-ai overnight - run one long task unattended, with a money and a time cap",
   "",
-  'Usage: atomic-agent overnight "<task>" [--budget <usd>] [--hours <h>] [--dir <path>]',
+  'Usage: forgeworks-ai overnight "<task>" [--budget <usd>] [--hours <h>] [--dir <path>]',
   "                              [--notify telegram|push] [--detach] [--no-approval]",
   "",
   "  --budget <usd>    Stop once the estimated spend reaches this many dollars, with a",
@@ -55,18 +55,18 @@ const HELP = [
   `  --hours <h>       Wall-clock cap, e.g. 8 or 1.5. Default: ${OVERNIGHT_DEFAULT_HOURS}.`,
   "  --dir <path>      Folder the agent works in. Default: the current folder.",
   "  --notify telegram Send the final result to the paired Telegram chat.",
-  "  --notify push     Ping the phone through ntfy instead (`atomic-agent push on`).",
+  "  --notify push     Ping the phone through ntfy instead (`forgeworks-ai push on`).",
   "  --detach          Keep running in the background; prints the task id and log path.",
   "  --no-approval     Allow every action. Without it, an action that needs approval",
   "                    is denied, since nobody is there to answer.",
   "",
-  "Check a run with `atomic-agent task show <id>`, stop it with `atomic-agent task cancel <id>`.",
+  "Check a run with `forgeworks-ai task show <id>`, stop it with `forgeworks-ai task cancel <id>`.",
   "Exit code: 0 finished; 2 stopped at a limit (budget, time, steps, no progress)",
   "           or out of provider credit; 1 failed or cancelled.",
   "",
   "Examples:",
-  '  atomic-agent overnight "migrate the tests to vitest" --budget 5 --dir ~/code/app',
-  '  atag overnight "write the release notes from git log" --hours 2 --detach --notify telegram',
+  '  forgeworks-ai overnight "migrate the tests to vitest" --budget 5 --dir ~/code/app',
+  '  fai overnight "write the release notes from git log" --hours 2 --detach --notify telegram',
   "",
 ].join("\n");
 
@@ -255,7 +255,7 @@ function startDetached(args: OvernightArgs, stateDir: string, deps: OvernightDep
       stdio: ["ignore", logFd, logFd],
       detached: true,
       ...(process.platform === "win32" ? { windowsHide: true } : {}),
-      // The state dir travels by environment (ATOMIC_AGENT_STATE_DIR):
+      // The state dir travels by environment (FORGEWORKS_STATE_DIR):
       // the child must write the same tasks.sqlite the id points into.
       env: { ...process.env },
     });

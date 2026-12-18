@@ -26,7 +26,7 @@ describe("isKeychainSecretName", () => {
       "OPENAI_API_KEY",
       "TELEGRAM_BOT_TOKEN",
       "GITHUB_TOKEN",
-      "ATOMIC_AGENT_LLAMA_API_KEY",
+      "FORGEWORKS_LLAMA_API_KEY",
       "SOME_CLIENT_SECRET",
       "DB_PASSWORD",
     ]) {
@@ -35,7 +35,7 @@ describe("isKeychainSecretName", () => {
   });
 
   it("leaves settings and malformed names in .env", () => {
-    for (const name of ["ATOMIC_AGENT_LLAMA_MAX_TOKENS", "PORT", "API_KEY_FILE", "openai_api_key", "KEY"]) {
+    for (const name of ["FORGEWORKS_LLAMA_MAX_TOKENS", "PORT", "API_KEY_FILE", "openai_api_key", "KEY"]) {
       expect(isKeychainSecretName(name)).toBe(false);
     }
   });
@@ -90,7 +90,7 @@ describe("SecretKeychain", () => {
     keychain = new SecretKeychain(() => fake.module, (m) => warnings.push(m));
   });
 
-  it("stores under the atomic-agent service, pinned to the Linux Secret Service", () => {
+  it("stores under the forgeworks-ai service, pinned to the Linux Secret Service", () => {
     expect(keychain.write("OPENAI_API_KEY", "sk-1")).toBe(true);
     expect(fake.store.get(`${KEYCHAIN_SERVICE}/OPENAI_API_KEY`)).toBe("sk-1");
     expect(fake.opened[0]?.options).toEqual({ linux: { store: "secret-service" } });

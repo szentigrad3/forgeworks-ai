@@ -86,7 +86,7 @@ export async function runDownloadControl(
         (result.job.transferredBytes > 0
           ? ` from ${formatBytes(result.job.transferredBytes)}`
           : "") +
-        ` — watch it with 'atomic-agent models downloads'\n`,
+        ` — watch it with 'forgeworks-ai models downloads'\n`,
     );
     return 0;
   }

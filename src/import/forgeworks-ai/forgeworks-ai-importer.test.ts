@@ -7,7 +7,7 @@ import { MemoryStore, ProfileStore } from "../../memory/index.js";
 import { SessionStore, createEmptySessionState } from "../../session/index.js";
 import { assistantReplyTurn, userTurn } from "../../session/conversation-turn.js";
 import { TaskStore } from "../../tasks/index.js";
-import { AtomicAgentImporter, resolveAtomicAgentOptions } from "./atomic-agent-importer.js";
+import { ForgeworksAIImporter, resolveForgeworksAIOptions } from "./forgeworks-ai-importer.js";
 
 function openStores(dir: string) {
   const sessionStore = new SessionStore({ dbFile: join(dir, "sessions.sqlite") });
@@ -28,14 +28,14 @@ function openStores(dir: string) {
   };
 }
 
-describe("AtomicAgentImporter", () => {
+describe("ForgeworksAIImporter", () => {
   let root: string;
   let sourceDir: string;
   let targetDir: string;
   let target: ReturnType<typeof openStores>;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "atomic-agent-import-"));
+    root = mkdtempSync(join(tmpdir(), "forgeworks-ai-import-"));
     sourceDir = join(root, "other-profile");
     targetDir = join(root, "this-app");
     mkdirSync(sourceDir);
@@ -83,7 +83,7 @@ describe("AtomicAgentImporter", () => {
   });
 
   function importer(from = sourceDir) {
-    return new AtomicAgentImporter({
+    return new ForgeworksAIImporter({
       sourceDir: from,
       stateDir: targetDir,
       userConfigFile: join(targetDir, "config.json"),
@@ -93,14 +93,14 @@ describe("AtomicAgentImporter", () => {
   }
 
   it("refuses this app's own data folder", async () => {
-    const report = await importer(targetDir).run({ options: resolveAtomicAgentOptions(), execute: true, overwrite: false });
+    const report = await importer(targetDir).run({ options: resolveForgeworksAIOptions(), execute: true, overwrite: false });
     expect(report.items).toEqual([
       expect.objectContaining({ status: "error", reason: expect.stringContaining("target state dir") }),
     ]);
   });
 
   it("previews without writing, then brings chats with their project and folder, once", async () => {
-    const options = resolveAtomicAgentOptions();
+    const options = resolveForgeworksAIOptions();
     expect(options).toEqual(["sessions", "memory", "skills", "mcp", "providers"]);
 
     const preview = await importer().run({ options, execute: false, overwrite: false });
@@ -135,7 +135,7 @@ describe("AtomicAgentImporter", () => {
 
   it("copies API keys only with the secrets option", async () => {
     const report = await importer().run({
-      options: resolveAtomicAgentOptions({ exclude: ["sessions", "memory", "skills", "mcp", "providers"], migrateSecrets: true }),
+      options: resolveForgeworksAIOptions({ exclude: ["sessions", "memory", "skills", "mcp", "providers"], migrateSecrets: true }),
       execute: true,
       overwrite: false,
     });
@@ -163,7 +163,7 @@ describe("AtomicAgentImporter", () => {
       }),
     );
     const report = await importer().run({
-      options: resolveAtomicAgentOptions({ exclude: ["sessions", "memory", "skills", "mcp"] }),
+      options: resolveForgeworksAIOptions({ exclude: ["sessions", "memory", "skills", "mcp"] }),
       execute: true,
       overwrite: false,
     });
@@ -171,7 +171,7 @@ describe("AtomicAgentImporter", () => {
     expect(item?.status).toBe("migrated");
     expect(item?.reason).toContain("without its apiKeyCommand");
     expect(item?.reason).toContain(join(sourceDir, "config.json"));
-    expect(item?.reason).toContain("atomic-agent config path");
+    expect(item?.reason).toContain("forgeworks-ai config path");
     // The command itself is not echoed into the report.
     expect(item?.reason).not.toContain("OPENAI_API_KEY");
     const config = JSON.parse(readFileSync(join(targetDir, "config.json"), "utf8"));
@@ -198,7 +198,7 @@ describe("AtomicAgentImporter", () => {
       }),
     );
     const report = await importer().run({
-      options: resolveAtomicAgentOptions({ exclude: ["sessions", "memory", "skills", "mcp"], migrateSecrets: true }),
+      options: resolveForgeworksAIOptions({ exclude: ["sessions", "memory", "skills", "mcp"], migrateSecrets: true }),
       execute: true,
       overwrite: false,
     });
@@ -244,7 +244,7 @@ describe("AtomicAgentImporter", () => {
       }),
     );
     const report = await importer().run({
-      options: resolveAtomicAgentOptions({ exclude: ["sessions", "memory", "skills", "mcp"], migrateSecrets: true }),
+      options: resolveForgeworksAIOptions({ exclude: ["sessions", "memory", "skills", "mcp"], migrateSecrets: true }),
       execute: true,
       overwrite: false,
     });
@@ -285,7 +285,7 @@ describe("AtomicAgentImporter", () => {
       }),
     );
     const report = await importer().run({
-      options: resolveAtomicAgentOptions({ exclude: ["sessions", "memory", "skills", "mcp"] }),
+      options: resolveForgeworksAIOptions({ exclude: ["sessions", "memory", "skills", "mcp"] }),
       execute: true,
       overwrite: false,
     });

@@ -24,7 +24,7 @@ function readLines(): unknown[] {
 }
 
 beforeEach(() => {
-  tmp = mkdtempSync(join(tmpdir(), "atomic-agent-dataset-"));
+  tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-dataset-"));
   store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   out = join(tmp, "dataset.jsonl");
 });

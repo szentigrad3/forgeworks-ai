@@ -7,7 +7,7 @@
  *   ✓ memory      6 imported
  *   ✓ skills      9 imported
  *
- *   44 chats and 6 memories are now in Atomic Agent.
+ *   44 chats and 6 memories are now in Forgeworks AI.
  *
  * The desktop shows the same moment with particles (renderer import_done).
  * Here it is only the pacing: on a terminal the rows come in one by one, and
@@ -78,7 +78,7 @@ export function finaleSentence(rows: FinaleRow[]): string | null {
     ? named.map((x) => x.text).join(" and ")
     : `${total} ${total === 1 ? "item" : "items"}`;
   const one = named.length > 0 ? named.length === 1 && named[0]!.n === 1 : total === 1;
-  return `${what} ${one ? "is" : "are"} now in Atomic Agent.`;
+  return `${what} ${one ? "is" : "are"} now in Forgeworks AI.`;
 }
 
 /** Everything the finale prints, in order (empty when nothing ran). */

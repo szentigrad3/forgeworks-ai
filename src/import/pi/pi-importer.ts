@@ -33,7 +33,7 @@ export interface PiRunOptions {
 }
 
 /**
- * Orchestrates a one-shot Pi -> atomic-agent import. Each option is
+ * Orchestrates a one-shot Pi -> forgeworks-ai import. Each option is
  * processed independently and contributes `ImportItemResult`s to a
  * single `ImportReport`. Safe to re-run: unchanged destinations skip on
  * match, differing ones require `overwrite`. Async because skill

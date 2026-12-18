@@ -10,7 +10,7 @@ import { sendJson, type HandlerContext, type HttpHandler } from "./request-conte
 
 /**
  * `GET /metrics` — the agent's health in the Prometheus text format
- * (ATO-646), for whoever runs `atag serve` on a server and scrapes it
+ * (ATO-646), for whoever runs `fai serve` on a server and scrapes it
  * from Prometheus or Grafana Agent.
  *
  * Two sources:
@@ -23,7 +23,7 @@ import { sendJson, type HandlerContext, type HttpHandler } from "./request-conte
  * Never open without a key: the table's bearer check runs first, and
  * on a server built with no key at all (`unauthenticated: true`, never
  * `serve`) this handler answers 401 itself. Prometheus sends serve's key
- * (`--api-key`, or `atomic-agent serve --print-api-key`) through
+ * (`--api-key`, or `forgeworks-ai serve --print-api-key`) through
  * `authorization: { credentials: … }`.
  * No label carries a session id, a path or message text.
  */

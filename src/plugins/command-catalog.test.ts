@@ -42,15 +42,15 @@ describe("~/.claude/commands as a compatible folder (ATO-2441)", () => {
 
   it("is ~/.claude/commands by default, elsewhere or off by environment", () => {
     expect(defaultClaudeCommandsDir({}, "/home/me")).toBe(join("/home/me", ".claude", "commands"));
-    expect(defaultClaudeCommandsDir({ ATOMIC_AGENT_CLAUDE_COMMANDS_DIR: "/x/cmds" }, "/home/me")).toBe("/x/cmds");
-    expect(defaultClaudeCommandsDir({ ATOMIC_AGENT_CLAUDE_COMMANDS_DIR: "" }, "/home/me")).toBeUndefined();
+    expect(defaultClaudeCommandsDir({ FORGEWORKS_CLAUDE_COMMANDS_DIR: "/x/cmds" }, "/home/me")).toBe("/x/cmds");
+    expect(defaultClaudeCommandsDir({ FORGEWORKS_CLAUDE_COMMANDS_DIR: "" }, "/home/me")).toBeUndefined();
   });
 });
 
 describe("hidden project commands", () => {
   // Trust is per file since ATO-2531: the count is the files not trusted yet.
   it("counts the project command files not trusted yet, and none once they are", () => {
-    put(join(opts.workingDir, ".atomic-agent", "commands", "deploy.md"), "Deploy\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "deploy.md"), "Deploy\n");
     put(join(opts.workingDir, ".claude", "commands", "team", "review.md"), "Review\n");
     const untrusted = listCommandCatalog({ ...opts, isProjectCommandTrusted: () => false });
     expect(untrusted.rows).toEqual([]);

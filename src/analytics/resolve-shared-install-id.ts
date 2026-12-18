@@ -13,10 +13,10 @@ import { isAnalyticsKilledByEnv } from "./read-analytics-kill-switch.js";
 import type { AnalyticsSurface } from "./resolve-surface.js";
 
 /** Override for the shared id file (the desktop passes it through). */
-export const INSTALL_ID_FILE_ENV = "ATOMIC_AGENT_INSTALL_ID_FILE";
+export const INSTALL_ID_FILE_ENV = "FORGEWORKS_INSTALL_ID_FILE";
 
 /** The terminal's default state dir name under the home directory. */
-const TERMINAL_STATE_DIR_NAME = ".atomic-agent";
+const TERMINAL_STATE_DIR_NAME = ".forgeworks-ai";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -32,7 +32,7 @@ export function resolveSharedInstallIdPath(
   home: string = homedir(),
 ): string {
   const override = env[INSTALL_ID_FILE_ENV]?.trim();
-  return override ? override : join(home, ".atomic-agent-install-id");
+  return override ? override : join(home, ".forgeworks-ai-install-id");
 }
 
 /**
@@ -41,18 +41,18 @@ export function resolveSharedInstallIdPath(
  *
  *  1. The shared file exists and holds a valid UUID → use it.
  *  2. Running as the desktop agent: adopt the TERMINAL's id from
- *     `~/.atomic-agent/analytics.json`, so a terminal user who opens the
+ *     `~/.forgeworks-ai/analytics.json`, so a terminal user who opens the
  *     desktop first keeps the id their history is under — unless the
- *     terminal config (`~/.atomic-agent/config.json`) has
+ *     terminal config (`~/.forgeworks-ai/config.json`) has
  *     `analytics.enabled: false`: a terminal opt-out is never linked.
  *  3. Else adopt this surface's own local id (its `analytics.json`).
  *  4. Else mint a fresh UUID.
  * The chosen id is written to the shared file.
  *
  * Nothing is read, minted, or written while analytics is disabled (by
- * config or `ATOMIC_AGENT_ANALYTICS=off`) — the local id is returned. The
+ * config or `FORGEWORKS_ANALYTICS=off`) — the local id is returned. The
  * default home path is never touched under the test runner (tests pass
- * an explicit file through `ATOMIC_AGENT_INSTALL_ID_FILE`). Never throws:
+ * an explicit file through `FORGEWORKS_INSTALL_ID_FILE`). Never throws:
  * on an fs error the chosen id (or the local id, if it was minted) is
  * returned.
  */
@@ -62,7 +62,7 @@ export function resolveSharedInstallId(options: {
   surface?: AnalyticsSurface;
   env?: NodeJS.ProcessEnv;
   home?: string;
-  /** Terminal state dir; defaults to `<home>/.atomic-agent`. */
+  /** Terminal state dir; defaults to `<home>/.forgeworks-ai`. */
   terminalStateDir?: string;
 }): string {
   const env = options.env ?? process.env;

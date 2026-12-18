@@ -68,7 +68,7 @@ describe("polishReply: code is never rewritten", () => {
       "",
       "",
       "# I hope this helps!",
-      "cat /Users/me/projects/atomic-agent/src/agent/reply-polish.ts",
+      "cat /Users/me/projects/forgeworks-ai/src/agent/reply-polish.ts",
       "```",
     ].join("\n");
     expect(polishReply(reply, small)).toBe(reply);
@@ -80,7 +80,7 @@ describe("polishReply: code is never rewritten", () => {
   });
 
   it("keeps a long home path inside inline code", () => {
-    const reply = "Saved to `/Users/me/projects/atomic-agent/src/agent/reply-polish.ts`.";
+    const reply = "Saved to `/Users/me/projects/forgeworks-ai/src/agent/reply-polish.ts`.";
     expect(polishReply(reply, tui)).toBe(reply);
   });
 
@@ -332,8 +332,8 @@ describe("polishReply: home paths", () => {
 
   it("works for a Linux home", () => {
     expect(
-      polishReply("Wrote /home/dev/work/atomic-agent/src/agent/reply-polish.ts", { channel: "tui", homeDir: "/home/dev" }),
-    ).toBe("Wrote ~/work/atomic-agent/src/agent/reply-polish.ts");
+      polishReply("Wrote /home/dev/work/forgeworks-ai/src/agent/reply-polish.ts", { channel: "tui", homeDir: "/home/dev" }),
+    ).toBe("Wrote ~/work/forgeworks-ai/src/agent/reply-polish.ts");
   });
 });
 
@@ -388,9 +388,9 @@ describe("polishReply: ugly small-model samples", () => {
       "",
       "As an AI language model, I looked at the files.",
       "",
-      "The largest file is /Users/me/projects/atomic-agent/package-lock.json (1.2 MB).",
+      "The largest file is /Users/me/projects/forgeworks-ai/package-lock.json (1.2 MB).",
       "",
-      "The largest file is /Users/me/projects/atomic-agent/package-lock.json (1.2 MB).",
+      "The largest file is /Users/me/projects/forgeworks-ai/package-lock.json (1.2 MB).",
       "",
       "",
       "I hope this helps! Let me know if you have any other questions.",
@@ -398,7 +398,7 @@ describe("polishReply: ugly small-model samples", () => {
     expect(
       polishReply(raw, { ...small, userMessage: "what is the largest file in the repo" }),
     ).toBe(
-      "I looked at the files.\n\nThe largest file is ~/projects/atomic-agent/package-lock.json (1.2 MB).",
+      "I looked at the files.\n\nThe largest file is ~/projects/forgeworks-ai/package-lock.json (1.2 MB).",
     );
   });
 

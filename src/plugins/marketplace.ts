@@ -105,7 +105,7 @@ function marketplaceFilePath(stateDir: string, record: MarketplaceRecord): strin
 
 export function loadMarketplace(stateDir: string, name: string): LoadedMarketplace {
   const record = readMarketplaceLock(stateDir).marketplaces[name];
-  if (!record) throw new MarketplaceError(`no marketplace named ${name}; see \`atomic-agent plugin marketplace list\``);
+  if (!record) throw new MarketplaceError(`no marketplace named ${name}; see \`forgeworks-ai plugin marketplace list\``);
   return loadRecord(stateDir, record);
 }
 
@@ -298,7 +298,7 @@ export interface ResolvedMarketplacePlugin {
 export function resolveMarketplacePlugin(stateDir: string, spec: string): ResolvedMarketplacePlugin {
   const { plugin, marketplace } = parsePluginSpec(spec);
   const candidates = marketplace ? [loadMarketplace(stateDir, marketplace)] : listMarketplaces(stateDir);
-  if (candidates.length === 0) throw new MarketplaceError("no marketplaces added yet; add one with `atomic-agent plugin marketplace add <owner/repo>`");
+  if (candidates.length === 0) throw new MarketplaceError("no marketplaces added yet; add one with `forgeworks-ai plugin marketplace add <owner/repo>`");
   const hits: ResolvedMarketplacePlugin[] = [];
   for (const m of candidates) {
     if (!m.manifest) {

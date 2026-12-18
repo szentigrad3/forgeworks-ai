@@ -55,7 +55,7 @@ describe("fusion.delegate end to end", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-fusion-state-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-fusion-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
     writeFileSync(
       join(workingDir, "notes.txt"),
       "the file a worker reads\n",
@@ -93,16 +93,16 @@ describe("fusion.delegate end to end", () => {
       }),
       "utf8",
     );
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
   });
 

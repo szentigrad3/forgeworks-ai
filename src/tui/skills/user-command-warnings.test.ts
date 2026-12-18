@@ -31,15 +31,15 @@ describe("userCommandWarnings", () => {
   });
 
   it("words a skipped file and a half-read one differently, with a stable key", () => {
-    const file = join(home, ".atomic-agent", "commands", "deploy.md");
+    const file = join(home, ".forgeworks-ai", "commands", "deploy.md");
     const problems = [
       { file, reason: "could not parse front matter at line 3, so its description and argument hint are ignored", skipped: false },
       { file, reason: "larger than 128 KiB", skipped: true },
     ];
     const first = userCommandWarnings({ commands: [], problems }, work, home);
     expect(first.map(w => w.text)).toEqual([
-      `Own command ${join("~", ".atomic-agent", "commands", "deploy.md")}: could not parse front matter at line 3, so its description and argument hint are ignored.`,
-      `Own command ${join("~", ".atomic-agent", "commands", "deploy.md")} skipped: larger than 128 KiB.`,
+      `Own command ${join("~", ".forgeworks-ai", "commands", "deploy.md")}: could not parse front matter at line 3, so its description and argument hint are ignored.`,
+      `Own command ${join("~", ".forgeworks-ai", "commands", "deploy.md")} skipped: larger than 128 KiB.`,
     ]);
     expect(userCommandWarnings({ commands: [], problems }, work, home).map(w => w.key)).toEqual(first.map(w => w.key));
     expect(new Set(first.map(w => w.key)).size).toBe(2);

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { getConfig } from "../../../config/index.js";
 import type { LlamaServerClient } from "../../llama-server-client.js";
 import { PLAIN_INSTRUCT_PROFILE } from "../../model-profile.js";
@@ -30,7 +30,7 @@ function sharedClient() {
 
 function build(entry: LlmProviderConfigEntry, llamaClient: LlamaServerClient) {
   return createLlamaServerProvider({
-    config: {} as AtomicAgentConfig,
+    config: {} as ForgeworksAIConfig,
     entry,
     llamaClient,
     getProfile: () => PLAIN_INSTRUCT_PROFILE,
@@ -124,7 +124,7 @@ describe("the llama-server factory with a second server (ATO-3450)", () => {
     // variable: neither may reach box2 (#582). Without the stubs the
     // test passed whether or not the fix was there, and failed on a
     // machine that exports the variable.
-    vi.stubEnv("ATOMIC_AGENT_LLAMA_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_LLAMA_API_KEY", "");
     const localModels = getConfig().localModels;
     const before = localModels.apiKey;
     localModels.apiKey = "main-key";

@@ -73,7 +73,7 @@ describe("runSessionsTrash against the store", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tui-trash-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tui-trash-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
     for (const id of ["s1", "s2"]) {
       store.save({

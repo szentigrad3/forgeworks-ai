@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { isProviderOnThisMachine, servedProviderOnThisMachine } from "./provider-on-this-machine.js";
 
 /** ATO-1721: where the model runs, not its `modelMode` policy. */
@@ -36,7 +36,7 @@ describe("servedProviderOnThisMachine", () => {
       ],
     },
     localModels: { url: "http://127.0.0.1:9931" },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 
   it("follows the provider serving the prompt, else the active one", () => {
     expect(servedProviderOnThisMachine(config)).toBe(true);

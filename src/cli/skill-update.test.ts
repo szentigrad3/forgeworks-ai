@@ -49,7 +49,7 @@ describe("skill update (third-party sources need confirmation)", () => {
   beforeEach(async () => {
     stateDir = await mkdtemp(join(tmpdir(), "atomic-cli-skill-update-"));
     skillsDir = join(stateDir, "skills");
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     remote = {
       commit: sha("1"),
@@ -76,7 +76,7 @@ describe("skill update (third-party sources need confirmation)", () => {
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     await rm(stateDir, { recursive: true, force: true });
   });

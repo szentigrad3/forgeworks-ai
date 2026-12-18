@@ -23,7 +23,7 @@ describe("exitHint for a missing Node.js (ATO-1679, CLI-E4)", () => {
     expect(hint).toContain("could not find `node` on PATH");
     expect(hint).toContain("https://nodejs.org");
     expect(hint).toContain("`curl -fsSL https://claude.ai/install.sh | bash`");
-    expect(hint).toContain("restart Atomic Agent");
+    expect(hint).toContain("restart Forgeworks AI");
   });
 
   it("reads GNU env's curly quotes on Linux", () => {

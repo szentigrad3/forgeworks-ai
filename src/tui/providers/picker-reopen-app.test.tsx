@@ -2,7 +2,7 @@ import { render } from "ink-testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { makeTuiEventBus, TuiApp, type TuiAppCallbacks } from "../tui-app.js";
 import { fakeSession } from "../test-fixtures.js";
 import { ProvidersOrchestrator } from "./providers-orchestrator.js";
@@ -26,9 +26,9 @@ vi.mock("../../config/index.js", async (importOriginal) => {
   };
 });
 
-let currentConfig: AtomicAgentConfig;
+let currentConfig: ForgeworksAIConfig;
 
-function configWithNous(baseUrl: string): AtomicAgentConfig {
+function configWithNous(baseUrl: string): ForgeworksAIConfig {
   return {
     llm: {
       activeTextProvider: "nous",
@@ -45,7 +45,7 @@ function configWithNous(baseUrl: string): AtomicAgentConfig {
         },
       ],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
 }
 
 const SESSION = fakeSession({ workingDir: "/tmp/smoke" });

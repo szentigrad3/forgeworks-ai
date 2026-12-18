@@ -29,34 +29,34 @@ describe("release tags", () => {
   });
 
   it("names the assets the release workflows upload", () => {
-    expect(cliArchive("arm64")).toBe("atomic-agent-darwin-arm64.tar.gz");
-    expect(desktopDmg("0.0.8", "arm64")).toBe("Atomic-Agent-0.0.8-arm64.dmg");
-    expect(desktopDmg("0.0.9", "x64")).toBe("Atomic-Agent-0.0.9-x64.dmg");
-    expect(FORMULA_PATH).toBe("Formula/atag.rb");
-    expect(CASK_PATH).toBe("Casks/atomic-agent.rb");
+    expect(cliArchive("arm64")).toBe("forgeworks-ai-darwin-arm64.tar.gz");
+    expect(desktopDmg("0.0.8", "arm64")).toBe("ForgeworksAI-0.0.8-arm64.dmg");
+    expect(desktopDmg("0.0.9", "x64")).toBe("ForgeworksAI-0.0.9-x64.dmg");
+    expect(FORMULA_PATH).toBe("Formula/fai.rb");
+    expect(CASK_PATH).toBe("Casks/forgeworks-ai.rb");
   });
 });
 
 describe("digests", () => {
   it("reads a .sha256 file and SHA256SUMS.txt", () => {
-    expect(parseDigestFile(`${CLI_ARM}  atomic-agent-darwin-arm64.tar.gz\n`)).toBe(CLI_ARM);
+    expect(parseDigestFile(`${CLI_ARM}  forgeworks-ai-darwin-arm64.tar.gz\n`)).toBe(CLI_ARM);
     expect(() => parseDigestFile("not found")).toThrow(/sha256/);
     const sums = parseSha256Sums(
-      `${DMG_ARM}  Atomic-Agent-0.0.8-arm64.dmg\r\n${OTHER} *Atomic-Agent-Setup-0.0.8-x64.exe\n\n`,
+      `${DMG_ARM}  ForgeworksAI-0.0.8-arm64.dmg\r\n${OTHER} *ForgeworksAI-Setup-0.0.8-x64.exe\n\n`,
     );
-    expect(sums.get("Atomic-Agent-0.0.8-arm64.dmg")).toBe(DMG_ARM);
-    expect(sums.get("Atomic-Agent-Setup-0.0.8-x64.exe")).toBe(OTHER);
+    expect(sums.get("ForgeworksAI-0.0.8-arm64.dmg")).toBe(DMG_ARM);
+    expect(sums.get("ForgeworksAI-Setup-0.0.8-x64.exe")).toBe(OTHER);
     expect(sums.size).toBe(2);
   });
 });
 
-describe("the atag formula", () => {
+describe("the fai formula", () => {
   it("installs the Apple silicon bundle whole and links both commands", () => {
     const ruby = renderFormula("0.7.0", { arm64: CLI_ARM });
-    expect(ruby).toContain("class Atag < Formula");
+    expect(ruby).toContain("class Fai < Formula");
     expect(ruby).toContain('version "0.7.0"');
     expect(ruby).toContain(
-      'url "https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.7.0/atomic-agent-darwin-arm64.tar.gz"',
+      'url "https://github.com/szentigrad3/forgeworks-ai/releases/download/v0.7.0/forgeworks-ai-darwin-arm64.tar.gz"',
     );
     expect(ruby).toContain(`sha256 "${CLI_ARM}"`);
     expect(ruby).toContain("depends_on :macos");
@@ -64,8 +64,8 @@ describe("the atag formula", () => {
     expect(ruby).toContain("depends_on arch: :arm64");
     expect(ruby).not.toContain("on_intel");
     expect(ruby).toContain('libexec.install Dir["*"]');
-    expect(ruby).toContain('bin.install_symlink libexec/"atomic-agent" => "atag"');
-    expect(ruby).toContain('shell_output("#{bin}/atag --version")');
+    expect(ruby).toContain('bin.install_symlink libexec/"forgeworks-ai" => "fai"');
+    expect(ruby).toContain('shell_output("#{bin}/fai --version")');
     expect(renderedVersion(ruby)).toBe("0.7.0");
     // Never the desktop's tags.
     expect(ruby).toContain("regex(/^v(\\d+(?:\\.\\d+)+)$/i)");
@@ -85,22 +85,22 @@ describe("the atag formula", () => {
   });
 });
 
-describe("the atomic-agent cask", () => {
+describe("the forgeworks-ai cask", () => {
   it("installs the DMG, leaves updates to the app and keeps the shared data dir", () => {
     const ruby = renderCask("0.0.8", { arm64: DMG_ARM });
-    expect(ruby).toContain('cask "atomic-agent" do');
+    expect(ruby).toContain('cask "forgeworks-ai" do');
     expect(ruby).toContain('version "0.0.8"');
     expect(ruby).toContain(`sha256 "${DMG_ARM}"`);
     expect(ruby).toContain(
-      'url "https://github.com/AtomicBot-ai/atomic-agent/releases/download/desktop-v#{version}/Atomic-Agent-#{version}-arm64.dmg",',
+      'url "https://github.com/szentigrad3/forgeworks-ai/releases/download/desktop-v#{version}/ForgeworksAI-#{version}-arm64.dmg",',
     );
-    expect(ruby).toContain('verified: "github.com/AtomicBot-ai/atomic-agent/"');
-    expect(ruby).toContain('app "Atomic Agent.app"');
+    expect(ruby).toContain('verified: "github.com/szentigrad3/forgeworks-ai/"');
+    expect(ruby).toContain('app "Forgeworks AI.app"');
     expect(ruby).toContain("auto_updates true");
     expect(ruby).toContain("depends_on arch: :arm64");
     expect(ruby).toContain("strategy :github_releases");
-    // The terminal shares ~/.atomic-agent with the app: zap must not take it.
-    expect(ruby).not.toMatch(/"~\/\.atomic-agent/);
+    // The terminal shares ~/.forgeworks-ai with the app: zap must not take it.
+    expect(ruby).not.toMatch(/"~\/\.forgeworks-ai/);
   });
 
   it("switches on arch when the release has both DMGs", () => {
@@ -108,7 +108,7 @@ describe("the atomic-agent cask", () => {
     expect(ruby).toContain('arch arm: "arm64", intel: "x64"');
     expect(ruby).toContain(`sha256 arm:   "${DMG_ARM}",`);
     expect(ruby).toContain(`intel: "${OTHER}"`);
-    expect(ruby).toContain("Atomic-Agent-#{version}-#{arch}.dmg");
+    expect(ruby).toContain("ForgeworksAI-#{version}-#{arch}.dmg");
     expect(ruby).not.toContain("depends_on arch:");
   });
 });

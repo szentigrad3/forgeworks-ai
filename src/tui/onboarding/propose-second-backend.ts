@@ -22,7 +22,7 @@ export type SecondBackendOffer = "local" | "cloud" | null;
 /**
  * Whether to offer the other backend, and which one.
  *
- * atomic-agent runs local and cloud side by side, and an operator who
+ * forgeworks-ai runs local and cloud side by side, and an operator who
  * has just configured one rarely knows the other is a switch away. The
  * offer is made once, and only when it would add something:
  *

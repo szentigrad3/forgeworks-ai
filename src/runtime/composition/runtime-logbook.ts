@@ -1,7 +1,7 @@
 import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { resolveLlmConfig, type ProviderRegistry } from "../../llm/provider/index.js";
 import {
   captureLogbookFrame,
@@ -35,7 +35,7 @@ import { createStandupCheck, type RuntimeStandupTasks } from "./runtime-logbook-
 export type LogbookIndicatorSource = "tui" | "frontend" | "none";
 
 export function createRuntimeLogbook(args: {
-  config: Pick<AtomicAgentConfig, "paths">;
+  config: Pick<ForgeworksAIConfig, "paths">;
   providerRegistry: Pick<ProviderRegistry, "activeTextProviderId" | "getProvider">;
   logger: StructuredLogger;
   /** How this process learns that its frontend shows the recording mark. */

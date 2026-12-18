@@ -2,7 +2,7 @@ import { localServersCommand } from "../../cli/local-servers-command.js";
 
 /**
  * `/servers [action ...]` in the TUI (ATO-2490): the same command as
- * `atomic-agent local-servers`, so the terminal, the TUI and the desktop app
+ * `forgeworks-ai local-servers`, so the terminal, the TUI and the desktop app
  * list and act on Ollama, LM Studio and the Llama app the same way. Its
  * output becomes chat notes: the listing or the result in one note, a
  * download's progress steps as they come (the command already thins them
@@ -23,8 +23,8 @@ export function tuiServersArgs(args: readonly string[]): readonly string[] | { r
 /** The command's own hint, in TUI words. */
 export function tuiServersText(text: string): string {
   return text
-    .replace(/Run it with: atomic-agent models use (\S+)/g, "Switch to it with /model use $1")
-    .replace(/atomic-agent local-servers/g, "/servers")
+    .replace(/Run it with: forgeworks-ai models use (\S+)/g, "Switch to it with /model use $1")
+    .replace(/forgeworks-ai local-servers/g, "/servers")
     .trimEnd();
 }
 

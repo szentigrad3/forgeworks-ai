@@ -19,7 +19,7 @@ import { buildCommandEnv } from "../sandbox/command-env.js";
  *   (`vault-secret-ref.ts`).
  * - `cmd://key` (or bare `cmd://`, which means the variable's own name):
  *   the `command` of `<stateDir>/secret-sources.json`, with the key in the
- *   child's environment as `ATOMIC_AGENT_SECRET_KEY`.
+ *   child's environment as `FORGEWORKS_SECRET_KEY`.
  *
  * Every command runs as an argv array with no shell: the reference is one
  * argument, never spliced into a command line. This file only parses and
@@ -35,7 +35,7 @@ export type BitwardenField = "password" | "username" | "totp" | "notes";
 const BITWARDEN_FIELDS: ReadonlySet<string> = new Set(["password", "username", "totp", "notes"]);
 
 /** Env name the `cmd://` key reaches the user's command under. */
-export const SECRET_KEY_ENV = "ATOMIC_AGENT_SECRET_KEY";
+export const SECRET_KEY_ENV = "FORGEWORKS_SECRET_KEY";
 
 /** `<stateDir>/secret-sources.json`: beside `secrets-store.json`, read before `config.json`. */
 export const SECRET_SOURCES_FILE = "secret-sources.json";
@@ -205,7 +205,7 @@ export const EMPTY_SECRET_SOURCES: SecretSources = Object.freeze({
 }) as SecretSources;
 
 function warnDefault(message: string): void {
-  process.stderr.write(`atomic-agent: ${message}\n`);
+  process.stderr.write(`forgeworks-ai: ${message}\n`);
 }
 
 /**

@@ -5,7 +5,7 @@ import {
   removeUserPathEntry,
 } from "./windows-user-path.js";
 
-const DIR = "C:\\Users\\op\\AppData\\Local\\atomic-agent";
+const DIR = "C:\\Users\\op\\AppData\\Local\\forgeworks-ai";
 
 describe("removeUserPathEntry", () => {
   it("removes the entry install.ps1 appended", () => {
@@ -79,7 +79,7 @@ describe("createUserPathStore", () => {
     expect(script).toContain("[Environment]::SetEnvironmentVariable('Path',");
     expect(script).toContain("'User')");
     expect(script).not.toContain("Tools");
-    const encoded = env?.ATOMIC_AGENT_USER_PATH_B64 ?? "";
+    const encoded = env?.FORGEWORKS_USER_PATH_B64 ?? "";
     expect(Buffer.from(encoded, "base64").toString("utf8")).toBe(value);
   });
 });

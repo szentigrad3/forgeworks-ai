@@ -32,7 +32,7 @@ describe("/api/approval-rules (ATO-1141)", () => {
   it("lists the global rules and the folder's project ask/deny rules", async () => {
     const store = harness.runtime.approvals.getRules()!;
     const saved = store.add({ decision: "deny", commandPrefix: ["rm"], source: "user" });
-    mkdirSync(join(harness.workingDir, ".atomic-agent"), { recursive: true });
+    mkdirSync(join(harness.workingDir, ".forgeworks-ai"), { recursive: true });
     writeFileSync(
       getProjectApprovalRulesPath(harness.workingDir),
       JSON.stringify({
@@ -50,7 +50,7 @@ describe("/api/approval-rules (ATO-1141)", () => {
     expect(body.rules).toEqual([saved]);
     expect(body.globalPath).toBe(getApprovalRulesPath(harness.stateDir));
     expect(body.projectRules.map((r) => r.id)).toEqual(["r_ask"]);
-    expect(body.projectPath).toMatch(/\.atomic-agent[\\/]approval-rules\.json$/);
+    expect(body.projectPath).toMatch(/\.forgeworks-ai[\\/]approval-rules\.json$/);
   });
 
   it("deletes a global rule by id, 404 for an unknown one", async () => {

@@ -194,7 +194,7 @@ function sectionList(event: PrefixDriftEvent): string {
 
 /** The chat line for unexpected drift, shared by the TUI and other hosts. */
 export function prefixDriftWarning(event: PrefixDriftEvent): string {
-  return `Warning: the cached part of the prompt changed between steps (${sectionList(event)}) and nothing the agent did explains it. The model has to re-read the whole prompt, which is slow on a local model. \`atomic-agent trace replay\` on this session shows the drift.`;
+  return `Warning: the cached part of the prompt changed between steps (${sectionList(event)}) and nothing the agent did explains it. The model has to re-read the whole prompt, which is slow on a local model. \`forgeworks-ai trace replay\` on this session shows the drift.`;
 }
 
 /** The dim feed line for drift the runtime caused on purpose. */

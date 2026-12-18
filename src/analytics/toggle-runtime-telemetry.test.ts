@@ -147,7 +147,7 @@ describe("buildRuntimeTelemetry", () => {
     expect(f.createSentryClient.mock.calls[0]).toMatchObject([{ enabled: false }]);
   });
 
-  it("ATOMIC_AGENT_ANALYTICS=off disables both and leaves the shared id alone", () => {
+  it("FORGEWORKS_ANALYTICS=off disables both and leaves the shared id alone", () => {
     const f = factories();
     const store = fakeStore();
     buildRuntimeTelemetry({
@@ -155,7 +155,7 @@ describe("buildRuntimeTelemetry", () => {
       store,
       dimensions: DIMENSIONS,
       version: "1.0.0",
-      env: { ATOMIC_AGENT_ANALYTICS: "off" },
+      env: { FORGEWORKS_ANALYTICS: "off" },
       factories: f,
     });
     expect(store.getSharedInstallId).toHaveBeenCalledWith(false, "desktop");

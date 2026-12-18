@@ -27,7 +27,7 @@ export function setAsideUnknownProviders(
     const id = (entry as { id: string }).id;
     setAside.add(id);
     emitConfigNoticeOnce(
-      `[atomic-agent] ${field}[${i}] ${JSON.stringify(id)} uses ${reason} this build does not know (a newer app may have added it); it is not used here — update atomic-agent to use it`,
+      `[forgeworks-ai] ${field}[${i}] ${JSON.stringify(id)} uses ${reason} this build does not know (a newer app may have added it); it is not used here — update forgeworks-ai to use it`,
     );
     return false;
   });

@@ -1,4 +1,4 @@
-import { getConfig, type AtomicAgentConfig } from "../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../config/index.js";
 import type { LlmProvider } from "../llm/provider/llm-provider.js";
 import { resolveLlmConfig } from "../llm/provider/registry/provider-types.js";
 import {
@@ -26,7 +26,7 @@ const MAX_TRIES = 50;
 
 /** Test seams: the config and the provider builder. */
 export interface ModelsBenchDeps {
-  config?: AtomicAgentConfig;
+  config?: ForgeworksAIConfig;
   build?: typeof buildSpecProviders;
   write?: (text: string) => void;
   writeErr?: (text: string) => void;
@@ -71,7 +71,7 @@ function providerOf(built: BuiltSpecs, spec: string): LlmProvider {
 }
 
 /**
- * `atomic-agent models toolcall-bench [--models a,b] [--tries n] [--json]`
+ * `forgeworks-ai models toolcall-bench [--models a,b] [--tries n] [--json]`
  * (ATO-1092): send the fixed tool-call prompts to each model `n` times
  * and print how often the call had valid JSON, the right tool and every
  * required argument. Exit 1 when no model could be run.
@@ -118,7 +118,7 @@ export async function runModelsToolcallBench(
 }
 
 /**
- * `atomic-agent models ask "<prompt>" [--models a,b] [--json]` (ATO-487 in
+ * `forgeworks-ai models ask "<prompt>" [--models a,b] [--json]` (ATO-487 in
  * ATO-1092): one question, no tools, to every named model at once; the
  * answers are printed one after another under each model's name. Exit 1
  * when every model failed.
@@ -131,7 +131,7 @@ export async function runModelsAsk(
   const writeErr = deps.writeErr ?? ((t: string) => process.stderr.write(t));
   const prompt = promptOf(args);
   if (prompt === "") {
-    writeErr('usage: atomic-agent models ask "<question>" --models <provider[:model]>,...\n');
+    writeErr('usage: forgeworks-ai models ask "<question>" --models <provider[:model]>,...\n');
     return 2;
   }
   const json = args.includes("--json");

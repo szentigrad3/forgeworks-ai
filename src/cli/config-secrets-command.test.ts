@@ -80,7 +80,7 @@ describe("config secrets", () => {
     expect(await handleSecrets(["set", "NODE_OPTIONS"], stateDir, Readable.from(["x"]))).toBe(1);
     expect(await handleSecrets(["set", "OPENAI_API_KEY"], stateDir, Readable.from([""]))).toBe(1);
     expect(await handleSecrets(["set"], stateDir, Readable.from(["x"]))).toBe(1);
-    expect(err.join("")).toContain("usage: atomic-agent config secrets set <NAME>");
+    expect(err.join("")).toContain("usage: forgeworks-ai config secrets set <NAME>");
   });
 
   it("get prints a saved value; exit 1 when nothing is saved", async () => {

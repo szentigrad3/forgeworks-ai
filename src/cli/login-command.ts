@@ -24,8 +24,8 @@ import { createLoginOutput, expiryLine } from "./login-chatgpt-output.js";
 export { describeLoginFailure } from "./login-chatgpt-output.js";
 
 /**
- * ATO-1454 — `atag login chatgpt` / `atag logout chatgpt` /
- * `atag login status`: the EXPERIMENTAL ChatGPT sign-in without the
+ * ATO-1454 — `fai login chatgpt` / `fai logout chatgpt` /
+ * `fai login status`: the EXPERIMENTAL ChatGPT sign-in without the
  * Codex CLI (ATO-1448). Browser sign-in by default, `--device` for a
  * machine without a browser (SSH): a link and a one-time code, the same
  * flow `codex login --device-auth` uses.
@@ -47,9 +47,9 @@ export { describeLoginFailure } from "./login-chatgpt-output.js";
  */
 
 const LOGIN_HELP = [
-  "Usage: atomic-agent login chatgpt [--device] [--no-browser] [--json]",
-  "       atomic-agent login copilot",
-  "       atomic-agent login status [copilot] [--json]",
+  "Usage: forgeworks-ai login chatgpt [--device] [--no-browser] [--json]",
+  "       forgeworks-ai login copilot",
+  "       forgeworks-ai login status [copilot] [--json]",
   "",
   "EXPERIMENTAL: sign in with your ChatGPT plan without the Codex CLI.",
   "The Codex CLI provider stays the recommended way; this one may stop",
@@ -66,7 +66,7 @@ const LOGIN_HELP = [
 ].join("\n");
 
 const LOGOUT_HELP = [
-  "Usage: atomic-agent logout chatgpt|copilot",
+  "Usage: forgeworks-ai logout chatgpt|copilot",
   "",
   "Deletes the stored ChatGPT or GitHub Copilot sign-in (experimental). The provider entry stays",
   "in config.json and asks you to sign in again when it is used.",
@@ -74,7 +74,7 @@ const LOGOUT_HELP = [
 
 /** Matches `codex login`'s wait: the browser receiver gives up after this. */
 const BROWSER_TIMEOUT_MS = 10 * 60_000;
-/** The entry `atag login chatgpt` adds when none of this kind exists. */
+/** The entry `fai login chatgpt` adds when none of this kind exists. */
 export const CHATGPT_PROVIDER_ID = "chatgpt-sub";
 
 export interface LoginCommandDeps extends ActivationDeps {
@@ -228,7 +228,7 @@ async function loginStatus(rest: string[], deps: LoginCommandDeps, write: (t: st
     write(
       signedIn
         ? `ChatGPT (experimental)  signed in${report.plan ? ` (${report.plan})` : ""}.${expiryLine(tokens!)}\n`
-        : "ChatGPT (experimental)  not signed in. Run: atomic-agent login chatgpt\n",
+        : "ChatGPT (experimental)  not signed in. Run: forgeworks-ai login chatgpt\n",
     );
   }
   return signedIn ? 0 : 1;

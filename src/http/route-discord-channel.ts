@@ -14,7 +14,7 @@ import { sendJson, type HttpHandler } from "./request-context.js";
  * `state` is the channel's `up` / `down` / `disabled` / `starting` /
  * `stopping`, `bot` is `{ id, username }` once Discord said who the bot is
  * (null before), `otherPoller` is `{ where: "this_computer", pid }` when
- * another atomic-agent on this computer holds `discord.lock`, `null`
+ * another forgeworks-ai on this computer holds `discord.lock`, `null`
  * otherwise. `available: false` on an agent without the channel. The token
  * itself is never in the answer. Bearer auth like every `/api` route.
  */
@@ -37,7 +37,7 @@ export function createDiscordChannelHandler(): HttpHandler {
   };
 }
 
-/** Another atomic-agent on this computer holding the bot, read from the last error. */
+/** Another forgeworks-ai on this computer holding the bot, read from the last error. */
 export function discordOtherPollerOf(
   lastError: string | null,
 ): { where: "this_computer"; pid: number | null } | null {

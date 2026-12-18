@@ -23,7 +23,7 @@ export function renderAccessCodeMail(input: AccessCodeMailInput): RenderedMail {
     )
     .join(`<td style="width:8px;font-size:1px;line-height:1px">&nbsp;</td>`);
   const codeTable = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:separate;margin:6px auto"><tr>${cells}</tr></table>`;
-  const subject = `▶ ACCESS CODE ${input.code} — Atomic Agent`;
+  const subject = `▶ ACCESS CODE ${input.code} — Forgeworks AI`;
   const text = [
     "ATOMIC AGENT — TRANSMISSION IDENT",
     "",

@@ -1,9 +1,9 @@
 /**
  * ATO-2448: the `--config`, `--revert` and `--print-key` paths of
- * `atag launch`. `--config` writes a lasting setting (launch-config.ts)
- * pointed at serve's default port, 8787: a serve that `atag launch`
+ * `fai launch`. `--config` writes a lasting setting (launch-config.ts)
+ * pointed at serve's default port, 8787: a serve that `fai launch`
  * started for one run sits on a random port and stops with that run, so
- * only the port a person's own `atag serve` uses stays valid. A serve that
+ * only the port a person's own `fai serve` uses stays valid. A serve that
  * runs now is only asked for the loaded model's name. `--print-key` is
  * what Claude Code's `apiKeyHelper` runs.
  */
@@ -22,7 +22,7 @@ import { lastingToken, launchClientKeyPath } from "./launch-token.js";
 /** Name of the fallback model label in local mode (same as launch-command.ts). */
 const LOCAL_FALLBACK = "local-model";
 
-/** `"<atag>" launch --print-key`, quoted for sh, cmd.exe and PowerShell alike. */
+/** `"<fai>" launch --print-key`, quoted for sh, cmd.exe and PowerShell alike. */
 export function printKeyCommand(self: { cmd: string; args: readonly string[] }): string {
   const quote = (part: string): string => (/^[\w@%+=:,./\\-]+$/.test(part) ? part : `"${part}"`);
   return [`"${self.cmd}"`, ...self.args.map(quote), "launch", "--print-key"].join(" ");
@@ -82,13 +82,13 @@ export async function runLaunchConfig(
   };
   const spec = persistSpecFor(integration.id, input);
   if (!spec) {
-    deps.writeErr(`launch: ${integration.displayName} has no lasting setting; run atag launch ${integration.id} each time instead.\n`);
+    deps.writeErr(`launch: ${integration.displayName} has no lasting setting; run fai launch ${integration.id} each time instead.\n`);
     return 2;
   }
   // The token the setting points at must exist before the CLI first reads it.
   const lasting = (deps.lastingToken ?? lastingToken)(deps.stateDir);
   if ("error" in lasting) {
-    deps.writeErr(`launch: could not save the key for ${integration.displayName} in the Atomic Agent folder; nothing was changed.\n`);
+    deps.writeErr(`launch: could not save the key for ${integration.displayName} in the Forgeworks AI folder; nothing was changed.\n`);
     return 1;
   }
   const applied = applyLaunchConfig(deps.stateDir, integration.id, spec, fs);
@@ -99,8 +99,8 @@ export async function runLaunchConfig(
   deps.write(`${applied.lines.join("\n")}\n`);
   deps.write(
     serve?.port === DEFAULT_SERVE_PORT && serve.started === false
-      ? `${integration.displayName} now uses the atag serve on port ${DEFAULT_SERVE_PORT}; keep it running.\n`
-      : `${integration.displayName} now expects atag serve on port ${DEFAULT_SERVE_PORT}. Start it before using ${integration.displayName} and keep it running: atag serve${local ? "" : " --cwd <your project>"}\n`,
+      ? `${integration.displayName} now uses the fai serve on port ${DEFAULT_SERVE_PORT}; keep it running.\n`
+      : `${integration.displayName} now expects fai serve on port ${DEFAULT_SERVE_PORT}. Start it before using ${integration.displayName} and keep it running: fai serve${local ? "" : " --cwd <your project>"}\n`,
   );
   if (local && !parsed.model && !modelId) {
     deps.write(`The model name is "${LOCAL_FALLBACK}"; run this again while the local model runs to write its real name.\n`);

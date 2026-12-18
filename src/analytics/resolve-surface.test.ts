@@ -4,23 +4,23 @@ import { parseSurface, resolveSurface } from "./resolve-surface.js";
 
 describe("resolveSurface", () => {
   it("prefers the explicit entry-point value", () => {
-    expect(resolveSurface("tui", { ATOMIC_AGENT_SURFACE: "desktop" })).toBe(
+    expect(resolveSurface("tui", { FORGEWORKS_SURFACE: "desktop" })).toBe(
       "tui",
     );
   });
 
-  it("falls back to ATOMIC_AGENT_SURFACE from the environment", () => {
-    expect(resolveSurface(undefined, { ATOMIC_AGENT_SURFACE: "desktop" })).toBe(
+  it("falls back to FORGEWORKS_SURFACE from the environment", () => {
+    expect(resolveSurface(undefined, { FORGEWORKS_SURFACE: "desktop" })).toBe(
       "desktop",
     );
-    expect(resolveSurface(undefined, { ATOMIC_AGENT_SURFACE: " TUI " })).toBe(
+    expect(resolveSurface(undefined, { FORGEWORKS_SURFACE: " TUI " })).toBe(
       "tui",
     );
   });
 
   it("defaults to cli and ignores unknown values", () => {
     expect(resolveSurface(undefined, {})).toBe("cli");
-    expect(resolveSurface(undefined, { ATOMIC_AGENT_SURFACE: "/home/me" })).toBe(
+    expect(resolveSurface(undefined, { FORGEWORKS_SURFACE: "/home/me" })).toBe(
       "cli",
     );
   });

@@ -101,9 +101,9 @@ describe("run headless leftovers (ATO-2440)", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-schema-state-"));
     workingDir = mkdtempSync(join(tmpdir(), "atomic-cli-schema-cwd-"));
-    mkdirSync(join(workingDir, ".atomic-agent", "skills"), { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = join(process.cwd(), "grammars");
+    mkdirSync(join(workingDir, ".forgeworks-ai", "skills"), { recursive: true });
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_GRAMMARS_DIR = join(process.cwd(), "grammars");
     resetConfigCache();
     model.emits = reply("hello there");
     model.shaped = "";
@@ -127,8 +127,8 @@ describe("run headless leftovers (ATO-2440)", () => {
     Object.defineProperty(process, "stdin", { value: realStdin, configurable: true });
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(workingDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });

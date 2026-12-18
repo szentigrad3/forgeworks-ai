@@ -16,9 +16,9 @@ import { withToolchainEnv } from "../../sandbox/command-toolchain-env.js";
  */
 
 /** Points at a whisper.cpp CLI binary; wins over the PATH search. */
-export const WHISPER_BIN_ENV = "ATOMIC_AGENT_WHISPER_BIN";
+export const WHISPER_BIN_ENV = "FORGEWORKS_WHISPER_BIN";
 /** Points at an ffmpeg binary; wins over the PATH search. */
-export const FFMPEG_BIN_ENV = "ATOMIC_AGENT_FFMPEG_BIN";
+export const FFMPEG_BIN_ENV = "FORGEWORKS_FFMPEG_BIN";
 
 /**
  * Names the whisper.cpp CLI ships under, newest first. Homebrew's
@@ -122,7 +122,7 @@ export function ffmpegInstallHint(platform: NodeJS.Platform = process.platform):
 }
 
 /**
- * The whisper.cpp CLI: `ATOMIC_AGENT_WHISPER_BIN`, else the downloaded
+ * The whisper.cpp CLI: `FORGEWORKS_WHISPER_BIN`, else the downloaded
  * copy at `managed` (`managedWhisperBinary`), else the PATH.
  */
 export function resolveWhisperBinary(options: BinaryLookupOptions = {}, managed?: string): BinaryResolution {
@@ -136,7 +136,7 @@ export function resolveWhisperBinary(options: BinaryLookupOptions = {}, managed?
   );
 }
 
-/** ffmpeg: `ATOMIC_AGENT_FFMPEG_BIN`, else the PATH. */
+/** ffmpeg: `FORGEWORKS_FFMPEG_BIN`, else the PATH. */
 export function resolveFfmpegBinary(options: BinaryLookupOptions = {}): BinaryResolution {
   const platform = options.platform ?? process.platform;
   return resolveBinary(

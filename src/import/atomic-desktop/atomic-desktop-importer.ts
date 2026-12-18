@@ -27,8 +27,8 @@ import {
 } from "../../session/turn-archive.js";
 
 /**
- * The databases of an Atomic Agent state dir this importer reads. The
- * desktop app kept them in its own state dir (`~/.atomic-agent-desktop`)
+ * The databases of an Forgeworks AI state dir this importer reads. The
+ * desktop app kept them in its own state dir (`~/.forgeworks-ai-desktop`)
  * before it moved onto the terminal agent's (ATO-416); the desktop
  * itself moves the plain files (config, `.env`, skills, traces, models).
  */
@@ -90,8 +90,8 @@ export interface ImportAtomicDesktopOptions {
   /** Rows per write transaction (default 200), so no lock is held for long. */
   batchSize?: number;
   /**
-   * Which databases to merge (default all three). The "Atomic Agent"
-   * import source (atomic-agent-importer.ts) leaves tasks out unless the
+   * Which databases to merge (default all three). The "Forgeworks AI"
+   * import source (forgeworks-ai-importer.ts) leaves tasks out unless the
    * person asks for their scheduled jobs.
    */
   parts?: { sessions?: boolean; tasks?: boolean; memory?: boolean };

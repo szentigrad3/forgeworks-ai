@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import {
   getLocalModelDef,
   isKnownLocalModelId,
@@ -24,7 +24,7 @@ import type { ResolvedLlmConfig } from "../llm/provider/registry/provider-types.
 export function isLocalLinkWithoutModel(
   llm: ResolvedLlmConfig,
   providerId: string,
-  cfg: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  cfg: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   modelOnDisk: (
     dataDir: string,
     modelId: string,

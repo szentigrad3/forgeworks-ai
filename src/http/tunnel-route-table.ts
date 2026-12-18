@@ -3,7 +3,7 @@ import { createWebhookHandler } from "./route-webhooks.js";
 
 /**
  * The route table of the tunnel gateway (ATO-625): the second, loopback
- * only listener `atag serve --tunnel` points cloudflared at. It holds the
+ * only listener `fai serve --tunnel` points cloudflared at. It holds the
  * webhook route and nothing else, so a request that comes in from the
  * internet can never reach chat, config, skills, sessions, the panel or
  * any other API: the router answers 404 for every other path.

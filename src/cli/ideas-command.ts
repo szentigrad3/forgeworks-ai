@@ -18,7 +18,7 @@ import {
 
 const HELP =
   [
-    "atomic-agent ideas — suggestions built from your own tasks and goals",
+    "forgeworks-ai ideas — suggestions built from your own tasks and goals",
     "",
     "Ideas come from fixed rules over what the agent already keeps in",
     "<stateDir>: a task that failed or was blocked and was never run again,",
@@ -41,8 +41,8 @@ const HELP =
     "  dismiss <id>              Drop the idea for good",
     "",
     "Examples:",
-    "  atomic-agent ideas refresh",
-    "  atomic-agent ideas accept 3f2c… --prompt 'retry the build, skip the tests'",
+    "  forgeworks-ai ideas refresh",
+    "  forgeworks-ai ideas accept 3f2c… --prompt 'retry the build, skip the tests'",
   ].join("\n") + "\n";
 
 export async function ideasCommand(args: string[]): Promise<number> {
@@ -125,7 +125,7 @@ function handleRefresh(): number {
 function handleShow(args: string[]): number {
   const id = args[0];
   if (!id) {
-    process.stderr.write("usage: atomic-agent ideas show <id>\n");
+    process.stderr.write("usage: forgeworks-ai ideas show <id>\n");
     return 1;
   }
   return withIdeas((ideas) => {
@@ -142,7 +142,7 @@ function handleShow(args: string[]): number {
 function handleAccept(args: string[]): number {
   const id = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--prompt");
   if (!id) {
-    process.stderr.write("usage: atomic-agent ideas accept <id> [--prompt <text>]\n");
+    process.stderr.write("usage: forgeworks-ai ideas accept <id> [--prompt <text>]\n");
     return 1;
   }
   const prompt = readOption(args, "--prompt");
@@ -221,7 +221,7 @@ function isFolder(path: string): boolean {
 function handleDismiss(args: string[]): number {
   const id = args[0];
   if (!id) {
-    process.stderr.write("usage: atomic-agent ideas dismiss <id>\n");
+    process.stderr.write("usage: forgeworks-ai ideas dismiss <id>\n");
     return 1;
   }
   return withIdeas((ideas) => {

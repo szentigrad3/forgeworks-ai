@@ -54,10 +54,10 @@ function fakeTesseract(over: { fail?: (call: number) => Error | undefined; start
 describe("createTesseractOcrEngine (ATO-2502)", () => {
   it("says it is not installed and gives the exact install line when the package is missing", async () => {
     withData("rus", "eng");
-    const location = { root: "/opt/atomic-agent", sea: true };
+    const location = { root: "/opt/forgeworks-ai", sea: true };
     const engine = createTesseractOcrEngine({ dataDir: dir, load: async () => undefined, location });
     expect(engine.id).toBe(TESSERACT_OCR_ENGINE_ID);
-    const installed = 'tesseract.js is not installed: install it with npm install --no-save --prefix "/opt/atomic-agent" tesseract.js@7.0.0';
+    const installed = 'tesseract.js is not installed: install it with npm install --no-save --prefix "/opt/forgeworks-ai" tesseract.js@7.0.0';
     expect(await engine.unavailableReason(["rus", "eng"])).toBe(installed);
     await expect(engine.recognizePdfPages(REQUEST)).rejects.toThrow(installed);
   });

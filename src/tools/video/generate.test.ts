@@ -158,7 +158,7 @@ describe("video.generate", () => {
   it("answers plainly for local models, a missing key and bad arguments, without touching Core", async () => {
     const withCore = vi.fn() as unknown as typeof withImageCore;
     const { built, request } = tool({ withCore });
-    expect((await built.run({ prompt: "a fox", model: "local" }, ctx())).summary).toMatch(/not available in Atomic Agent yet/);
+    expect((await built.run({ prompt: "a fox", model: "local" }, ctx())).summary).toMatch(/not available in Forgeworks AI yet/);
     expect((await tool({ withCore, openRouterKey: () => undefined }).built.run({ prompt: "a fox" }, ctx())).summary).toMatch(/needs an OpenRouter API key/);
     expect((await built.run({ prompt: "" }, ctx())).status).toBe("error");
     expect((await built.run({ prompt: "x", duration: 60 }, ctx())).summary).toMatch(/1 to 15/);

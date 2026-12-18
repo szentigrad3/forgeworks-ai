@@ -108,7 +108,7 @@ export interface AppKeyCallbacks {
   onAbort(): void;
   /** Persist the Enter-while-busy mode after a Ctrl+T flip. */
   onWhileBusyModePersistRequested?(mode: WhileBusySubmitMode): void;
-  /** Open a fresh OS terminal window running atomic-agent (Ctrl+N, `/window`). */
+  /** Open a fresh OS terminal window running forgeworks-ai (Ctrl+N, `/window`). */
   onNewWindowRequested?(): void;
   onQuit(how?: "quit" | "ctrl_c"): void;
   /** Optional — called when Enter is pressed on the focused sidebar row. */
@@ -778,7 +778,7 @@ export function handleAppKey(
     }
   }
   const debugTabBusy = isPanelModalOpen(state);
-  // Ctrl+N opens a fresh OS terminal window running atomic-agent in the
+  // Ctrl+N opens a fresh OS terminal window running forgeworks-ai in the
   // same working dir. The editor never sees ctrl-modified letters
   // (it handles only ctrl+a/e/u/k/w/c), so no keystroke is stolen.
   if (

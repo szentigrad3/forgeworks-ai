@@ -42,7 +42,7 @@ describe("TaskStore card dependencies", () => {
   let store: TaskStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-board-deps-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-board-deps-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
   });
 

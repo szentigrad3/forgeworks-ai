@@ -10,7 +10,7 @@ import type { SidecarMessage } from "./sidecar-events.js";
 /**
  * Issue #552 — `ping` answered with a hardcoded `version: "0.1.0"`, so a
  * host could not tell which agent build it was talking to. It reports the
- * same version `atomic-agent --version` prints.
+ * same version `forgeworks-ai --version` prints.
  */
 describe("sidecar ping", () => {
   let stateDir: string;
@@ -19,8 +19,8 @@ describe("sidecar ping", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-sidecar-ping-"));
-    previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    previousStateDir = process.env.FORGEWORKS_STATE_DIR;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdout = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
@@ -33,9 +33,9 @@ describe("sidecar ping", () => {
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });
     if (previousStateDir === undefined) {
-      delete process.env.ATOMIC_AGENT_STATE_DIR;
+      delete process.env.FORGEWORKS_STATE_DIR;
     } else {
-      process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+      process.env.FORGEWORKS_STATE_DIR = previousStateDir;
     }
     resetConfigCache();
   });

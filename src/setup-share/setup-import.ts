@@ -4,9 +4,9 @@ import { join } from "node:path";
 
 import type { AtomicDesktopImportTargets } from "../import/atomic-desktop/atomic-desktop-importer.js";
 import {
-  AtomicAgentImporter,
-  type AtomicAgentOptionId,
-} from "../import/atomic-agent/atomic-agent-importer.js";
+  ForgeworksAIImporter,
+  type ForgeworksAIOptionId,
+} from "../import/forgeworks-ai/forgeworks-ai-importer.js";
 import { readSetupBundle } from "./setup-bundle-read.js";
 import type { SetupManifest } from "./setup-bundle-format.js";
 import {
@@ -20,7 +20,7 @@ import {
 } from "./setup-import-parts.js";
 
 /**
- * ATO-1073 — `atag setup import <file>`: install a setup someone shared
+ * ATO-1073 — `fai setup import <file>`: install a setup someone shared
  * (Hermes' `profile import`), into this app's one state dir.
  *
  * Order, and why:
@@ -35,8 +35,8 @@ import {
  *     runs and no local key is sent to a URL the sender chose.
  *  4. Preview everything. Skills, MCP servers, cloud providers and, when
  *     the bundle has it and stores are given, memory go through the
- *     existing Atomic Agent importer (the staging folder looks like
- *     another Atomic Agent data folder), so config sections are merged by
+ *     existing Forgeworks AI importer (the staging folder looks like
+ *     another Forgeworks AI data folder), so config sections are merged by
  *     name rather than replaced and no key is ever imported. Subagent
  *     profiles and persona definitions are planned here.
  *  5. A dry run stops after the preview. Otherwise a conflict (same name,
@@ -81,12 +81,12 @@ export async function importSetup(input: ImportSetupInput): Promise<ImportSetupR
     const droppedKeySources = disarmStagedProviders(staging);
     const mustFill = [...new Set([...manifest.redacted, ...droppedKeySources])];
 
-    const options: AtomicAgentOptionId[] = ["skills", "mcp", "providers"];
+    const options: ForgeworksAIOptionId[] = ["skills", "mcp", "providers"];
     if (manifest.contents.memory && input.openMemoryTargets) {
       memory = input.openMemoryTargets();
       options.push("memory");
     }
-    const importer = new AtomicAgentImporter({
+    const importer = new ForgeworksAIImporter({
       sourceDir: staging,
       stateDir: input.stateDir,
       userConfigFile: input.userConfigFile,

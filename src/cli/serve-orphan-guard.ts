@@ -1,5 +1,5 @@
 /**
- * Keeps `atomic-agent serve` from outliving whoever started it.
+ * Keeps `forgeworks-ai serve` from outliving whoever started it.
  *
  * `serve` used to end on exactly two things: SIGINT and SIGTERM. Any
  * spawner that died without sending one — a SIGKILLed test harness, an

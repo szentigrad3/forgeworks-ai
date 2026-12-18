@@ -123,8 +123,8 @@ export interface OpenRemoteDebuggingPageDeps {
  *
  * On macOS the browser is started through `open -a <bundle>` (ATO-1450):
  * launchd then starts it as its own responsible process, so Chrome's
- * updater is not attributed to Atomic Agent and macOS does not show
- * "Atomic Agent was prevented from modifying apps" (ATO-238). A binary
+ * updater is not attributed to Forgeworks AI and macOS does not show
+ * "Forgeworks AI was prevented from modifying apps" (ATO-238). A binary
  * outside an `.app` bundle is spawned directly, as on Windows and Linux.
  */
 export function openRemoteDebuggingPage(

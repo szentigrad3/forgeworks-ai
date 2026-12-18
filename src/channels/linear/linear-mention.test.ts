@@ -13,7 +13,7 @@ describe("mentionsAgent", () => {
   });
 
   it("finds a Linear profile link mention", () => {
-    expect(mentionsAgent("[@Atomic Agent](https://linear.app/acme/profiles/agent) look", HANDLES)).toBe(true);
+    expect(mentionsAgent("[@Forgeworks AI](https://linear.app/acme/profiles/agent) look", HANDLES)).toBe(true);
     expect(mentionsAgent("cc https://linear.app/acme/profiles/agent", HANDLES)).toBe(true);
   });
 
@@ -37,7 +37,7 @@ describe("stripAgentMention", () => {
   it("leaves only the request", () => {
     expect(stripAgentMention("@agent please triage this", HANDLES)).toBe("please triage this");
     expect(stripAgentMention("@agent, summarize", HANDLES)).toBe("summarize");
-    expect(stripAgentMention("[@Atomic Agent](https://linear.app/acme/profiles/agent) fix the bug", HANDLES)).toBe(
+    expect(stripAgentMention("[@Forgeworks AI](https://linear.app/acme/profiles/agent) fix the bug", HANDLES)).toBe(
       "fix the bug",
     );
   });

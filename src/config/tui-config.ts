@@ -39,7 +39,7 @@ export const WHILE_BUSY_SUBMIT_MODES: readonly WhileBusySubmitMode[] = ["steer",
 
 /**
  * Interface language of the terminal UI (ATO-571). `auto` follows
- * `ATOMIC_AGENT_LANG`, then the system locale; the catalogs live in
+ * `FORGEWORKS_LANG`, then the system locale; the catalogs live in
  * `src/i18n/`. Kept as its own literal list so the config layer does not
  * import the TUI side.
  */
@@ -116,7 +116,7 @@ export interface TuiConfig {
    */
   vimMode: boolean;
   /**
-   * Interface language of the terminal UI (ATO-571): `auto`, `en` or `ru`. `auto` (default) uses `ATOMIC_AGENT_LANG`, then the system locale (`LC_ALL`, `LC_MESSAGES`, `LANG`), then English. Additive and unversioned, a file without it reads `auto`. Only the onboarding screens are translated so far; the agent never reads it.
+   * Interface language of the terminal UI (ATO-571): `auto`, `en` or `ru`. `auto` (default) uses `FORGEWORKS_LANG`, then the system locale (`LC_ALL`, `LC_MESSAGES`, `LANG`), then English. Additive and unversioned, a file without it reads `auto`. Only the onboarding screens are translated so far; the agent never reads it.
    */
   language: UiLanguageSetting;
   /**

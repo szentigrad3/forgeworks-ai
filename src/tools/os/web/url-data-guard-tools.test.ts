@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ApprovalGate, type ApprovalRequest } from "../../../approval/approval-gate.js";
 import type { ApprovalLevel } from "../../../approval/approval-level.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { CommandResult } from "../../../sandbox/command-runner.js";
 import type { ToolContext, ToolDefinition } from "../../tool-registry.js";
 import { buildOsHttpRequestTool } from "./http-request.js";
@@ -24,7 +24,7 @@ function ctx(sessionId = "s"): ToolContext {
   return { workingDir: "/tmp", sessionId, stepIndex: 0, signal: new AbortController().signal };
 }
 
-function httpConfig(overrides: Partial<AtomicAgentConfig["http"]> = {}): Pick<AtomicAgentConfig, "http"> {
+function httpConfig(overrides: Partial<ForgeworksAIConfig["http"]> = {}): Pick<ForgeworksAIConfig, "http"> {
   return {
     http: {
       enabled: true,
@@ -69,7 +69,7 @@ function recordingGate(level: ApprovalLevel, approve: boolean): { gate: Approval
   return { gate, asked };
 }
 
-type Build = (gate: ApprovalGate, calls: string[][], http: Pick<AtomicAgentConfig, "http">, sites: UrlSendSites) => ToolDefinition;
+type Build = (gate: ApprovalGate, calls: string[][], http: Pick<ForgeworksAIConfig, "http">, sites: UrlSendSites) => ToolDefinition;
 
 const tools: Array<[string, Build]> = [
   [
@@ -89,7 +89,7 @@ const tools: Array<[string, Build]> = [
     (gate, calls, http, sites) =>
       buildOsWebFetchTool({
         dangerous: { approvals: gate, approvalRequired: true },
-        config: { web: { fetch: undefined } as unknown as AtomicAgentConfig["web"], ...http },
+        config: { web: { fetch: undefined } as unknown as ForgeworksAIConfig["web"], ...http },
         lookup: publicLookup,
         runCommand: recordingRun(calls) as unknown as NonNullable<Parameters<typeof buildOsWebFetchTool>[0]>["runCommand"],
         sleep: async () => {},

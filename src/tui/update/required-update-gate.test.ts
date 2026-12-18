@@ -60,7 +60,7 @@ describe("required-update gate in the orchestrator (ATO-1125)", () => {
     const f = fixture({ required: "broken" });
     await f.app.runOneTurn("hello");
     expect(f.emit).toHaveBeenCalledWith({ type: "turn_gate_blocked", text: REQUIRED_UPDATE_REFUSAL });
-    expect(REQUIRED_UPDATE_REFUSAL).toContain("atomic-agent update");
+    expect(REQUIRED_UPDATE_REFUSAL).toContain("forgeworks-ai update");
     expect(f.emit).toHaveBeenCalledWith({ type: "input_changed", value: "hello" });
   });
 

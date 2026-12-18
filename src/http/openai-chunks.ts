@@ -8,7 +8,7 @@ import {
  * Builders for OpenAI-compatible `chat.completion` / `chat.completion.chunk`
  * payloads. Shapes mirror hermes-agent `_ConfigRoutes._build_stream_chunk`
  * and `_build_usage_payload` so any client library that already groks the
- * hermes gateway will work unchanged against atomic-agent.
+ * hermes gateway will work unchanged against forgeworks-ai.
  */
 
 export interface ChatChoiceDelta {

@@ -104,7 +104,7 @@ describe("openAgentTerminalWindow", () => {
     const result = await openAgentTerminalWindow(base, { spawn });
     expect(result.ok).toBe(false);
     expect(result.ok === false && result.reason).toContain(
-      "ATOMIC_AGENT_TERMINAL",
+      "FORGEWORKS_TERMINAL",
     );
     expect(spawn).not.toHaveBeenCalled();
   });

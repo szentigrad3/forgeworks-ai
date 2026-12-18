@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { RunTurnResult } from "../../agent/agent-contract.js";
 import type { LlmStreamParams } from "../../agent/step/step-contract.js";
 import type { AnswerChannel } from "../../prompt/answer-style.js";
@@ -37,7 +37,7 @@ import type { TurnOrigin } from "../turn-controller.js";
  * live in `skills/learning/experience-review.ts`.
  */
 export interface ExperienceReviewerDeps {
-  getConfig: () => AtomicAgentConfig;
+  getConfig: () => ForgeworksAIConfig;
   llmComplete: (params: LlmStreamParams) => Promise<CompletionResult>;
   slotManager: Pick<SlotManager, "sideCallSlotId">;
   resolveTransport: () => ToolCallTransport;
@@ -98,7 +98,7 @@ export interface ReviewTurnInfo {
   memoryReadOnly?: boolean;
 }
 
-function selfLearning(config: AtomicAgentConfig) {
+function selfLearning(config: ForgeworksAIConfig) {
   return config.skills.selfLearning ?? DEFAULT_SKILLS_SELF_LEARNING;
 }
 

@@ -17,7 +17,7 @@ describe("runtime skill phases and live catalog ownership", () => {
   let directory: string;
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "atomic-runtime-skills-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", directory);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", directory);
     resetConfigCache();
     vi.spyOn(seeding, "seedStarterSkillsIfMissing").mockResolvedValue({ sourceDir: null, installed: [], removed: [] });
   });
@@ -96,7 +96,7 @@ describe("automatic skill curator (ATO-580)", () => {
   let directory: string;
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "atomic-runtime-curator-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", directory);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", directory);
     resetConfigCache();
   });
   afterEach(async () => {
@@ -113,7 +113,7 @@ describe("automatic skill curator (ATO-580)", () => {
     expect(list).toHaveBeenCalledWith(expect.objectContaining({ status: ["pending", "running", "blocked"] }));
   });
 
-  it("stays off unless ATOMIC_AGENT_SKILL_CURATOR is set", () => {
+  it("stays off unless FORGEWORKS_SKILL_CURATOR is set", () => {
     const cronTexts = vi.fn(() => []);
     expect(startRuntimeSkillCurator({ config: getConfig(), logger, cronTexts, env: {} })).toBeNull();
     expect(cronTexts).not.toHaveBeenCalled();
@@ -127,7 +127,7 @@ describe("automatic skill curator (ATO-580)", () => {
     await new SkillUsageLedger(skillCuratorPaths(config.paths.stateDir).usageFile)
       .markAgentCreated(name, Date.now() - 40 * DAY_MS);
     const onArchived = vi.fn();
-    await startRuntimeSkillCurator({ config, logger, cronTexts: () => [], onArchived, env: { ATOMIC_AGENT_SKILL_CURATOR: "1" } });
+    await startRuntimeSkillCurator({ config, logger, cronTexts: () => [], onArchived, env: { FORGEWORKS_SKILL_CURATOR: "1" } });
     expect(onArchived).toHaveBeenCalledTimes(1);
     expect(existsSync(join(skillCuratorPaths(config.paths.stateDir).archiveDir, name, "SKILL.md"))).toBe(true);
   });

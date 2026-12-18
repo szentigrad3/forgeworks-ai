@@ -5,7 +5,7 @@ import {
 import { sendOneShotEvent, type OneShotEventOptions } from "./send-one-shot-event.js";
 
 /**
- * Send `update_installed` from `atomic-agent update`, which has no live
+ * Send `update_installed` from `forgeworks-ai update`, which has no live
  * runtime. Never throws; a no-op while analytics is off.
  */
 export async function reportUpdateInstalled(

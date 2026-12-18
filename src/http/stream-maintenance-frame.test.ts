@@ -28,7 +28,7 @@ describe("context maintenance over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "s1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
   const usage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
   const lifecycle: AgentLoopEvent[] = [

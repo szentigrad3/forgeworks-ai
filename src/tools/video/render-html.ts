@@ -6,7 +6,7 @@ import type { Browser } from "playwright-core";
 
 import { requireApproval, type DangerousToolOptions } from "../../approval/dangerous-tool.js";
 import { compressToolResult, type CompressedToolResult } from "../../compressor/result-compressor.js";
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { categorizeFsMutation } from "../os/fs/fs-approval-scope.js";
 import type { ToolDefinition } from "../tool-registry.js";
 import { defaultBrowserLauncher } from "../verify/run-page-kind.js";
@@ -25,7 +25,7 @@ export interface RenderHtmlProgress { fraction: number; elapsedMs: number; label
 
 export interface RenderHtmlToolOptions extends DangerousToolOptions {
   /** Browser settings (`channel`, `executablePath`, `noSandbox`), read per call. Default: the live config. */
-  browserConfig?: () => Pick<AtomicAgentConfig, "browser">;
+  browserConfig?: () => Pick<ForgeworksAIConfig, "browser">;
   /** The agent's own config files; a write onto one asks as `trust_config`. */
   trustConfigPaths?: () => readonly string[];
   /** The ffmpeg binary; default `ffmpeg` on PATH, as the ffmpeg starter skill uses it. */
@@ -197,7 +197,7 @@ export function buildRenderHtmlTool(options: RenderHtmlToolOptions): ToolDefinit
 export function noBrowserMessage(err: unknown): string {
   const message = err instanceof Error ? err.message : String(err);
   if (/playwright/i.test(message) && /cannot find (?:module|package)|ERR_MODULE_NOT_FOUND/i.test(message)) {
-    return "Playwright (playwright-core) is missing from this install of Atomic Agent, so no page can be recorded. Update or reinstall Atomic Agent.";
+    return "Playwright (playwright-core) is missing from this install of Forgeworks AI, so no page can be recorded. Update or reinstall Forgeworks AI.";
   }
   return `${/^no browser available/.test(message) ? message : `no browser available: ${message}`}. ${NO_BROWSER_HINT}`;
 }

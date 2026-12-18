@@ -96,7 +96,7 @@ export function createDefaultPluginFetcher(options: { git?: string; fetchImpl?: 
       if (!/^https:\/\//i.test(url)) throw new MarketplaceError(`only https URLs are allowed: ${url}`);
       let res: Response;
       try {
-        res = await fetchImpl(url, { headers: { "User-Agent": "atomic-agent" }, signal: AbortSignal.timeout(TEXT_TIMEOUT_MS) });
+        res = await fetchImpl(url, { headers: { "User-Agent": "forgeworks-ai" }, signal: AbortSignal.timeout(TEXT_TIMEOUT_MS) });
       } catch (err) {
         throw new MarketplaceError(`could not download ${url}: ${err instanceof Error ? err.message : String(err)}`);
       }

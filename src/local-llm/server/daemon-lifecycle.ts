@@ -1418,7 +1418,7 @@ async function startDaemonNow(
   const { binaryName } = resolvePlatformAsset();
   const binPath = resolveServerBinPath(opts.dataDir, binaryName, opts.engine);
   if (!existsSync(binPath)) {
-    throw new Error("backend not downloaded; run 'atomic-agent models update'");
+    throw new Error("backend not downloaded; run 'forgeworks-ai models update'");
   }
   // ATO-116: a build stamped for a newer macOS than this Mac's is refused
   // by dyld before it prints a line; say so instead of a crash or timeout.
@@ -1432,7 +1432,7 @@ async function startDaemonNow(
   if (!existsSync(modelPath)) {
     if (model.localPath) throw new Error(`model ${opts.modelId} file not found: ${model.localPath}`);
     // ATO-2503: a models folder on an unplugged disk says so.
-    throw missingModelError(`model ${opts.modelId} not downloaded; run 'atomic-agent models pull ${opts.modelId}'`);
+    throw missingModelError(`model ${opts.modelId} not downloaded; run 'forgeworks-ai models pull ${opts.modelId}'`);
   }
   if (opts.loraAdapter) {
     const problem =
@@ -1675,24 +1675,24 @@ async function startDaemonNow(
           : "")
       : "";
   const launchNotes = [
-    `[atomic-agent] launch: model ${model.id}` +
+    `[forgeworks-ai] launch: model ${model.id}` +
       (header
         ? ` (${header.architecture}, ${header.blockCount ?? "?"} layers, trained context ${header.contextLength ?? "?"})`
         : " (header unreadable)"),
-    `[atomic-agent] launch: --ctx-size ${contextSize || "(llama.cpp default)"}` +
+    `[forgeworks-ai] launch: --ctx-size ${contextSize || "(llama.cpp default)"}` +
       (kvLayout ? " fitted from the model's KV layout" : " fitted from the file-size fallback") +
       (contextNote ? `, ${contextNote}` : ""),
-    ...(reserveNote ? [`[atomic-agent] launch: ${reserveNote}`] : []),
+    ...(reserveNote ? [`[forgeworks-ai] launch: ${reserveNote}`] : []),
     ...(opts.offloadShrink
       ? [
-          `[atomic-agent] launch: shrunk --ctx-size ${opts.offloadShrink.from} to ${opts.offloadShrink.to}` +
+          `[forgeworks-ai] launch: shrunk --ctx-size ${opts.offloadShrink.from} to ${opts.offloadShrink.to}` +
             ` because ${opts.offloadShrink.offloaded}/${opts.offloadShrink.total} layers on GPU`,
         ]
       : []),
-    `[atomic-agent] launch: ${swaFull.reason}`,
-    `[atomic-agent] launch: ${cpuMoe.reason}`,
-    ...(draft ? [`[atomic-agent] launch: ${draft.reason}`] : []),
-    `[atomic-agent] launch: prefix reuse ${effectivePrefixReuse ?? "unknown"}${reuseWhy}`,
+    `[forgeworks-ai] launch: ${swaFull.reason}`,
+    `[forgeworks-ai] launch: ${cpuMoe.reason}`,
+    ...(draft ? [`[forgeworks-ai] launch: ${draft.reason}`] : []),
+    `[forgeworks-ai] launch: prefix reuse ${effectivePrefixReuse ?? "unknown"}${reuseWhy}`,
     "",
   ].join("\n");
 
@@ -2073,7 +2073,7 @@ export interface EmbeddingDaemonStartOptions {
 
 /** Why a Core-module embedding model cannot start on the llama-server engine. */
 export function coreEmbeddingEngineRequired(modelName: string): string {
-  return `${modelName} runs on the Atomic Core engine; switch with \`atomic-agent models engine atomic-core\``;
+  return `${modelName} runs on the Atomic Core engine; switch with \`forgeworks-ai models engine atomic-core\``;
 }
 
 /**
@@ -2134,7 +2134,7 @@ export async function startEmbeddingDaemon(
   const { binaryName } = resolvePlatformAsset();
   const binPath = resolveServerBinPath(opts.dataDir, binaryName, opts.engine);
   if (!existsSync(binPath)) {
-    throw new Error("backend not downloaded; run 'atomic-agent models update'");
+    throw new Error("backend not downloaded; run 'forgeworks-ai models update'");
   }
   // ATO-116: a build stamped for a newer macOS than this Mac's is refused
   // by dyld before it prints a line; say so instead of a crash or timeout.
@@ -2148,7 +2148,7 @@ export async function startEmbeddingDaemon(
   );
   if (!existsSync(modelPath)) {
     throw missingModelError(
-      `embedding model ${opts.modelId} not downloaded; run 'atomic-agent models pull-embedding ${opts.modelId}'`,
+      `embedding model ${opts.modelId} not downloaded; run 'forgeworks-ai models pull-embedding ${opts.modelId}'`,
     );
   }
 
@@ -2225,7 +2225,7 @@ async function startCoreModuleEmbedding(
   const modelPath = resolveModelFilePath(opts.dataDir, model.id, model.filename);
   if (!existsSync(modelPath)) {
     throw missingModelError(
-      `embedding model ${opts.modelId} not downloaded; run 'atomic-agent models pull-embedding ${opts.modelId}'`,
+      `embedding model ${opts.modelId} not downloaded; run 'forgeworks-ai models pull-embedding ${opts.modelId}'`,
     );
   }
   const status = await startCoreEmbedding(opts.dataDir, {
@@ -2423,7 +2423,7 @@ export async function getEmbeddingDaemonStatus(
  *
  * Lifecycle pairing: `stopBoth` always tries to kill both pid files,
  * regardless of which one is actually alive, so a half-broken state
- * is recoverable with a single `atomic-agent models stop`.
+ * is recoverable with a single `forgeworks-ai models stop`.
  */
 export interface StartBothResult {
   chat: DaemonStartResult;

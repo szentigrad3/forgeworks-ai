@@ -20,7 +20,7 @@ import { resolve } from "node:path";
 
 import type { ApprovalGate } from "../../approval/approval-gate.js";
 import type { ApprovalRouter } from "../../approval/approval-router.js";
-import type { AtomicAgentConfig, SwarmUnitConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig, SwarmUnitConfig } from "../../config/index.js";
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
 import type { ChannelStatus } from "../../runtime/channel-status.js";
 import type { StructuredLogger } from "../../tracing/structured-logger.js";
@@ -88,7 +88,7 @@ export interface SwarmUnitPatch {
 
 export interface SwarmRegistryDeps {
   runtime: AgentRuntime;
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   logger: StructuredLogger;
   approvals: ApprovalGate;
   approvalRouter: ApprovalRouter;

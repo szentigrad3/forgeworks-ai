@@ -28,7 +28,7 @@ function runChild(code: string, viaNodeOptions = false): Promise<{ stdout: strin
   dirs.push(dir);
   const log = join(dir, "egress.ndjson");
   const flag = `--import=${pathToFileURL(PRELOAD).href}`;
-  const env = { PATH: process.env.PATH ?? "", ATOMIC_AGENT_NET_INTERCEPT_LOG: log, ...(viaNodeOptions ? { NODE_OPTIONS: flag } : {}) };
+  const env = { PATH: process.env.PATH ?? "", FORGEWORKS_NET_INTERCEPT_LOG: log, ...(viaNodeOptions ? { NODE_OPTIONS: flag } : {}) };
   const args = viaNodeOptions ? ["-e", code] : [flag, "-e", code];
   return new Promise((resolveRun, rejectRun) => {
     execFile(process.execPath, args, { env, timeout: 20_000 }, (err, stdout, stderr) => {

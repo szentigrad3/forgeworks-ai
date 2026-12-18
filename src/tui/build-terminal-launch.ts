@@ -1,5 +1,5 @@
 /**
- * Resolves "open a new OS terminal window running atomic-agent" into a
+ * Resolves "open a new OS terminal window running forgeworks-ai" into a
  * concrete `{cmd, args}` for the current platform. Pure on purpose: the
  * PATH probe and the spawn both arrive as inputs, so every branch is
  * unit-reachable without touching the machine.
@@ -139,7 +139,7 @@ export function agentArgv(input: TerminalLaunchInput): readonly string[] {
  * A freshly spawned terminal starts a login shell and does **not**
  * inherit our environment, so a non-default state dir has to travel
  * inside the command line — otherwise the second window silently talks
- * to a different `~/.atomic-agent`.
+ * to a different `~/.forgeworks-ai`.
  */
 function posixCommandLine(input: TerminalLaunchInput): string {
   const prefix = forwardedEnv(input.env)
@@ -150,7 +150,7 @@ function posixCommandLine(input: TerminalLaunchInput): string {
 }
 
 /**
- * Every `ATOMIC_AGENT_*` variable travels into the new window, sorted so
+ * Every `FORGEWORKS_*` variable travels into the new window, sorted so
  * the command line is deterministic. Forwarding only the state dir made
  * the second window silently different whenever the parent was launched
  * with a custom llama URL, grammar dir or skills dir — the exact failure
@@ -162,7 +162,7 @@ function forwardedEnv(
   return Object.entries(env)
     .filter(
       (pair): pair is [string, string] =>
-        pair[0].startsWith("ATOMIC_AGENT_") &&
+        pair[0].startsWith("FORGEWORKS_") &&
         typeof pair[1] === "string" &&
         pair[1].length > 0,
     )
@@ -208,7 +208,7 @@ function posixLaunch(input: TerminalLaunchInput): TerminalLaunch | null {
   // the same directory instead.
   const command = `${posixCommandLine(input)}; exec "\${SHELL:-sh}"`;
   const preferred =
-    input.env.ATOMIC_AGENT_TERMINAL ?? input.env.TERMINAL ?? null;
+    input.env.FORGEWORKS_TERMINAL ?? input.env.TERMINAL ?? null;
   if (preferred && input.hasBinary(preferred)) {
     const known = LINUX_TERMINALS.find((t) => t.bin === preferred);
     return {

@@ -79,7 +79,7 @@ export interface ClaudeCodeRunOptions {
 }
 
 /**
- * Orchestrates a one-shot Claude Code -> atomic-agent import. Each option
+ * Orchestrates a one-shot Claude Code -> forgeworks-ai import. Each option
  * is processed independently and contributes `ImportItemResult`s to a
  * single `ImportReport`. Safe to re-run: unchanged destinations skip on
  * match, differing ones require `overwrite`.

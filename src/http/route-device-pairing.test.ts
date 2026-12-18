@@ -14,7 +14,7 @@ import { sendJson } from "./request-context.js";
 import { buildRouteTable } from "./route-table.js";
 
 /**
- * ATO-2308 end to end on the real route table: `atag pair`'s link opens a
+ * ATO-2308 end to end on the real route table: `fai pair`'s link opens a
  * page, the button trades it for a device cookie once, the cookie opens
  * the API, and the admin device routes list and revoke.
  */

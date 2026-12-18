@@ -145,24 +145,24 @@ export interface RuntimeAgentConfig {
   /** Mirrors `UserAgentConfig.personas`; absent when the file has none. */
   personas?: PersonasConfig;
   /**
-   * Persona name from `ATOMIC_AGENT_PERSONA`, above every file setting
+   * Persona name from `FORGEWORKS_PERSONA`, above every file setting
    * (`persona-resolve.ts`). `default` turns personas off for the run.
    */
   personaOverride?: string;
   /**
    * Max `### loaded-tools` rare-schema entries kept per session (LRU
-   * by `loadedAt`). Env-only: `ATOMIC_AGENT_LOADED_TOOLS_CAP`.
+   * by `loadedAt`). Env-only: `FORGEWORKS_LOADED_TOOLS_CAP`.
    */
   loadedToolsCap: number;
   /**
    * Safety cap for the `### loaded-tools` section in the variable tail.
-   * Env-only: `ATOMIC_AGENT_LOADED_TOOLS_MAX_TOKENS`.
+   * Env-only: `FORGEWORKS_LOADED_TOOLS_MAX_TOKENS`.
    */
   loadedToolsMaxTokens: number;
   /**
    * On rare-tool execution error, auto-inject the full schema into
    * `### loaded-tools` for the next step. Env-only:
-   * `ATOMIC_AGENT_AUTO_EXPAND_RARE_ON_ERROR`.
+   * `FORGEWORKS_AUTO_EXPAND_RARE_ON_ERROR`.
    */
   autoExpandRareOnError: boolean;
   /**
@@ -170,7 +170,7 @@ export interface RuntimeAgentConfig {
    * inference step (a "batch"). The grammar caps the array at 16
    * structurally; this knob is the runtime soft cap and also drives
    * the prompt instructions paragraph. Env-only:
-   * `ATOMIC_AGENT_MAX_PARALLEL_TOOL_CALLS`. Hard upper bound: 16.
+   * `FORGEWORKS_MAX_PARALLEL_TOOL_CALLS`. Hard upper bound: 16.
    */
   maxParallelToolCalls: number;
   /**
@@ -178,7 +178,7 @@ export interface RuntimeAgentConfig {
    * summaries appended in a single batched step. When exceeded the
    * oldest within-batch results get an extra truncation pass before
    * being added to the conversation transcript. Env-only:
-   * `ATOMIC_AGENT_BATCH_TOOL_RESULT_CHAR_CAP`.
+   * `FORGEWORKS_BATCH_TOOL_RESULT_CHAR_CAP`.
    */
   batchToolResultCharCap: number;
   /**
@@ -189,28 +189,28 @@ export interface RuntimeAgentConfig {
    * the compressor's bare defaults (400 chars / 12 lines) while every
    * read-oriented tool passed 8–64 KB. `gog` keeps its own far larger
    * options and ignores both. Env-only:
-   * `ATOMIC_AGENT_SHELL_TOOL_RESULT_CHAR_CAP`,
-   * `ATOMIC_AGENT_SHELL_TOOL_RESULT_TAIL_LINES`.
+   * `FORGEWORKS_SHELL_TOOL_RESULT_CHAR_CAP`,
+   * `FORGEWORKS_SHELL_TOOL_RESULT_TAIL_LINES`.
    */
   shellToolResultCharCap: number;
   shellToolResultTailLines: number;
   /**
    * No-progress loop detection (OpenClaw-style `ToolLoopTracker`).
    * `loopWarningThreshold` — args-only repeat count that injects a
-   * `### notice` (env `ATOMIC_AGENT_LOOP_WARNING_THRESHOLD`).
+   * `### notice` (env `FORGEWORKS_LOOP_WARNING_THRESHOLD`).
    * `loopCriticalThreshold` — identical args+result streak that vetoes
-   * the call before dispatch (env `ATOMIC_AGENT_LOOP_CRITICAL_THRESHOLD`).
+   * the call before dispatch (env `FORGEWORKS_LOOP_CRITICAL_THRESHOLD`).
    * `loopBreakerVetoStreak` — consecutive vetoes of one signature that
-   * force a graceful reply (env `ATOMIC_AGENT_LOOP_BREAKER_VETO_STREAK`).
+   * force a graceful reply (env `FORGEWORKS_LOOP_BREAKER_VETO_STREAK`).
    * `loopHistorySize` — sliding window size for the tracker's history
-   * ring (env `ATOMIC_AGENT_LOOP_HISTORY_SIZE`).
+   * ring (env `FORGEWORKS_LOOP_HISTORY_SIZE`).
    * `loopWanderingThreshold` — distinct-args spread on a wandering-prone
    * tool (search/web/http/browser), counted since the turn last made
    * progress outside that tool's family, that injects an actionable
-   * redirect notice (env `ATOMIC_AGENT_LOOP_WANDERING_THRESHOLD`).
+   * redirect notice (env `FORGEWORKS_LOOP_WANDERING_THRESHOLD`).
    * `loopWanderingEscalation` — the same run spread at which the loop
    * escalates to a forced graceful reply (env
-   * `ATOMIC_AGENT_LOOP_WANDERING_ESCALATION`). The window spread has its
+   * `FORGEWORKS_LOOP_WANDERING_ESCALATION`). The window spread has its
    * own rungs, derived from `loopHistorySize` — see
    * `WANDERING_CEILING_SHARE`.
    * All env-only.
@@ -225,7 +225,7 @@ export interface RuntimeAgentConfig {
    * Deterministic clean-up of the final reply before a chat surface shows
    * it (`src/agent/reply-polish.ts`). On unless set to a false value.
    * Optional so hand-built configs keep compiling; absent means on.
-   * Env-only: `ATOMIC_AGENT_REPLY_POLISH`.
+   * Env-only: `FORGEWORKS_REPLY_POLISH`.
    */
   replyPolish?: boolean;
   /** Mirrors `UserAgentConfig.prompt`. */

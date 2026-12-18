@@ -49,17 +49,17 @@ export function localModelProbeMessage(reason: Exclude<LocalModelProbe, { ok: tr
   switch (reason) {
     case "auth":
       return (
-        `launch: the atag serve on port ${port} does not accept the key from ATOMIC_AGENT_API_KEY or ` +
-        "<stateDir>/serve-api.key (it was started with another --api-key). Set ATOMIC_AGENT_API_KEY to that key.\n"
+        `launch: the fai serve on port ${port} does not accept the key from FORGEWORKS_API_KEY or ` +
+        "<stateDir>/serve-api.key (it was started with another --api-key). Set FORGEWORKS_API_KEY to that key.\n"
       );
     case "no_route":
       return (
-        `launch: the atag serve on port ${port} is from an older Atomic Agent and cannot pass requests to the local model.\n` +
-        "Restart it (stop it, then run atag serve again), or run this with --agent.\n"
+        `launch: the fai serve on port ${port} is from an older Forgeworks AI and cannot pass requests to the local model.\n` +
+        "Restart it (stop it, then run fai serve again), or run this with --agent.\n"
       );
     case "not_running":
-      return "launch: the local model is not running. Start it with: atag models start (or in the Atomic Agent app), then run this again.\n";
+      return "launch: the local model is not running. Start it with: fai models start (or in the Forgeworks AI app), then run this again.\n";
     case "unreachable":
-      return `launch: the atag serve on port ${port} stopped answering.\n`;
+      return `launch: the fai serve on port ${port} stopped answering.\n`;
   }
 }

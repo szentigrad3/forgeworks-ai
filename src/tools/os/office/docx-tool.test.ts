@@ -205,7 +205,7 @@ describe("os.fs.docx tracked changes and pictures (ATO-541)", () => {
     "base64",
   );
 
-  it("writes a replace as tracked changes by Atomic Agent when track is set", async () => {
+  it("writes a replace as tracked changes by Forgeworks AI when track is set", async () => {
     await copyFile(FIXTURE, join(dir, "doc.docx"));
     const result = await tool().run(
       { path: "doc.docx", op: "replace", find: "all systems nominal", replaceWith: "everything works", track: true },
@@ -213,14 +213,14 @@ describe("os.fs.docx tracked changes and pictures (ATO-541)", () => {
     );
     expect(result.status).toBe("ok");
     expect(result.details).toMatchObject({ replacements: 1, tracked: true });
-    expect(result.summary).toContain("tracked changes by Atomic Agent");
+    expect(result.summary).toContain("tracked changes by Forgeworks AI");
     const zip = await JSZip.loadAsync(await readFile(join(dir, "doc.docx")));
     const xml = await zip.file("word/document.xml")!.async("text");
-    expect(xml).toMatch(/<w:del w:id="\d+" w:author="Atomic Agent" w:date="[^"]+Z">/);
+    expect(xml).toMatch(/<w:del w:id="\d+" w:author="Forgeworks AI" w:date="[^"]+Z">/);
     // Word may have split the sentence over runs: the deleted pieces read back in order.
     const deleted = [...xml.matchAll(/<w:delText[^>]*>([^<]*)<\/w:delText>/g)].map((m) => m[1]).join("");
     expect(deleted).toBe("all systems nominal");
-    expect(xml).toMatch(/<w:ins w:id="\d+" w:author="Atomic Agent" [^>]*><w:r\b[^>]*>(<w:rPr>.*?<\/w:rPr>)?<w:t xml:space="preserve">everything works<\/w:t>/);
+    expect(xml).toMatch(/<w:ins w:id="\d+" w:author="Forgeworks AI" [^>]*><w:r\b[^>]*>(<w:rPr>.*?<\/w:rPr>)?<w:t xml:space="preserve">everything works<\/w:t>/);
   });
 
   it("refuses track on create, before asking", async () => {

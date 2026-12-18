@@ -1,9 +1,9 @@
 import { loadConfig } from "./load-config.js";
-import type { AtomicAgentConfig } from "./config-schema.js";
+import type { ForgeworksAIConfig } from "./config-schema.js";
 
-let cachedConfig: AtomicAgentConfig | null = null;
+let cachedConfig: ForgeworksAIConfig | null = null;
 
-export function getConfig(): AtomicAgentConfig {
+export function getConfig(): ForgeworksAIConfig {
   if (!cachedConfig) {
     cachedConfig = loadConfig();
   }

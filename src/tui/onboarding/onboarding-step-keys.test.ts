@@ -19,7 +19,7 @@ import {
   type OnboardingStep,
 } from "./onboarding-state.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 function escKey(): Key {
   return { ...returnKey(), return: false, escape: true };

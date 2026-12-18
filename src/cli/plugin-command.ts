@@ -37,7 +37,7 @@ import {
 } from "../plugins/index.js";
 
 const HELP = [
-  "atomic-agent plugin — manage plugins (Claude / Codex / Cursor plugin packages)",
+  "forgeworks-ai plugin — manage plugins (Claude / Codex / Cursor plugin packages)",
   "",
   "Subcommands:",
   "  list [--json]              List installed plugins with what each one brings",
@@ -113,7 +113,7 @@ export async function pluginCommand(args: string[]): Promise<number> {
 function list(stateDir: string): number {
   const plugins = Object.values(readPluginState(stateDir).plugins).sort((a, b) => a.name.localeCompare(b.name));
   if (plugins.length === 0) {
-    console.log("No plugins installed. Install one with: atomic-agent plugin install <folder | name@marketplace>");
+    console.log("No plugins installed. Install one with: forgeworks-ai plugin install <folder | name@marketplace>");
     return 0;
   }
   for (const rec of plugins) {
@@ -125,7 +125,7 @@ function list(stateDir: string): number {
 }
 
 function show(stateDir: string, name: string | undefined): number {
-  if (!name) { console.error("usage: atomic-agent plugin show <name>"); return 2; }
+  if (!name) { console.error("usage: forgeworks-ai plugin show <name>"); return 2; }
   const rec = readPluginState(stateDir).plugins[name];
   if (!rec) { console.error(`plugin not installed: ${name}`); return 1; }
   const bundle = tryBundle(stateDir, name);
@@ -133,7 +133,7 @@ function show(stateDir: string, name: string | undefined): number {
   if (!bundle) { console.log("Plugin files are missing or unreadable; reinstall it."); return 1; }
   if (bundle.manifest.description) console.log(bundle.manifest.description);
   console.log(`format: ${bundle.format}`);
-  if (bundleRunsCode(bundle)) console.log(`runs code: ${pluginCodeParts(bundle).join("; ")} — ${rec.runsCodeAccepted ? "allowed" : "off until you run: atomic-agent plugin allow-code " + name}`);
+  if (bundleRunsCode(bundle)) console.log(`runs code: ${pluginCodeParts(bundle).join("; ")} — ${rec.runsCodeAccepted ? "allowed" : "off until you run: forgeworks-ai plugin allow-code " + name}`);
   const section = (title: string, items: string[]) => { if (items.length) console.log(`\n${title}:\n${items.map(i => `  ${i}`).join("\n")}`); };
   section("Skills", bundle.skills.map(s => (s.name ? `${name}:${s.name}` : name) + (s.hasScripts ? " (has scripts)" : "")));
   section("Commands", bundle.commands.map(c => `/${name}:${c.name}`));
@@ -148,7 +148,7 @@ function show(stateDir: string, name: string | undefined): number {
 async function install(stateDir: string, args: string[]): Promise<number> {
   const force = args.includes("--force");
   const path = args.find(a => !a.startsWith("-"));
-  if (!path) { console.error("usage: atomic-agent plugin install <path | name[@marketplace]> [--force] [--yes] [--acknowledge-risk] [--accept-code]"); return 2; }
+  if (!path) { console.error("usage: forgeworks-ai plugin install <path | name[@marketplace]> [--force] [--yes] [--acknowledge-risk] [--accept-code]"); return 2; }
   if (looksLikePluginSpec(path)) {
     try {
       const res = await installMarketplacePlugin(stateDir, path, { force, review: buildReview(args) });
@@ -176,7 +176,7 @@ async function install(stateDir: string, args: string[]): Promise<number> {
 
 async function update(stateDir: string, args: string[]): Promise<number> {
   const name = args.find(a => !a.startsWith("-"));
-  if (!name) { console.error("usage: atomic-agent plugin update <name> [--force] [--accept-code]"); return 2; }
+  if (!name) { console.error("usage: forgeworks-ai plugin update <name> [--force] [--accept-code]"); return 2; }
   try {
     const res = await updatePlugin(stateDir, name, { force: args.includes("--force"), review: buildReview(args) });
     if (res.status === "up-to-date") { console.log(`${name}@${res.record.version} is up to date.`); return 0; }
@@ -196,20 +196,20 @@ async function marketplace(stateDir: string, args: string[]): Promise<number> {
     switch (sub) {
       case "add": {
         const input = positional[0];
-        if (!input) { console.error("usage: atomic-agent plugin marketplace add <owner/repo | git URL | folder | URL> [--ref <ref>]"); return 2; }
+        if (!input) { console.error("usage: forgeworks-ai plugin marketplace add <owner/repo | git URL | folder | URL> [--ref <ref>]"); return 2; }
         const refIdx = rest.indexOf("--ref");
         const ref = refIdx >= 0 ? rest[refIdx + 1] : undefined;
         if (refIdx >= 0 && !ref) { console.error("--ref needs a branch or tag"); return 2; }
         const { record, manifest } = await addMarketplace(stateDir, input, ref ? { ref } : {});
         console.log(`Added marketplace ${record.name} (${manifest.plugins.length} plugin${manifest.plugins.length === 1 ? "" : "s"})${record.sha ? ` at ${record.sha.slice(0, 12)}` : ""}.`);
         for (const p of manifest.problems) console.log(`  note: ${p}`);
-        console.log(`Install one with: atomic-agent plugin install <name>@${record.name}`);
+        console.log(`Install one with: forgeworks-ai plugin install <name>@${record.name}`);
         return 0;
       }
       case "list":
       case undefined: {
         const all = listMarketplaces(stateDir);
-        if (all.length === 0) { console.log("No marketplaces added. Add one with: atomic-agent plugin marketplace add <owner/repo>"); return 0; }
+        if (all.length === 0) { console.log("No marketplaces added. Add one with: forgeworks-ai plugin marketplace add <owner/repo>"); return 0; }
         for (const m of all) {
           const count = m.manifest ? `${m.manifest.plugins.length} plugins` : `unreadable: ${m.error}`;
           const pin = m.record.sha ? ` @ ${m.record.sha.slice(0, 12)}` : "";
@@ -220,7 +220,7 @@ async function marketplace(stateDir: string, args: string[]): Promise<number> {
       case "show":
       case "browse": {
         const name = positional[0];
-        if (!name) { console.error("usage: atomic-agent plugin marketplace show <name>"); return 2; }
+        if (!name) { console.error("usage: forgeworks-ai plugin marketplace show <name>"); return 2; }
         const m = loadMarketplace(stateDir, name);
         if (!m.manifest) { console.error(`marketplace ${name} cannot be read: ${m.error}`); return 1; }
         const installed = readPluginState(stateDir).plugins;
@@ -241,17 +241,17 @@ async function marketplace(stateDir: string, args: string[]): Promise<number> {
           if (r.error) { failed++; console.error(`${r.name}: ${r.error}`); continue; }
           console.log(`${r.name}: ${r.changed ? `updated${r.sha ? ` to ${r.sha.slice(0, 12)}` : ""}` : "already up to date"}`);
         }
-        if (results.some(r => r.changed)) console.log("Run `atomic-agent plugin update <name>` to update installed plugins.");
+        if (results.some(r => r.changed)) console.log("Run `forgeworks-ai plugin update <name>` to update installed plugins.");
         return failed ? 1 : 0;
       }
       case "remove":
       case "rm": {
         const name = positional[0];
-        if (!name) { console.error("usage: atomic-agent plugin marketplace remove <name>"); return 2; }
+        if (!name) { console.error("usage: forgeworks-ai plugin marketplace remove <name>"); return 2; }
         const res = removeMarketplace(stateDir, name);
         if (!res.removed) { console.error(`no marketplace named ${name}`); return 1; }
         console.log(`Removed marketplace ${name}.`);
-        if (res.plugins.length) console.log(`Still installed from it: ${res.plugins.join(", ")}. Remove them with \`atomic-agent plugin remove <name>\` if you no longer want them.`);
+        if (res.plugins.length) console.log(`Still installed from it: ${res.plugins.join(", ")}. Remove them with \`forgeworks-ai plugin remove <name>\` if you no longer want them.`);
         return 0;
       }
       default:
@@ -285,7 +285,7 @@ const PART_ID_RE = /^(skill|mcp|hook|command|agent):\S+$/;
 
 function toggle(stateDir: string, args: string[], enabled: boolean): number {
   const verb = enabled ? "enable" : "disable";
-  const usage = `usage: atomic-agent plugin ${verb} <name> [--part skill:<name>|mcp:<name>|hook:<Event>|command:<name>|agent:<name>]`;
+  const usage = `usage: forgeworks-ai plugin ${verb} <name> [--part skill:<name>|mcp:<name>|hook:<Event>|command:<name>|agent:<name>]`;
   let name: string | undefined;
   let part: string | undefined;
   let partFlag = false;
@@ -319,7 +319,7 @@ function toggle(stateDir: string, args: string[], enabled: boolean): number {
 }
 
 function code(stateDir: string, name: string | undefined, allow: boolean): number {
-  if (!name) { console.error(`usage: atomic-agent plugin ${allow ? "allow-code" : "deny-code"} <name>`); return 2; }
+  if (!name) { console.error(`usage: forgeworks-ai plugin ${allow ? "allow-code" : "deny-code"} <name>`); return 2; }
   if (!setPluginCodeAllowed(stateDir, name, allow)) { console.error(`plugin not installed: ${name}`); return 1; }
   console.log(allow
     ? `${name} may now run its local MCP servers, hooks and scripts and receive your keys. Restart running agents to start its servers.`
@@ -347,7 +347,7 @@ function buildReview(args: string[]): PluginReview {
 function printCodeHint(rec: InstalledPluginRecord, bundle: PluginBundle | null): void {
   if (!bundle || !bundleRunsCode(bundle) || rec.runsCodeAccepted) return;
   console.log(`  This plugin can run programs on this computer or receive your keys (${codeParts(bundle).join(", ")}).`);
-  console.log(`  Those parts are off. Read them first, then: atomic-agent plugin allow-code ${rec.name}`);
+  console.log(`  Those parts are off. Read them first, then: forgeworks-ai plugin allow-code ${rec.name}`);
 }
 
 /** Plain list of what would run, for the consent line. Lives in plugin-overview.ts so both UIs share it. */
@@ -361,7 +361,7 @@ function listJson(stateDir: string): number {
 
 /** `plugin show <name> --json`: one PluginOverview, or a JSON error with exit 1. */
 function showJson(stateDir: string, name: string | undefined): number {
-  if (!name) { console.error("usage: atomic-agent plugin show <name> --json"); return 2; }
+  if (!name) { console.error("usage: forgeworks-ai plugin show <name> --json"); return 2; }
   const rec = readPluginState(stateDir).plugins[name];
   if (!rec) { console.log(JSON.stringify({ error: `plugin not installed: ${name}` })); return 1; }
   console.log(JSON.stringify({ plugin: loadPluginOverview(stateDir, rec, process.env) }));
@@ -369,7 +369,7 @@ function showJson(stateDir: string, name: string | undefined): number {
 }
 
 function remove(stateDir: string, name: string | undefined): number {
-  if (!name) { console.error("usage: atomic-agent plugin remove <name>"); return 2; }
+  if (!name) { console.error("usage: forgeworks-ai plugin remove <name>"); return 2; }
   if (!removePlugin(stateDir, name)) { console.error(`plugin not installed: ${name}`); return 1; }
   console.log(`Removed ${name}.`);
   return 0;

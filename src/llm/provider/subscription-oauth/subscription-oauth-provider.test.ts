@@ -175,7 +175,7 @@ describe("SubscriptionOAuthProvider", () => {
     const { provider, fetchImpl, refresh } = setup([fail(401), fail(401), fail(401)]);
     const err = await provider.complete({ prompt: "x" }).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(ChatgptSignInRequiredError);
-    expect((err as Error).message).toMatch(/atag login chatgpt/);
+    expect((err as Error).message).toMatch(/fai login chatgpt/);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(refresh).toHaveBeenCalledTimes(1);
     // A setup refusal: the turn says what to do, it does not wait it out.
@@ -192,7 +192,7 @@ describe("SubscriptionOAuthProvider", () => {
     const err = await provider.complete({ prompt: "x" }).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(ChatgptSignInRequiredError);
     expect((err as Error).message).toMatch(/^Sign in again/);
-    // Nadya 18.11: nothing is deleted; the next `atag login chatgpt` overwrites the file.
+    // Nadya 18.11: nothing is deleted; the next `fai login chatgpt` overwrites the file.
     await expect(store.load()).resolves.not.toBeNull();
   });
 

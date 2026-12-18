@@ -14,7 +14,7 @@ const MAX_MESSAGE_CHARS = 240;
 export const NO_PROBLEMS_TEXT = "No problems found.";
 export const LSP_OFF_TEXT =
   "No language server is running: language servers are off. Turn them on with "
-  + "`atomic-agent config set tools.lsp.enabled true` to see problems here.";
+  + "`forgeworks-ai config set tools.lsp.enabled true` to see problems here.";
 export const NO_SERVER_TEXT =
   "No language server is running for this folder. Problems come from a language server "
   + "installed on this computer (typescript-language-server, pyright, gopls, rust-analyzer, "

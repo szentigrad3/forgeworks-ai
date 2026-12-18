@@ -19,7 +19,7 @@ import {
   type ResponsesFetch,
 } from "./subscription-oauth-provider.js";
 
-/** The ChatGPT token file for a state dir, shared by the provider and `atag login`. */
+/** The ChatGPT token file for a state dir, shared by the provider and `fai login`. */
 export function chatgptCredentialStore(
   stateDir: string,
   onWarning?: (message: string) => void,
@@ -94,7 +94,7 @@ export function createSubscriptionOAuthProvider(
 }
 
 /**
- * EXPERIMENTAL (ATO-462): a GitHub Copilot plan signed in by `atag login
+ * EXPERIMENTAL (ATO-462): a GitHub Copilot plan signed in by `fai login
  * copilot`. Copilot speaks OpenAI chat completions, so this is the
  * ordinary OpenAI-compatible client with a key that is the short-lived
  * Copilot token (`github-copilot.ts`). `entry.baseUrl` is ignored on

@@ -36,7 +36,7 @@ describe("GuardRulesSource", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "guard-rules-state-"));
     project = mkdtempSync(join(tmpdir(), "guard-rules-project-"));
-    mkdirSync(join(project, ".atomic-agent"), { recursive: true });
+    mkdirSync(join(project, ".forgeworks-ai"), { recursive: true });
   });
 
   afterEach(() => {
@@ -76,7 +76,7 @@ describe("GuardRulesSource", () => {
 
   it("a project file adds tools and strictness but never removes them", () => {
     writeFileSync(join(stateDir, "guard.md"), "---\ntools: [os.shell.run]\nonFailure: ask\n---\nBlock .env reads.");
-    writeFileSync(join(project, ".atomic-agent", "guard.md"), "---\ntools: [os.web.fetch]\nonFailure: block\n---\nNo pastebin.");
+    writeFileSync(join(project, ".forgeworks-ai", "guard.md"), "---\ntools: [os.web.fetch]\nonFailure: block\n---\nNo pastebin.");
     const rules = new GuardRulesSource(stateDir).load(project)!;
     expect([...rules.tools].sort()).toEqual(["os.shell.run", "os.web.fetch"]);
     expect(rules.onFailure).toBe("block");
@@ -85,7 +85,7 @@ describe("GuardRulesSource", () => {
 
   it("a project ask does not relax a global block, and a project file alone turns it on", () => {
     writeFileSync(join(stateDir, "guard.md"), "---\nonFailure: block\n---\nBlock .env reads.");
-    writeFileSync(join(project, ".atomic-agent", "guard.md"), "---\nonFailure: ask\n---\nNo pastebin.");
+    writeFileSync(join(project, ".forgeworks-ai", "guard.md"), "---\nonFailure: ask\n---\nNo pastebin.");
     expect(new GuardRulesSource(stateDir).load(project)!.onFailure).toBe("block");
     rmSync(join(stateDir, "guard.md"));
     const only = new GuardRulesSource(stateDir).load(project)!;

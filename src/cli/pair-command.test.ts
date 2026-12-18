@@ -10,7 +10,7 @@ import { pairCommand, parsePairArgs, type PairCommandDeps } from "./pair-command
 import { REMOTE_WARNING } from "./pair-remote.js";
 import type { ServeRecord } from "./serve-reaper.js";
 
-/** ATO-2308: `atag pair`, its QR link, `--list`, `--revoke` and `--remote`. */
+/** ATO-2308: `fai pair`, its QR link, `--list`, `--revoke` and `--remote`. */
 let dir: string;
 let out: string[];
 let err: string[];
@@ -48,7 +48,7 @@ function printedToken(): string {
   return match[1];
 }
 
-describe("atag pair", () => {
+describe("fai pair", () => {
   it("prints a QR and a one-time link to serve's LAN address", async () => {
     expect(await pairCommand([], deps())).toBe(0);
     const text = out.join("");
@@ -144,7 +144,7 @@ describe("atag pair", () => {
     expect(err.join("")).toContain("needs cloudflared");
     // ATO-2758: the hint is for this command and this OS, not "run serve again".
     expect(err.join("")).toContain("brew install cloudflared");
-    expect(err.join("")).toContain("run atag pair --remote again");
+    expect(err.join("")).toContain("run fai pair --remote again");
     expect(err.join("")).not.toContain("serve again");
     const read = readDevices(dir);
     expect(read.ok && read.data.pairings).toEqual([]);

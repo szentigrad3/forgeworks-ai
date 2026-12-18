@@ -57,7 +57,7 @@ async function defaultTempWrite(
 ): Promise<{ path: string; cleanup: () => Promise<void> }> {
   const path = join(
     tmpdir(),
-    `atomic-agent-doc-${Date.now()}-${Math.random().toString(36).slice(2)}.doc`,
+    `forgeworks-ai-doc-${Date.now()}-${Math.random().toString(36).slice(2)}.doc`,
   );
   await writeFile(path, data);
   return {

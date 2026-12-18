@@ -35,13 +35,13 @@ describe("IntegrationsOrchestrator — Atomic Mail", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "integrations-mail-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.ATOMIC_MAIL_API_KEY;
     resetConfigCache();
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.ATOMIC_MAIL_API_KEY;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });

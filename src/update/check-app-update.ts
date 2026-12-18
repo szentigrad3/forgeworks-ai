@@ -62,7 +62,7 @@ async function fetchLatestRelease(
 ): Promise<{ tag: string; policy: UpdatePolicy }> {
   const url = `https://api.github.com/repos/${repo}/releases/latest`;
   const headers: Record<string, string> = {
-    "User-Agent": "atomic-agent/self-update",
+    "User-Agent": "forgeworks-ai/self-update",
     Accept: "application/vnd.github+json",
   };
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
@@ -103,7 +103,7 @@ export async function checkForAppUpdate(opts?: {
   fetchImpl?: typeof fetch;
   force?: boolean;
 }): Promise<AppUpdateCheckResult> {
-  const repo = opts?.repo ?? "AtomicBot-ai/atomic-agent";
+  const repo = opts?.repo ?? "szentigrad3/forgeworks-ai";
   const currentVersion = opts?.currentVersion ?? getAppVersion();
   const fetchImpl = opts?.fetchImpl ?? fetch;
 

@@ -9,7 +9,7 @@ import {
 } from "./update-policy.js";
 
 const marker = (json: string): string =>
-  `## Fixes\n\nSomething.\n\n<!-- atomic-agent-update-policy: ${json} -->\n`;
+  `## Fixes\n\nSomething.\n\n<!-- forgeworks-ai-update-policy: ${json} -->\n`;
 
 describe("parseUpdatePolicy (ATO-1125)", () => {
   it("is empty for release notes without the comment", () => {

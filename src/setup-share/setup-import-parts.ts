@@ -16,7 +16,7 @@ import { CONFIG_NAME, type SetupManifest } from "./setup-bundle-format.js";
 import { stagedPath } from "./setup-bundle-read.js";
 
 /**
- * ATO-1073: the parts of `setup import` the Atomic Agent importer does
+ * ATO-1073: the parts of `setup import` the Forgeworks AI importer does
  * not cover (subagent profiles, persona definitions), the security scan,
  * and the safety rewrite of the staged MCP servers and cloud providers. setup-import.ts runs
  * them in order.

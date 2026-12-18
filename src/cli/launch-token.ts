@@ -11,9 +11,9 @@
  *   launch removes every `launch-*` token whose process is gone.
  * - `--config` needs one that lasts: `launch-config`, its value kept in
  *   `<stateDir>/launch-client.key` (0600; the token store keeps only a
- *   hash), printed by `atag launch --print-key` for Claude Code's
+ *   hash), printed by `fai launch --print-key` for Claude Code's
  *   `apiKeyHelper` and read by OpenCode through `{file:...}`. Remove it with
- *   `atag http tokens remove launch-config`; the next `--print-key` makes
+ *   `fai http tokens remove launch-config`; the next `--print-key` makes
  *   a new one.
  *
  * Serve reads the token file again whenever it changes, so a running

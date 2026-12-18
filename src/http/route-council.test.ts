@@ -3,7 +3,7 @@ import type { AddressInfo } from "node:net";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { PlainCompleteInput } from "../runtime/plain-complete.js";
 import { createCouncilHandler, parseCouncilBody } from "./route-council.js";
 import type { HandlerContext } from "./request-context.js";
@@ -16,7 +16,7 @@ const CONFIG = {
     providers: [{ id: "local", kind: "llama-server" }],
     toolTransport: "auto",
   },
-} as unknown as AtomicAgentConfig;
+} as unknown as ForgeworksAIConfig;
 
 const JUDGE = "## Agree\n- yes\n## Disagree\n- none\n## Unique\n- none";
 

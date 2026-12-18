@@ -22,7 +22,7 @@ function harness(reports: Record<string, SubscriptionCliStatusReport>, binPaths 
   return { deps, asked, out: () => out };
 }
 
-describe("atomic-agent providers status (ATO-1200)", () => {
+describe("forgeworks-ai providers status (ATO-1200)", () => {
   it("checks both CLIs by default and exits 1 when one is not ready", async () => {
     const h = harness({
       claude: report({ cli: "claude", productName: "Claude Code", state: "missing", installed: false, version: null, signedIn: false, fix: "curl -fsSL https://claude.ai/install.sh | bash" }),

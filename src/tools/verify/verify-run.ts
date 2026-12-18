@@ -20,7 +20,7 @@ import {
   type DangerousToolOptions,
 } from "../../approval/dangerous-tool.js";
 import type { CompressedToolResult } from "../../compressor/result-compressor.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ShellGuardPolicy } from "../os/shell-command-guard/index.js";
 import type { ToolDefinition } from "../tool-registry.js";
 import type { BrowserLauncher } from "./run-page-kind.js";
@@ -39,7 +39,7 @@ import { checkVerifySecrets, fillVerifySecrets, withPlaceholderCommandLine } fro
 export const VERIFY_RUN_TOOL = "verify.run";
 
 export interface VerifyRunToolOptions extends DangerousToolOptions {
-  config: Pick<AtomicAgentConfig, "browser">;
+  config: Pick<ForgeworksAIConfig, "browser">;
   /**
    * Operator policy for the shell guard (the git remote-sync switch),
    * the same predicates `os.shell.run` gets. Omitted by embedders and

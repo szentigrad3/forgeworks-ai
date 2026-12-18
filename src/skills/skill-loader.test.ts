@@ -77,7 +77,7 @@ describe("loadSkills", () => {
   });
 
   it("keeps source 'global' when projectDir resolves to the same path as globalDir", async () => {
-    // A relative `ATOMIC_AGENT_STATE_DIR=.atomic-agent` run from the repo
+    // A relative `FORGEWORKS_STATE_DIR=.forgeworks-ai` run from the repo
     // root collapses globalDir and projectDir onto the same absolute path.
     // The project scan must be skipped so the skill is not relabelled
     // "project" (which would block global-only uninstall).
@@ -194,13 +194,13 @@ describe("loadSkills", () => {
 
     it("reads the env override when no home folder is given, and null turns it off", async () => {
       await writeSkill(shared, "via-env", "shared");
-      const prev = process.env.ATOMIC_AGENT_SHARED_SKILLS_DIR;
-      process.env.ATOMIC_AGENT_SHARED_SKILLS_DIR = shared;
+      const prev = process.env.FORGEWORKS_SHARED_SKILLS_DIR;
+      process.env.FORGEWORKS_SHARED_SKILLS_DIR = shared;
       try {
         expect((await loadSkills({ globalDir: global, projectDir: null })).skills.map(s => s.manifest.name)).toEqual(["via-env"]);
         expect((await loadSkills({ globalDir: global, projectDir: null, homeDir: null })).skills).toEqual([]);
       } finally {
-        if (prev === undefined) delete process.env.ATOMIC_AGENT_SHARED_SKILLS_DIR; else process.env.ATOMIC_AGENT_SHARED_SKILLS_DIR = prev;
+        if (prev === undefined) delete process.env.FORGEWORKS_SHARED_SKILLS_DIR; else process.env.FORGEWORKS_SHARED_SKILLS_DIR = prev;
       }
     });
 

@@ -81,7 +81,7 @@ describe("enableSynchronizedOutput", () => {
     const stdout = fakeStdout(true);
     const controller = enableSynchronizedOutput({
       stdout,
-      env: { ATOMIC_AGENT_NO_SYNC_OUTPUT: "1" },
+      env: { FORGEWORKS_NO_SYNC_OUTPUT: "1" },
     });
     stdout.write(FRAME);
     controller.restore();

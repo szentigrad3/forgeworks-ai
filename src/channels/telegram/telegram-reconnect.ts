@@ -76,7 +76,7 @@ export type TelegramFailureKind = "fatal" | "conflict" | "transient";
 
 /**
  * Why the channel is waiting to retry. `locked` is the channel's own
- * single-instance lock held by another atomic-agent: retried on the
+ * single-instance lock held by another forgeworks-ai: retried on the
  * normal schedule, so a restart that briefly overlaps the old process
  * comes back within seconds, but reported only once.
  */
@@ -123,10 +123,10 @@ export function formatReconnectingError(
 }
 
 /**
- * The `lastError` while another atomic-agent holds the lock. Constant on
+ * The `lastError` while another forgeworks-ai holds the lock. Constant on
  * purpose: the retries behind it run for as long as the other process
  * does, and a countdown would emit a fresh status -- a stderr line in
- * `atomic-agent run` -- on every one of them.
+ * `forgeworks-ai run` -- on every one of them.
  */
 export function formatLockWaitError(cause: string): string {
   return `${cause} — will start here once it stops`;

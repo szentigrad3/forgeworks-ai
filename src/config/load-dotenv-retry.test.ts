@@ -129,11 +129,11 @@ describe("formatDotenvReadWarning", () => {
 
   it("names the path, the code, and Windows-specific fixes on win32", () => {
     const text = formatDotenvReadWarning(
-      "C:\\Users\\u\\.atomic-agent\\.env",
+      "C:\\Users\\u\\.forgeworks-ai\\.env",
       failure,
       "win32",
     );
-    expect(text).toContain("C:\\Users\\u\\.atomic-agent\\.env");
+    expect(text).toContain("C:\\Users\\u\\.forgeworks-ai\\.env");
     expect(text).toContain("EPERM after 3 attempts");
     expect(text).toContain("NOT loaded");
     expect(text).toContain("read-only");
@@ -143,7 +143,7 @@ describe("formatDotenvReadWarning", () => {
 
   it("gives POSIX guidance elsewhere", () => {
     const text = formatDotenvReadWarning(
-      "/home/u/.atomic-agent/.env",
+      "/home/u/.forgeworks-ai/.env",
       failure,
       "linux",
     );

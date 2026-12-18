@@ -255,19 +255,19 @@ describe("cloud project instructions", () => {
 
   it("keeps rules scoped by paths out of the instructions and returns them as path rules (ATO-2247)", () => {
     put("AGENTS.md", "OWN");
-    put(".atomic-agent/rules/sql.md", "---\npaths: [\"*.sql\"]\n---\nSQL RULE");
-    put(".atomic-agent/rules/style.md", "STYLE RULE");
-    put(".atomic-agent/rules/notes.txt", "NOT A RULE");
+    put(".forgeworks-ai/rules/sql.md", "---\npaths: [\"*.sql\"]\n---\nSQL RULE");
+    put(".forgeworks-ai/rules/style.md", "STYLE RULE");
+    put(".forgeworks-ai/rules/notes.txt", "NOT A RULE");
     put(".cursor/rules/docs.mdc", "---\ndescription: docs\n---\nON REQUEST");
     const result = loadProjectInstructions(root);
     expect(result.instructions.map(r => r.body)).toEqual(["OWN", "STYLE RULE"]);
     expect(result.instructions.find(r => r.body === "STYLE RULE")).toMatchObject({ scope: ".", priority: 1 });
     expect(JSON.stringify(result.instructions)).not.toContain("SQL RULE");
-    expect(result.pathRules).toEqual([{ path: ".atomic-agent/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" }]);
+    expect(result.pathRules).toEqual([{ path: ".forgeworks-ai/rules/sql.md", patterns: ["*.sql"], body: "SQL RULE" }]);
     expect(result.diagnostics.join("\n")).toMatch(/Skipped Cursor rules that apply only on request: \.cursor\/rules\/docs\.mdc/);
     // Trust counts the path rule like any other file, and an untrusted one never loads.
-    const withheld = loadProjectInstructions(root, undefined, { allow: path => path !== ".atomic-agent/rules/sql.md" });
-    expect(withheld.found).toContain(".atomic-agent/rules/sql.md");
+    const withheld = loadProjectInstructions(root, undefined, { allow: path => path !== ".forgeworks-ai/rules/sql.md" });
+    expect(withheld.found).toContain(".forgeworks-ai/rules/sql.md");
     expect(withheld.pathRules).toEqual([]);
   });
 

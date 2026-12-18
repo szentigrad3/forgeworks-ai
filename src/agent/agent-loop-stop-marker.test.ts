@@ -71,7 +71,7 @@ describe("a turn the user stopped", () => {
   let workingDir: string;
 
   beforeEach(() => {
-    workingDir = mkdtempSync(join(tmpdir(), "atomic-agent-stop-marker-"));
+    workingDir = mkdtempSync(join(tmpdir(), "forgeworks-ai-stop-marker-"));
   });
 
   afterEach(() => {

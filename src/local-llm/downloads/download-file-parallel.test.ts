@@ -185,15 +185,15 @@ describe("download-file parallel segments", () => {
     dir = mkdtempSync(join(tmpdir(), "local-llm-par-"));
     dest = join(dir, "model.gguf");
     prevFetch = globalThis.fetch;
-    prevEnv = process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS;
-    delete process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS;
+    prevEnv = process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS;
+    delete process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS;
   });
 
   afterEach(() => {
     globalThis.fetch = prevFetch;
     if (prevEnv === undefined)
-      delete process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS;
-    else process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS = prevEnv;
+      delete process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS;
+    else process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS = prevEnv;
     rmSync(dir, { recursive: true, force: true });
   });
 
@@ -231,8 +231,8 @@ describe("download-file parallel segments", () => {
     expect(readFileSync(dest).equals(DATA)).toBe(true);
   });
 
-  it("honours ATOMIC_AGENT_DOWNLOAD_CONNECTIONS when no option is given", async () => {
-    process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS = "2";
+  it("honours FORGEWORKS_DOWNLOAD_CONNECTIONS when no option is given", async () => {
+    process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS = "2";
     const { calls, fn } = rangeServer();
     globalThis.fetch = fn;
     await downloadFile(URL, dest, FAST);

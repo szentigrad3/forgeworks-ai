@@ -29,7 +29,7 @@ describe("TaskRunner resume", () => {
   let onSleep: (() => void) | undefined;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-resume-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-resume-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     session = createEmptySessionState({ id: "s-1", workingDir: "/tmp/work" });
     markers = new Map();

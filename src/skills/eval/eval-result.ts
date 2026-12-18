@@ -9,7 +9,7 @@ import type { SkillEvalCheckOutcome } from "./checks.js";
  * and the desktop "Test skill" button (ATO-1102) only read it.
  * Field-by-field description: README.md next to this file.
  */
-export const SKILL_EVAL_RESULT_SCHEMA = "atomic-agent.skill-eval/1";
+export const SKILL_EVAL_RESULT_SCHEMA = "forgeworks-ai.skill-eval/1";
 
 export type SkillEvalVariant = "with" | "without";
 export const SKILL_EVAL_VARIANTS: readonly SkillEvalVariant[] = ["with", "without"];
@@ -102,7 +102,7 @@ export interface SkillEvalResult {
    * The judge that graded `judge` checks; null when no task has one.
    * `provider` is set for one of the person's providers
    * (`skills.eval.judgeProvider` or the active cloud provider), `url` for
-   * an `ATOMIC_AGENT_JUDGE_URL` endpoint.
+   * an `FORGEWORKS_JUDGE_URL` endpoint.
    */
   judge: { provider: string | null; model: string | null; url: string | null } | null;
   /**

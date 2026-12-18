@@ -10,8 +10,8 @@ import {
 } from "../config/settings-reference.js";
 
 /**
- * `atomic-agent config list --describe|--json [words…]` and
- * `atomic-agent config env` (ATO-41): the settings reference with the
+ * `forgeworks-ai config list --describe|--json [words…]` and
+ * `forgeworks-ai config env` (ATO-41): the settings reference with the
  * values in this install's config.json. Kept apart from
  * `config-command.ts`, which owns get/set/unset.
  */

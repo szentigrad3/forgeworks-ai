@@ -35,7 +35,7 @@ export function formatCodeQuestion(report: PluginInstallReport): string {
       : `${report.name}@${report.version} can run programs on this computer or receive your keys:`,
     ...report.code.map(l => `  - ${l}`),
     "Say no to install it with these parts off; skills and remote servers without keys still work.",
-    "You can allow them later with: atomic-agent plugin allow-code " + report.name,
+    "You can allow them later with: forgeworks-ai plugin allow-code " + report.name,
   ];
   return `${lines.join("\n")}\n`;
 }

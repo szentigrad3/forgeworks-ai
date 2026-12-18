@@ -55,7 +55,7 @@ describe("DiscordChannel", () => {
       lock: {
         acquire: () => {
           throw new Error(
-            "another atomic-agent process (pid 42) is already running the Discord channel",
+            "another forgeworks-ai process (pid 42) is already running the Discord channel",
           );
         },
         release: vi.fn(),

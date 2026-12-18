@@ -44,7 +44,7 @@ describe("modelsCommand", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-cli-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     stderrChunks = [];
@@ -60,7 +60,7 @@ describe("modelsCommand", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -72,7 +72,7 @@ describe("modelsCommand", () => {
   it("prints help", async () => {
     const code = await modelsCommand([]);
     expect(code).toBe(0);
-    expect(stdout()).toMatch(/atomic-agent models/);
+    expect(stdout()).toMatch(/forgeworks-ai models/);
     expect(stdout()).toMatch(/models list/);
   });
 

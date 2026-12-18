@@ -14,7 +14,7 @@ import {
 import { parseCsv, readOption, runTwoPhase } from "./import-pi-family-command.js";
 
 /**
- * `atomic-agent import jules [path]`: the folder Google Jules' export
+ * `forgeworks-ai import jules [path]`: the folder Google Jules' export
  * wrote (default `~/jules-export`). The path may come as the first
  * positional argument or as `--source`, so both
  * `import jules ~/Downloads/jules-export` and the desktop's

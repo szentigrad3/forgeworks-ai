@@ -53,7 +53,7 @@ describe("runLocalModelsPullAndRun", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-pull-run-"));
     userDir = mkdtempSync(join(tmpdir(), "atomic-models-pull-run-user-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     getConfig();
     stderrChunks = [];
@@ -79,7 +79,7 @@ describe("runLocalModelsPullAndRun", () => {
     localLlm.setCustomLocalModels([]);
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(userDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 

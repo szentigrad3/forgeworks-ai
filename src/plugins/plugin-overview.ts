@@ -6,7 +6,7 @@ import { userKeyRefs } from "./plugin-keys.js";
 
 /**
  * One view model of an installed plugin, shared by the terminal `/plugins`
- * panel, `atomic-agent plugin list --json` and the desktop Plugins screen,
+ * panel, `forgeworks-ai plugin list --json` and the desktop Plugins screen,
  * so the three never count or label a plugin differently.
  *
  * `buildPluginOverview` is pure: it takes the install record, the parsed
@@ -21,7 +21,7 @@ export type PluginPartKind = "skill" | "mcp" | "hook" | "command" | "agent" | "m
  * What the user has agreed to about code:
  * - `no-code`: nothing in the plugin can run a command, nothing to agree to.
  * - `code-allowed`: it can run code and the user said yes (`runsCodeAccepted`,
- *   `atomic-agent plugin allow-code`).
+ *   `forgeworks-ai plugin allow-code`).
  * - `code-off`: it can run code and nobody has said yes, so its local MCP
  *   servers, hooks, monitors and skill scripts stay off; everything else works.
  */

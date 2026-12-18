@@ -12,7 +12,7 @@ describe("GET /api/capabilities", () => {
   afterEach(async () => {
     if (harness) await harness.cleanup();
     harness = null;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
   });
 
   it("reports the LIVE approval level, not the boot snapshot", async () => {
@@ -122,14 +122,14 @@ describe("GET /api/capabilities skill truncation", () => {
   afterEach(async () => {
     if (harness) await harness.cleanup();
     harness = null;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
   });
 
   it("reports how many installed skills the catalog budget left out", async () => {
     // 4 tokens x 8 chars/token is below one rendered entry, so the
     // catalog collapses to the single always-kept row and everything
     // the starter seed installed lands in the dropped count.
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4";
     harness = await startTestHarness();
 
     const installed = harness.runtime.skillRegistry.list().length;
@@ -141,15 +141,15 @@ describe("GET /api/capabilities skill truncation", () => {
   });
 
   it("tracks a live registry change rather than the boot snapshot", async () => {
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4";
     harness = await startTestHarness();
     const before = (await fetchSkills(harness.baseUrl)).skillsOmitted;
 
-    mkdirSync(join(harness.workingDir, ".atomic-agent", "skills", "late"), {
+    mkdirSync(join(harness.workingDir, ".forgeworks-ai", "skills", "late"), {
       recursive: true,
     });
     writeFileSync(
-      join(harness.workingDir, ".atomic-agent", "skills", "late", "SKILL.md"),
+      join(harness.workingDir, ".forgeworks-ai", "skills", "late", "SKILL.md"),
       [
         "---",
         "name: late",

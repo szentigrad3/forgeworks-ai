@@ -6,7 +6,7 @@ import { machineBootTimeMs, writtenBeforeBoot } from "./core/core-operation.js";
 /**
  * A move of the models folder is under way in some process (ATO-2503).
  *
- * `atomic-agent models dir <folder>` (the CLI, the TUI and the desktop card
+ * `forgeworks-ai models dir <folder>` (the CLI, the TUI and the desktop card
  * all run it) holds this marker from before its "is a model running?"
  * check until the config points at the new folder, and every model start
  * and download checks it first (`assertNoModelsDirMove`). Before, a desktop

@@ -47,14 +47,14 @@ describe("resolveJudgeConfig", () => {
         { url: "http://127.0.0.1:8080/", model: "flag-model" },
         llm,
         "cloud-b",
-        { ATOMIC_AGENT_JUDGE_MODEL: "env-model", ATOMIC_AGENT_JUDGE_TIMEOUT_MS: "5000" },
+        { FORGEWORKS_JUDGE_MODEL: "env-model", FORGEWORKS_JUDGE_TIMEOUT_MS: "5000" },
       ),
     ).toEqual({ kind: "http", baseUrl: "http://127.0.0.1:8080", model: "flag-model", apiKey: null, timeoutMs: 5000 });
-    expect(resolveJudgeConfig({}, llm, null, { ATOMIC_AGENT_JUDGE_URL: "https://judge.example/v1", ATOMIC_AGENT_JUDGE_MODEL: "m" })).toEqual({
+    expect(resolveJudgeConfig({}, llm, null, { FORGEWORKS_JUDGE_URL: "https://judge.example/v1", FORGEWORKS_JUDGE_MODEL: "m" })).toEqual({
       error: expect.stringContaining("needs an API key"),
     });
     expect(
-      resolveJudgeConfig({}, llm, null, { ATOMIC_AGENT_JUDGE_URL: "https://judge.example/v1", ATOMIC_AGENT_JUDGE_MODEL: "m", ATOMIC_AGENT_JUDGE_API_KEY: "k" }),
+      resolveJudgeConfig({}, llm, null, { FORGEWORKS_JUDGE_URL: "https://judge.example/v1", FORGEWORKS_JUDGE_MODEL: "m", FORGEWORKS_JUDGE_API_KEY: "k" }),
     ).toMatchObject({ kind: "http", apiKey: "k" });
   });
 });

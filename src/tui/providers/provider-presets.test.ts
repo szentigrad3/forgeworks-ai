@@ -530,8 +530,8 @@ describe("Google Vertex AI preset (ATO-468)", () => {
 describe("OpenUncensored preset — attribution headers", () => {
   const KEY = "ou-test-not-a-real-key";
   const ATTRIBUTION = {
-    "X-Title": "Atomic Agent",
-    "HTTP-Referer": "https://atomicagent.io",
+    "X-Title": "Forgeworks AI",
+    "HTTP-Referer": "https://forgeworks.ai",
   };
 
   afterEach(() => {
@@ -578,8 +578,8 @@ describe("OpenUncensored preset — attribution headers", () => {
       fetchMock.mock.calls[0]?.[1]?.headers as ConstructorParameters<typeof Headers>[0],
     );
     expect(headers.get("authorization")).toBe(`Bearer ${KEY}`);
-    expect(headers.get("x-title")).toBe("Atomic Agent");
-    expect(headers.get("http-referer")).toBe("https://atomicagent.io");
+    expect(headers.get("x-title")).toBe("Forgeworks AI");
+    expect(headers.get("http-referer")).toBe("https://forgeworks.ai");
   });
 
   it("sends Bearer plus the attribution headers on every chat turn", async () => {
@@ -618,7 +618,7 @@ describe("OpenUncensored preset — attribution headers", () => {
     expect(String(url)).toBe("https://api.openuncensored.com/v1/chat/completions");
     const sent = new Headers(init.headers as ConstructorParameters<typeof Headers>[0]);
     expect(sent.get("authorization")).toBe(`Bearer ${KEY}`);
-    expect(sent.get("x-title")).toBe("Atomic Agent");
-    expect(sent.get("http-referer")).toBe("https://atomicagent.io");
+    expect(sent.get("x-title")).toBe("Forgeworks AI");
+    expect(sent.get("http-referer")).toBe("https://forgeworks.ai");
   });
 });

@@ -47,11 +47,11 @@ describe("LinearApi.viewer", () => {
   it("returns the key's user", async () => {
     const f = fakeFetch((b) => {
       expect(b.query).toContain("viewer { id name }");
-      return ok({ viewer: { id: "u-bot", name: "Atomic Agent" } });
+      return ok({ viewer: { id: "u-bot", name: "Forgeworks AI" } });
     });
     expect(await new LinearApi({ apiKey: "k", fetchImpl: f as unknown as typeof fetch }).viewer()).toEqual({
       id: "u-bot",
-      name: "Atomic Agent",
+      name: "Forgeworks AI",
     });
   });
 

@@ -16,7 +16,7 @@ describe("/api/commands (ATO-2441)", () => {
 
   it("lists own commands and says how many project ones wait for trust", async () => {
     put(join(harness.stateDir, "commands", "review.md"), "---\ndescription: Review the diff\n---\nReview\n!`git diff`\n");
-    put(join(harness.workingDir, ".atomic-agent", "commands", "deploy.md"), "Deploy\n");
+    put(join(harness.workingDir, ".forgeworks-ai", "commands", "deploy.md"), "Deploy\n");
     const response = await fetch(`${harness.baseUrl}/api/commands`);
     expect(response.status).toBe(200);
     const body = (await response.json()) as { commands: Array<Record<string, unknown>>; hiddenProjectCommands: number };

@@ -47,7 +47,7 @@ describe("skill history / restore / curate", () => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-skill-history-"));
     globalSkillsDir = join(stateDir, "skills");
     mkdirSync(globalSkillsDir, { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdout = "";
     stderr = "";
@@ -63,7 +63,7 @@ describe("skill history / restore / curate", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -133,7 +133,7 @@ describe("skill history / restore / curate", () => {
     stdout = "";
     expect(await skillCommand(["learned"])).toBe(0);
     expect(stdout).toMatch(/c0ffee .* new skill sync-with-delete: stale files stayed/);
-    expect(stdout).toContain("atomic-agent skill learned undo <id>");
+    expect(stdout).toContain("forgeworks-ai skill learned undo <id>");
 
     expect(await skillCommand(["learned", "undo", "c0ffee"])).toBe(0);
     expect(existsSync(join(globalSkillsDir, "sync-with-delete"))).toBe(false);
@@ -168,7 +168,7 @@ describe("skill history / restore / curate", () => {
     expect(await skillCommand(["learned"])).toBe(0);
     expect(stdout).toContain(`${draft.id}`);
     expect(stdout).toContain("(Pending review)");
-    expect(stdout).toContain("atomic-agent skill learned approve <id>");
+    expect(stdout).toContain("forgeworks-ai skill learned approve <id>");
 
     stdout = "";
     expect(await skillCommand(["list", "--json"])).toBe(0);
@@ -181,7 +181,7 @@ describe("skill history / restore / curate", () => {
     // The person sees the drafts (on stderr), with the id and how to read one.
     expect(stderr).toContain("Pending review (2 learned skill drafts");
     expect(stderr).toContain(`${draft.id}  new skill changelog-notes: changelog steps`);
-    expect(stderr).toContain(`review: atomic-agent skill learned show ${draft.id}`);
+    expect(stderr).toContain(`review: forgeworks-ai skill learned show ${draft.id}`);
     expect(stderr).not.toContain("\t");
     expect(stdout).not.toContain(draft.id);
     expect(desktopSkillList(stdout).ok).toBe(true);

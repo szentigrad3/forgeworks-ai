@@ -1,4 +1,4 @@
-import { usesExternalCliAuth, type AtomicAgentConfig } from "../config/index.js";
+import { usesExternalCliAuth, type ForgeworksAIConfig } from "../config/index.js";
 import {
   isModelDownloaded,
   listLocalModels,
@@ -28,7 +28,7 @@ export interface SlowFirstTokenHint {
 /** A lighter model must be at most this share of the current one's size. */
 export const LIGHTER_SIZE_RATIO = 0.6;
 
-export type HintConfig = Pick<AtomicAgentConfig, "llm" | "localModels" | "paths">;
+export type HintConfig = Pick<ForgeworksAIConfig, "llm" | "localModels" | "paths">;
 
 /**
  * The hint for the active route, or `null` when the turn is not on a local
@@ -66,7 +66,7 @@ export function buildSlowFirstTokenHint(
 }
 
 /** The active text provider is a llama-server link (no `llm` block means the local one). */
-export function runsOnLocalModel(cfg: Pick<AtomicAgentConfig, "llm">): boolean {
+export function runsOnLocalModel(cfg: Pick<ForgeworksAIConfig, "llm">): boolean {
   const llm = cfg.llm;
   if (llm === undefined) return true;
   const entry = llm.providers.find((p) => p.id === llm.activeTextProvider);
@@ -90,7 +90,7 @@ function pickLighter(
     .sort((a, b) => b.fileSizeGb - a.fileSizeGb)[0];
 }
 
-function hasCloudProvider(cfg: Pick<AtomicAgentConfig, "llm">): boolean {
+function hasCloudProvider(cfg: Pick<ForgeworksAIConfig, "llm">): boolean {
   const providers = cfg.llm?.providers ?? [];
   return providers.some((entry) => {
     if (entry.kind === "llama-server") return false;

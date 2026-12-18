@@ -7,7 +7,7 @@ import {
 } from "../local-llm/catalog/model-sampling-sets.js";
 
 /**
- * What `atomic-agent models sampling <id>` reports (ATO-2482); the
+ * What `forgeworks-ai models sampling <id>` reports (ATO-2482); the
  * desktop reads the same object from `--json`.
  */
 export interface SamplingReport {
@@ -73,8 +73,8 @@ export function formatSamplingReport(report: SamplingReport): string {
   }
   lines.push(
     report.source === "custom"
-      ? `Back to the model's default: atomic-agent models sampling ${report.id} --reset`
-      : `Set your own: atomic-agent models sampling ${report.id} --temperature 0.7`,
+      ? `Back to the model's default: forgeworks-ai models sampling ${report.id} --reset`
+      : `Set your own: forgeworks-ai models sampling ${report.id} --temperature 0.7`,
   );
   return `${lines.join("\n")}\n`;
 }

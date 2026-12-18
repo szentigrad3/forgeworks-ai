@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { getGlobalDispatcher } from "undici";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import {
   agentProxyFrom,
   chromeProxyArgs,
@@ -83,7 +83,7 @@ describe("chromeProxyArgs", () => {
 
 describe("installTransportDeadlines with network.proxy", () => {
   const withProxy = (url: string | null) =>
-    ({ network: { offline: false, proxy: { url, noProxy: [] } } }) as unknown as AtomicAgentConfig;
+    ({ network: { offline: false, proxy: { url, noProxy: [] } } }) as unknown as ForgeworksAIConfig;
 
   it("routes fetch through the user's proxy and drops it again", () => {
     installTransportDeadlines(withProxy("http://10.0.0.2:3128"));

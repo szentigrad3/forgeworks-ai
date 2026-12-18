@@ -91,7 +91,7 @@ describe("describeLlamaHealthFailure", () => {
       }),
       "http://127.0.0.1:8080",
     );
-    expect(line).toContain("ATOMIC_AGENT_LLAMA_API_KEY");
+    expect(line).toContain("FORGEWORKS_LLAMA_API_KEY");
     expect(line).toContain("llama-server.key");
     expect(line).toContain("http 401");
   });
@@ -107,7 +107,7 @@ describe("describeLlamaHealthFailure", () => {
     expect(line).toContain("Local models");
     expect(line).toContain("restart the app");
     expect(line).not.toContain("llama-server.key");
-    expect(line).not.toContain("ATOMIC_AGENT_LLAMA_API_KEY");
+    expect(line).not.toContain("FORGEWORKS_LLAMA_API_KEY");
     expect(line).not.toContain("--api-key");
     expect(line).not.toContain("—");
   });
@@ -116,7 +116,7 @@ describe("describeLlamaHealthFailure", () => {
     const auth = result({ kind: "llama-auth", status: 401, error: "http 401" });
     for (const url of ["http://127.0.0.1:8080", "http://192.168.1.5:19091"]) {
       const line = describeLlamaHealthFailure(auth, url, [19091]);
-      expect(line).toContain("ATOMIC_AGENT_LLAMA_API_KEY");
+      expect(line).toContain("FORGEWORKS_LLAMA_API_KEY");
       expect(line).toContain("llama-server.key");
     }
   });

@@ -29,7 +29,7 @@ describe("requireFsApproval and the project's saved rules", () => {
   }
 
   it("treats a write of the project rules file as trust_config", async () => {
-    expect(await categoryOfWrite(join(dir, ".atomic-agent", "approval-rules.json"))).toBe("trust_config");
+    expect(await categoryOfWrite(join(dir, ".forgeworks-ai", "approval-rules.json"))).toBe("trust_config");
   });
 
   it("leaves other workspace files alone", async () => {

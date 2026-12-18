@@ -8,7 +8,7 @@ import type { ClaudeCodeMcpServer } from "./claude-code-source.js";
  * `McpServerConfig`, or explain why it cannot be.
  *
  * Claude Code's dialect is the common client shortcut — `type` +
- * `command`/`url` at the top level — where atomic-agent's canonical
+ * `command`/`url` at the top level — where forgeworks-ai's canonical
  * shape is a `transport: { kind, … }` envelope. The mapper builds a
  * clean candidate from the keys it understands and runs it through the
  * canonical validator, so nothing unvalidated can reach the config file.

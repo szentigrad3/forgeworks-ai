@@ -1,7 +1,7 @@
 import { HEADLESS_WINDOW_SIZE } from "./web-identity.js";
 
 /**
- * Build the Chrome command-line flags used when atomic-agent spawns a
+ * Build the Chrome command-line flags used when forgeworks-ai spawns a
  * Chromium-family browser itself (rather than attaching to one the user
  * already started).
  *

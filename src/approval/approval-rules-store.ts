@@ -25,7 +25,7 @@ import {
 export const APPROVAL_RULES_FILE_NAME = "approval-rules.json";
 
 /** Folder inside a project that holds its rules file. */
-export const PROJECT_RULES_DIR_NAME = ".atomic-agent";
+export const PROJECT_RULES_DIR_NAME = ".forgeworks-ai";
 
 export function getApprovalRulesPath(stateDir: string): string {
   return join(stateDir, APPROVAL_RULES_FILE_NAME);
@@ -46,7 +46,7 @@ export interface ApprovalRulesSource {
   add(rule: NewApprovalRule): ApprovalRule;
   /** Remove a global rule by id; false when there is none. */
   remove(id: string): boolean;
-  /** Ask / deny rules of `<workdir>/.atomic-agent/approval-rules.json`. */
+  /** Ask / deny rules of `<workdir>/.forgeworks-ai/approval-rules.json`. */
   projectRules?(workdir: string): readonly ApprovalRule[];
   /** The form a working directory is matched and stored in (realpath). */
   canonicalDir?(dir: string): string;

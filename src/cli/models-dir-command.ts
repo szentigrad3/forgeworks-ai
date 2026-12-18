@@ -23,7 +23,7 @@ import {
 } from "../local-llm/index.js";
 
 /**
- * `atomic-agent models dir [<path> | --reset] [--json]` (ATO-2106): where
+ * `forgeworks-ai models dir [<path> | --reset] [--json]` (ATO-2106): where
  * the downloaded models live, and moving them somewhere else, such as an
  * external disk. Same shape as LM Studio's "Models Directory: Change",
  * which moves the files and then points the app at the new folder.
@@ -62,15 +62,15 @@ export function expandModelsDirArg(raw: string): string {
 async function defaultBusyReason(dataDir: string): Promise<string | null> {
   const cfg = getConfig();
   if (chatStartPending(dataDir)) {
-    return "a local model is starting; wait for it, stop it (atomic-agent models stop), then try again";
+    return "a local model is starting; wait for it, stop it (forgeworks-ai models stop), then try again";
   }
   if (listDownloadJobs(dataDir).some(isDownloadJobLive)) {
-    return "a model download is running; pause or cancel it first (atomic-agent models downloads)";
+    return "a model download is running; pause or cancel it first (forgeworks-ai models downloads)";
   }
   const chat = await getDaemonStatus(dataDir, cfg.localModels.managed.port).catch(() => null);
   const embedding = await getEmbeddingDaemonStatus(dataDir, cfg.localModels.embeddings.port).catch(() => null);
   if (chat?.running || embedding?.running) {
-    return "a local model is running; stop it first (atomic-agent models stop)";
+    return "a local model is running; stop it first (forgeworks-ai models stop)";
   }
   return null;
 }

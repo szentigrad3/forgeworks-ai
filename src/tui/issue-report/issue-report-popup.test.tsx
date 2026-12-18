@@ -68,7 +68,7 @@ describe("IssueReportPopup", () => {
     expect(frame).toContain("SEND THIS REPORT?");
     expect(frame).toContain("Turn failed [tool]: x");
     expect(frame).toContain("Logs, scrubbed");
-    expect(frame).toContain("AtomicBot-ai/atomic-agent");
+    expect(frame).toContain("szentigrad3/forgeworks-ai");
     expect(frame).toContain("issue body + 2 comments");
     expect(frame).toContain("/tmp/r.zip (2.0 KB)");
     expect(frame).toContain("Not inline (too large): Trace abc");

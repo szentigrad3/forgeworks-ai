@@ -11,7 +11,7 @@ import {
  * The id support asks for to find a person in PostHog and Sentry
  * (ATO-1466): the machine-wide install id when the shared file holds
  * one, else this state dir's own `analytics.json` id. Read-only: it
- * never mints or writes an id, so `atag id`, `atag doctor` and a bug
+ * never mints or writes an id, so `fai id`, `fai doctor` and a bug
  * report can show it with analytics off as well (the operator copies it
  * by hand; nothing is sent). `null` when neither file holds a valid id.
  */

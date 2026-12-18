@@ -62,7 +62,7 @@ export function createCapabilitiesHandler(): HttpHandler {
     // the agent could never be asked to use.
     const offered = new Set(runtime.toolDescriptors.map((d) => d.name));
     sendJson(res, 200, {
-      runtime: "atomic-agent",
+      runtime: "forgeworks-ai",
       capabilities: workspace ? { ...runtime.capabilities, workingDir: workspace.workingDir } : runtime.capabilities,
       paths: {
         stateDir: runtime.config.paths.stateDir,

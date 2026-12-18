@@ -24,7 +24,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 describe("listUserCommands", () => {
   it("loads profile and project commands, nested folders as name:sub", () => {
     put(join(opts.stateDir, "commands", "commit.md"), "---\ndescription: Commit staged work\nargument-hint: <message>\n---\nCommit with $ARGUMENTS\n");
-    put(join(opts.workingDir, ".atomic-agent", "commands", "team", "Review.md"), "# Review the diff\nReview $1\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "team", "Review.md"), "# Review the diff\nReview $1\n");
     put(join(opts.workingDir, ".claude", "commands", "release.md"), "Cut a release\n");
     const { commands, diagnostics } = listUserCommands(opts);
     expect(diagnostics).toEqual([]);
@@ -37,19 +37,19 @@ describe("listUserCommands", () => {
 
   it("hides project commands that were not trusted", () => {
     put(join(opts.stateDir, "commands", "commit.md"), "Commit\n");
-    put(join(opts.workingDir, ".atomic-agent", "commands", "review.md"), "Review\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "review.md"), "Review\n");
     const none = { ...opts, isProjectCommandTrusted: () => false };
     const listed = listUserCommands(none);
     expect(listed.commands.map(c => c.name)).toEqual(["commit"]);
     expect(listed.problems).toEqual([
-      { file: join(opts.workingDir, ".atomic-agent", "commands", "review.md"), reason: "not trusted yet", skipped: true },
+      { file: join(opts.workingDir, ".forgeworks-ai", "commands", "review.md"), reason: "not trusted yet", skipped: true },
     ]);
     expect(renderUserCommand(none, "review", "")).toBeNull();
   });
 
   /* ATO-2531: trust is per command file and per text, not for the whole folder. */
   it("loads only the project commands whose exact text was trusted", () => {
-    const review = join(opts.workingDir, ".atomic-agent", "commands", "review.md");
+    const review = join(opts.workingDir, ".forgeworks-ai", "commands", "review.md");
     put(review, "Review\n");
     put(join(opts.workingDir, ".claude", "commands", "deploy.md"), "Deploy to prod\n");
     const trusted = new Set([projectCommandKey(opts.workingDir, review, "Review\n")]);
@@ -65,23 +65,23 @@ describe("listUserCommands", () => {
 
   it("lets a profile command keep its name when the project one is not trusted", () => {
     put(join(opts.stateDir, "commands", "review.md"), "Profile review\n");
-    put(join(opts.workingDir, ".atomic-agent", "commands", "review.md"), "Project review\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "review.md"), "Project review\n");
     const none = { ...opts, isProjectCommandTrusted: () => false };
     expect(renderUserCommand(none, "review", "")?.text).toBe("Profile review");
   });
 
   it("lists every project command file as a trust key, with forward slashes", () => {
-    put(join(opts.workingDir, ".atomic-agent", "commands", "team", "review.md"), "Review\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "team", "review.md"), "Review\n");
     put(join(opts.workingDir, ".claude", "commands", "review.md"), "Other review\n");
     put(join(opts.stateDir, "commands", "commit.md"), "Commit\n");
     const keys = listProjectCommandTrustKeys(opts.workingDir, opts.stateDir);
-    expect(keys.map(k => k.replace(/#[0-9a-f]{16}$/, ""))).toEqual([".atomic-agent/commands/team/review.md", ".claude/commands/review.md"]);
+    expect(keys.map(k => k.replace(/#[0-9a-f]{16}$/, ""))).toEqual([".forgeworks-ai/commands/team/review.md", ".claude/commands/review.md"]);
     expect(keys.every(k => /#[0-9a-f]{16}$/.test(k))).toBe(true);
   });
 
   it("lets a project command win over a profile command with the same name", () => {
     put(join(opts.stateDir, "commands", "review.md"), "Profile review\n");
-    put(join(opts.workingDir, ".atomic-agent", "commands", "review.md"), "Project review\n");
+    put(join(opts.workingDir, ".forgeworks-ai", "commands", "review.md"), "Project review\n");
     const { commands } = listUserCommands(opts);
     expect(commands).toHaveLength(1);
     expect(commands[0]).toMatchObject({ name: "review", source: "project" });
@@ -143,9 +143,9 @@ describe("listUserCommands", () => {
   });
 
   it("does not list the profile folder twice when the working folder is the home of the state folder", () => {
-    const home = { ...opts, workingDir: root, stateDir: join(root, ".atomic-agent") };
+    const home = { ...opts, workingDir: root, stateDir: join(root, ".forgeworks-ai") };
     expect(userCommandDirs(home).map(d => d.source)).toEqual(["project", "profile"]);
-    expect(userCommandDirs(home).filter(d => d.dir === join(root, ".atomic-agent", "commands"))).toHaveLength(1);
+    expect(userCommandDirs(home).filter(d => d.dir === join(root, ".forgeworks-ai", "commands"))).toHaveLength(1);
   });
 });
 

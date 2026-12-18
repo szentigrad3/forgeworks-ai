@@ -8,7 +8,7 @@
  * headless. On macOS with no explicit browser setting the
  * Playwright-managed Chromium goes first: launching the system Google
  * Chrome from the agent can wake Chrome's updater, which macOS then
- * blames on Atomic Agent ("prevented from modifying apps", ATO-238).
+ * blames on Forgeworks AI ("prevented from modifying apps", ATO-238).
  * When none launches the run fails with `no browser available: …`.
  * It never passes for want of a browser.
  */
@@ -17,7 +17,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Browser, Page } from "playwright-core";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { loadPlaywrightCore } from "../../native/load-playwright-core.js";
 import { findChromeExecutable } from "../browser/find-chrome-executable.js";
 import {
@@ -65,7 +65,7 @@ function firstLine(err: unknown): string {
  * `channel`, the Playwright-managed Chromium is tried before the host's.
  */
 export function defaultBrowserLauncher(
-  config: Pick<AtomicAgentConfig, "browser">,
+  config: Pick<ForgeworksAIConfig, "browser">,
   deps: BrowserLauncherDeps = {},
 ): BrowserLauncher {
   const platform = deps.platform ?? process.platform;

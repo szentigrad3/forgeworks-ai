@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { registerBuiltInProviderKinds } from "../registry/register-built-in-providers.js";
 import { getProviderFactory } from "../registry/provider-types.js";
 import type { LlmProvider } from "../llm-provider.js";
@@ -55,7 +55,7 @@ async function compatProvider(
   if (!factory) throw new Error("openai-compatible kind is not registered");
   vi.stubGlobal("fetch", fetchImpl);
   return factory({
-    config: {} as AtomicAgentConfig,
+    config: {} as ForgeworksAIConfig,
     entry: {
       id: "perplexity",
       kind: "openai-compatible",

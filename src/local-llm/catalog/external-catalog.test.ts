@@ -164,17 +164,17 @@ describe("loading and refreshing", () => {
 });
 
 describe("externalCatalogUrl", () => {
-  it("defaults to our own hosted catalog on atomicagent.io", () => {
-    expect(DEFAULT_EXTERNAL_CATALOG_URL).toBe("https://atomicagent.io/models-catalog.json");
+  it("defaults to our own hosted catalog on forgeworks.ai", () => {
+    expect(DEFAULT_EXTERNAL_CATALOG_URL).toBe("https://forgeworks.ai/models-catalog.json");
     expect(externalCatalogUrl({})).toBe(DEFAULT_EXTERNAL_CATALOG_URL);
-    expect(externalCatalogUrl({ ATOMIC_AGENT_MODEL_CATALOG_URL: "  " })).toBe(DEFAULT_EXTERNAL_CATALOG_URL);
+    expect(externalCatalogUrl({ FORGEWORKS_MODEL_CATALOG_URL: "  " })).toBe(DEFAULT_EXTERNAL_CATALOG_URL);
   });
 
   it("lets the env var override it, https only", () => {
-    expect(externalCatalogUrl({ ATOMIC_AGENT_MODEL_CATALOG_URL: "https://x.test/c.json" })).toBe(
+    expect(externalCatalogUrl({ FORGEWORKS_MODEL_CATALOG_URL: "https://x.test/c.json" })).toBe(
       "https://x.test/c.json",
     );
-    expect(externalCatalogUrl({ ATOMIC_AGENT_MODEL_CATALOG_URL: "http://x.test/c.json" })).toBeNull();
+    expect(externalCatalogUrl({ FORGEWORKS_MODEL_CATALOG_URL: "http://x.test/c.json" })).toBeNull();
   });
 });
 

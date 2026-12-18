@@ -25,7 +25,7 @@ import { isNonChatModelId } from "../llm/provider/non-chat-model-id.js";
 export { isNonChatModelId };
 
 /**
- * `atomic-agent models search <query>` — the cloud half of `models`.
+ * `forgeworks-ai models search <query>` — the cloud half of `models`.
  *
  * The rest of this command group manages local GGUF weights. Cloud
  * models were only ever searchable from inside the TUI, which is no

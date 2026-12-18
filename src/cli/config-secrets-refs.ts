@@ -6,7 +6,7 @@ import { parseDotenvText } from "../config/load-dotenv.js";
 import { SECRET_SOURCES_FILE, looksLikeSecretRef, readSecretSources } from "../config/secret-refs.js";
 
 /**
- * `atomic-agent config secrets refs` (ATO-2756): which saved keys are
+ * `forgeworks-ai config secrets refs` (ATO-2756): which saved keys are
  * written as secret references (ATO-2339) and which `{{secret:NAME}}`
  * names tools may use (`toolSecrets` of `secret-sources.json`, ATO-476),
  * so the user does not have to open the files to find out. Read-only.
@@ -59,7 +59,7 @@ export function printSecretRefs(stateDir: string): number {
   } else {
     lines.push(
       "No saved key is written as a reference.",
-      "  To keep a key in 1Password: atomic-agent config secrets set NAME, then paste op://vault/item/field",
+      "  To keep a key in 1Password: forgeworks-ai config secrets set NAME, then paste op://vault/item/field",
     );
   }
   if (unreadable.length > 0) {

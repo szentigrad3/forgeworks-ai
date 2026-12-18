@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { byteEstimateCounter } from "../llm/token-counter.js";
 import { createCompactionTokenCounter } from "./compaction-token-counter.js";
 
-function config(url = "http://127.0.0.1:18080"): AtomicAgentConfig {
+function config(url = "http://127.0.0.1:18080"): ForgeworksAIConfig {
   return {
     llm: { activeTextProvider: "box", activeEmbeddingProvider: "box", toolTransport: "auto",
       providers: [{ id: "box", kind: "llama-server", url, apiKey: "entry-key" }, { id: "cloud", kind: "openai-compatible", baseUrl: "https://api.example.com/v1" }] },
     localModels: { url: "http://127.0.0.1:8080", apiKey: null, managed: { modelId: "qwen" } },
     paths: {},
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 describe("createCompactionTokenCounter (ATO-656)", () => {
-  beforeEach(() => { vi.stubEnv("ATOMIC_AGENT_LLAMA_API_KEY", ""); });
+  beforeEach(() => { vi.stubEnv("FORGEWORKS_LLAMA_API_KEY", ""); });
   afterEach(() => { vi.unstubAllEnvs(); });
 
   it("gives a cloud route the byte estimate and makes no request", async () => {

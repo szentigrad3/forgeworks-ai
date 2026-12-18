@@ -55,11 +55,11 @@ function parseIntEnv(raw: string | undefined): number | undefined {
 }
 
 const ENV_TEMPERATURE = parseFloatEnv(
-  process.env.ATOMIC_AGENT_LLAMA_TEMPERATURE,
+  process.env.FORGEWORKS_LLAMA_TEMPERATURE,
 );
-const ENV_TOP_P = parseFloatEnv(process.env.ATOMIC_AGENT_LLAMA_TOP_P);
-const ENV_TOP_K = parseIntEnv(process.env.ATOMIC_AGENT_LLAMA_TOP_K);
-const ENV_SEED = parseIntEnv(process.env.ATOMIC_AGENT_LLAMA_SEED);
+const ENV_TOP_P = parseFloatEnv(process.env.FORGEWORKS_LLAMA_TOP_P);
+const ENV_TOP_K = parseIntEnv(process.env.FORGEWORKS_LLAMA_TOP_K);
+const ENV_SEED = parseIntEnv(process.env.FORGEWORKS_LLAMA_SEED);
 
 /**
  * Which of our own deadlines fired.
@@ -1829,7 +1829,7 @@ export class LlamaServerClient {
       return new LlamaServerError(
         `llama-server sent no first token within ${this.firstTokenTimeoutMs}ms${blind} — ` +
           `it may still be evaluating the prompt or queued behind other requests; ` +
-          `raise ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS (localModels.firstTokenTimeoutMs), ` +
+          `raise FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS (localModels.firstTokenTimeoutMs), ` +
           `run fewer local workers at once, or shorten the prompt/context if it is too large for this machine to evaluate in time`,
         null,
         url,
@@ -1884,7 +1884,7 @@ export class LlamaServerClient {
       return new LlamaServerError(
         `llama-server streamed for longer than streamTotalTimeoutMs (${this.streamTotalTimeoutMs}ms) without finishing — ` +
           `data kept arriving, so this is the absolute cap on one streaming reply, not a stall; ` +
-          `raise localModels.streamTotalTimeoutMs (ATOMIC_AGENT_LLAMA_STREAM_TOTAL_TIMEOUT_MS) ` +
+          `raise localModels.streamTotalTimeoutMs (FORGEWORKS_LLAMA_STREAM_TOTAL_TIMEOUT_MS) ` +
           `or lower completionMaxTokens`,
         null,
         url,
@@ -2360,10 +2360,10 @@ export function keyRefusedError(
     ? `${FOREIGN_KEY_REFUSAL_MESSAGE} ${FOREIGN_KEY_REFUSAL_ADVICE}`
     : keySent
     ? "The local model server refused the agent's key. " +
-      "For the model the agent runs, restart it (atomic-agent models stop, then atomic-agent models start); " +
-      "for your own server, check localModels.apiKey or ATOMIC_AGENT_LLAMA_API_KEY."
+      "For the model the agent runs, restart it (forgeworks-ai models stop, then forgeworks-ai models start); " +
+      "for your own server, check localModels.apiKey or FORGEWORKS_LLAMA_API_KEY."
     : "The local model server needs an API key and the agent has none for it. " +
-      "Set ATOMIC_AGENT_LLAMA_API_KEY (or localModels.apiKey) to the key the server was started with.";
+      "Set FORGEWORKS_LLAMA_API_KEY (or localModels.apiKey) to the key the server was started with.";
   return new LlamaServerError(
     `${err.message}. ${advice}`,
     401,

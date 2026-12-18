@@ -8,7 +8,7 @@ import { readSecretSources, SECRET_SOURCES_FILE, type SecretSources } from "../c
 import type { DoctorContext, DoctorFinding } from "./doctor-checks.js";
 
 /**
- * `atag doctor` for secret references (ATO-2530): each saved key written
+ * `fai doctor` for secret references (ATO-2530): each saved key written
  * as `op://…`, `bw://…`, `vault://…` or `cmd://…` is resolved (from the
  * process cache when the agent already did at start, so a password
  * manager is asked at most once), and `secret-sources.json` is checked.
@@ -56,7 +56,7 @@ export function createSecretRefsCheck(deps: SecretRefDoctorDeps = {}): (ctx: Doc
         out.push({
           check: "secret-refs",
           status: "fail",
-          message: `${messageOf(err)} (saved as a reference to ${from}; sign in there, then run atag doctor again)`,
+          message: `${messageOf(err)} (saved as a reference to ${from}; sign in there, then run fai doctor again)`,
         });
       }
     }

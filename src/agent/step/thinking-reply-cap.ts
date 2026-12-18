@@ -13,7 +13,7 @@ import { createLocalModelsDefaults } from "../../config/local-models/local-model
  * So a thinking profile on a local grammar link runs under
  * `THINKING_REPLY_CAP` instead — only while the cap is the untouched
  * default. A cap the operator wrote into the config, or set through
- * `ATOMIC_AGENT_LLAMA_MAX_TOKENS` (which wins over the file, ATO-922), is
+ * `FORGEWORKS_LLAMA_MAX_TOKENS` (which wins over the file, ATO-922), is
  * theirs and stays. A step that already carries its own cap (a
  * truncation retry, a fusion worker's ceiling) keeps it too.
  *
@@ -24,7 +24,7 @@ import { createLocalModelsDefaults } from "../../config/local-models/local-model
 export const THINKING_REPLY_CAP = 32_768;
 
 /** The env override of the local reply cap (ATO-922): when set, the operator chose. */
-export const LOCAL_REPLY_CAP_ENV = "ATOMIC_AGENT_LLAMA_MAX_TOKENS";
+export const LOCAL_REPLY_CAP_ENV = "FORGEWORKS_LLAMA_MAX_TOKENS";
 
 /** Room kept between a lifted cap and a known window, for token-estimate drift. */
 const WINDOW_HEADROOM_TOKENS = 512;
@@ -41,7 +41,7 @@ export interface ThinkingReplyCapInput {
   configuredCap: number;
   /** The step carries its own cap (`maxTokens` / `maxOutputTokens`). */
   stepCapSet: boolean;
-  /** `ATOMIC_AGENT_LLAMA_MAX_TOKENS` is set. */
+  /** `FORGEWORKS_LLAMA_MAX_TOKENS` is set. */
   envCapSet: boolean;
   /** The window the runtime believes in, when it knows one. */
   contextWindow: number | null;

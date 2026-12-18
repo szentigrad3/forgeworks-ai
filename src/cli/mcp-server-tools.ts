@@ -1,5 +1,5 @@
 /**
- * Which of the agent's own tools `atomic-agent mcp-server` exposes
+ * Which of the agent's own tools `forgeworks-ai mcp-server` exposes
  * (ATO-549), built from the same tool builders the runtime registers.
  *
  * Read-only by default. `--allow-write` adds the two memory writes and
@@ -181,7 +181,7 @@ export function buildSkillsListTool(registry: SkillRegistry): ToolDefinition {
   return {
     name: SKILLS_LIST_TOOL,
     description:
-      "List the installed, enabled Atomic Agent skills (name, description, source). Open one with skill_view.",
+      "List the installed, enabled Forgeworks AI skills (name, description, source). Open one with skill_view.",
     readonly: true,
     async run() {
       const skills = registry.list();

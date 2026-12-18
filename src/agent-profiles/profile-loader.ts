@@ -23,7 +23,7 @@ import { BUILTIN_AGENT_PROFILES } from "./builtin-profiles.js";
  * what its `review` should check. That needs the operator's yes for that
  * file; an untrusted one is never read, so the user's copy applies. A
  * project's files are read
- * from `.atomic-agent/agents/` and then `.claude/agents/` (Claude Code's
+ * from `.forgeworks-ai/agents/` and then `.claude/agents/` (Claude Code's
  * folder, so a repo set up for it works as is), and only after the
  * operator trusted that file for this folder: each file is an item of
  * the folder's trust question, keyed by its workspace-relative path like
@@ -37,7 +37,7 @@ import { BUILTIN_AGENT_PROFILES } from "./builtin-profiles.js";
  * the other sources. Discovery problems are diagnostics, never errors.
  */
 export const USER_AGENT_DIR_NAME = "agents";
-export const PROJECT_AGENT_DIRS: readonly string[] = [".atomic-agent/agents", ".claude/agents"];
+export const PROJECT_AGENT_DIRS: readonly string[] = [".forgeworks-ai/agents", ".claude/agents"];
 /** Files read per folder; a folder with more is cut there with a diagnostic. */
 export const MAX_PROFILES_PER_DIR = 128;
 /** Where a settings profile lives, for diagnostics: it has no file. */
@@ -188,7 +188,7 @@ export function loadAgentProfiles(options: AgentProfileLoadOptions): AgentProfil
   };
 
   // Project profiles: only files this folder's operator trusted. Opened
-  // in the home folder, `.atomic-agent/agents` IS the user's folder: it
+  // in the home folder, `.forgeworks-ai/agents` IS the user's folder: it
   // is read below as the user's, not asked about as a project's.
   const userRoot = resolvedUserDir(options.stateDir);
   let root: string | null = null;

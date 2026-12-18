@@ -249,7 +249,7 @@ const APP_FOLDER_NAMES = new Set([
   "Pi",
   "Oh My Pi",
   "Claude",
-  "Atomic Agent",
+  "Forgeworks AI",
 ]);
 
 export function projectsFilePath(stateDir: string): string {
@@ -895,7 +895,7 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-// --- another Atomic Agent folder's own projects and folders ------------------
+// --- another Forgeworks AI folder's own projects and folders ------------------
 
 export interface MergeGroupingInput {
   source: { projects: ImportProjectsFile; folders: ImportFoldersFile };
@@ -908,7 +908,7 @@ export interface MergeGroupingInput {
 }
 
 /**
- * The "Atomic Agent" source (another state dir, like a browser's "import
+ * The "Forgeworks AI" source (another state dir, like a browser's "import
  * from another profile"): its projects and chat folders come over as they
  * were, not re-derived. Pure; inputs are not mutated.
  *

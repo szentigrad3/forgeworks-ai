@@ -64,7 +64,7 @@ export const INCREMENTAL_RENDERING = false;
  * `INCREMENTAL_RENDERING` says. Exists for the session-swap measurement
  * above; not a user setting, and read nowhere else.
  */
-export const INCREMENTAL_RENDERING_ENV = "ATOMIC_AGENT_INK_INCREMENTAL";
+export const INCREMENTAL_RENDERING_ENV = "FORGEWORKS_INK_INCREMENTAL";
 
 export function incrementalRenderingEnabled(
   env: NodeJS.ProcessEnv = process.env,

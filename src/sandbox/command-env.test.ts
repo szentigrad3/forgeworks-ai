@@ -13,7 +13,7 @@ const AGENT_ENV: NodeJS.ProcessEnv = {
   NVM_DIR: "/home/op/.nvm",
   SSH_AUTH_SOCK: "/tmp/ssh-agent.sock",
   GNOME_KEYRING_CONTROL: "/run/user/1000/keyring",
-  ATOMIC_AGENT_STATE_DIR: "/home/op/.atomic-agent",
+  FORGEWORKS_STATE_DIR: "/home/op/.forgeworks-ai",
   OPENAI_API_KEY: "leak-openai",
   EXA_API_KEY: "leak-exa",
   TELEGRAM_BOT_TOKEN: "leak-telegram",
@@ -32,7 +32,7 @@ describe("buildCommandEnv (ATO-347)", () => {
       NVM_DIR: "/home/op/.nvm",
       SSH_AUTH_SOCK: "/tmp/ssh-agent.sock",
       GNOME_KEYRING_CONTROL: "/run/user/1000/keyring",
-      ATOMIC_AGENT_STATE_DIR: "/home/op/.atomic-agent",
+      FORGEWORKS_STATE_DIR: "/home/op/.forgeworks-ai",
     });
   });
 

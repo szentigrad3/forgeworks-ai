@@ -4,7 +4,7 @@
  *
  * Most of the agent's own secrets are found by name: `.env` is loaded
  * into `process.env` (`knownSecretsFromEnv`) and the config file holds
- * the rest (`runtimeKnownSecrets`). The key `atomic-agent serve` runs
+ * the rest (`runtimeKnownSecrets`). The key `forgeworks-ai serve` runs
  * with is neither when it came from `--api-key` or from the generated
  * `<stateDir>/serve-api.key`: a tool that printed it (`ps` showing a
  * launcher's command line, a log the agent reads back) would hand it to

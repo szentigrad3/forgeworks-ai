@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import { runWebSearchWithFallback } from "./search-orchestrator.js";
 import { createProviderCooldown } from "../transport/provider-cooldown.js";
 import { createSearchCache } from "../transport/search-cache.js";
@@ -22,8 +22,8 @@ const RESULT: WebSearchResult = {
 };
 
 function makeConfig(
-  overrides: Partial<AtomicAgentConfig["web"]["search"]> = {},
-): Pick<AtomicAgentConfig, "web"> {
+  overrides: Partial<ForgeworksAIConfig["web"]["search"]> = {},
+): Pick<ForgeworksAIConfig, "web"> {
   return {
     web: {
       search: {

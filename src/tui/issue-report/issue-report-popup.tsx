@@ -126,7 +126,7 @@ function bodyLines(report: IssueReportState, inner: number): Line[] {
         ),
         ...field(
           "To:",
-          "github.com/AtomicBot-ai/atomic-agent — a public issue, under your account",
+          "github.com/szentigrad3/forgeworks-ai — a public issue, under your account",
         ),
         ...field(
           "Inline:",

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { AgentRuntime } from "../../runtime/bootstrap.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { UserLlmProviderEntry } from "../../config/llm-config.js";
 import { loadConfig } from "../../config/load-config.js";
 import { createProvidersWizardState } from "./providers-wizard-state.js";
@@ -16,13 +16,13 @@ vi.mock("../../config/index.js", async (importOriginal) => {
   };
 });
 
-let currentConfig: AtomicAgentConfig;
+let currentConfig: ForgeworksAIConfig;
 
 /**
  * Load a complete config from the test setup's isolated state directory.
  * Pin the probe's parallel-call budget independently of environment defaults.
  */
-function completeConfigBaseline(): AtomicAgentConfig {
+function completeConfigBaseline(): ForgeworksAIConfig {
   const config = loadConfig();
   return {
     ...config,
@@ -30,7 +30,7 @@ function completeConfigBaseline(): AtomicAgentConfig {
   };
 }
 
-function configWithGemini(): AtomicAgentConfig {
+function configWithGemini(): ForgeworksAIConfig {
   return {
     ...completeConfigBaseline(),
     llm: {
@@ -314,7 +314,7 @@ describe("non-chat ids in a live openai-compatible list", () => {
     vi.unstubAllGlobals();
   });
 
-  function configWithGroq(): AtomicAgentConfig {
+  function configWithGroq(): ForgeworksAIConfig {
     return {
       ...completeConfigBaseline(),
       llm: {

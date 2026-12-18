@@ -25,7 +25,7 @@ import { SECRET_AUTOCOMPLETE_TOKENS } from "./redact-secret-fields.js";
  * or reload destroys that world, and the pins with it.
  */
 
-const WORLD_NAME = "atomic-agent-annotate";
+const WORLD_NAME = "forgeworks-ai-annotate";
 
 interface IsolatedWorld {
   session: CDPSession;

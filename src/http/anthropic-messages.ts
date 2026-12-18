@@ -33,7 +33,7 @@ import {
  * content is not lost. `model` is echoed; the agent's active model answers.
  */
 
-export const DEFAULT_ANTHROPIC_MODEL = "atomic-agent";
+export const DEFAULT_ANTHROPIC_MODEL = "forgeworks-ai";
 
 interface AnthropicBlock {
   type?: string;

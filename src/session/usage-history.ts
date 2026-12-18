@@ -13,7 +13,7 @@ export { readUsageHistory, readUsageHistoryForWrite } from "./usage-history-pars
 
 /**
  * Tokens and spend per day, across every session (ATO-2352): the data
- * behind `atomic-agent usage`, the TUI's `/usage` and `GET /api/usage`.
+ * behind `forgeworks-ai usage`, the TUI's `/usage` and `GET /api/usage`.
  * `daily-spend.json` keeps only today's dollars for the ceiling; this
  * file keeps the history, split by day, by model and by how the link
  * bills (a local server, a subscription plan, or a per-token cloud

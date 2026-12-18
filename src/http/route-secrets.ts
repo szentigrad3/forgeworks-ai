@@ -38,7 +38,7 @@ import { readJsonBody, sendError, sendJson, type HttpHandler } from "./request-c
  * cannot set `PATH` or `NODE_OPTIONS` for the next start, and only a
  * caller on this machine is served: keys belong to the machine they are
  * saved on, not to a client on the network (nor through the
- * `atag pair --remote` tunnel, ATO-2308: isLocalRequest).
+ * `fai pair --remote` tunnel, ATO-2308: isLocalRequest).
  */
 
 function refuseRemote(req: IncomingMessage, res: Parameters<HttpHandler>[1]): boolean {

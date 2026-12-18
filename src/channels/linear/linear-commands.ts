@@ -27,7 +27,7 @@ const WORDS: Readonly<Record<string, LinearCommand>> = {
 };
 
 export const LINEAR_HELP_TEXT = [
-  "**Atomic Agent on Linear**",
+  "**Forgeworks AI on Linear**",
   "Mention me in a comment and I work on the request; every issue is one conversation.",
   "- `@agent /status`: this issue's session and whether I am busy",
   "- `@agent /new`: start a fresh session on this issue (the current one is archived)",

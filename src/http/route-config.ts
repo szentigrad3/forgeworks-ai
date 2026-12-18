@@ -30,7 +30,7 @@ import {
  * creating a default file on first read if one does not yet exist.
  *
  * `sha256` is the hash of the bytes `config` was parsed from, from one
- * read (ATO-1022): the same pair `atomic-agent config get --with-sha256`
+ * read (ATO-1022): the same pair `forgeworks-ai config get --with-sha256`
  * prints, so `PUT /api/config` can compare-and-swap against it.
  */
 export function createGetConfigHandler(): HttpHandler {
@@ -44,7 +44,7 @@ export function createGetConfigHandler(): HttpHandler {
 
 /**
  * `PUT /api/config` — `{ config, expectSha256? }`: replace the whole user
- * config file, as `atomic-agent config set - [--expect-sha256 <hex>]` does
+ * config file, as `forgeworks-ai config set - [--expect-sha256 <hex>]` does
  * (src/cli/config-command.ts `setWholeFile`), without a process per write
  * (ATO-1022: the desktop spawned one for every read and write).
  *

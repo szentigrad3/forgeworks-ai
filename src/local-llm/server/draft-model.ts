@@ -89,7 +89,7 @@ export function resolveDraftCandidate(
   if (id === model.id) return { skip: `${id} cannot draft for itself` };
   const found = deps.lookup(id);
   if (!found.known) return { skip: `unknown draft model ${id}` };
-  if (found.path === null) return { skip: `draft model ${id} is not downloaded; run 'atomic-agent models pull ${id}'` };
+  if (found.path === null) return { skip: `draft model ${id} is not downloaded; run 'forgeworks-ai models pull ${id}'` };
   return { candidate: { id, path: found.path, sizeBytes: found.sizeBytes } };
 }
 
@@ -151,7 +151,7 @@ export interface DraftLaunchDecision {
   args: string[];
   /** The draft's catalog id or path, set only when it joins the launch. */
   draft?: string;
-  /** The `[atomic-agent] launch: draft: ...` text. */
+  /** The `[forgeworks-ai] launch: draft: ...` text. */
   reason: string;
 }
 
@@ -236,4 +236,4 @@ export function draftRetryOptions<T extends { draftModel?: DraftModelPreference;
 }
 
 export const DRAFT_RETRY_NOTE =
-  "[atomic-agent] launch: draft: the load with a draft model failed; retrying once without --model-draft\n";
+  "[forgeworks-ai] launch: draft: the load with a draft model failed; retrying once without --model-draft\n";

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildStreamEventHook } from "./openai-chat-completions.js";
 
 /**
- * ATO-2523: the subscription CLI that answered is older than Atomic Agent
+ * ATO-2523: the subscription CLI that answered is older than Forgeworks AI
  * supports. A host that opted into extensions gets one named frame with
  * the update commands and the chat sentence; the plain OpenAI stream
  * stays as it was.
@@ -26,7 +26,7 @@ describe("cli_outdated over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "sess-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     }) as never;
   const event = {
     type: "cli_outdated" as const,
@@ -53,7 +53,7 @@ describe("cli_outdated over SSE", () => {
           minimum: "0.122.0",
           update_commands: ["npm install -g @openai/codex@latest"],
           notice:
-            "Codex 0.121.0 is out of date: run `npm install -g @openai/codex@latest` (Atomic Agent needs 0.122.0 or newer).",
+            "Codex 0.121.0 is out of date: run `npm install -g @openai/codex@latest` (Forgeworks AI needs 0.122.0 or newer).",
         },
       },
     ]);

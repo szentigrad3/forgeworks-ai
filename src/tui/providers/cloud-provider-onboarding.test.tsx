@@ -15,7 +15,7 @@
 import { render } from "ink-testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { WizardVerifyGate } from "./verify-wizard-before-save.js";
 import { CloudProviderOnboarding } from "./cloud-provider-onboarding.js";
 import { KIND_ROW_ORDER } from "./providers-wizard-phases.js";
@@ -71,7 +71,7 @@ const currentConfig = {
     toolTransport: "auto",
     providers: [],
   },
-} as unknown as AtomicAgentConfig;
+} as unknown as ForgeworksAIConfig;
 
 const saveMock = vi.mocked(saveProviderWizardToConfig);
 

@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import type { WebSearchProviderName } from "../web-search-provider.js";
 
 /**
@@ -37,7 +37,7 @@ export interface MissingSearchKeyWarning {
  * disabled outright.
  */
 export function checkMissingSearchKey(input: {
-  config: Pick<AtomicAgentConfig, "web">;
+  config: Pick<ForgeworksAIConfig, "web">;
   env: NodeJS.ProcessEnv;
 }): MissingSearchKeyWarning | null {
   const search = input.config.web.search;

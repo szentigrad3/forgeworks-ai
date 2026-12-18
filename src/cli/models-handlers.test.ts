@@ -81,7 +81,7 @@ describe("runLocalModelsStart CPU-backend fallback", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-cpufb-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     // The fallback is Windows-only; the real eligibility gate must see
     // win32 or these tests would silently assert nothing.
     vi.spyOn(process, "platform", "get").mockReturnValue("win32");
@@ -109,7 +109,7 @@ describe("runLocalModelsStart CPU-backend fallback", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     setConfiguredBackendVariant("auto");
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -261,7 +261,7 @@ describe("runLocalModelsPull — projector failure after the weights", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-pull-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     stderrChunks = [];
@@ -280,7 +280,7 @@ describe("runLocalModelsPull — projector failure after the weights", () => {
     globalThis.fetch = previousFetch;
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 
@@ -327,7 +327,7 @@ describe("runLocalModelsPull — a GGUF added from disk", () => {
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-pull-local-"));
     userDir = mkdtempSync(join(tmpdir(), "atomic-models-pull-local-user-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stderrChunks = [];
     previousFetch = globalThis.fetch;
@@ -346,7 +346,7 @@ describe("runLocalModelsPull — a GGUF added from disk", () => {
     localLlm.setCustomLocalModels([]);
     rmSync(stateDir, { recursive: true, force: true });
     rmSync(userDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 
@@ -386,7 +386,7 @@ describe("runLocalModelsStartEmbedding", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-emb-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
@@ -405,7 +405,7 @@ describe("runLocalModelsStartEmbedding", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -483,7 +483,7 @@ describe("runLocalModelsStartEmbedding", () => {
     const stderr = vi.mocked(process.stderr.write);
     await expect(runLocalModelsStartEmbedding()).resolves.toBe(1);
     expect(localLlm.startEmbeddingDaemon).not.toHaveBeenCalled();
-    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain("atomic-agent models engine atomic-core");
+    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain("forgeworks-ai models engine atomic-core");
   });
 });
 
@@ -498,7 +498,7 @@ describe("runLocalModelsStop --chat-only", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-stop-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdoutChunks = [];
     vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
@@ -513,7 +513,7 @@ describe("runLocalModelsStop --chat-only", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -585,7 +585,7 @@ describe("runLocalModelsUpdate on Windows arm64 with no arm64 release", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-update-arm64-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process, "platform", "get").mockReturnValue("win32");
     vi.spyOn(process, "arch", "get").mockReturnValue("arm64");
     resetConfigCache();
@@ -635,7 +635,7 @@ describe("runLocalModelsUpdate on Windows arm64 with no arm64 release", () => {
     vi.restoreAllMocks();
     resetLatestReleaseCache();
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 
@@ -666,7 +666,7 @@ describe("runLocalModelsStart on a computer without an Atomic Core build", () =>
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-core-fallback-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stderrChunks = [];
     vi.spyOn(process.stdout, "write").mockReturnValue(true);
@@ -697,7 +697,7 @@ describe("runLocalModelsStart on a computer without an Atomic Core build", () =>
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -720,7 +720,7 @@ describe("runLocalModelsStart on a computer without an Atomic Core build", () =>
   it("keeps Atomic Core and its retry hint for a retryable failure", async () => {
     vi.mocked(localLlm.maybeAutoUpdateBackend).mockReset().mockResolvedValue({
       action: "update_failed",
-      error: "The Atomic Chat engine could not be downloaded: fetch failed. Retry with: atomic-agent models update (TUI: press R in Models).",
+      error: "The Atomic Chat engine could not be downloaded: fetch failed. Retry with: forgeworks-ai models update (TUI: press R in Models).",
       backendUsable: false,
       coreFailure: { stage: "download", reasonCode: "network", retryable: true, reason: "The Atomic Chat engine could not be downloaded: fetch failed." },
     });

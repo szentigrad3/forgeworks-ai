@@ -16,7 +16,7 @@ import { BROWSER_SHOT_MAX_BYTES, SHOT_ATTEMPTS } from "./screenshot-geometry.js"
 export const BROWSER_SCREENSHOT_TOOL = "browser.screenshot";
 
 /** Folder under `os.tmpdir()` for browser screenshots, one subfolder per session. */
-export const BROWSER_SHOT_DIR = "atomic-agent-browser-shots";
+export const BROWSER_SHOT_DIR = "forgeworks-ai-browser-shots";
 
 const REF_PATTERN = /^[a-zA-Z0-9]+$/;
 
@@ -36,7 +36,7 @@ const DEFAULT_DEPS: BrowserScreenshotDeps = {
   now: () => new Date(),
 };
 
-/** `<tmp>/atomic-agent-browser-shots/<session>`: outside the working folder, inside the read roots. */
+/** `<tmp>/forgeworks-ai-browser-shots/<session>`: outside the working folder, inside the read roots. */
 export function browserShotDir(tmp: string, sessionId: string): string {
   const safe = sessionId.replace(/[^A-Za-z0-9._-]/g, "_") || "default";
   return join(tmp, BROWSER_SHOT_DIR, safe === "." || safe === ".." ? "default" : safe);

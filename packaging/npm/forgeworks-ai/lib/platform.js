@@ -3,19 +3,19 @@
 // checks it against scripts/bundle-targets.ts, the release matrix).
 
 /** npm scope of the platform packages. */
-export const SCOPE = "@atomicbot";
+export const SCOPE = "@szentigrad3";
 
 /** `<platform>-<arch>` slugs the release builds, as in scripts/bundle-targets.ts. */
 export const SLUGS = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64"];
 
-/** The platform package for a release slug, e.g. `@atomicbot/atag-darwin-arm64`. */
+/** The platform package for a release slug, e.g. `@szentigrad3/fai-darwin-arm64`. */
 export function platformPackageName(slug) {
-  return `${SCOPE}/atag-${slug}`;
+  return `${SCOPE}/fai-${slug}`;
 }
 
 /** The binary's file name inside a platform package. */
 export function executableName(platform) {
-  return platform === "win32" ? "atomic-agent.exe" : "atomic-agent";
+  return platform === "win32" ? "forgeworks-ai.exe" : "forgeworks-ai";
 }
 
 /**

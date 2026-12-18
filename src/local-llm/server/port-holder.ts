@@ -20,10 +20,10 @@ export interface PortHolder {
   /** Absolute path of the holder's executable, `null` when unreadable. */
   executable: string | null;
   /**
-   * The atomic-agent local-models data dir the holder was launched from
+   * The forgeworks-ai local-models data dir the holder was launched from
    * (`<dataDir>/backend/llama-server`, or Atomic Core's llama-server under
    * `<dataDir>/core/versions/<v>/data/`), or `null` when it is not an
-   * atomic-agent managed llama-server.
+   * forgeworks-ai managed llama-server.
    */
   atagDataDir: string | null;
   /**
@@ -206,7 +206,7 @@ export function coreDataDirOf(
 }
 
 /**
- * Whether anything of that state dir is still running: an atomic-agent
+ * Whether anything of that state dir is still running: an forgeworks-ai
  * process (TUI, `serve`, the desktop sidecar) keeps `sessions.sqlite`
  * open for its whole life. `true` when unknown — no lsof, Windows, a
  * relocated data dir — because a wrong "abandoned" kills a live model.

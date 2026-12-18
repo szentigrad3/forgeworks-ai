@@ -38,7 +38,7 @@
  * kind is not a cloud kind (see {@link missingApiKey}).
  */
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import { getConfig } from "../config/index.js";
 import { LOCAL_PROVIDER_KIND } from "../config/llm-run-mode-config.js";
 import type { RunModeName } from "../config/llm-run-mode-config.js";
@@ -206,7 +206,7 @@ async function runModelCommandInner(
 
 /** The run mode the live config resolves to, the way `bootstrap` does. */
 function currentRunMode(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   resolved: ResolvedLlmConfig,
 ): ResolvedRunMode {
   return resolveRunMode(resolved, {
@@ -293,7 +293,7 @@ type ResolvedTarget =
  */
 function resolveTarget(
   args: readonly string[],
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   resolved: ResolvedLlmConfig,
   code: (text: string) => string,
 ): ResolvedTarget {
@@ -490,7 +490,7 @@ function chatModelOf(entry: LlmProviderConfigEntry): string | null {
  */
 function displayModelOf(
   entry: LlmProviderConfigEntry,
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   isActive: boolean,
 ): string | null {
   const pinned = chatModelOf(entry);
@@ -617,7 +617,7 @@ function joinIds(
 /** One `• id · model (active) — no API key (VAR is unset)` line. */
 function providerLine(
   entry: LlmProviderConfigEntry,
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   activeId: string,
   code: (text: string) => string,
 ): string {
@@ -636,7 +636,7 @@ function providerLine(
 }
 
 function formatReport(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   resolved: ResolvedLlmConfig,
   code: (text: string) => string,
 ): string {

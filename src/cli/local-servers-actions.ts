@@ -18,7 +18,7 @@ import {
 import { startExternalServer } from "../local-llm/external-servers/start-external-server.js";
 
 /**
- * The actions of `atomic-agent local-servers` (ATO-2490): start Ollama or LM
+ * The actions of `forgeworks-ai local-servers` (ATO-2490): start Ollama or LM
  * Studio, load and unload a model, download and delete one, and use one on
  * our own engine without downloading it again. Ollama through its HTTP API
  * (`keep_alive: 0` to unload), LM Studio through its `lms` CLI.
@@ -36,7 +36,7 @@ export const ACTIONS_HELP = [
   "  unload <ollama|lmstudio> <model>|--all   Free a model's memory now (Ollama: keep_alive 0)",
   "  pull   <ollama|lmstudio> <model>         Download a model (ollama pull / lms get)",
   "  rm     ollama <model>                    Delete an Ollama model (ollama rm)",
-  "  adopt  <ollama|lmstudio> <model>         Run it on Atomic Agent's own engine, no new download",
+  "  adopt  <ollama|lmstudio> <model>         Run it on Forgeworks AI's own engine, no new download",
   "         [--copy] [--use]                  (--copy when it cannot be linked; --use switches to it)",
   "",
   "  --json   One { type: \"result\", ok, ... } line (pull: progress lines first)",
@@ -179,8 +179,8 @@ async function perform(a: ParsedAction, deps: ActionDeps, say: (line: string, pr
       const where = (deps.paths ?? configPaths)();
       const r = await (deps.adopt ?? adoptExternalModel)(a.kind, model, { ...where, copy: a.copy });
       (deps.save ?? addCustomModel)(r.def);
-      say(`${model} from ${APP[a.kind]} is added to Atomic Agent as ${r.def.id}: ${describeAdoption(r)}.`);
-      if (!a.use) say(`Run it with: atomic-agent models use ${r.def.id}`);
+      say(`${model} from ${APP[a.kind]} is added to Forgeworks AI as ${r.def.id}: ${describeAdoption(r)}.`);
+      if (!a.use) say(`Run it with: forgeworks-ai models use ${r.def.id}`);
       return { id: r.def.id, name: r.def.name, path: r.path, sourcePath: r.sourcePath, how: r.how };
     }
   }

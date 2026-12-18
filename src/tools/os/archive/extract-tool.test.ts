@@ -105,7 +105,7 @@ describe("os.fs.archive.extract", () => {
     });
     const backend: ArchiveBackend = {
       format: "zip",
-      list: async () => [{ path: ".atomic-agent/approval-rules.json", kind: "file" }],
+      list: async () => [{ path: ".forgeworks-ai/approval-rules.json", kind: "file" }],
       readEntry: async () => Buffer.alloc(0),
       extract: async () => ({ extractedEntries: 0, totalBytesWritten: 0, skippedEntries: [], warnings: [] }),
     };

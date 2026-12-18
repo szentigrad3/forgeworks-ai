@@ -23,9 +23,9 @@ import {
  * only, so nothing in the config file changes. A managed second
  * process started by the agent itself is the follow-up.
  *
- * - `ATOMIC_AGENT_NEXT_STEP_URL`   base URL, e.g. `http://127.0.0.1:8081/v1`
- * - `ATOMIC_AGENT_NEXT_STEP_MODEL` model name sent in the request (optional)
- * - `ATOMIC_AGENT_NEXT_STEP_API_KEY` bearer key (optional)
+ * - `FORGEWORKS_NEXT_STEP_URL`   base URL, e.g. `http://127.0.0.1:8081/v1`
+ * - `FORGEWORKS_NEXT_STEP_MODEL` model name sent in the request (optional)
+ * - `FORGEWORKS_NEXT_STEP_API_KEY` bearer key (optional)
  *
  * The switch `tui.nextStepSuggestions` still decides whether any call
  * runs; these only choose where it goes.
@@ -37,9 +37,9 @@ export interface NextStepEndpoint {
   apiKey: string | null;
 }
 
-export const NEXT_STEP_URL_ENV = "ATOMIC_AGENT_NEXT_STEP_URL";
-export const NEXT_STEP_MODEL_ENV = "ATOMIC_AGENT_NEXT_STEP_MODEL";
-export const NEXT_STEP_API_KEY_ENV = "ATOMIC_AGENT_NEXT_STEP_API_KEY";
+export const NEXT_STEP_URL_ENV = "FORGEWORKS_NEXT_STEP_URL";
+export const NEXT_STEP_MODEL_ENV = "FORGEWORKS_NEXT_STEP_MODEL";
+export const NEXT_STEP_API_KEY_ENV = "FORGEWORKS_NEXT_STEP_API_KEY";
 
 function nonEmpty(raw: string | undefined): string | null {
   const value = raw?.trim();

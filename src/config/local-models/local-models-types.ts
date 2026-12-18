@@ -21,7 +21,7 @@ export interface UserManagedLocalLlmConfig {
   modelId: string | null;
   /** Loopback port the managed chat daemon listens on; in `managed` mode the agent talks to `http://127.0.0.1:<port>`. Default `19091`. */
   port: number;
-  /** Folder for the managed backends, downloaded models and their state files. `null` (default) uses `<stateDir>/models`, for example `~/.atomic-agent/models`. */
+  /** Folder for the managed backends, downloaded models and their state files. `null` (default) uses `<stateDir>/models`, for example `~/.forgeworks-ai/models`. */
   dataDirOverride: string | null;
   /**
    * When true, managed-mode start (TUI auto-start / `s`, CLI
@@ -71,7 +71,7 @@ export interface UserManagedLocalLlmConfig {
    *   - `"cpu"` — Core's CPU build. Written only after a start found
    *     Core's GPU build crashing on load and the CPU build then served
    *     the model; every later Core install, update and "Download again"
-   *     keeps it. Set back to `"auto"` and run `atomic-agent models
+   *     keeps it. Set back to `"auto"` and run `forgeworks-ai models
    *     update` to try the GPU build again.
    * Ignored on every other platform. Older files inherit `"auto"`.
    */
@@ -158,7 +158,7 @@ export interface UserManagedLocalLlmConfig {
   cpuMoe?: CpuMoePreference;
   /**
    * Other computers that lend memory to one model through llama.cpp RPC
-   * (ATO-2338): `"host:port"` of each one running `atomic-agent models
+   * (ATO-2338): `"host:port"` of each one running `forgeworks-ai models
    * rpc-worker`. Empty (default) means this computer alone. Needs an
    * engine build with RPC; the launch refuses otherwise. RPC traffic is
    * not authenticated: list only computers on a network you trust.
@@ -182,7 +182,7 @@ export interface UserManagedLocalLlmConfig {
    * `true` (default) — closing the terminal frees the RAM/VRAM the
    * model was holding; a second live session keeps the daemon up (see
    * `session-registry.ts`). `false` — keep the model warm between
-   * sessions; the operator stops it via `atomic-agent models stop`.
+   * sessions; the operator stops it via `forgeworks-ai models stop`.
    * Standalone daemons started with `models start` are never touched.
    * Added in config v34; older files transparently get `true`.
    */
@@ -210,7 +210,7 @@ export interface UserManagedLocalLlmConfig {
   /**
    * Folder that holds the downloaded models (ATO-2106), for example one on
    * an external disk. Absent (default) keeps them in `<dataDir>/models`.
-   * `atomic-agent models dir <path>` moves the models there and writes
+   * `forgeworks-ai models dir <path>` moves the models there and writes
    * this key; `models dir --reset` moves them back and removes it. `~` is
    * the home directory. Additive and unversioned.
    */
@@ -227,7 +227,7 @@ export interface UserManagedLocalLlmConfig {
    */
   promptDiskCache: boolean;
   /**
-   * Share the local model with other apps and devices (ATO-2336): `true` makes `atomic-agent serve` answer `GET /raw/v1/models` and `POST /raw/v1/chat/completions`, the bare model with no agent, for callers that send the share key (`atomic-agent models share` turns this on and prints the key). Off when absent (the default): those routes answer 404. Additive and unversioned: a file without the key reads as `false`.
+   * Share the local model with other apps and devices (ATO-2336): `true` makes `forgeworks-ai serve` answer `GET /raw/v1/models` and `POST /raw/v1/chat/completions`, the bare model with no agent, for callers that send the share key (`forgeworks-ai models share` turns this on and prints the key). Off when absent (the default): those routes answer 404. Additive and unversioned: a file without the key reads as `false`.
    */
   share: boolean;
   /**
@@ -252,11 +252,11 @@ export interface UserManagedLocalLlmConfig {
  * `connections` is the number of parallel HTTP range requests one file
  * is split across (1–64). Hugging Face's CDN caps each connection, so
  * one stream is slow regardless of the link; `1` restores the old
- * single-stream behaviour. The `ATOMIC_AGENT_DOWNLOAD_CONNECTIONS` env
+ * single-stream behaviour. The `FORGEWORKS_DOWNLOAD_CONNECTIONS` env
  * var, when set, wins over this file value (operator override).
  */
 export interface LocalModelDownloadConfig {
-  /** Parallel HTTP range requests one model or backend file is split across, 1 to 64. Default `16`; `1` downloads in a single stream. `ATOMIC_AGENT_DOWNLOAD_CONNECTIONS` wins when set. */
+  /** Parallel HTTP range requests one model or backend file is split across, 1 to 64. Default `16`; `1` downloads in a single stream. `FORGEWORKS_DOWNLOAD_CONNECTIONS` wins when set. */
   connections: number;
   /**
    * Origin that serves Hugging Face for this install (config v53), e.g.
@@ -278,7 +278,7 @@ export interface LocalModelDownloadConfig {
  * simultaneously.
  *
  * Lifecycle is tied to the chat daemon at the CLI level
- * (`atomic-agent models start` brings both up, `models stop` brings
+ * (`forgeworks-ai models start` brings both up, `models stop` brings
  * both down) but failure isolation is preserved: if the embedding
  * daemon refuses to start, the chat daemon still runs and the memory
  * subsystem transparently falls back to FTS5-only recall.
@@ -324,7 +324,7 @@ export interface RuntimeLocalModelsConfig {
    * had not evaluated a single token was cancelled as if the server
    * were dead. Never shorter than `requestTimeoutMs` in effect.
    * Env-only, like the other local-LLM timeouts:
-   * `ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS`.
+   * `FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS`.
    */
   firstTokenTimeoutMs: number;
   /**
@@ -408,7 +408,7 @@ export interface UserLocalModelsConfig {
   /**
    * Upper bound on `n_predict` for grammar-constrained tool-call
    * completions. Added in config v7 to let users raise the cap
-   * without juggling the `ATOMIC_AGENT_LLAMA_MAX_TOKENS` env var.
+   * without juggling the `FORGEWORKS_LLAMA_MAX_TOKENS` env var.
    * Range [64, 131072]. The env var, when set, still wins over
    * this file value (operator override).
    */
@@ -417,14 +417,14 @@ export interface UserLocalModelsConfig {
    * Budget of one request to the local model: the whole request for a
    * unary completion, the idle gap between bytes for a stream (see
    * `RuntimeLocalModelsConfig.requestTimeoutMs`). Default 300 000 ms.
-   * `ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS`, when set, still wins over
+   * `FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS`, when set, still wins over
    * this file value (ATO-922). Unversioned and additive: an older file
    * has no field and reads the default, as before.
    */
   requestTimeoutMs: number;
   /**
    * Render local prompts through the model's own chat template
-   * (llama-server `POST /apply-template`) instead of atag's hand-built
+   * (llama-server `POST /apply-template`) instead of fai's hand-built
    * framing. `auto` (default) uses the template for every family
    * without a hand-built profile — everything but Gemma and Qwen —
    * so Llama, GLM, Mistral and other GGUFs get their turn markers.
@@ -471,7 +471,7 @@ export interface UserLocalModelsConfig {
    * `general.sampling.*` keys of its GGUF header, else a
    * `generation_config.json` next to the file, for temperature, top-p,
    * top-k, min-p and the repeat penalty. A value the request sets itself
-   * and the `ATOMIC_AGENT_LLAMA_*` overrides still win; a field the
+   * and the `FORGEWORKS_LLAMA_*` overrides still win; a field the
    * model does not name keeps the built-in default (0.2 / 0.95 / 40).
    * llama.cpp-family engines only. Default `true` since v80 (ATO-2480;
    * it was `false` from ATO-2202): an older file's `false` migrates to
@@ -490,7 +490,7 @@ export interface UserLocalModelsConfig {
    * `repeatPenalty`, `repeatLastN`; `thinking` / `noThinking` hold a set
    * for one mode. Applied over the model's own values whether
    * `modelSampling` is on or not; a request's own field and the
-   * `ATOMIC_AGENT_LLAMA_*` overrides still win. Written by `atomic-agent
+   * `FORGEWORKS_LLAMA_*` overrides still win. Written by `forgeworks-ai
    * models sampling` and the desktop's Sampling row. Absent by default,
    * unversioned and additive. An added model keeps its set on its own
    * entry instead (`customModels[].sampling`).

@@ -53,7 +53,7 @@ async function run(args: string[], over: { platform?: NodeJS.Platform; net?: Ins
   return { code, lines };
 }
 
-describe("atomic-agent whisper (ATO-702)", () => {
+describe("forgeworks-ai whisper (ATO-702)", () => {
   it("install --json on Linux with nothing there: engine then model, progress lines, then done", async () => {
     const net = fakeNet();
     const { code, lines } = await run(["install", "--json"], { net });

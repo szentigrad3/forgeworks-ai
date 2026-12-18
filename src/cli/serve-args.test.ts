@@ -26,7 +26,7 @@ function parseError(args: string[]): string {
 
 beforeEach(() => {
   // An operator's own key in the environment must not hide a missing one.
-  vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+  vi.stubEnv("FORGEWORKS_API_KEY", "");
 });
 
 afterEach(() => {
@@ -40,7 +40,7 @@ describe("serve refuses a network host without an API key (ATO-760)", () => {
       const error = parseError(["--host", host]);
       expect(error).toContain(`--host ${host}`);
       expect(error).toContain("--api-key");
-      expect(error).toContain("ATOMIC_AGENT_API_KEY");
+      expect(error).toContain("FORGEWORKS_API_KEY");
     },
   );
 
@@ -50,8 +50,8 @@ describe("serve refuses a network host without an API key (ATO-760)", () => {
     expect(parsed.apiKey).toBe("s3cret-0123456789ab");
   });
 
-  it("starts on a network host with ATOMIC_AGENT_API_KEY", () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "from-env-0123456789");
+  it("starts on a network host with FORGEWORKS_API_KEY", () => {
+    vi.stubEnv("FORGEWORKS_API_KEY", "from-env-0123456789");
     const parsed = parsedOk(["--host", "0.0.0.0"]);
     expect(parsed.apiKey).toBe("from-env-0123456789");
   });
@@ -90,7 +90,7 @@ describe("loopback without a given key parses, for serve's own generated key", (
     expect(HELP).toContain("serve-api.key");
     expect(HELP).toContain("always required");
     expect(HELP).toContain("--print-api-key");
-    expect(HELP).not.toContain("ATOMIC_AGENT_ALLOWED_ORIGINS");
+    expect(HELP).not.toContain("FORGEWORKS_ALLOWED_ORIGINS");
   });
 });
 
@@ -125,11 +125,11 @@ describe("the desktop app's launch line", () => {
 describe("an API key of only whitespace", () => {
   it("is refused from the flag and from the environment, on any host", () => {
     expect(parseError(["--host", "127.0.0.1", "--api-key", "   "])).toMatch(/only whitespace/);
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", " ".repeat(24));
+    vi.stubEnv("FORGEWORKS_API_KEY", " ".repeat(24));
     expect(parseError(["--host", "0.0.0.0"])).toMatch(/only whitespace/);
   });
   it("does not block --reap, which serves nothing", () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "  ");
+    vi.stubEnv("FORGEWORKS_API_KEY", "  ");
     expect(parsedOk(["--reap"]).reapOnly).toBe(true);
   });
 });
@@ -197,7 +197,7 @@ describe("serve --tunnel flags (ATO-625)", () => {
 
 describe("serve --a2a (ATO-693)", () => {
   it("is off unless asked for", () => {
-    vi.stubEnv("ATOMIC_AGENT_SERVE_A2A", "");
+    vi.stubEnv("FORGEWORKS_SERVE_A2A", "");
     expect(parsedOk([]).a2a).toBe(false);
   });
 
@@ -205,15 +205,15 @@ describe("serve --a2a (ATO-693)", () => {
     expect(parsedOk(["--a2a", "--api-key", "a2a-key-0123456789"]).a2a).toBe(true);
   });
 
-  it("ATOMIC_AGENT_SERVE_A2A=1 turns it on too", () => {
-    vi.stubEnv("ATOMIC_AGENT_SERVE_A2A", "1");
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "a2a-key-0123456789");
+  it("FORGEWORKS_SERVE_A2A=1 turns it on too", () => {
+    vi.stubEnv("FORGEWORKS_SERVE_A2A", "1");
+    vi.stubEnv("FORGEWORKS_API_KEY", "a2a-key-0123456789");
     expect(parsedOk([]).a2a).toBe(true);
   });
 
   it("is refused without an API key, even on loopback", () => {
     const error = parseError(["--a2a"]);
     expect(error).toContain("--a2a");
-    expect(error).toContain("ATOMIC_AGENT_API_KEY");
+    expect(error).toContain("FORGEWORKS_API_KEY");
   });
 });

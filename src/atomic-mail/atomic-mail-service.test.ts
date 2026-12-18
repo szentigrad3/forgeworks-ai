@@ -129,13 +129,13 @@ describe("AtomicMailService", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-mail-svc-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     env = {};
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.ATOMIC_MAIL_API_KEY;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
@@ -188,7 +188,7 @@ describe("AtomicMailService", () => {
     expect(origin.sent).toHaveLength(1);
     expect(origin.sent[0]).toMatchObject({
       to: "valerii@example.com",
-      subject: "▶ ACCESS CODE 482913 — Atomic Agent",
+      subject: "▶ ACCESS CODE 482913 — Forgeworks AI",
     });
     const pending = getConfig().atomicMail.pendingVerification;
     expect(pending?.email).toBe("valerii@example.com");

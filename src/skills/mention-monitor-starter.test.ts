@@ -157,15 +157,15 @@ describe("the mention-monitor starter skill", () => {
 describe("mentions.mjs", () => {
   it("uses Reddit's public search JSON and the official HN Algolia API", async () => {
     const m = await load<MentionsModule>("mentions.mjs");
-    const reddit = m.redditSearchUrl("Atomic Agent");
+    const reddit = m.redditSearchUrl("Forgeworks AI");
     expect(reddit).toMatch(/^https:\/\/www\.reddit\.com\/search\.json\?/);
     expect(reddit).toContain("sort=new");
     expect(reddit).toContain("t=day");
     expect(m.redditSearchUrl("x", 72)).toContain("t=week");
-    const hn = m.hnSearchUrl("Atomic Agent", 1700000000);
+    const hn = m.hnSearchUrl("Forgeworks AI", 1700000000);
     expect(hn).toMatch(/^https:\/\/hn\.algolia\.com\/api\/v1\/search_by_date\?/);
     expect(hn).toContain(encodeURIComponent("created_at_i>1700000000"));
-    expect(hn).toContain(encodeURIComponent('"Atomic Agent"'));
+    expect(hn).toContain(encodeURIComponent('"Forgeworks AI"'));
   });
 
   it("parses both sources into one item shape with links", async () => {
@@ -193,11 +193,11 @@ describe("mentions.mjs", () => {
   it("drops excluded homonyms and duplicates across terms", async () => {
     const m = await load<MentionsModule>("mentions.mjs");
     const items = [
-      { id: "a", title: "atomic-agents framework", text: "", url: null },
-      { id: "b", title: "Atomic Agent", text: "", url: null },
-      { id: "b", title: "Atomic Agent", text: "", url: null },
+      { id: "a", title: "forgeworks-ais framework", text: "", url: null },
+      { id: "b", title: "Forgeworks AI", text: "", url: null },
+      { id: "b", title: "Forgeworks AI", text: "", url: null },
     ] as Item[];
-    expect(m.dedupe(m.applyExcludes(items, ["atomic-agents"])).map((i) => i.id)).toEqual(["b"]);
+    expect(m.dedupe(m.applyExcludes(items, ["forgeworks-ais"])).map((i) => i.id)).toEqual(["b"]);
   });
 
   it("handles a 429 softly and sends a descriptive User-Agent", async () => {
@@ -227,9 +227,9 @@ describe("mentions.mjs", () => {
 
   it("keeps state outside the replaced skill folder", async () => {
     const s = await load<StateModule>("monitor-state.mjs");
-    expect(s.resolveStateDir(undefined, { ATOMIC_AGENT_STATE_DIR: "/state" })).toBe(join("/state", "mention-monitor"));
+    expect(s.resolveStateDir(undefined, { FORGEWORKS_STATE_DIR: "/state" })).toBe(join("/state", "mention-monitor"));
     expect(s.resolveStateDir("/custom", {})).toBe("/custom");
-    expect(s.resolveStateDir(undefined, {})).toMatch(/\.atomic-agent[\\/]mention-monitor$/);
+    expect(s.resolveStateDir(undefined, {})).toMatch(/\.forgeworks-ai[\\/]mention-monitor$/);
   });
 });
 

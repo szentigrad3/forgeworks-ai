@@ -135,7 +135,7 @@ import { activePolicy, installPolicy, loadPolicy, policyRuleMatch } from "../pol
 
 /**
  * One-stop factory that wires the whole agent runtime. Both the CLI
- * (`atomic-agent run`) and the sidecar (`atomic-agent-sidecar`) go
+ * (`forgeworks-ai run`) and the sidecar (`forgeworks-ai-sidecar`) go
  * through this function — there is no other way to construct a live
  * AgentLoop. Explicit construction phases share the same root so
  * entry points use the same wiring and lifecycle.
@@ -198,7 +198,7 @@ export async function createAgentRuntime(
     },
   });
 
-  // ATO-2352: tokens and spend per day and model, for `atomic-agent usage`;
+  // ATO-2352: tokens and spend per day and model, for `forgeworks-ai usage`;
   // ATO-2442: also per project (the session's folder) and per tool.
   const usageHistory = new UsageHistoryStore({
     path: join(config.paths.stateDir, USAGE_HISTORY_FILE_NAME),
@@ -1106,7 +1106,7 @@ export async function createAgentRuntime(
   const imapTrigger = createRuntimeImapTrigger({
     config, taskRunner, createSession, webhookSessionStore, logger,
   });
-  // ATO-2363: off unless `atomic-agent logbook start`; read per tick. The TUI
+  // ATO-2363: off unless `forgeworks-ai logbook start`; read per tick. The TUI
   // always shows the recording chip; any other process captures only while its
   // frontend reports its own mark on screen (ATO-2534, POST /api/logbook/indicator).
   const logbook = createRuntimeLogbook({ config, providerRegistry, logger, indicator: options.analyticsSurface === "tui" ? "tui" : "frontend", tasks: { runner: taskRunner, store: taskStore } });

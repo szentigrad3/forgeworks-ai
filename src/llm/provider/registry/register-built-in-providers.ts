@@ -337,7 +337,7 @@ export function registerBuiltInProviderKinds(): void {
     });
   });
 
-  // EXPERIMENTAL (ATO-1448): a ChatGPT plan signed in by `atag login
+  // EXPERIMENTAL (ATO-1448): a ChatGPT plan signed in by `fai login
   // chatgpt`, without the Codex CLI. Only used by an entry that names
   // this kind; nothing defaults to it.
   registerProviderKind(SUBSCRIPTION_OAUTH_KIND, (ctx) =>

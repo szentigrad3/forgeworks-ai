@@ -26,7 +26,7 @@ const ENV_KEYS = [
   "GEMINI_API_KEY",
   "OPENAI_COMPAT_API_KEY",
   "OPENAI_API_KEY",
-  "ATOMIC_AGENT_OPENAI_API_KEY",
+  "FORGEWORKS_OPENAI_API_KEY",
   "GROQ_API_KEY",
   "LMSTUDIO_API_KEY",
   "OLLAMA_API_KEY",
@@ -189,9 +189,9 @@ describe("apiKeyPhaseError in configure mode", () => {
   let previousStateDir: string | undefined;
 
   beforeEach(() => {
-    previousStateDir = process.env.ATOMIC_AGENT_STATE_DIR;
+    previousStateDir = process.env.FORGEWORKS_STATE_DIR;
     stateDir = mkdtempSync(join(tmpdir(), "wizard-target-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     for (const key of ENV_KEYS) delete process.env[key];
     resetConfigCache();
   });
@@ -199,9 +199,9 @@ describe("apiKeyPhaseError in configure mode", () => {
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
     if (previousStateDir === undefined) {
-      delete process.env.ATOMIC_AGENT_STATE_DIR;
+      delete process.env.FORGEWORKS_STATE_DIR;
     } else {
-      process.env.ATOMIC_AGENT_STATE_DIR = previousStateDir;
+      process.env.FORGEWORKS_STATE_DIR = previousStateDir;
     }
     for (const key of ENV_KEYS) delete process.env[key];
     resetConfigCache();
@@ -366,7 +366,7 @@ describe("verifyTargetForWizard", () => {
     const target = verifyTargetForWizard(withKey("openrouter"));
     expect(target).not.toBeNull();
     expect(target?.baseUrl).toBe("https://openrouter.ai/api");
-    expect(target?.extraHeaders?.["X-Title"]).toBe("Atomic Agent");
+    expect(target?.extraHeaders?.["X-Title"]).toBe("Forgeworks AI");
     // Never the free router: it answers on a key with no credit.
     expect(target?.probeModels[0]).not.toBe("openrouter/auto");
   });

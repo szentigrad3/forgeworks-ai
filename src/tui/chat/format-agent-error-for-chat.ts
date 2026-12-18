@@ -158,7 +158,7 @@ export function formatAgentErrorForChat(
     // The local arm wins the overlap on purpose, and stays byte-identical
     // to what it has always emitted. A socket that dies on a local route
     // is nearly always llama-server itself going down or restarting, and
-    // "start it with: atomic-agent models start" is a FIX; the drop hint
+    // "start it with: forgeworks-ai models start" is a FIX; the drop hint
     // below is only an explanation. Stacking both would bury the fix
     // under five lines. The `terminated` case that prompted this — a
     // cloud provider dropping mid-stream — never reaches the local arm.

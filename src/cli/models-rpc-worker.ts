@@ -9,7 +9,7 @@ import { readCoreBackend } from "../local-llm/core/core-state.js";
 import { DEFAULT_RPC_PORT } from "../local-llm/server/rpc-peers.js";
 
 /**
- * `atomic-agent models rpc-worker` (ATO-2338): lend this computer's
+ * `forgeworks-ai models rpc-worker` (ATO-2338): lend this computer's
  * memory and GPU to a model running on another one. Starts llama.cpp's
  * `rpc-server` in the foreground until Ctrl-C; the main computer lists
  * this one in `localModels.managed.rpcServers`.
@@ -48,7 +48,7 @@ export function parseRpcWorkerArgs(args: readonly string[]): RpcWorkerOptions | 
 }
 
 /**
- * Where `rpc-server` is: `ATOMIC_AGENT_RPC_SERVER`, then next to the
+ * Where `rpc-server` is: `FORGEWORKS_RPC_SERVER`, then next to the
  * agent's own llama-server (`<data>/local-models/backend`), then next to
  * the llama-server Atomic Core installed (the default engine, ATO-2454),
  * then on PATH. `null` when none of them has it. Both engines unpack the
@@ -70,7 +70,7 @@ export function resolveRpcServerBinary(deps: {
   const win = deps.platform === "win32";
   const path = win ? win32 : posix;
   const name = win ? "rpc-server.exe" : "rpc-server";
-  const override = deps.env.ATOMIC_AGENT_RPC_SERVER?.trim();
+  const override = deps.env.FORGEWORKS_RPC_SERVER?.trim();
   if (override) return deps.exists(override) ? override : null;
   const pathKey = win ? Object.keys(deps.env).find((k) => k.toUpperCase() === "PATH") : "PATH";
   const searchPath = (pathKey ? deps.env[pathKey] : undefined) ?? "";
@@ -99,7 +99,7 @@ export const RPC_LAN_WARNING =
 
 export const RPC_SERVER_MISSING =
   "rpc-server not found. It ships next to llama-server in engine builds made with llama.cpp RPC (GGML_RPC=ON). " +
-  "Run `atomic-agent models update` to get the newest engine, or set ATOMIC_AGENT_RPC_SERVER to an rpc-server " +
+  "Run `forgeworks-ai models update` to get the newest engine, or set FORGEWORKS_RPC_SERVER to an rpc-server " +
   "you have, then run this again.\n";
 
 export interface RpcWorkerDeps {
@@ -117,7 +117,7 @@ export async function runModelsRpcWorker(args: readonly string[], deps: RpcWorke
   const err = deps.stderr ?? ((s: string) => void process.stderr.write(s));
   const opts = parseRpcWorkerArgs(args);
   if ("error" in opts) {
-    err(`models rpc-worker: ${opts.error}\nusage: atomic-agent models rpc-worker [--lan | --host <ip>] [--port <n>] [--cache]\n`);
+    err(`models rpc-worker: ${opts.error}\nusage: forgeworks-ai models rpc-worker [--lan | --host <ip>] [--port <n>] [--cache]\n`);
     return 1;
   }
   const dataDir = deps.binary !== undefined ? "" : getConfig().paths.localModelsDataDir;
@@ -141,8 +141,8 @@ export async function runModelsRpcWorker(args: readonly string[], deps: RpcWorke
   const first = `${addresses[0] ?? "<this-computer-ip>"}:${opts.port}`;
   out(
     `rpc-worker: lending this computer on ${opts.host}:${opts.port} (Ctrl-C to stop)\n` +
-      `on the main computer: atomic-agent config set localModels.managed.rpcServers '["${first}"]'` +
-      `, then atomic-agent models stop && atomic-agent models start\n` +
+      `on the main computer: forgeworks-ai config set localModels.managed.rpcServers '["${first}"]'` +
+      `, then forgeworks-ai models stop && forgeworks-ai models start\n` +
       (addresses.length > 1 ? `this computer's addresses: ${addresses.join(", ")}\n` : ""),
   );
   const argv = ["--host", opts.host, "--port", String(opts.port), ...(opts.cache ? ["-c"] : [])];

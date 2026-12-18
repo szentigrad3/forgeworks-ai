@@ -7,7 +7,7 @@
  *   npx tsx scripts/homebrew.ts render --tag desktop-v0.0.9 --assets dl --tap tap
  *
  * `--assets` holds what `gh release download` fetched: for a CLI release the
- * `atomic-agent-darwin-<arch>.tar.gz.sha256` files, for a desktop release its
+ * `forgeworks-ai-darwin-<arch>.tar.gz.sha256` files, for a desktop release its
  * `SHA256SUMS.txt`. `--tap` is a checkout of the tap; the file is written
  * there unless the tap already carries a newer version (a re-run for an old
  * tag must not downgrade anyone). Prints `path=…` and `written=true|false`,

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import {
   DEFAULT_FUSION_WORKER_MAX_STEPS,
   DEFAULT_FUSION_WORKER_TIMEOUT_MS,
@@ -18,7 +18,7 @@ import {
 } from "./fusion-machine-facts.js";
 import type { CapabilitiesSummary, ToolDescriptor } from "./stable-prefix.js";
 
-type Providers = NonNullable<AtomicAgentConfig["llm"]>["providers"];
+type Providers = NonNullable<ForgeworksAIConfig["llm"]>["providers"];
 
 function config(over: {
   mode?: "managed" | "external";
@@ -31,7 +31,7 @@ function config(over: {
   workerProvider?: string;
   orchestratorProvider?: string;
   providers?: Providers;
-}): AtomicAgentConfig {
+}): ForgeworksAIConfig {
   return {
     localModels: {
       mode: over.mode ?? "managed",
@@ -62,7 +62,7 @@ function config(over: {
         },
       },
     },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 }
 
 describe("resolveFusionMachineFacts", () => {
@@ -88,7 +88,7 @@ describe("resolveFusionMachineFacts", () => {
     local.llm.runMode.fusion.workerMaxSteps = 30;
     local.llm.runMode.fusion.workerTimeoutMs = 1_200_000;
     expect(
-      resolveFusionMachineFacts(local as unknown as AtomicAgentConfig),
+      resolveFusionMachineFacts(local as unknown as ForgeworksAIConfig),
     ).toMatchObject({ workerMaxSteps: 30, workerTimeoutMs: 1_200_000 });
     const providers = [
       { id: "local-llama", kind: "llama-server", model: "entry-3b" },
@@ -355,10 +355,10 @@ describe("resolveFusionMachineFacts", () => {
 });
 
 describe("the facts reaching the prompt", () => {
-  const stateDir = process.env.ATOMIC_AGENT_STATE_DIR;
+  const stateDir = process.env.FORGEWORKS_STATE_DIR;
   afterEach(() => {
-    if (stateDir === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-    else process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    if (stateDir === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+    else process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
@@ -376,7 +376,7 @@ describe("the facts reaching the prompt", () => {
         },
       }),
     );
-    process.env.ATOMIC_AGENT_STATE_DIR = dir;
+    process.env.FORGEWORKS_STATE_DIR = dir;
     resetConfigCache();
 
     const prompt = buildPrompt({
@@ -415,7 +415,7 @@ describe("the facts reaching the prompt", () => {
         localModels: { mode: "external", managed: { modelId: "qwen-3.5-4b" } },
       }),
     );
-    process.env.ATOMIC_AGENT_STATE_DIR = dir;
+    process.env.FORGEWORKS_STATE_DIR = dir;
     resetConfigCache();
     const input = {
       session: createEmptySessionState({ id: "s", workingDir: "/work" }),

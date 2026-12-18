@@ -288,7 +288,7 @@ function refusedResult(
   return result(
     tool,
     "error",
-    `${tool} refused (${what}): ${why}. Screen control never clicks or types into a web browser, Atomic Agent ` +
+    `${tool} refused (${what}): ${why}. Screen control never clicks or types into a web browser, Forgeworks AI ` +
       "itself, system settings, the keychain or a password manager, and never types or presses keys in a terminal " +
       "or code editor, at any approval level. Do not retry through screen control; use the tool named above, or " +
       "tell the user to do this step themselves.",

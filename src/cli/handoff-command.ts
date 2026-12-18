@@ -1,7 +1,7 @@
 import { existsSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { getConfig, LOCAL_PROVIDER_KIND, type AtomicAgentConfig } from "../config/index.js";
+import { getConfig, LOCAL_PROVIDER_KIND, type ForgeworksAIConfig } from "../config/index.js";
 import { isLocalProviderUrl } from "../llm/provider/presets/is-local-provider-url.js";
 import {
   HANDOFF_AGENT_LABEL,
@@ -26,14 +26,14 @@ const notTrashed = (s: SessionState): boolean => !readSessionTrashed(s.metadata)
 
 export const HANDOFF_HELP =
   [
-    "atomic-agent handoff — continue a Claude Code or Codex session here",
+    "forgeworks-ai handoff — continue a Claude Code or Codex session here",
     "",
     "When Claude Code or Codex stops mid-task (usage limit, say), this reads",
-    "its session, saves it as a new Atomic Agent chat and continues it.",
+    "its session, saves it as a new Forgeworks AI chat and continues it.",
     "",
     "Usage:",
-    "  atomic-agent handoff --from claude-code|codex [options]",
-    "  atomic-agent handoff --to claude|codex [--out <file>] [--session <id>]",
+    "  forgeworks-ai handoff --from claude-code|codex [options]",
+    "  forgeworks-ai handoff --to claude|codex [--out <file>] [--session <id>]",
     "",
     "Options:",
     "  --from <agent>        claude-code or codex (required)",
@@ -62,10 +62,10 @@ export const HANDOFF_HELP =
     "  --cwd <dir>           Folder whose newest chat latest means (default: here)",
     "",
     "Examples:",
-    "  atag handoff --from claude-code",
-    "  atag handoff --from codex --session 0199a1",
-    "  atag handoff --from claude-code --list",
-    "  atag handoff --to claude --out handoff.md",
+    "  fai handoff --from claude-code",
+    "  fai handoff --from codex --session 0199a1",
+    "  fai handoff --from claude-code --list",
+    "  fai handoff --to claude --out handoff.md",
   ].join("\n") + "\n";
 
 /**
@@ -75,7 +75,7 @@ export const HANDOFF_HELP =
  * left whole for the runtime's compaction (`0`).
  */
 export function handoffWindowFor(
-  config: Pick<AtomicAgentConfig, "llm" | "localModels">,
+  config: Pick<ForgeworksAIConfig, "llm" | "localModels">,
 ): number {
   const active = config.llm?.providers.find(
     (provider) => provider.id === config.llm?.activeTextProvider,
@@ -202,7 +202,7 @@ interface HandoffToArgs {
   cwd: string | null;
 }
 
-/** `atag handoff --to …` (ATO-1158). */
+/** `fai handoff --to …` (ATO-1158). */
 export function parseHandoffToArgs(
   args: string[],
 ): HandoffToArgs | { error: string } | { help: true } {
@@ -263,7 +263,7 @@ export function parseHandoffToArgs(
 export type HandoffToStore = Pick<SessionStore, "load" | "listByWorkingDir" | "listRecent">;
 
 /**
- * `atag handoff --to claude|codex [--out file]`. Reads one chat and
+ * `fai handoff --to claude|codex [--out file]`. Reads one chat and
  * writes a Markdown brief to `--out` or stdout, and nothing else: no
  * file in `~/.claude`, `~/.codex` or the session store.
  * 0 done · 1 no chat to hand off · 2 usage error.
@@ -306,8 +306,8 @@ export async function handoffToCommand(
   if (!session) {
     stderr(
       parsed.session === "latest"
-        ? "No Atomic Agent chat to hand off yet.\n"
-        : `No Atomic Agent chat with id ${parsed.session}.\n`,
+        ? "No Forgeworks AI chat to hand off yet.\n"
+        : `No Forgeworks AI chat with id ${parsed.session}.\n`,
     );
     return 1;
   }
@@ -327,7 +327,7 @@ export async function handoffToCommand(
   return 0;
 }
 
-/** `atag handoff`. 0 done · 1 nothing to continue / failed · 2 usage error. */
+/** `fai handoff`. 0 done · 1 nothing to continue / failed · 2 usage error. */
 export async function handoffCommand(
   args: string[],
   deps: {
@@ -455,7 +455,7 @@ export async function handoffCommand(
   const isTty = deps.isTty ?? (process.stdin.isTTY === true && process.stdout.isTTY === true);
   if (!parsed.open || !isTty) {
     process.stdout.write(
-      `\nOpen it: atag tui --cwd ${shellQuote(workingDir)} --session ${built.session.id}\n` +
+      `\nOpen it: fai tui --cwd ${shellQuote(workingDir)} --session ${built.session.id}\n` +
         `then send: ${built.prompt.split("\n")[0]}\n`,
     );
     return 0;
@@ -464,7 +464,7 @@ export async function handoffCommand(
   // CLI commands do not import src/tui directly (scripts/check-imports.mjs).
   const openTui = deps.openTui;
   if (!openTui) {
-    process.stdout.write(`\nOpen it: atag tui --cwd ${shellQuote(workingDir)} --session ${built.session.id}\n`);
+    process.stdout.write(`\nOpen it: fai tui --cwd ${shellQuote(workingDir)} --session ${built.session.id}\n`);
     return 0;
   }
   return openTui(["--cwd", workingDir, "--session", built.session.id, "--send", built.prompt]);

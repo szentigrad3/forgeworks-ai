@@ -5,13 +5,13 @@ import { BumpVersionError, bumpPackageJson, bumpPackageLock } from "./bump-versi
 // The shape npm writes, including the Linux-only optional packages whose
 // `libc` fields an `npm install --package-lock-only` on macOS dropped (ATO-1641).
 const LOCK = `{
-  "name": "atomic-agent",
+  "name": "forgeworks-ai",
   "version": "0.8.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
-      "name": "atomic-agent",
+      "name": "forgeworks-ai",
       "version": "0.8.0",
       "license": "MIT",
       "dependencies": {
@@ -44,8 +44,8 @@ describe("bumpPackageLock", () => {
     const out = bumpPackageLock(LOCK, "0.8.1");
     expect(out).toBe(
       LOCK.replace('"version": "0.8.0",\n  "lockfileVersion"', '"version": "0.8.1",\n  "lockfileVersion"').replace(
-        '"name": "atomic-agent",\n      "version": "0.8.0"',
-        '"name": "atomic-agent",\n      "version": "0.8.1"',
+        '"name": "forgeworks-ai",\n      "version": "0.8.0"',
+        '"name": "forgeworks-ai",\n      "version": "0.8.1"',
       ),
     );
     const parsed = JSON.parse(out);
@@ -60,7 +60,7 @@ describe("bumpPackageLock", () => {
   });
 
   it("refuses a lock without the root package", () => {
-    const noRoot = LOCK.replace('"": {\n      "name": "atomic-agent",', '"x": {\n      "name": "atomic-agent",');
+    const noRoot = LOCK.replace('"": {\n      "name": "forgeworks-ai",', '"x": {\n      "name": "forgeworks-ai",');
     expect(() => bumpPackageLock(noRoot, "0.8.1")).toThrow(BumpVersionError);
   });
 
@@ -72,7 +72,7 @@ describe("bumpPackageLock", () => {
 
 describe("bumpPackageJson", () => {
   it("replaces the top-level version and keeps the rest", () => {
-    const pkg = `{\n  "name": "atomic-agent",\n  "version": "0.8.0",\n  "dependencies": {\n    "left-pad": "1.3.0"\n  }\n}\n`;
+    const pkg = `{\n  "name": "forgeworks-ai",\n  "version": "0.8.0",\n  "dependencies": {\n    "left-pad": "1.3.0"\n  }\n}\n`;
     expect(bumpPackageJson(pkg, "0.9.0")).toBe(pkg.replace("0.8.0", "0.9.0"));
   });
 });

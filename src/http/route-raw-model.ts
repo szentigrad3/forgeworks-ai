@@ -48,7 +48,7 @@ export const RAW_MODEL_PREFIX = "/raw/v1";
  * answered the network; this says why it stopped and how to let it in.
  */
 export const LOCAL_ONLY_HINT =
-  "Model sharing is set to this computer only, so other devices get 404 here; to let them in, run: atomic-agent models share --network";
+  "Model sharing is set to this computer only, so other devices get 404 here; to let them in, run: forgeworks-ai models share --network";
 
 /**
  * ATO-2483: the body cap of the raw route. Every other route keeps
@@ -91,7 +91,7 @@ export interface RawModelShareDeps {
 
 /**
  * Read from the config file on every request rather than the process
- * cache, so `atomic-agent models share` in another terminal (or `--off`)
+ * cache, so `forgeworks-ai models share` in another terminal (or `--off`)
  * takes effect on a serve that is already running.
  */
 export function isModelShareEnabled(): boolean {
@@ -133,7 +133,7 @@ export function createRawModelHandlers(deps: RawModelShareDeps = defaultRawModel
   const onLocalOnly = (): void => {
     if (toldLocalOnly) return;
     toldLocalOnly = true;
-    say(`[atomic-agent] model share: refused a request from another device. ${LOCAL_ONLY_HINT}\n`);
+    say(`[forgeworks-ai] model share: refused a request from another device. ${LOCAL_ONLY_HINT}\n`);
   };
 
   const handle = (method: "GET" | "POST", path: string): HttpHandler => async (req, res) => {
@@ -162,7 +162,7 @@ export function createRawModelHandlers(deps: RawModelShareDeps = defaultRawModel
         body,
         doFetch,
         unreachable: openaiError(
-          "The local model is not running; start it in Atomic Agent and try again",
+          "The local model is not running; start it in Forgeworks AI and try again",
           "server_error",
           null,
           "model_unreachable",
@@ -183,7 +183,7 @@ export function createRawModelHandlers(deps: RawModelShareDeps = defaultRawModel
 function admit(req: IncomingMessage, res: ServerResponse, deps: RawModelShareDeps, throttle: AuthThrottle, onLocalOnly: () => void): boolean {
   // ATO-2483: in local mode a caller from another device gets 404 before
   // any key is looked at, with a body that says why (serve logs it once).
-  // ATO-2803: a request through the `atag pair --remote` tunnel arrives
+  // ATO-2803: a request through the `fai pair --remote` tunnel arrives
   // from 127.0.0.1 too; cloudflared marks it with `cf-connecting-ip`, and
   // `isLocalRequest` counts it as not on this machine (ATO-2308).
   if (deps.isEnabled() && deps.localOnly?.() === true && !isLocalRequest(req)) {
@@ -202,7 +202,7 @@ function admit(req: IncomingMessage, res: ServerResponse, deps: RawModelShareDep
     sendError(
       res,
       503,
-      openaiError("Model sharing is on but has no key yet; run: atomic-agent models share", "server_error", null, "share_key_missing"),
+      openaiError("Model sharing is on but has no key yet; run: forgeworks-ai models share", "server_error", null, "share_key_missing"),
     );
     return false;
   }

@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { getConfig } from "../config/index.js";
 import {
   loadAgentProfiles,
@@ -16,7 +16,7 @@ import { listPluginSubagents } from "../plugins/plugin-subagents.js";
  * assignee (ATO-2498).
  */
 export function loadRuntimeAgentProfiles(
-  config: Pick<AtomicAgentConfig, "paths" | "skills">,
+  config: Pick<ForgeworksAIConfig, "paths" | "skills">,
   dir: string,
 ): AgentProfileSet {
   return loadAgentProfiles({

@@ -9,14 +9,14 @@ import { fileURLToPath } from "node:url";
  * npm-dist path the identifier is undeclared at runtime — the `typeof`
  * guard in `getAppVersion` falls back to reading `package.json`.
  */
-declare const __ATOMIC_AGENT_VERSION__: string | undefined;
+declare const __FORGEWORKS_VERSION__: string | undefined;
 
 const FALLBACK_VERSION = "0.0.0-dev";
 
 let cached: string | null = null;
 
 /**
- * Resolve the running atomic-agent version. Prefers the build-time
+ * Resolve the running forgeworks-ai version. Prefers the build-time
  * constant (SEA binary), falling back to the package manifest for
  * `node dist/...` and `tsx src/...` invocations. Never throws — an
  * unreadable manifest degrades to {@link FALLBACK_VERSION}.
@@ -25,8 +25,8 @@ export function getAppVersion(): string {
   if (cached !== null) return cached;
   // `typeof` on an undeclared identifier is safe (returns "undefined")
   // in the dist/dev path where esbuild did not substitute the literal.
-  if (typeof __ATOMIC_AGENT_VERSION__ === "string") {
-    cached = __ATOMIC_AGENT_VERSION__;
+  if (typeof __FORGEWORKS_VERSION__ === "string") {
+    cached = __FORGEWORKS_VERSION__;
     return cached;
   }
   cached = readVersionFromManifest() ?? FALLBACK_VERSION;

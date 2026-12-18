@@ -64,7 +64,7 @@ describe("serve boot approval level (resolveBootApprovalLevel)", () => {
   });
 });
 
-// The desktop app runs `atag serve` and relays its stderr into agent.log.
+// The desktop app runs `fai serve` and relays its stderr into agent.log.
 // The sinks serve passes are the runtime's only way into that file: serve
 // used to pass the sink factory itself, and nothing was ever written. So
 // this reads the sinks `serveCommand` really passes, not a helper's.
@@ -130,7 +130,7 @@ describe("what serve hands the runtime", () => {
 // before a runtime (and so a listening socket) exists.
 describe("serve on a network host without a key", () => {
   it("exits 1 with how to set a key, and never boots a runtime", async () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_API_KEY", "");
     boot.options = null;
     const stderr = vi
       .spyOn(process.stderr, "write")
@@ -139,7 +139,7 @@ describe("serve on a network host without a key", () => {
       expect(await serveCommand(["--host", "0.0.0.0"])).toBe(1);
       const written = stderr.mock.calls.map((c) => String(c[0])).join("");
       expect(written).toContain("serve: --host 0.0.0.0");
-      expect(written).toContain("ATOMIC_AGENT_API_KEY");
+      expect(written).toContain("FORGEWORKS_API_KEY");
     } finally {
       stderr.mockRestore();
       vi.unstubAllEnvs();
@@ -175,7 +175,7 @@ describe("serve --tunnel without cloudflared", () => {
 // the state dir, generated on the first run.
 describe("serve's own API key", () => {
   it("--print-api-key prints the persisted key, the same on every run, and boots nothing", async () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_API_KEY", "");
     boot.options = null;
     const stdout = vi
       .spyOn(process.stdout, "write")
@@ -200,7 +200,7 @@ describe("serve's own API key", () => {
   });
 
   it("--print-api-key prints a given key instead", async () => {
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "given-key-0123456789");
+    vi.stubEnv("FORGEWORKS_API_KEY", "given-key-0123456789");
     const stdout = vi
       .spyOn(process.stdout, "write")
       .mockImplementation(() => true);
@@ -217,7 +217,7 @@ describe("serve's own API key", () => {
 
   it("names the key it runs with to the secret masker before booting (ATO-1705)", async () => {
     clearProcessSecretsForTests();
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "");
+    vi.stubEnv("FORGEWORKS_API_KEY", "");
     try {
       await serveBootOptions();
       const key = readFileSync(serveApiKeyPath(getConfig().paths.stateDir), "utf-8").trim();
@@ -228,12 +228,12 @@ describe("serve's own API key", () => {
     }
   });
 
-  it("takes a key from ATOMIC_AGENT_API_KEY, then removes it from the environment children inherit (ATO-1705)", async () => {
+  it("takes a key from FORGEWORKS_API_KEY, then removes it from the environment children inherit (ATO-1705)", async () => {
     clearProcessSecretsForTests();
-    vi.stubEnv("ATOMIC_AGENT_API_KEY", "desktop-key-0123456789abcdef");
+    vi.stubEnv("FORGEWORKS_API_KEY", "desktop-key-0123456789abcdef");
     try {
       await serveBootOptions();
-      expect(process.env.ATOMIC_AGENT_API_KEY).toBeUndefined();
+      expect(process.env.FORGEWORKS_API_KEY).toBeUndefined();
       expect(processSecrets()).toEqual([{ label: "serve-api-key", value: "desktop-key-0123456789abcdef" }]);
     } finally {
       vi.unstubAllEnvs();

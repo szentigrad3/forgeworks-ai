@@ -1,7 +1,7 @@
 /**
  * Linear as an Integrations-hub tenant (ATO-2464).
  *
- * The same settings `atag connect linear` writes, editable in the TUI:
+ * The same settings `fai connect linear` writes, editable in the TUI:
  * the API key and the webhook signing secret through the key store, and
  * `channels.linear` (owners, on/off, polling or webhook) in config. The
  * channel reads them when it starts, so a change applies after a restart.
@@ -49,13 +49,13 @@ export const linearIntegration: IntegrationDescriptor = {
   docsUrl: "https://linear.app/settings/account/security",
   appliesLive: false,
   setupSteps: [
-    "Quickest: run `atag connect linear` in a terminal; it checks the key and fills all of this in.",
+    "Quickest: run `fai connect linear` in a terminal; it checks the key and fills all of this in.",
     "Or by hand: Linear → Settings → Account → Security & access → Personal API keys → New key, copy it.",
     "Paste it below as API key, and your Linear user id as Owner user IDs.",
     "Mode `poll` checks Linear every minute, no public address needed.",
     "Mode `webhook` answers at once but needs a tunnel and the signing secret.",
     "Set Channel to on and restart the agent. Then comment `@agent hello` in an issue.",
-    "To delegate issues to the agent as a Linear app, run `atag connect linear --app`.",
+    "To delegate issues to the agent as a Linear app, run `fai connect linear --app`.",
   ],
   fields: [
     {

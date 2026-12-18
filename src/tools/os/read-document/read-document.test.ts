@@ -23,7 +23,7 @@ function makeCtx(workingDir: string): ToolContext {
 async function makeTempDir(): Promise<string> {
   const dir = join(
     tmpdir(),
-    `atomic-agent-read-doc-${Math.random().toString(36).slice(2)}`,
+    `forgeworks-ai-read-doc-${Math.random().toString(36).slice(2)}`,
   );
   await mkdir(dir, { recursive: true });
   return dir;

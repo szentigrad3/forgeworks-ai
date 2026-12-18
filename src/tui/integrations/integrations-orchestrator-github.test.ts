@@ -75,13 +75,13 @@ describe("IntegrationsOrchestrator — GitHub", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "integrations-github-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.GITHUB_TOKEN;
     resetConfigCache();
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.GITHUB_TOKEN;
     resetConfigCache();
     vi.restoreAllMocks();

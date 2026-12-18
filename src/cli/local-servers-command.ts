@@ -6,7 +6,7 @@ import {
 import { ACTION_NAMES, ACTIONS_HELP, runLocalServersAction, type ActionDeps } from "./local-servers-actions.js";
 
 /**
- * `atomic-agent local-servers [--json]` (ATO-2489): which model servers
+ * `forgeworks-ai local-servers [--json]` (ATO-2489): which model servers
  * already run on this computer (Ollama, LM Studio, the Llama app or any
  * llama-server on its default port), what models each one has and which
  * are loaded in memory. The same probe the setup screens use
@@ -20,11 +20,11 @@ import { ACTION_NAMES, ACTIONS_HELP, runLocalServersAction, type ActionDeps } fr
 
 export const LOCAL_SERVERS_HELP =
   [
-    "atomic-agent local-servers: model servers already running on this computer",
+    "forgeworks-ai local-servers: model servers already running on this computer",
     "",
     "Usage:",
-    "  atomic-agent local-servers [--json]",
-    "  atomic-agent local-servers <action> <ollama|lmstudio> [model] [--json]",
+    "  forgeworks-ai local-servers [--json]",
+    "  forgeworks-ai local-servers <action> <ollama|lmstudio> [model] [--json]",
     "",
     "Checks Ollama (127.0.0.1:11434), LM Studio (127.0.0.1:1234) and the Llama app",
     "or a llama-server on its default port (127.0.0.1:9931), and prints each one",

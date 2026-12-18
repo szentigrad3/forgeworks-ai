@@ -38,7 +38,7 @@ export interface UpdateCommandDeps {
   /**
    * Whether an interactive answer is possible. Defaults to **stdin**
    * being a TTY, not stdout: the prompt is printed to stdout but the
-   * answer is read from stdin, and `atomic-agent update < /dev/null`
+   * answer is read from stdin, and `forgeworks-ai update < /dev/null`
    * (or any wrapper that gives stdout a pty and stdin a pipe) would
    * otherwise print the question and hang on a stream already at EOF.
    */
@@ -55,7 +55,7 @@ export interface UpdateCommandDeps {
 
 const HELP =
   [
-    "atomic-agent update — self-update the installed binary from GitHub Releases",
+    "forgeworks-ai update — self-update the installed binary from GitHub Releases",
     "",
     "Checks GitHub Releases for a newer published version and re-runs the",
     "canonical installer (install.sh / install.ps1) in place, exactly like the",
@@ -74,9 +74,9 @@ const HELP =
     "  2  usage error (unknown flag, missing --version value, conflicting flags)",
     "",
     "Examples:",
-    "  atomic-agent update",
-    "  atomic-agent update --check",
-    "  atomic-agent update --version v0.3.2",
+    "  forgeworks-ai update",
+    "  forgeworks-ai update --check",
+    "  forgeworks-ai update --version v0.3.2",
   ].join("\n") + "\n";
 
 /** Parse flags into a discriminated plan; returns a usage error string on bad input. */
@@ -127,7 +127,7 @@ async function defaultConfirm(prompt: string): Promise<boolean> {
 }
 
 /**
- * `atomic-agent update` — check GitHub Releases and re-run the canonical
+ * `forgeworks-ai update` — check GitHub Releases and re-run the canonical
  * installer in place when a newer version exists. Mirrors the TUI's
  * in-app update for headless / `run` / sidecar users who never see it.
  *

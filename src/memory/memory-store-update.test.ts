@@ -11,7 +11,7 @@ describe("MemoryStore.updateContent (ATO-1124)", () => {
   let store: MemoryStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-notes-update-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-notes-update-"));
     store = new MemoryStore({ dbFile: join(tmp, "memory.sqlite"), maxEntries: 100 });
   });
 

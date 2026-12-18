@@ -61,7 +61,7 @@ function fakeApi() {
           number: 42,
           title: input.title,
           state: "open",
-          htmlUrl: "https://github.com/AtomicBot-ai/atomic-agent/issues/42",
+          htmlUrl: "https://github.com/szentigrad3/forgeworks-ai/issues/42",
           author: "me",
           labels: [...(input.labels ?? [])],
           createdAt: "",
@@ -209,7 +209,7 @@ describe("IssueReportOrchestrator", () => {
     expect(bus.last("issue_report_failed")).toBeUndefined();
     const sent = bus.last("issue_report_sent") as { url: string };
     expect(sent.url).toBe(
-      "https://github.com/AtomicBot-ai/atomic-agent/issues/42",
+      "https://github.com/szentigrad3/forgeworks-ai/issues/42",
     );
     expect(api.createIssue).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -223,7 +223,7 @@ describe("IssueReportOrchestrator", () => {
     expect(issue.body).toContain("<cwd>/a.ts");
     const msg = bus.last("system_message") as { text: string };
     expect(msg.text).toContain(
-      "Issue filed: https://github.com/AtomicBot-ai/atomic-agent/issues/42",
+      "Issue filed: https://github.com/szentigrad3/forgeworks-ai/issues/42",
     );
     expect(msg.text).toContain("report zip:");
   });
@@ -345,8 +345,8 @@ describe("IssueReportOrchestrator", () => {
 
     it("reads the support id from config.paths.stateDir with no overrides", async () => {
       // Hermetic: no shared id file in the fake home, no env overrides.
-      vi.stubEnv("ATOMIC_AGENT_INSTALL_ID_FILE", "");
-      vi.stubEnv("ATOMIC_AGENT_ANALYTICS", "");
+      vi.stubEnv("FORGEWORKS_INSTALL_ID_FILE", "");
+      vi.stubEnv("FORGEWORKS_ANALYTICS", "");
       vi.stubEnv("DO_NOT_TRACK", "");
       try {
         const stateDir = join(dir, "state");

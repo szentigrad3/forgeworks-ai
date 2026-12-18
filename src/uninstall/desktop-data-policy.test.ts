@@ -4,9 +4,9 @@ import { keepDesktopData, plansToDeleteDesktopData } from "./desktop-data-policy
 import { noDesktopSharing, type DesktopSharing } from "./detect-desktop-sharing.js";
 import type { ResolvedUninstallPlan } from "./resolve-uninstall-plan.js";
 
-const STATE_DIR = "/Users/op/.atomic-agent";
-const DEBUG_DIR = "/Users/op/Documents/atomic-agent-debug";
-const BINARY = "/Users/op/.local/bin/atomic-agent";
+const STATE_DIR = "/Users/op/.forgeworks-ai";
+const DEBUG_DIR = "/Users/op/Documents/forgeworks-ai-debug";
+const BINARY = "/Users/op/.local/bin/forgeworks-ai";
 
 const SHARED: DesktopSharing = {
   stateDir: STATE_DIR,

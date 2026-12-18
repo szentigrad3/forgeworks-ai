@@ -58,7 +58,7 @@ import {
 
 const HELP =
   [
-    "atomic-agent skill — manage installed skills",
+    "forgeworks-ai skill — manage installed skills",
     "",
     "Subcommands:",
     "  install <path|owner/repo[/path]|@owner/slug> [--force] [--yes] [--acknowledge-risk]",
@@ -202,7 +202,7 @@ async function handleInstall(args: string[]): Promise<number> {
   const source = args.find((a) => !a.startsWith("-"));
   if (!source) {
     process.stderr.write(
-      "usage: atomic-agent skill install <path|owner/repo[/path]|@owner/slug|skills.sh/owner/repo/skill> [--force] [--yes] [--acknowledge-risk]\n",
+      "usage: forgeworks-ai skill install <path|owner/repo[/path]|@owner/slug|skills.sh/owner/repo/skill> [--force] [--yes] [--acknowledge-risk]\n",
     );
     return 2;
   }
@@ -362,7 +362,7 @@ async function handleSkillsShInstall(
 async function handleUninstall(args: string[]): Promise<number> {
   const name = args[0];
   if (!name) {
-    process.stderr.write("usage: atomic-agent skill uninstall <name>\n");
+    process.stderr.write("usage: forgeworks-ai skill uninstall <name>\n");
     return 2;
   }
   const config = getConfig();
@@ -482,17 +482,17 @@ export function formatPendingSection(pending: readonly PendingDraft[]): string {
     const reason = oneLine(d.reason);
     lines.push(
       `  ${d.id}  ${d.kind === "create" ? "new skill" : "patch"} ${oneLine(d.name)}${reason ? `: ${reason}` : ""}`,
-      `          review: atomic-agent skill learned show ${d.id}`,
+      `          review: forgeworks-ai skill learned show ${d.id}`,
     );
   }
-  lines.push("Then: atomic-agent skill learned approve <id> | atomic-agent skill learned discard <id>");
+  lines.push("Then: forgeworks-ai skill learned approve <id> | forgeworks-ai skill learned discard <id>");
   return `${lines.join("\n")}\n`;
 }
 
 async function handleShow(args: string[]): Promise<number> {
   const name = args[0];
   if (!name) {
-    process.stderr.write("usage: atomic-agent skill show <name>\n");
+    process.stderr.write("usage: forgeworks-ai skill show <name>\n");
     return 2;
   }
   const config = getConfig();
@@ -517,7 +517,7 @@ async function handleShow(args: string[]): Promise<number> {
 async function handleEnable(args: string[]): Promise<number> {
   const name = args[0];
   if (!name) {
-    process.stderr.write("usage: atomic-agent skill enable <name>\n");
+    process.stderr.write("usage: forgeworks-ai skill enable <name>\n");
     return 2;
   }
   if (pluginSkillPart(name)) {
@@ -540,7 +540,7 @@ async function handleEnable(args: string[]): Promise<number> {
 async function handleDisable(args: string[]): Promise<number> {
   const name = args[0];
   if (!name) {
-    process.stderr.write("usage: atomic-agent skill disable <name>\n");
+    process.stderr.write("usage: forgeworks-ai skill disable <name>\n");
     return 2;
   }
   if (pluginSkillPart(name)) {
@@ -585,7 +585,7 @@ async function handleBrowse(args: string[]): Promise<number> {
   const source = sourceIdx !== -1 ? args[sourceIdx + 1]?.trim() : undefined;
   if (sourceIdx !== -1 && !source) {
     process.stderr.write(
-      "usage: atomic-agent skill browse [--source owner/repo]\n",
+      "usage: forgeworks-ai skill browse [--source owner/repo]\n",
     );
     return 2;
   }
@@ -607,7 +607,7 @@ async function handleSearch(args: string[]): Promise<number> {
     .join(" ")
     .trim();
   if (query.length === 0) {
-    process.stderr.write("usage: atomic-agent skill search <query>\n");
+    process.stderr.write("usage: forgeworks-ai skill search <query>\n");
     return 2;
   }
   // ClawHub's search, skills.sh and the taps side by side, as in browse.
@@ -699,7 +699,7 @@ async function handleTap(args: string[]): Promise<number> {
     const repo = args[1]?.trim();
     if (!repo) {
       process.stderr.write(
-        `usage: atomic-agent skill tap ${verb} <owner/repo>\n`,
+        `usage: forgeworks-ai skill tap ${verb} <owner/repo>\n`,
       );
       return 2;
     }
@@ -732,7 +732,7 @@ async function handleTap(args: string[]): Promise<number> {
     return 0;
   }
   process.stderr.write(
-    "usage: atomic-agent skill tap list | add <owner/repo> | remove <owner/repo>\n",
+    "usage: forgeworks-ai skill tap list | add <owner/repo> | remove <owner/repo>\n",
   );
   return 2;
 }
@@ -779,7 +779,7 @@ function mutateDisabledList(
     skills: { ...file.skills, disabled: next },
   };
   writeUserConfigFileSync(path, updated);
-  // Drop the cached AtomicAgentConfig so any subsequent `getConfig()`
+  // Drop the cached ForgeworksAIConfig so any subsequent `getConfig()`
   // call in the same process (e.g. tests, chained CLI invocations,
   // long-running TUI orchestrators) re-reads the freshly-written file.
   resetConfigCache();

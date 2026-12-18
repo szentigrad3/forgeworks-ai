@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { SKILL_EVAL_RESULT_SCHEMA, type SkillEvalResult } from "./eval-result.js";
 
-/** Folder under the agent's state folder (`~/.atomic-agent`) that holds Skill Lab results. */
+/** Folder under the agent's state folder (`~/.forgeworks-ai`) that holds Skill Lab results. */
 export const SKILL_EVALS_DIR_NAME = "skill-evals";
 
 /** `<stateDir>/skill-evals/<skill>/`. Plugin skills (`plugin:skill`) keep a filesystem-safe name. */

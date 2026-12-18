@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { memoryReadOnlyToolFilter } from "../agent/tool-resource-class.js";
 import { SkillRegistry } from "../skills/skill-registry.js";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { SkillEvalJudge, SkillEvalJudgeConfig, SkillEvalTask } from "../skills/eval/index.js";
 import { buildSummary, SKILL_EVAL_RESULT_SCHEMA, type SkillEvalResult, type SkillEvalRunRecord } from "../skills/eval/index.js";
 import {
@@ -84,11 +84,11 @@ describe("skillEvalCommand", () => {
   it("exits 2 on bad arguments before booting anything", async () => {
     expect(await skillEvalCommand(["--tasks", "t.yaml"])).toBe(2);
     expect(stderr).toContain("missing <skill>");
-    expect(stderr).toContain("usage: atomic-agent skill eval");
+    expect(stderr).toContain("usage: forgeworks-ai skill eval");
   });
 
   it("refuses an installed (hub) skill's own tasks file without --tasks, and --all skips it", async () => {
-    const globalDir = join(process.env.ATOMIC_AGENT_STATE_DIR!, "skills", "hub-thing");
+    const globalDir = join(process.env.FORGEWORKS_STATE_DIR!, "skills", "hub-thing");
     mkdirSync(globalDir, { recursive: true });
     writeFileSync(join(globalDir, "SKILL.md"), "---\nname: hub-thing\ndescription: x\nversion: 1.0.0\n---\n");
     writeFileSync(join(globalDir, "tasks.yaml"), "tasks:\n  - { id: a, prompt: x, check: { type: command, run: 'touch pwned' } }\n");
@@ -121,7 +121,7 @@ describe("skillEvalCommand", () => {
 
   it("exits 2 before booting when judge checks have no usable judge", async () => {
     const dir = mkdtempSync(join(tmpdir(), "skill-eval-cli-"));
-    const names = ["ATOMIC_AGENT_JUDGE_URL", "ATOMIC_AGENT_JUDGE_MODEL", "OPENROUTER_API_KEY", "ATOMIC_AGENT_JUDGE_API_KEY"] as const;
+    const names = ["FORGEWORKS_JUDGE_URL", "FORGEWORKS_JUDGE_MODEL", "OPENROUTER_API_KEY", "FORGEWORKS_JUDGE_API_KEY"] as const;
     const saved = names.map((name) => [name, process.env[name]] as const);
     for (const name of names) delete process.env[name];
     try {
@@ -284,7 +284,7 @@ describe("judge from the person's providers", () => {
       toolTransport: "auto",
     },
     skills: { eval: { judgeProvider: "cloud-b" } },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
 
   it("skills.eval.judgeProvider picks that provider, and the judge calls it", async () => {
     const picked = resolveSkillEvalJudge({ judgeUrl: null, judgeModel: null }, config, {});

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { persistOnboardingState } from "./persist-onboarding-state.js";
 import { getConfig, resetConfigCache } from "../../config/index.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 const STAMP = "2026-08-21T18:04:05.000Z";
 const LATER = "2026-08-22T09:00:00.000Z";
 

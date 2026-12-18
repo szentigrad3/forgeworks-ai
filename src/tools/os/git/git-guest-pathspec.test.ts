@@ -25,7 +25,7 @@ describe.skipIf(process.platform === "win32")("guest git patches leave secrets o
     await writeRepoFile(repo, "config/.Env.production", "TOKEN=nested-env-secret\n");
     await writeRepoFile(repo, ".envrc", "export TOKEN=envrc-secret\n");
     await writeRepoFile(repo, ".ssh/id_rsa", "ssh-key-secret\n");
-    await writeRepoFile(repo, ".atomic-agent/config.json", "state-dir-secret\n");
+    await writeRepoFile(repo, ".forgeworks-ai/config.json", "state-dir-secret\n");
     await writeRepoFile(repo, "sub/b.txt", "sub line\n");
     await runGitRaw(repo, ["add", "."]);
     await runGitRaw(repo, ["commit", "-q", "-m", "seed with secrets"]);
@@ -120,7 +120,7 @@ describe.skipIf(process.platform === "win32")("guest git patches leave secrets o
   it("excludes are case-insensitive globs that reach every folder", () => {
     expect(GUEST_SECRET_EXCLUDES).toContain(":(top,exclude,glob,icase)**/.env");
     expect(GUEST_SECRET_EXCLUDES).toContain(":(top,exclude,glob,icase)**/.ssh/**");
-    expect(GUEST_SECRET_EXCLUDES).toContain(":(top,exclude,glob,icase)**/.atomic-agent/**");
+    expect(GUEST_SECRET_EXCLUDES).toContain(":(top,exclude,glob,icase)**/.forgeworks-ai/**");
     for (const spec of GUEST_SECRET_EXCLUDES) expect(spec.startsWith(":(top,")).toBe(true);
   });
 

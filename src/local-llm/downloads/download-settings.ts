@@ -26,14 +26,14 @@ export function setDefaultDownloadConnections(n: number): void {
 }
 
 /**
- * Explicit option, then the `ATOMIC_AGENT_DOWNLOAD_CONNECTIONS` env
+ * Explicit option, then the `FORGEWORKS_DOWNLOAD_CONNECTIONS` env
  * override, then the configured default. The env var lets an operator
  * turn parallelism down for one shell (a metered or flaky link) without
  * editing the config file.
  */
 export function resolveDownloadConnections(explicit?: number): number {
   if (explicit !== undefined) return clampDownloadConnections(explicit);
-  const env = (process.env.ATOMIC_AGENT_DOWNLOAD_CONNECTIONS ?? "").trim();
+  const env = (process.env.FORGEWORKS_DOWNLOAD_CONNECTIONS ?? "").trim();
   if (env) {
     const parsed = Number.parseInt(env, 10);
     if (Number.isFinite(parsed) && parsed >= 1)

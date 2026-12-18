@@ -12,7 +12,7 @@ import {
   type DangerousToolOptions,
 } from "../../../approval/dangerous-tool.js";
 import type { ToolDefinition } from "../../tool-registry.js";
-import type { AtomicAgentConfig, WebFetchConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig, WebFetchConfig } from "../../../config/index.js";
 import {
   extractWebContentAsync,
   type DefuddleRunner,
@@ -103,7 +103,7 @@ export interface OsWebFetchOptions {
    * working — when absent `DEFAULT_FETCH_CONFIG` applies, which reproduces the
    * pre-v38 30s budget.
    */
-  config?: Pick<AtomicAgentConfig, "web"> & Partial<Pick<AtomicAgentConfig, "http">>;
+  config?: Pick<ForgeworksAIConfig, "web"> & Partial<Pick<ForgeworksAIConfig, "http">>;
   /** Injectable sleep so retry-backoff tests do not wait in real time. */
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>;
   /**
@@ -492,7 +492,7 @@ export interface FetchRawPageOptions {
   signal: AbortSignal;
   runCommand?: typeof defaultRunCommand;
   lookup?: HostLookup;
-  config?: Pick<AtomicAgentConfig, "web">;
+  config?: Pick<ForgeworksAIConfig, "web">;
   timeoutMs?: number;
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>;
   hooks?: FetchRequestHooks;

@@ -193,7 +193,7 @@ export function renderChartPage(title: string, subtitle: string | undefined, spe
   return [
     "<!doctype html>",
     '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-    `<meta name="generator" content="Atomic Agent canvas.render"><title>${escapeHtml(title)}</title>`,
+    `<meta name="generator" content="Forgeworks AI canvas.render"><title>${escapeHtml(title)}</title>`,
     `<style>${PAGE_STYLE}</style></head><body><main>`,
     `<h1>${escapeHtml(title)}</h1>`,
     subtitle ? `<p class="subtitle">${escapeHtml(subtitle)}</p>` : "",
@@ -213,7 +213,7 @@ export function renderHtmlPage(title: string, subtitle: string | undefined, html
   return [
     "<!doctype html>",
     '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-    `<meta name="generator" content="Atomic Agent canvas.render"><title>${escapeHtml(title)}</title>`,
+    `<meta name="generator" content="Forgeworks AI canvas.render"><title>${escapeHtml(title)}</title>`,
     `<style>${PAGE_STYLE}</style></head><body><main>`,
     `<h1>${escapeHtml(title)}</h1>`,
     subtitle ? `<p class="subtitle">${escapeHtml(subtitle)}</p>` : "",

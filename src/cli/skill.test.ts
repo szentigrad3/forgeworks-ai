@@ -66,7 +66,7 @@ describe("skillCommand", () => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-cli-skill-"));
     globalSkillsDir = join(stateDir, "skills");
     mkdirSync(globalSkillsDir, { recursive: true });
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     stdout = "";
     stderr = "";
@@ -82,7 +82,7 @@ describe("skillCommand", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     vi.restoreAllMocks();
   });
@@ -129,17 +129,17 @@ describe("skillCommand", () => {
 
   it("lists project skills of an untrusted folder as untrusted with the command that trusts them", async () => {
     const workspace = join(stateDir, "repo");
-    writeSkill(join(workspace, ".atomic-agent/skills"), "local-one");
+    writeSkill(join(workspace, ".forgeworks-ai/skills"), "local-one");
     writeSkill(join(workspace, ".agents/skills"), "cloud-one");
     writeFileSync(join(workspace, "AGENTS.md"), "RULE");
     vi.spyOn(process, "cwd").mockReturnValue(workspace);
     expect(await skillCommand(["list"])).toBe(0);
     expect(stdout).toMatch(/local-one\t.*\[project\]\tuntrusted/);
-    expect(stderr).toContain("untrusted: 1 project skill in this folder is not loaded until the folder is trusted: run atomic-agent skill project on --workspace ");
+    expect(stderr).toContain("untrusted: 1 project skill in this folder is not loaded until the folder is trusted: run forgeworks-ai skill project on --workspace ");
     expect(stdout).not.toContain("untrusted:");
     stdout = ""; expect(await skillCommand(["list", "--workspace", workspace])).toBe(0);
     expect(stdout).toMatch(/cloud-one\t\[project\]\tnot trusted in this folder yet/);
-    expect(stdout).toContain("untrusted: This folder has 2 project skills and AGENTS.md. Run atomic-agent skill project on --workspace ");
+    expect(stdout).toContain("untrusted: This folder has 2 project skills and AGENTS.md. Run forgeworks-ai skill project on --workspace ");
 
     stdout = ""; expect(await skillCommand(["project", "on", "--workspace", workspace])).toBe(0);
     expect(stdout).toContain("(trusted: 2 skills, 1 instruction files, 0 commands)");
@@ -355,8 +355,8 @@ describe("skillCommand", () => {
     expect(await skillCommand(["uninstall"])).toBe(2);
     expect(await skillCommand(["enable"])).toBe(2);
     expect(await skillCommand(["disable"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill show <name>");
-    expect(stderr).toContain("usage: atomic-agent skill uninstall <name>");
+    expect(stderr).toContain("usage: forgeworks-ai skill show <name>");
+    expect(stderr).toContain("usage: forgeworks-ai skill uninstall <name>");
   });
 
   it("returns 2 for an unknown subcommand", async () => {
@@ -377,20 +377,20 @@ describe("skillCommand", () => {
     // search with an empty query, tap with a missing repo or a verb that
     // does not exist.
     expect(await skillCommand(["install"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill install");
+    expect(stderr).toContain("usage: forgeworks-ai skill install");
 
     expect(await skillCommand(["browse", "--source"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill browse");
+    expect(stderr).toContain("usage: forgeworks-ai skill browse");
 
     expect(await skillCommand(["search"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill search");
+    expect(stderr).toContain("usage: forgeworks-ai skill search");
 
     expect(await skillCommand(["tap", "add"])).toBe(2);
     expect(await skillCommand(["tap", "remove"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill tap add <owner/repo>");
+    expect(stderr).toContain("usage: forgeworks-ai skill tap add <owner/repo>");
 
     expect(await skillCommand(["tap", "frobnicate"])).toBe(2);
-    expect(stderr).toContain("usage: atomic-agent skill tap list");
+    expect(stderr).toContain("usage: forgeworks-ai skill tap list");
   });
 
   it("browse and search return 1 when every source failed and nothing was found", async () => {

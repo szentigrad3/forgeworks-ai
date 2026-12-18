@@ -2032,7 +2032,7 @@ describe("tool disabled (ATO-1417)", () => {
     });
     const last = next.messages.at(-1);
     expect(last?.role).toBe("system");
-    expect(last?.text).toBe("Claude Code 2.1.0 is out of date: run `claude update` (Atomic Agent needs 2.1.22 or newer).");
+    expect(last?.text).toBe("Claude Code 2.1.0 is out of date: run `claude update` (Forgeworks AI needs 2.1.22 or newer).");
   });
 });
 

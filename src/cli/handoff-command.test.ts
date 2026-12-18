@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { handoffWindowFor, parseHandoffArgs } from "./handoff-command.js";
 
 describe("parseHandoffArgs", () => {
@@ -75,14 +75,14 @@ describe("handoffWindowFor", () => {
   const config = (
     provider: Record<string, unknown> | null,
     contextSize = 65_536,
-  ): Pick<AtomicAgentConfig, "llm" | "localModels"> =>
+  ): Pick<ForgeworksAIConfig, "llm" | "localModels"> =>
     ({
       localModels: { managed: { contextSize } },
       llm:
         provider === null
           ? undefined
           : { activeTextProvider: "p", providers: [{ id: "p", ...provider }] },
-    }) as unknown as Pick<AtomicAgentConfig, "llm" | "localModels">;
+    }) as unknown as Pick<ForgeworksAIConfig, "llm" | "localModels">;
 
   it("uses the managed size for a local provider or no provider", () => {
     expect(handoffWindowFor(config(null))).toBe(65_536);

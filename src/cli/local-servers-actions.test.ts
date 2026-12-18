@@ -102,7 +102,7 @@ describe("local-servers actions (ATO-2490)", () => {
       useModel: async (id) => { used.push(id); return 0; },
     });
     expect(await runLocalServersAction(["adopt", "ollama", "qwen3:8b"], h.deps)).toBe(0);
-    expect(h.out.join("")).toContain("Run it with: atomic-agent models use custom-local-ollama-qwen3-8b-1234abcd");
+    expect(h.out.join("")).toContain("Run it with: forgeworks-ai models use custom-local-ollama-qwen3-8b-1234abcd");
     expect(used).toEqual([]);
     expect(await runLocalServersAction(["adopt", "ollama", "qwen3:8b", "--use"], h.deps)).toBe(0);
     expect(saved).toEqual([result.def.id, result.def.id]);

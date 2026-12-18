@@ -1082,7 +1082,7 @@ export interface TuiAppCallbacks {
   onUpdateRestart?(): void;
   /**
    * Ctrl+N / `/window`: open a new OS terminal window running a fresh
-   * `atomic-agent tui` in the same working directory.
+   * `forgeworks-ai tui` in the same working directory.
    */
   onNewWindowRequested?(): void;
   /**

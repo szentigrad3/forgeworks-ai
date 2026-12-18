@@ -6,7 +6,7 @@ import { resolveLlmConfig } from "../llm/provider/registry/provider-types.js";
 import { isLocalLinkWithoutModel } from "../runtime/local-link-availability.js";
 
 /**
- * After `atag login chatgpt` / `atag login copilot`: make the new provider
+ * After `fai login chatgpt` / `fai login copilot`: make the new provider
  * entry the active one, or ask, or say how to switch. Its own module so
  * login-command.ts and login-copilot.ts both use it without importing
  * each other at runtime (scripts/check-imports.mjs rejects the cycle).

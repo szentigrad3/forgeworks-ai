@@ -25,7 +25,7 @@ describe("memoryCommand", () => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-memory-cli-"));
     vaultDir = join(stateDir, "vault");
     mkdirSync(vaultDir);
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     savedVaultEnv = process.env.OBSIDIAN_VAULT_PATH;
     delete process.env.OBSIDIAN_VAULT_PATH;
     resetConfigCache();
@@ -43,7 +43,7 @@ describe("memoryCommand", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     if (savedVaultEnv === undefined) delete process.env.OBSIDIAN_VAULT_PATH;
     else process.env.OBSIDIAN_VAULT_PATH = savedVaultEnv;
     resetConfigCache();
@@ -73,7 +73,7 @@ describe("memoryCommand", () => {
   it("prints help when no subcommand is passed", async () => {
     const code = await memoryCommand([]);
     expect(code).toBe(0);
-    expect(stdout()).toMatch(/atomic-agent memory/);
+    expect(stdout()).toMatch(/forgeworks-ai memory/);
     expect(stdout()).toMatch(/export \[--vault/);
   });
 
@@ -95,7 +95,7 @@ describe("memoryCommand", () => {
     expect(code).toBe(0);
     expect(stdout()).toMatch(/exported 1 notes, 0 lessons, 0 procedures -> /);
     expect(
-      existsSync(join(vaultDir, "atomic-agent", "notes", "note-1.md")),
+      existsSync(join(vaultDir, "forgeworks-ai", "notes", "note-1.md")),
     ).toBe(true);
   });
 
@@ -171,7 +171,7 @@ describe("memoryCommand", () => {
         connect: async () => ({ state: "unreachable", modelId: "m", why: "embedding daemon at http://127.0.0.1:1 is unreachable" }),
       });
       expect(code).toBe(1);
-      expect(stderr()).toMatch(/is unreachable; start it with: atomic-agent models start-embedding/);
+      expect(stderr()).toMatch(/is unreachable; start it with: forgeworks-ai models start-embedding/);
     });
 
     it("uses one JSON shape for failures too", async () => {
@@ -189,7 +189,7 @@ describe("memoryCommand", () => {
       expect(code).toBe(1);
       expect(JSON.parse(stdout())).toEqual({
         model: "m", embedded: 0, skipped: 0, remaining: 2, stoppedReason: "unavailable",
-        message: "EmbeddingGemma 2 is not running in Atomic Core; start it with: atomic-agent models start-embedding",
+        message: "EmbeddingGemma 2 is not running in Atomic Core; start it with: forgeworks-ai models start-embedding",
       });
     });
 
@@ -226,7 +226,7 @@ describe("memoryCommand", () => {
       const code = await handleReindex([], { ...noSignal, connect: reachable(client) });
       expect(code).toBe(1);
       expect(stdout()).toMatch(/embedded 1 notes with fake; 1 left without a vector/);
-      expect(stderr()).toMatch(/atomic-agent models start-embedding/);
+      expect(stderr()).toMatch(/forgeworks-ai models start-embedding/);
     });
 
     it("exits 130 when interrupted", async () => {

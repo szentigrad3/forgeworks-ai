@@ -46,7 +46,7 @@ import { createDeviceSessions } from "../http/device-sessions.js";
 import type { HttpServerHandle } from "../http/index.js";
 
 /**
- * Entry point for `atomic-agent serve`. Boots the shared agent runtime
+ * Entry point for `forgeworks-ai serve`. Boots the shared agent runtime
  * once, wires it to an HTTP-facing approval bus, starts the server,
  * and hands control to the host process until SIGINT/SIGTERM. Per-turn
  * concurrency is owned by `runtime.turnController`, so HTTP requests on
@@ -101,7 +101,7 @@ export async function serveCommand(args: string[]): Promise<number> {
   // macOS), since unsetenv does not touch the original env block: a
   // spawner that wants the key in no environment at all sends it with
   // --api-key-stdin, as the desktop does (ATO-2538).
-  delete process.env.ATOMIC_AGENT_API_KEY;
+  delete process.env.FORGEWORKS_API_KEY;
 
   // ATO-625: refuse the tunnel before anything boots, so a missing
   // cloudflared or a webhook set with no secret never opens a public address.
@@ -187,7 +187,7 @@ export async function serveCommand(args: string[]): Promise<number> {
       },
     });
     const namedTokens = createHttpTokenSource(stateDir);
-    // ATO-2308: phones paired by `atag pair` sign in with a cookie as members.
+    // ATO-2308: phones paired by `fai pair` sign in with a cookie as members.
     const deviceSessions = createDeviceSessions(stateDir);
     // ATO-2483: the shared model's own listener, with the main listener's raw handlers.
     modelShare = createServeModelShare(runtime);
@@ -207,7 +207,7 @@ export async function serveCommand(args: string[]): Promise<number> {
       approvalBus,
       completionRegistry,
       elicitations,
-      // ATO-583: `atag http tokens add` names tokens with a role; the key stays admin.
+      // ATO-583: `fai http tokens add` names tokens with a role; the key stays admin.
       namedTokens,
       deviceSessions,
     });
@@ -216,17 +216,17 @@ export async function serveCommand(args: string[]): Promise<number> {
     const named = namedTokens().length;
     const authNote = `auth=bearer${named > 0 ? `+${named} named` : ""}`;
     process.stderr.write(
-      `[atomic-agent] serve listening on ${baseUrl} (${authNote}, cwd=${parsed.workingDir})\n`,
+      `[forgeworks-ai] serve listening on ${baseUrl} (${authNote}, cwd=${parsed.workingDir})\n`,
     );
     if (parsed.a2a) {
       process.stderr.write(
-        "[atomic-agent] a2a: agent card at /.well-known/agent-card.json, tasks on POST /api/a2a (bearer auth)\n",
+        "[forgeworks-ai] a2a: agent card at /.well-known/agent-card.json, tasks on POST /api/a2a (bearer auth)\n",
       );
     }
     process.stderr.write(serveApiKeyNotice(apiKey, baseUrl, process.stderr.isTTY === true));
     // ATO-1126: on every interface, say where another device reaches it (the desktop's remote agent, a phone).
     for (const url of lanUrls(parsed.host, handle.port)) {
-      process.stderr.write(`[atomic-agent] serve reachable at ${url}\n`);
+      process.stderr.write(`[forgeworks-ai] serve reachable at ${url}\n`);
     }
     process.stderr.write(modelShareNotice(isModelShareEnabled(), isLoopbackListenHost(parsed.host), readModelShareSettings().mode));
     await modelShare.attach({ host: handle.host, port: handle.port });
@@ -241,7 +241,7 @@ export async function serveCommand(args: string[]): Promise<number> {
         write: (line) => process.stderr.write(line),
       });
       process.stderr.write(
-        `[atomic-agent] tunnel: starting cloudflared (${parsed.tunnel.mode}) for webhooks only, gateway on 127.0.0.1:${tunnel.gatewayPort}\n`,
+        `[forgeworks-ai] tunnel: starting cloudflared (${parsed.tunnel.mode}) for webhooks only, gateway on 127.0.0.1:${tunnel.gatewayPort}\n`,
       );
       // Not awaited: the public address can take a few seconds, and the
       // local API serves meanwhile. The outcome is logged and shown on
@@ -278,7 +278,7 @@ export async function serveCommand(args: string[]): Promise<number> {
 
     await Promise.race([
       waitForShutdownSignal().then((signal) => {
-        process.stderr.write(`[atomic-agent] ${signal} received, closing\n`);
+        process.stderr.write(`[forgeworks-ai] ${signal} received, closing\n`);
       }),
       orphanWatch?.orphaned ?? new Promise<void>(() => {}),
     ]);
@@ -307,9 +307,9 @@ export async function serveCommand(args: string[]): Promise<number> {
   }
 }
 
-/** ATO-693: `ATOMIC_AGENT_A2A_PUBLIC_URL`, the address the agent card names; unset or blank is none. */
+/** ATO-693: `FORGEWORKS_A2A_PUBLIC_URL`, the address the agent card names; unset or blank is none. */
 function a2aPublicUrl(): string | null {
-  const raw = process.env.ATOMIC_AGENT_A2A_PUBLIC_URL?.trim();
+  const raw = process.env.FORGEWORKS_A2A_PUBLIC_URL?.trim();
   return raw ? raw : null;
 }
 
@@ -332,11 +332,11 @@ function waitForOrphaning(isBusy: () => boolean, parentPid?: number): OrphanWatc
       isBusy,
       onOrphanedWhileBusy: () =>
         process.stderr.write(
-          "[atomic-agent] parent exited; finishing the turn in flight before closing\n",
+          "[forgeworks-ai] parent exited; finishing the turn in flight before closing\n",
         ),
       onOrphaned: () => {
         process.stderr.write(
-          "[atomic-agent] parent exited and no turn is running, closing\n",
+          "[forgeworks-ai] parent exited and no turn is running, closing\n",
         );
         resolveOrphaned();
       },

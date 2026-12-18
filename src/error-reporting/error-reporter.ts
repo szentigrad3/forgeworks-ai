@@ -18,7 +18,7 @@ let stdioGuardsInstalled = false;
  *
  * - `exit` (the default): shut down cleanly, exit 0 — the pipe closed,
  *   as `head` hanging up. Right for a command whose output is the point
- *   (`atag run | head`) and for a TUI whose terminal is gone.
+ *   (`fai run | head`) and for a TUI whose terminal is gone.
  * - `mute`: stop writing to that stream and carry on. `serve` is a
  *   server, and its stdio is only its log. A host that died — the desktop
  *   app, Force Quit — is noticed by serve's orphan watch, which ends it

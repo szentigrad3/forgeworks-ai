@@ -44,7 +44,7 @@ export function resolveDotenvSecretRefs(
     return typeof value === "string" && looksLikeSecretRef(value);
   });
   if (refs.length === 0) return null;
-  const warn = deps.warn ?? ((m: string) => process.stderr.write(`atomic-agent: ${m}\n`));
+  const warn = deps.warn ?? ((m: string) => process.stderr.write(`forgeworks-ai: ${m}\n`));
   const sources = deps.sources ?? readSecretSources(stateDir, warn);
   const result: DotenvSecretRefsResult = { resolved: [], failed: [] };
   for (const name of refs) {

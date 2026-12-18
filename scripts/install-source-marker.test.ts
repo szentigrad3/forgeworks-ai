@@ -71,7 +71,7 @@ describe.skipIf(process.platform === "win32")(
           PATH: process.env.PATH,
           HOME: stateDir,
           INSTALL_FROM: from,
-          ATOMIC_AGENT_STATE_DIR: stateDir,
+          FORGEWORKS_STATE_DIR: stateDir,
         },
       });
       try {

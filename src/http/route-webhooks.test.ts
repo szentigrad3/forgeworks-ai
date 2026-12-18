@@ -254,7 +254,7 @@ describe("POST /api/webhooks/:name", () => {
             port: 993,
             user: "me@example.com",
             auth: "login",
-            passwordEnv: "ATOMIC_AGENT_TEST_IMAP_PASSWORD_UNSET",
+            passwordEnv: "FORGEWORKS_TEST_IMAP_PASSWORD_UNSET",
             mailbox: "INBOX",
             idle: false,
             markSeen: true,

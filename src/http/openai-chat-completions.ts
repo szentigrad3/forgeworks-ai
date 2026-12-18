@@ -84,7 +84,7 @@ function turnModelHeader(request: ParsedRequest): Record<string, string> {
     : {};
 }
 /**
- * Opt-in toggle for atomic-agent-specific SSE extensions on the streaming
+ * Opt-in toggle for forgeworks-ai-specific SSE extensions on the streaming
  * chat-completions endpoint. When absent, the stream is a strict subset of
  * OpenAI's `chat.completion.chunk` protocol so off-the-shelf clients (e.g.
  * Vercel AI SDK) can validate every `data:` frame against their zod schemas
@@ -105,7 +105,7 @@ export const SCREEN_OVERLAY_HEADER = "X-Atomic-Screen-Overlay";
  * not get `ask_user`. The desktop sends it once ATO-1502 ships.
  */
 export const QUESTIONS_HEADER = "X-Atomic-Questions";
-const MODEL_DEFAULT = "atomic-agent";
+const MODEL_DEFAULT = "forgeworks-ai";
 
 /**
  * Body of a `POST /v1/chat/completions` request. Only the OpenAI
@@ -952,7 +952,7 @@ export function buildStreamEventHook(
       return;
     }
     /* ATO-2523: the Claude Code / Codex CLI that answered is older than
-       Atomic Agent supports. Once per session, with the update commands
+       Forgeworks AI supports. Once per session, with the update commands
        for this platform and the chat sentence. Extensions-only, like
        tool_disabled. */
     if (event.type === "cli_outdated") {

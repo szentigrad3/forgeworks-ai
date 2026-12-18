@@ -1,5 +1,5 @@
 /**
- * What `atag serve --tunnel` is doing right now (ATO-625), for
+ * What `fai serve --tunnel` is doing right now (ATO-625), for
  * `GET /api/webhooks`. One serve process runs at most one tunnel, so the
  * state is process-wide; serve writes it, the route only reads it.
  *

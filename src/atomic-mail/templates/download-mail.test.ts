@@ -106,7 +106,7 @@ describe("renderAccessCodeMail", () => {
       expiresInMinutes: 10,
       from,
     });
-    expect(mail.subject).toBe("▶ ACCESS CODE 482913 — Atomic Agent");
+    expect(mail.subject).toBe("▶ ACCESS CODE 482913 — Forgeworks AI");
     expect(mail.text).toContain("4  8  2  9  1  3");
     expect(mail.text).toContain("within 10 minutes");
     // One cell per digit in the HTML.

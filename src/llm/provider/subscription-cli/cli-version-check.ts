@@ -89,7 +89,7 @@ export function outdatedCliMessage(
   version: string,
   minimum: string,
 ): string {
-  return `${productName} ${version} is older than ${minimum}, the oldest version Atomic Agent works with. Update it with ${cliUpdateCommand(cli)}, then retry.`;
+  return `${productName} ${version} is older than ${minimum}, the oldest version Forgeworks AI works with. Update it with ${cliUpdateCommand(cli)}, then retry.`;
 }
 
 export interface CliVersionVerdict {

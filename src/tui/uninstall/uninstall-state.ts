@@ -75,7 +75,7 @@ export interface UninstallFlowState {
 
 /**
  * The word that has to be typed out. Not a `y`, and not the app's name
- * either: `atomic-agent` is what an operator types twenty times a day,
+ * either: `forgeworks-ai` is what an operator types twenty times a day,
  * and the point of this field is a word that no reflex reaches for.
  */
 export const UNINSTALL_CONFIRM_WORD = "uninstall";

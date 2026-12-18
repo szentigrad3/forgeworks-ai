@@ -1,5 +1,5 @@
 /**
- * ATO-2450: when the CLI `atag launch` should start is not installed,
+ * ATO-2450: when the CLI `fai launch` should start is not installed,
  * offer to install it, the way `ollama launch` asks "Claude Code is not
  * installed. Install with npm?". Never silently: only in a terminal, only
  * after an explicit yes to a question that shows the exact command, and

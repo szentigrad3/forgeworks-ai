@@ -38,7 +38,7 @@ const KNOWN_FILE_TYPES: ReadonlySet<number> = new Set([
 /** `LLAMA_FTYPE_GUESSED`: the file did not say. */
 const FILE_TYPE_GUESSED = 1024;
 
-const UPDATE = "Update Atomic Agent (atomic-agent update), or pick another quantization of this model.";
+const UPDATE = "Update Forgeworks AI (forgeworks-ai update), or pick another quantization of this model.";
 
 /**
  * The warning for a model with these header facts, on the engine tagged

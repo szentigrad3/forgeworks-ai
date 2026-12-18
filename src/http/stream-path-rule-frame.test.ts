@@ -16,12 +16,12 @@ describe("path_rule_attached over SSE", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "sess-1" },
-      request: { model: "atomic-agent", extensionsEnabled },
+      request: { model: "forgeworks-ai", extensionsEnabled },
     } as never;
     const hook = buildStreamEventHook(writer as never, env);
     hook({
       type: "llm_event",
-      event: { type: "path_rule_attached", path: ".atomic-agent/rules/sql.md", patterns: ["*.sql"], stepIndex: 3 },
+      event: { type: "path_rule_attached", path: ".forgeworks-ai/rules/sql.md", patterns: ["*.sql"], stepIndex: 3 },
     } as never);
     return frames;
   };
@@ -34,7 +34,7 @@ describe("path_rule_attached over SSE", () => {
       object: "chat.completion.path_rule_attached",
       session_id: "sess-1",
       step_index: 3,
-      path: ".atomic-agent/rules/sql.md",
+      path: ".forgeworks-ai/rules/sql.md",
       patterns: ["*.sql"],
     });
   });

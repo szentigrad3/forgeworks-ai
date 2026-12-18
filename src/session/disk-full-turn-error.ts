@@ -3,7 +3,7 @@ import { isDiskFullError } from "../error-reporting/disk-errno.js";
 /**
  * ATO-2821: a turn whose save hit a full disk ends on one plain sentence
  * instead of `SqliteError: database or disk is full`. Every surface prints
- * a thrown turn's message (TUI, `atag run`, the desktop over `serve`,
+ * a thrown turn's message (TUI, `fai run`, the desktop over `serve`,
  * Telegram), so replacing the message once at the turn's choke point is
  * what makes them all say the same thing. The original error stays as
  * `cause` for logs and traces.

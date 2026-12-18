@@ -174,7 +174,7 @@ export async function buildPptx(input: BuildPptxInput): Promise<BuildPptxResult>
   }
 
   const deckTitle = spec.title ?? spec.slides[0]?.title ?? "Presentation";
-  zip.file("docProps/core.xml", corePropsXml(deckTitle, spec.author ?? "Atomic Agent", input.now ?? new Date()));
+  zip.file("docProps/core.xml", corePropsXml(deckTitle, spec.author ?? "Forgeworks AI", input.now ?? new Date()));
   zip.file("docProps/app.xml", appPropsXml(slideCount, notesSlides.length));
   zip.file("[Content_Types].xml", contentTypesXml(slideCount, notesSlides, chartCount));
 

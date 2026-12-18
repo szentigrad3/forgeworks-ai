@@ -30,7 +30,7 @@
  *   - `TERM_PROGRAM` — VS Code, mintty, and friends
  * A plain cmd/PowerShell window on Win10 sets neither.
  *
- * `ATOMIC_AGENT_CONHOST_GUARD=0` turns the guard off where it
+ * `FORGEWORKS_CONHOST_GUARD=0` turns the guard off where it
  * misfires; `=1` forces it on anywhere, which is how the behaviour is
  * verified from a terminal that is not a conhost.
  */
@@ -45,12 +45,12 @@ export interface LegacyConhostOptions {
 /**
  * True when stdout is (best guess) the frozen Win10 conhost rather
  * than a modern VT host. See the module comment for the reasoning and
- * the `ATOMIC_AGENT_CONHOST_GUARD` override.
+ * the `FORGEWORKS_CONHOST_GUARD` override.
  */
 export function isLegacyConhost(options: LegacyConhostOptions = {}): boolean {
   const env = options.env ?? process.env;
   const platform = options.platform ?? process.platform;
-  const override = env.ATOMIC_AGENT_CONHOST_GUARD;
+  const override = env.FORGEWORKS_CONHOST_GUARD;
   if (override === "1") return true;
   if (override === "0") return false;
   if (platform !== "win32") return false;
@@ -92,7 +92,7 @@ export function mouseDefaultForHost(
  * The one-time startup line for the transcript, or `null` off a legacy
  * conhost. Worded as a recommendation, not an error: the guard already
  * has the rendering handled — this is where the operator learns that a
- * better console exists. The `ATOMIC_AGENT_CONHOST_GUARD` override is
+ * better console exists. The `FORGEWORKS_CONHOST_GUARD` override is
  * deliberately left out of this line: it read as an error to users and
  * is documented in the module comment above instead.
  */

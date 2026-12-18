@@ -20,7 +20,7 @@ export interface PluginsOrchestratorDeps {
 
 /**
  * Only TUI module that reads or writes plugin state. It uses the same
- * writers as `atomic-agent plugin enable|disable|allow-code|deny-code|remove`
+ * writers as `forgeworks-ai plugin enable|disable|allow-code|deny-code|remove`
  * so the terminal, the CLI and the desktop app can never disagree about
  * what a switch means. The reducer and the view stay pure.
  *

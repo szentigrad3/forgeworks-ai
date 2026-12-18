@@ -28,7 +28,7 @@ export interface ChatExportInput {
   lines: readonly ChatExportLine[];
   /** When the export was made; printed in the footer. */
   exportedAt: Date;
-  /** `atomic-agent <version>` in the footer. */
+  /** `forgeworks-ai <version>` in the footer. */
   appVersion?: string;
 }
 
@@ -83,7 +83,7 @@ export function renderChatExport(chat: ChatExport, format: ChatExportFormat): st
 export function renderChatMarkdown(chat: ChatExport): string {
   const parts = [`# ${chat.title}`, ""];
   for (const message of chat.messages) {
-    parts.push(message.role === "user" ? "## You" : "## Atomic Agent", "", message.text, "");
+    parts.push(message.role === "user" ? "## You" : "## Forgeworks AI", "", message.text, "");
   }
   parts.push("---", "", footerText(chat), "");
   return parts.join("\n");
@@ -93,7 +93,7 @@ export function renderChatHtml(chat: ChatExport): string {
   const body = chat.messages
     .map(
       (m) =>
-        `<section class="msg ${m.role}"><h2>${m.role === "user" ? "You" : "Atomic Agent"}</h2>` +
+        `<section class="msg ${m.role}"><h2>${m.role === "user" ? "You" : "Forgeworks AI"}</h2>` +
         `<div class="text">${markdownToHtml(m.text)}</div></section>`,
     )
     .join("\n");
@@ -122,7 +122,7 @@ export function renderChatHtml(chat: ChatExport): string {
 
 function footerText(chat: ChatExport): string {
   const date = chat.exportedAt.toISOString().slice(0, 10);
-  const app = chat.appVersion ? `Atomic Agent ${chat.appVersion}` : "Atomic Agent";
+  const app = chat.appVersion ? `Forgeworks AI ${chat.appVersion}` : "Forgeworks AI";
   return `Shared from ${app} on ${date}. Messages only: tool output, reasoning and local paths were removed.`;
 }
 

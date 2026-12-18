@@ -300,7 +300,7 @@ function RailBrand({
           */}
           <Text> </Text>
           <Text color={theme.colors.railForeground} bold wrap="truncate">
-            {clip("atomic-agent", textWidth)}
+            {clip("forgeworks-ai", textWidth)}
           </Text>
           <Text color={theme.colors.railMuted} wrap="truncate">
             {clip(`v${getAppVersion()}`, textWidth)}

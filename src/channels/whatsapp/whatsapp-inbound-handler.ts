@@ -56,7 +56,7 @@ export interface WhatsAppInboundContext {
 }
 
 const HELP_TEXT = [
-  "atomic-agent on WhatsApp",
+  "forgeworks-ai on WhatsApp",
   "",
   "Send me a message and I'll act on it. Each chat is its own conversation.",
   "",

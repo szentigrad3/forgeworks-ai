@@ -1,6 +1,6 @@
 /**
  * The naming rule for an own command file (`.claude/commands/<name>.md`,
- * the profile `commands/` folder, a project `.atomic-agent/commands/`).
+ * the profile `commands/` folder, a project `.forgeworks-ai/commands/`).
  * Claude Code, whose folders these are, accepts names in any script
  * (`/дописать`, `/статья`), so a segment is letters and digits of any
  * script, then letters, digits, combining marks, dots, dashes or

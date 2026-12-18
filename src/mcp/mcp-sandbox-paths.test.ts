@@ -14,7 +14,7 @@ describe.skipIf(process.platform === "win32")("mcpServerKeepReadable", () => {
 
   beforeEach(() => {
     home = realpathSync(mkdtempSync(join(tmpdir(), "atomic-mcp-keep-")));
-    state = join(home, ".atomic-agent");
+    state = join(home, ".forgeworks-ai");
     mkdirSync(join(state, "plugins", "installed", "p", "lib"), { recursive: true });
     mkdirSync(join(home, ".ssh"));
     mkdirSync(join(home, "project"));

@@ -15,7 +15,7 @@ const everywhere = () => true;
 const nowhere = () => false;
 
 describe("missingPathMessage", () => {
-  const missing = "/Users/u/Desktop/Atomic Agent/backlinks_demo";
+  const missing = "/Users/u/Desktop/Forgeworks AI/backlinks_demo";
   const found = (paths: string[], complete = true) => ({
     found: paths.map((path) => ({ path, kind: "folder" as const })),
     complete,
@@ -25,7 +25,7 @@ describe("missingPathMessage", () => {
     const text = missingPathMessage(
       "os.fs.read",
       missing,
-      found(["/Users/u/Desktop/Atomic Agent/old/backlinks_demo"]),
+      found(["/Users/u/Desktop/Forgeworks AI/old/backlinks_demo"]),
       everywhere,
     );
     expect(text).toBe(
@@ -34,7 +34,7 @@ describe("missingPathMessage", () => {
         "If you meant one of these, use it (ask the user if several fit); " +
         "if you were only checking whether it exists, it does not. " +
         "A folder is listed with os.fs.list, not read.\n" +
-        "- /Users/u/Desktop/Atomic Agent/old/backlinks_demo (folder)",
+        "- /Users/u/Desktop/Forgeworks AI/old/backlinks_demo (folder)",
     );
   });
 
@@ -121,7 +121,7 @@ describe("candidateRoots", () => {
 
   it("searches a protected folder the missing path is already inside", async () => {
     const plan = await candidateRoots({
-      missing: "/Users/u/Desktop/Atomic Agent/backlinks_demo",
+      missing: "/Users/u/Desktop/Forgeworks AI/backlinks_demo",
       workingDir: "/Users/u/work",
       home,
       platform: "darwin",

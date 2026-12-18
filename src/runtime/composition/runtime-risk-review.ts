@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ApprovalGate } from "../../approval/approval-gate.js";
 import {
   createModelRiskReviewer,
@@ -25,7 +25,7 @@ import { isLocalLinkWithoutModel } from "../local-link-availability.js";
  * Read per review, so a provider or model switch applies at once.
  */
 export function resolveRiskReviewProvider(
-  cfg: AtomicAgentConfig,
+  cfg: ForgeworksAIConfig,
   llm: ResolvedLlmConfig = resolveLlmConfig(cfg),
   localWithoutModel: (llm: ResolvedLlmConfig, id: string) => boolean = (l, id) =>
     isLocalLinkWithoutModel(l, id, cfg),
@@ -40,7 +40,7 @@ export function resolveRiskReviewProvider(
 
 export interface RiskReviewWiring {
   approvals: Pick<ApprovalGate, "setRiskReviewer">;
-  readConfig: () => AtomicAgentConfig;
+  readConfig: () => ForgeworksAIConfig;
   complete: (params: RiskReviewCompletionParams) => Promise<CompletionResult>;
   resolveTransport: (providerId: string | undefined) => ToolCallTransport;
   sideCallSlotId: () => number;

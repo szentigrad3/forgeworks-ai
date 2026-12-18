@@ -76,7 +76,7 @@ export const LOCAL_SERVER_NOT_FOUND_ADVICE =
   "Check that the model server runs at this address with a model loaded.";
 
 /** The terminal's recheck command (ATO-873, variant B). */
-export const LOCAL_SERVER_RECHECK_COMMAND = "atomic-agent models check";
+export const LOCAL_SERVER_RECHECK_COMMAND = "forgeworks-ai models check";
 
 /** What a terminal adds under a `local_server_not_found` failure. */
 export const LOCAL_SERVER_RECHECK_HINT = `Recheck the address with: ${LOCAL_SERVER_RECHECK_COMMAND}`;

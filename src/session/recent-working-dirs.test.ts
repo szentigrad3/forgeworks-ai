@@ -12,7 +12,7 @@ describe("readRecentWorkingDirs", () => {
   let dbFile: string;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-recent-dirs-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-recent-dirs-"));
     dbFile = join(tmp, "sessions.sqlite");
   });
 

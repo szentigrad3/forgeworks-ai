@@ -28,7 +28,7 @@ describe("memory change journal: housekeeping (ATO-1059)", () => {
   };
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-memory-housekeeping-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-memory-housekeeping-"));
     dbFile = join(tmp, "memory.sqlite");
     clock = Date.now();
   });

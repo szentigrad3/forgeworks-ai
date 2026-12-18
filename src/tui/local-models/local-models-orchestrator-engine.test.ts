@@ -17,12 +17,12 @@ import { LocalModelsOrchestrator } from "./local-models-orchestrator.js";
 let stateDir: string;
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "local-models-engine-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   resetConfigCache();
   vi.mocked(persistUserLocalModelsConfig).mockReset();
 });
 afterEach(() => {
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   resetConfigCache();
   rmSync(stateDir, { recursive: true, force: true });
 });

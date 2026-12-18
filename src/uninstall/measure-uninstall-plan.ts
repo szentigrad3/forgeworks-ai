@@ -18,7 +18,7 @@ export interface MeasuredPlan {
 /**
  * Stat every target so the confirm screens can say *how much* is about
  * to go. Size is the argument the operator actually weighs — "1.7 GB of
- * models" stops a stray Enter in a way "~/.atomic-agent" does not.
+ * models" stops a stray Enter in a way "~/.forgeworks-ai" does not.
  *
  * Never throws: a target we cannot stat is reported as missing rather
  * than failing the whole preview, because the preview's job is to be
@@ -59,7 +59,7 @@ async function sizeOf(path: string): Promise<number | null> {
   }
   for (const entry of entries) {
     // Symlinks are counted at their own size, never followed — the
-    // installer's `atag` points at a sibling, and following it would
+    // installer's `fai` points at a sibling, and following it would
     // double-count the binary.
     const child = await sizeOf(join(path, entry.name));
     total += child ?? 0;

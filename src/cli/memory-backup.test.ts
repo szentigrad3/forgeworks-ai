@@ -21,7 +21,7 @@ function quiet() {
   return { lines, out: (t: string) => void lines.push(t), err: (t: string) => void lines.push(t) };
 }
 
-describe("atomic-agent memory backup (ATO-46)", () => {
+describe("forgeworks-ai memory backup (ATO-46)", () => {
   it("copies notes and facts while the stores are open, and says how to restore", async () => {
     const notes = new MemoryStore({ dbFile, maxEntries: 100 });
     const profile = new ProfileStore({ dbFile });

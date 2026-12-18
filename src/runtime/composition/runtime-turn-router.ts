@@ -1,4 +1,4 @@
-import { LOCAL_PROVIDER_KIND, type AtomicAgentConfig } from "../../config/index.js";
+import { LOCAL_PROVIDER_KIND, type ForgeworksAIConfig } from "../../config/index.js";
 import type { ResolvedRunMode } from "../../llm/run-mode/index.js";
 import { resolveLlmConfig } from "../../llm/provider/index.js";
 import type { ResolvedLlmConfig } from "../../llm/provider/registry/provider-types.js";
@@ -9,7 +9,7 @@ import { isLocalLinkWithoutModel } from "../local-link-availability.js";
 import { fitsLocalWindow, type LocalFirstSessionSize } from "./local-first-fit.js";
 
 export interface RouteTurnProviderParams {
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   userMessage: string;
   workingDir: string;
   pinnedProviderId: string | undefined;

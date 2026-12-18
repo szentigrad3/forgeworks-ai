@@ -1,6 +1,6 @@
-# Atomic Agent as an always-on server (ATO-595).
+# Forgeworks AI as an always-on server (ATO-595).
 #
-# Runs `atag serve --no-parent-exit` on your own VPS or second computer, so
+# Runs `fai serve --no-parent-exit` on your own VPS or second computer, so
 # chats, scheduled tasks and the Telegram / Discord / Slack channels keep
 # going while your laptop is closed. The desktop app, the phone panel
 # (/panel) and the API connect to it with the API key.
@@ -40,15 +40,15 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/grammars ./grammars
 COPY --from=build /app/assets ./assets
-RUN ln -s /app/dist/cli/index.js /usr/local/bin/atag \
+RUN ln -s /app/dist/cli/index.js /usr/local/bin/fai \
  && chmod +x /app/dist/cli/index.js \
  && mkdir -p /data /work \
  && chown node:node /data /work
 
 ENV NODE_ENV=production \
-    ATOMIC_AGENT_STATE_DIR=/data \
-    ATOMIC_AGENT_SERVE_NO_PARENT_EXIT=1 \
-    ATOMIC_AGENT_UPDATE_CHECK_ON_STARTUP=false
+    FORGEWORKS_STATE_DIR=/data \
+    FORGEWORKS_SERVE_NO_PARENT_EXIT=1 \
+    FORGEWORKS_UPDATE_CHECK_ON_STARTUP=false
 USER node
 VOLUME ["/data", "/work"]
 EXPOSE 8787
@@ -57,6 +57,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
 
 ENTRYPOINT ["/usr/bin/tini", "--", "node", "/app/dist/cli/index.js"]
-# A host other than loopback needs ATOMIC_AGENT_API_KEY (16+ characters):
+# A host other than loopback needs FORGEWORKS_API_KEY (16+ characters):
 # serve refuses to start without one.
 CMD ["serve", "--host", "0.0.0.0", "--port", "8787", "--cwd", "/work", "--no-parent-exit"]

@@ -36,10 +36,10 @@ export function cliInstallHint(cli: SubscriptionCliName, platform: NodeJS.Platfo
     const where = win
       ? "the full path of claude.exe (for example C:\\Users\\you\\.local\\bin\\claude.exe)"
       : "the binary's absolute path";
-    return `Install it in ${shell} with \`${install}\`, run \`claude\` once to sign in, then restart Atomic Agent. Or choose another provider. If it is installed somewhere else, set llm.providers[].subscriptionCli.binPath to ${where}.`;
+    return `Install it in ${shell} with \`${install}\`, run \`claude\` once to sign in, then restart Forgeworks AI. Or choose another provider. If it is installed somewhere else, set llm.providers[].subscriptionCli.binPath to ${where}.`;
   }
   const where = win
     ? "the full path of codex.cmd (for example C:\\Users\\you\\AppData\\Roaming\\npm\\codex.cmd)"
     : "the binary's absolute path";
-  return `Install it in ${shell} with \`${install}\` (it needs Node.js from https://nodejs.org), run \`codex login\`, then restart Atomic Agent. Or choose another provider. If it is installed somewhere else, set llm.providers[].subscriptionCli.binPath to ${where}.`;
+  return `Install it in ${shell} with \`${install}\` (it needs Node.js from https://nodejs.org), run \`codex login\`, then restart Forgeworks AI. Or choose another provider. If it is installed somewhere else, set llm.providers[].subscriptionCli.binPath to ${where}.`;
 }

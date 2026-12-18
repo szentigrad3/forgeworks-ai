@@ -66,7 +66,7 @@ describe("thinkingReplyCap (ATO-1031)", () => {
 
   it("reads the env override as set only when it carries a value", () => {
     expect(localReplyCapEnvSet({})).toBe(false);
-    expect(localReplyCapEnvSet({ ATOMIC_AGENT_LLAMA_MAX_TOKENS: " " })).toBe(false);
-    expect(localReplyCapEnvSet({ ATOMIC_AGENT_LLAMA_MAX_TOKENS: "4096" })).toBe(true);
+    expect(localReplyCapEnvSet({ FORGEWORKS_LLAMA_MAX_TOKENS: " " })).toBe(false);
+    expect(localReplyCapEnvSet({ FORGEWORKS_LLAMA_MAX_TOKENS: "4096" })).toBe(true);
   });
 });

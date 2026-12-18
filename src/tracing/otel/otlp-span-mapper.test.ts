@@ -133,7 +133,7 @@ describe("createOtlpSpanMapper", () => {
       "chat qwen/qwen3-coder-0711",
       "execute_tool fs.list",
       "chat qwen/qwen3-coder-0711",
-      "invoke_agent atomic-agent",
+      "invoke_agent forgeworks-ai",
     ]);
     const root = spans.at(-1)!;
     expect(root.parentSpanId).toBeUndefined();
@@ -243,7 +243,7 @@ describe("createOtlpSpanMapper", () => {
       },
       { type: "turn_finished", ...base(60), turnIndex: 0, reason: "failed", stepCount: 1, durationMs: 60 },
     ]);
-    expect(spans.map((s) => s.name)).toEqual(["chat", "invoke_agent atomic-agent"]);
+    expect(spans.map((s) => s.name)).toEqual(["chat", "invoke_agent forgeworks-ai"]);
     const [chat, root] = spans;
     expect(chat!.status.code).toBe(STATUS_ERROR);
     expect(attr(chat!, "error.type")).toBe("transport");

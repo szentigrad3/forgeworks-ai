@@ -122,7 +122,7 @@ describe.skipIf(process.platform !== "darwin" || !existsSync("/usr/bin/sandbox-e
         ctx(),
       );
       expect(result.summary).toContain("cache-ok");
-      expect(result.summary).toContain("atomic-agent-sandbox-cache");
+      expect(result.summary).toContain("forgeworks-ai-sandbox-cache");
       expect(result.summary).not.toContain(`cache=${join(homedir(), ".npm")}`);
     });
 

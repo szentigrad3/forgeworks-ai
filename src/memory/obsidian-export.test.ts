@@ -110,7 +110,7 @@ describe("exportMemoryToObsidian", () => {
       procedures: 1,
       pruned: 0,
     });
-    expect(result.root).toBe(join(vaultDir, "atomic-agent"));
+    expect(result.root).toBe(join(vaultDir, "forgeworks-ai"));
 
     const noteA = readFileSync(
       join(result.root, "notes", `note-${ids.noteA}.md`),

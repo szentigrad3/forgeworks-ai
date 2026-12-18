@@ -31,7 +31,7 @@ const APP_NAME: Record<LocalServerApp, string> = { ollama: "Ollama", lmstudio: "
 
 /** The sentence every surface shows. */
 export function localServerNotAnsweringMessage(server: LocalServerIdentity): string {
-  return `${APP_NAME[server.app]} isn't answering at ${server.url}. Open ${APP_NAME[server.app]}, or start it with: atomic-agent local-servers start ${server.app}`;
+  return `${APP_NAME[server.app]} isn't answering at ${server.url}. Open ${APP_NAME[server.app]}, or start it with: forgeworks-ai local-servers start ${server.app}`;
 }
 
 export class LocalServerNotAnsweringError extends TransportError {

@@ -1,4 +1,4 @@
-import { getConfig, type AtomicAgentConfig } from "../../config/index.js";
+import { getConfig, type ForgeworksAIConfig } from "../../config/index.js";
 import { resolveFallbackChain } from "../../llm/fallback/index.js";
 import { resolveLlmConfig } from "../../llm/provider/index.js";
 import type { LlmProviderConfigEntry } from "../../llm/provider/index.js";
@@ -48,7 +48,7 @@ export function isShieldedProviderEntry(
  * it: the user put it in the chain. An active id that names no entry
  * reads as `provider: null`: there is nothing to warn about by name.
  */
-export function privacyShieldCoverage(config: AtomicAgentConfig = getConfig()): PrivacyShieldCoverage {
+export function privacyShieldCoverage(config: ForgeworksAIConfig = getConfig()): PrivacyShieldCoverage {
   const llm = resolveLlmConfig(config);
   const entryById = new Map(llm.providers.map((p) => [p.id, p]));
   const uncovered = resolveFallbackChain(llm).chain.filter((id) => {

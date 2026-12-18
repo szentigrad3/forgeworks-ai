@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { DEFAULT_OCR_LANGUAGES } from "../tools/os/read-document/extractors/ocr-engine.js";
 import {
   tesseractDataDir,
@@ -35,7 +35,7 @@ export const REAL_OCR_PROBES: OcrProbes = {
 };
 
 export function checkScanOcr(
-  cfg: Pick<AtomicAgentConfig, "paths" | "vision">,
+  cfg: Pick<ForgeworksAIConfig, "paths" | "vision">,
   probes: OcrProbes = REAL_OCR_PROBES,
 ): DoctorFinding {
   const location = probes.location();

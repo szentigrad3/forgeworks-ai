@@ -8,18 +8,18 @@ import { join } from "node:path";
  * metrics without a hand-kept list of install ids.
  *
  * Two ways to say "this is us", either is enough:
- *   - `ATOMIC_AGENT_TEAM=1` (also true / yes / on) in the environment, for
+ *   - `FORGEWORKS_TEAM=1` (also true / yes / on) in the environment, for
  *     scripted runs (benchmarks, smoke, CI);
- *   - a file `~/.atomic-agent-team` (any content), created once on a team
+ *   - a file `~/.forgeworks-ai-team` (any content), created once on a team
  *     machine, so every later run there is tagged, the desktop app opened
  *     from Finder included.
  *
  * A tagged run still sends its events, with `test_run: true` on each and the
  * person property `atomic_team: true` (see AnalyticsClient). It is not an
- * opt-out: `ATOMIC_AGENT_ANALYTICS=off` stays the way to send nothing.
+ * opt-out: `FORGEWORKS_ANALYTICS=off` stays the way to send nothing.
  */
-export const TEAM_RUN_ENV = "ATOMIC_AGENT_TEAM";
-export const TEAM_RUN_MARKER_FILE = ".atomic-agent-team";
+export const TEAM_RUN_ENV = "FORGEWORKS_TEAM";
+export const TEAM_RUN_MARKER_FILE = ".forgeworks-ai-team";
 
 const ON_VALUES = new Set(["1", "true", "yes", "on"]);
 

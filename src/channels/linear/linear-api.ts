@@ -43,11 +43,11 @@ export interface LinearApiDeps {
   url?: string;
 }
 
-const VIEWER_QUERY = "query AtomicAgentViewer { viewer { id name } }";
+const VIEWER_QUERY = "query ForgeworksAIViewer { viewer { id name } }";
 const COMMENT_CREATE_MUTATION =
-  "mutation AtomicAgentCommentCreate($input: CommentCreateInput!) { commentCreate(input: $input) { success comment { id } } }";
+  "mutation ForgeworksAICommentCreate($input: CommentCreateInput!) { commentCreate(input: $input) { success comment { id } } }";
 const AGENT_ACTIVITY_MUTATION =
-  "mutation AtomicAgentActivityCreate($input: AgentActivityCreateInput!) { agentActivityCreate(input: $input) { success agentActivity { id } } }";
+  "mutation ForgeworksAIActivityCreate($input: AgentActivityCreateInput!) { agentActivityCreate(input: $input) { success agentActivity { id } } }";
 
 export function linearAuthHeader(apiKey: string): string {
   return apiKey.startsWith("lin_api_") ? apiKey : `Bearer ${apiKey}`;

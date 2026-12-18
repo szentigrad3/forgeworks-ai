@@ -13,14 +13,14 @@ import { printSecretRefs } from "./config-secrets-refs.js";
 import { isRawModeTerminal, readHiddenLine } from "./hidden-line-prompt.js";
 
 /**
- * `atomic-agent config secrets [status|keychain|env]` (ATO-474): show or
+ * `forgeworks-ai config secrets [status|keychain|env]` (ATO-474): show or
  * switch where saved API keys and tokens live. `.env` stays the
  * default; `keychain` is opt-in and moves the keys both ways. Prints
  * key names only, never values.
  */
 export const SECRETS_HELP =
   [
-    "atomic-agent config secrets — where saved API keys and tokens live",
+    "forgeworks-ai config secrets — where saved API keys and tokens live",
     "",
     "  secrets [status]          Print the current store and the keys in the OS keychain",
     "  secrets keychain          Move API keys and tokens from .env to the OS keychain",
@@ -90,7 +90,7 @@ function printStatusJson(stateDir: string): number {
 function nameArg(args: string[], verb: string): string | null {
   const names = args.filter((a) => !a.startsWith("--"));
   if (names.length !== 1) {
-    process.stderr.write(`usage: atomic-agent config secrets ${verb} <NAME>\n`);
+    process.stderr.write(`usage: forgeworks-ai config secrets ${verb} <NAME>\n`);
     return null;
   }
   const name = names[0]!;
@@ -206,7 +206,7 @@ function report(result: SecretsMigrationResult, target: string): number {
   }
   if (result.orphaned.length > 0) {
     lines.push(
-      `Copied to .env, but still in the OS keychain (delete the "atomic-agent" entries by hand): ${result.orphaned.join(", ")}`,
+      `Copied to .env, but still in the OS keychain (delete the "forgeworks-ai" entries by hand): ${result.orphaned.join(", ")}`,
     );
   }
   if (!result.ok && result.moved.length === 0 && result.left.length === 0) {

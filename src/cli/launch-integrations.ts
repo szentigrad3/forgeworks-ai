@@ -1,6 +1,6 @@
 /**
- * ATO-2172: one descriptor per coding CLI that `atag launch` can start
- * against `atag serve` (ATO-2449 added Qwen Code and Cline). Pure: each descriptor turns the serve address, the
+ * ATO-2172: one descriptor per coding CLI that `fai launch` can start
+ * against `fai serve` (ATO-2449 added Qwen Code and Cline). Pure: each descriptor turns the serve address, the
  * key and the model label into the environment and arguments the CLI is
  * spawned with. Modelled on Ollama's `cmd/launch` package (one file per
  * integration: binary, env, args), e.g. `cmd/launch/claude.go`.
@@ -50,7 +50,7 @@ export interface LaunchIntegration {
   readonly binary: string;
   /** Printed when the binary is missing: the `install` command as one line. */
   readonly installHint: string;
-  /** ATO-2450: what `atag launch` runs, after a yes, to install it. */
+  /** ATO-2450: what `fai launch` runs, after a yes, to install it. */
   readonly install: { readonly command: string; readonly args: readonly string[] };
   build(target: LaunchTarget): LaunchPlan;
 }
@@ -62,10 +62,10 @@ function npmGlobal(pkg: string): Pick<LaunchIntegration, "install" | "installHin
 }
 
 /** Name of the variable that carries the key for Codex and OpenCode. */
-export const LAUNCH_TOKEN_ENV = "ATOMIC_AGENT_TOKEN";
+export const LAUNCH_TOKEN_ENV = "FORGEWORKS_TOKEN";
 
 /** Model label used when `--model` is not given: the id `GET /v1/models` lists. */
-export const DEFAULT_LAUNCH_MODEL = "atomic-agent";
+export const DEFAULT_LAUNCH_MODEL = "forgeworks-ai";
 
 const claude: LaunchIntegration = {
   id: "claude",
@@ -109,7 +109,7 @@ const codex: LaunchIntegration = {
     const provider = "model_providers.atomic";
     const overrides = [
       `model_provider=${tomlString("atomic")}`,
-      `${provider}.name=${tomlString("Atomic Agent")}`,
+      `${provider}.name=${tomlString("Forgeworks AI")}`,
       `${provider}.base_url=${tomlString(`${target.baseUrl}/v1`)}`,
       `${provider}.env_key=${tomlString(LAUNCH_TOKEN_ENV)}`,
       `${provider}.wire_api=${tomlString("responses")}`,
@@ -126,7 +126,7 @@ export function openCodeConfig(target: Pick<LaunchTarget, "baseUrl" | "model">):
     provider: {
       atomic: {
         npm: "@ai-sdk/openai-compatible",
-        name: "Atomic Agent",
+        name: "Forgeworks AI",
         options: { baseURL: `${target.baseUrl}/v1`, apiKey: `{env:${LAUNCH_TOKEN_ENV}}` },
         models: { [target.model]: { name: target.model } },
       },
@@ -143,7 +143,7 @@ const opencode: LaunchIntegration = {
   ...npmGlobal("opencode-ai"),
   build(target) {
     // OPENCODE_CONFIG_CONTENT is merged over the person's own config for
-    // this run only; the key stays in ATOMIC_AGENT_TOKEN via `{env:...}`.
+    // this run only; the key stays in FORGEWORKS_TOKEN via `{env:...}`.
     return {
       env: { OPENCODE_CONFIG_CONTENT: openCodeConfig(target), [LAUNCH_TOKEN_ENV]: target.token },
       args: [...target.extraArgs],

@@ -7,7 +7,7 @@ import { sendError, sendJson, type HttpHandler } from "./request-context.js";
  * `POST /api/memory/embeddings/reconnect` — reattach memory to the
  * embedding model the config file names now, without a restart (ATO-1024).
  *
- * `atag serve` probes the embedding server once, at boot, so the desktop
+ * `fai serve` probes the embedding server once, at boot, so the desktop
  * held the agent's start back until that server answered — up to 20 s on
  * a slow machine. It now starts the agent first and calls this once the
  * embedding server is up. The TUI does the same in-process after a model

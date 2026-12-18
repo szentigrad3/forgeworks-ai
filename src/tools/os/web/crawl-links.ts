@@ -61,7 +61,7 @@ export function extractHtmlLinks(html: string, pageUrl: URL): PageLinks {
     return { links: [], nofollow: false };
   }
   const robotsMeta = (Array.from(document.querySelectorAll("meta[name]")) as AttributeElement[])
-    .filter((m) => /^(?:robots|atomic-agent)$/i.test(m.getAttribute("name") ?? ""))
+    .filter((m) => /^(?:robots|forgeworks-ai)$/i.test(m.getAttribute("name") ?? ""))
     .map((m) => (m.getAttribute("content") ?? "").toLowerCase());
   const nofollow = robotsMeta.some((c) => /\b(?:nofollow|none)\b/.test(c));
   if (nofollow) return { links: [], nofollow: true };

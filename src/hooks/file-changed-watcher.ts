@@ -37,7 +37,7 @@ export const FILE_CHANGED_DEPTH = 3;
 
 /** Folders never watched: tool output, dependencies and VCS data change all the time. */
 const IGNORED_NAMES = new Set([
-  ".git", ".hg", ".svn", "node_modules", ".atomic-agent", "dist", "build", "out", ".next", ".nuxt",
+  ".git", ".hg", ".svn", "node_modules", ".forgeworks-ai", "dist", "build", "out", ".next", ".nuxt",
   ".turbo", ".cache", "target", ".venv", "venv", "__pycache__", ".pytest_cache", ".gradle", ".idea",
   "Library", "AppData",
 ]);

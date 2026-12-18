@@ -1,6 +1,6 @@
 /**
- * `/mcp` on `atomic-agent serve` (ATO-549): the same MCP server as
- * `atomic-agent mcp-server`, over the MCP Streamable HTTP transport
+ * `/mcp` on `forgeworks-ai serve` (ATO-549): the same MCP server as
+ * `forgeworks-ai mcp-server`, over the MCP Streamable HTTP transport
  * (spec 2025-03-26 and 2025-06-18) instead of stdio.
  *
  * One endpoint, as the spec and the official SDK do it:
@@ -22,7 +22,7 @@
  * refused here, with or without a key.
  *
  * Read-only only: memory recall, profile list, skills list and view.
- * The write and shell tools stay on `atomic-agent mcp-server` behind its
+ * The write and shell tools stay on `forgeworks-ai mcp-server` behind its
  * own flags, since over HTTP anyone holding the serve key would get them.
  */
 
@@ -189,7 +189,7 @@ export function createMcpEndpointHandlers(options: McpEndpointOptions = {}): Mcp
 }
 
 /**
- * The tools a session gets: the read-only set of `atomic-agent
+ * The tools a session gets: the read-only set of `forgeworks-ai
  * mcp-server`, built from the stores this serve already holds open.
  * A memory family that is off in the config is left out, as there.
  */
@@ -220,7 +220,7 @@ function isInitialize(body: unknown): boolean {
 
 /**
  * The spec's DNS rebinding check: no `Origin` (CLI clients, Claude Code,
- * Codex), a loopback one, or one listed in `ATOMIC_AGENT_ALLOWED_ORIGINS`
+ * Codex), a loopback one, or one listed in `FORGEWORKS_ALLOWED_ORIGINS`
  * (mcp-origin.ts, the only reader of that variable).
  */
 function checkOrigin(req: IncomingMessage, res: ServerResponse): boolean {

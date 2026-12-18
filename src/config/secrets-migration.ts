@@ -14,7 +14,7 @@ import {
 
 /**
  * Move saved secrets between `.env` and the OS keychain (ATO-474), for
- * `atomic-agent config secrets keychain|env`. Names only ever leave
+ * `forgeworks-ai config secrets keychain|env`. Names only ever leave
  * this module; values go straight from one store to the other.
  *
  * Each key is copied before it is removed from its old place, and
@@ -35,7 +35,7 @@ export interface SecretsMigrationResult {
 }
 
 /** Throwaway account used to prove the keychain works when there is nothing to move yet. */
-const PROBE_ACCOUNT = "ATOMIC_AGENT_KEYCHAIN_PROBE";
+const PROBE_ACCOUNT = "FORGEWORKS_KEYCHAIN_PROBE";
 
 function readEnvEntries(stateDir: string): Map<string, string> {
   const path = join(stateDir, ".env");

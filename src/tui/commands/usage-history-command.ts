@@ -12,7 +12,7 @@ import type { TuiAction } from "../tui-action.js";
 
 /**
  * `/usage [options]` (ATO-2442): the TUI's view of the per-day history,
- * the same report `atomic-agent usage` prints, as a system message.
+ * the same report `forgeworks-ai usage` prints, as a system message.
  * Runs on the submit path because the slash dispatcher and the reducer
  * are pure; the history is a small JSON file in the state dir, read
  * once per command. Precedent: Claude Code `/usage`, Codex `/status`.
@@ -54,7 +54,7 @@ export function runUsageHistoryCommand(
       ? JSON.stringify(usageReportJson(report, options), null, 2)
       : formatUsageReportText(report, options);
   } catch {
-    say("Could not read the usage history just now. Try again, or run atomic-agent usage in a terminal.");
+    say("Could not read the usage history just now. Try again, or run forgeworks-ai usage in a terminal.");
     return;
   }
   const bare = args.trim() === "";

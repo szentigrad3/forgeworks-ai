@@ -12,7 +12,7 @@ describe("ProfileStore — name grounding", () => {
   let store: ProfileStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-profile-names-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-profile-names-"));
     store = new ProfileStore({ dbFile: join(tmp, "memory.sqlite") });
   });
 

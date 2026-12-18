@@ -29,7 +29,7 @@
  * already flips the fusion descriptor gate and drops the cache once.
  */
 
-import type { AtomicAgentConfig } from "../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../config/config-schema.js";
 import {
   DEFAULT_FUSION_WORKER_MAX_STEPS,
   DEFAULT_FUSION_WORKER_TIMEOUT_MS,
@@ -152,7 +152,7 @@ export interface FusionLiveFacts {
  * cache; `buildPrompt` passes the `getConfig()` it already holds.
  */
 export function resolveFusionMachineFacts(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   live: FusionLiveFacts = {},
 ): FusionMachineFacts {
   const local = config.localModels;
@@ -187,7 +187,7 @@ export function resolveFusionMachineFacts(
   //
   // So mirror the resolver's own chain rather than guessing at it —
   // the same duplication the worker label below already makes, and for
-  // the same reason (this module is pure over `AtomicAgentConfig` and
+  // the same reason (this module is pure over `ForgeworksAIConfig` and
   // does not reach for the resolver). Keeping the *entry* rather than
   // just its kind is what lets the cloud branch name the worker model
   // instead of dropping it.

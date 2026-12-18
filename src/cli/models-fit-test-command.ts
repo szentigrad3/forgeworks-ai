@@ -42,7 +42,7 @@ const MAX_MODELS = 3;
 const DEFAULT_TIMEOUT_S = 300;
 
 export const FIT_TEST_USAGE =
-  "usage: atomic-agent models fit-test --tasks <file> --models <id,id[,id]> --judge-url <url>\n" +
+  "usage: forgeworks-ai models fit-test --tasks <file> --models <id,id[,id]> --judge-url <url>\n" +
   "         [--judge-model <id>] [--judge-key-env <ENV_NAME>] [--timeout <seconds>] [--out <file>] [--json]\n";
 
 export interface FitTestArgs {
@@ -225,7 +225,7 @@ export async function runModelsFitTest(args: string[]): Promise<number> {
   }
   const cfg = getConfig();
   if (cfg.localModels.mode !== "managed") {
-    process.stderr.write("fit-test loads models itself, so it needs managed mode (`atomic-agent models use <id>`)\n");
+    process.stderr.write("fit-test loads models itself, so it needs managed mode (`forgeworks-ai models use <id>`)\n");
     return 1;
   }
   const set = parseFitTaskSet(JSON.parse(readFileSync(parsed.tasksPath, "utf8")));

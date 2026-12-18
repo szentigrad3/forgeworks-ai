@@ -14,7 +14,7 @@ import {
  * (`terminal-notify.ts`), so a turn that stopped on an approval prompt
  * sat there while the operator worked in another window, waiting for an
  * answer nobody knew was being asked. The desktop raises the same note
- * since ATO-2755 ("Atomic Agent needs your OK"), on the same switch,
+ * since ATO-2755 ("Forgeworks AI needs your OK"), on the same switch,
  * `tui.notify.enabled`.
  *
  * It goes out through the turn-end channels: OSC 9 + BEL on stderr and
@@ -26,7 +26,7 @@ import {
  * keyboard answers before it fires and hears nothing.
  */
 
-export const APPROVAL_NOTIFICATION_TITLE = "atomic-agent: needs your OK";
+export const APPROVAL_NOTIFICATION_TITLE = "forgeworks-ai: needs your OK";
 
 /** One line: what kind of action waits, which tool, which folder. */
 export function formatApprovalNotification(params: {

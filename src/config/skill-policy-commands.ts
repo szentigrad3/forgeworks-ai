@@ -81,7 +81,7 @@ export function setSkillDisabled(name: string, disabled: boolean, workspace?: st
   const pluginSkill = pluginSkillPart(name);
   if (pluginSkill) {
     if (workspace !== undefined) {
-      throw new Error(`A plugin skill cannot be switched per folder. Use: atomic-agent plugin ${disabled ? "disable" : "enable"} ${pluginSkill.plugin} --part ${pluginSkill.part}`);
+      throw new Error(`A plugin skill cannot be switched per folder. Use: forgeworks-ai plugin ${disabled ? "disable" : "enable"} ${pluginSkill.plugin} --part ${pluginSkill.part}`);
     }
     if (!setPluginPartEnabled(getConfig().paths.stateDir, pluginSkill.plugin, pluginSkill.part, !disabled)) {
       throw new Error(`plugin not installed: ${pluginSkill.plugin}`);

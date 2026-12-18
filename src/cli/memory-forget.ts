@@ -2,7 +2,7 @@ import { LessonStore } from "../memory/lessons/lesson-store.js";
 import { MemoryStore } from "../memory/memory-store.js";
 
 /**
- * ATO-321. `atomic-agent memory forget --before <YYYY-MM-DD> [--yes]`:
+ * ATO-321. `forgeworks-ai memory forget --before <YYYY-MM-DD> [--yes]`:
  * clear memory left by test runs (or anything else) older than a date.
  *
  *   - Notes created before the date are deleted (their vectors and link

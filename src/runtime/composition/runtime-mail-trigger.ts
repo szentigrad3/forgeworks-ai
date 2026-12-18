@@ -1,5 +1,5 @@
 import { AtomicMailService, AtomicMailTrigger } from "../../atomic-mail/index.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { resolveWebhookSessionId } from "../../http/route-webhooks.js";
 import type { WebhookSessionStore } from "../../http/webhook-session-store.js";
 import { previousReplyText } from "../../prompt/request-section.js";
@@ -16,7 +16,7 @@ import type { AgentRuntime } from "../runtime-contract.js";
  * `TaskRunner.create` exactly like a webhook hit.
  */
 export function createRuntimeMailTrigger(args: {
-  config: Pick<AtomicAgentConfig, "webhooks" | "paths" | "tasks">;
+  config: Pick<ForgeworksAIConfig, "webhooks" | "paths" | "tasks">;
   taskRunner: Pick<TaskRunner, "create">;
   taskStore: Pick<TaskStore, "get">;
   sessionStore: Pick<SessionStore, "load">;

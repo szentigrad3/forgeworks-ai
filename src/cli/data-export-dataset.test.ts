@@ -17,7 +17,7 @@ const write = (t: string): void => { printed += t; };
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "data-export-"));
-  state = join(root, ".atomic-agent");
+  state = join(root, ".forgeworks-ai");
   mkdirSync(state);
   out = join(root, "chats.jsonl");
   printed = "";
@@ -39,7 +39,7 @@ function seed(): void {
   }
 }
 
-describe("atag data export-dataset (ATO-1104)", () => {
+describe("fai data export-dataset (ATO-1104)", () => {
   it("writes the chats, scrubbed, and says what it replaced and that nothing was uploaded", async () => {
     seed();
     expect(await dataCommand(["export-dataset", "--out", out], { stateDir: state, write })).toBe(0);

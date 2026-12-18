@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadConfig, resetConfigCache } from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import type { LlmStreamParams } from "../../agent/step-executor.js";
 import type { CompletionResult } from "../../llm/provider/completion-types.js";
 import { StructuredLogger } from "../../tracing/structured-logger.js";
@@ -19,7 +19,7 @@ import { createRuntimeMemoryStores, type RuntimeMemoryStores } from "./runtime-m
 import { createRuntimeMemoryConsolidator, createRuntimeMemoryServices } from "./runtime-memory-services.js";
 
 let dir: string;
-let config: AtomicAgentConfig;
+let config: ForgeworksAIConfig;
 let stores: RuntimeMemoryStores;
 let previous: Map<string, string | undefined>;
 let services: ReturnType<typeof createRuntimeMemoryServices> | undefined;
@@ -32,9 +32,9 @@ const completion = (content = "NONE"): CompletionResult => ({ content, timing: {
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), "atomic-memory-services-"));
   previous = new Map();
-  for (const key of Object.keys(process.env)) if (key.startsWith("ATOMIC_AGENT_")) { previous.set(key, process.env[key]); delete process.env[key]; }
-  if (!previous.has("ATOMIC_AGENT_STATE_DIR")) previous.set("ATOMIC_AGENT_STATE_DIR", undefined);
-  process.env.ATOMIC_AGENT_STATE_DIR = dir;
+  for (const key of Object.keys(process.env)) if (key.startsWith("FORGEWORKS_")) { previous.set(key, process.env[key]); delete process.env[key]; }
+  if (!previous.has("FORGEWORKS_STATE_DIR")) previous.set("FORGEWORKS_STATE_DIR", undefined);
+  process.env.FORGEWORKS_STATE_DIR = dir;
   resetConfigCache(); config = loadConfig();
   config.paths.memoryDbFile = join(dir, "memory.sqlite");
   config.memory.embeddings.enabled = false; config.localModels.embeddings.enabled = false;

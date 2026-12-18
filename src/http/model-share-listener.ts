@@ -22,7 +22,7 @@ import type { ModelShareSettings } from "./model-share-settings.js";
  * listeners still let only one raw request run at a time.
  *
  * When serve itself already listens on that port, the main listener answers
- * `/raw/v1` (a terminal `atomic-agent serve` on 8787): no second listener.
+ * `/raw/v1` (a terminal `forgeworks-ai serve` on 8787): no second listener.
  */
 
 export type ShareListenerState =
@@ -108,7 +108,7 @@ export function createModelShareListener(deps: ModelShareListenerDeps): ModelSha
 
   const applyNow = async (settings: ModelShareSettings, retry: boolean): Promise<ShareListenerState> => {
     if (settings.mode === "off") {
-      if (open) say("[atomic-agent] model share: stopped listening\n");
+      if (open) say("[forgeworks-ai] model share: stopped listening\n");
       await closeOpen();
       state = { state: "off" };
       return state;
@@ -127,13 +127,13 @@ export function createModelShareListener(deps: ModelShareListenerDeps): ModelSha
       const handle = await listen(host, settings.port);
       open = { host, port: settings.port, handle };
       state = { state: "listening", host, port: handle.port };
-      say(`[atomic-agent] model share: ${RAW_MODEL_PREFIX} listening on http://${host}:${handle.port}\n`);
+      say(`[forgeworks-ai] model share: ${RAW_MODEL_PREFIX} listening on http://${host}:${handle.port}\n`);
       if (settings.mode === "network") {
-        say(`[atomic-agent] warning: ${RAW_MODEL_PREFIX} is reachable from the local network over plain http; anyone on this network can read the traffic\n`);
+        say(`[forgeworks-ai] warning: ${RAW_MODEL_PREFIX} is reachable from the local network over plain http; anyone on this network can read the traffic\n`);
       }
     } catch (err) {
       state = { state: "failed", host, port: settings.port, problem: problemOf(err) };
-      say(`[atomic-agent] model share: could not listen on ${host}:${settings.port} (${state.problem})\n`);
+      say(`[forgeworks-ai] model share: could not listen on ${host}:${settings.port} (${state.problem})\n`);
     }
     return state;
   };

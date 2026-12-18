@@ -7,7 +7,7 @@ import { defaultSecretKeychain, readSecretsStoreState, type SecretKeychain } fro
 
 /**
  * Where a saved key really comes from (ATO-2530), for the desktop's
- * "from 1Password" label and `atag doctor`: the scheme of a reference
+ * "from 1Password" label and `fai doctor`: the scheme of a reference
  * (ATO-2339), never its value. A key saved as plain text is not listed;
  * the caller already knows whether it sits in `.env` or the keychain.
  */

@@ -20,7 +20,7 @@ let stateDir: string;
 let path: string;
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "local-models-engine-set-aside-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   setConfigNoticeSink(() => {});
   vi.spyOn(process.stderr, "write").mockImplementation(() => true);
   path = getUserConfigPath(stateDir);
@@ -32,7 +32,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   setConfigNoticeSink(null);
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   resetConfigCache();
   vi.restoreAllMocks();
   rmSync(stateDir, { recursive: true, force: true });

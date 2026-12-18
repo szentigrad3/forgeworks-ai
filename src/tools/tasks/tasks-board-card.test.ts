@@ -20,7 +20,7 @@ describe("board card tools", () => {
   let tools: Map<string, ToolDefinition>;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-board-tools-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-board-tools-"));
     store = new TaskStore({ dbFile: join(tmp, "tasks.sqlite") });
     running = null;
     const built = buildBoardCardTools({

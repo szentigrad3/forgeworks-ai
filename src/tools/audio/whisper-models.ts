@@ -12,7 +12,7 @@ import { dirname, isAbsolute, join } from "node:path";
  */
 
 /** Points at a ggml model file; wins over the catalog. */
-export const WHISPER_MODEL_ENV = "ATOMIC_AGENT_WHISPER_MODEL";
+export const WHISPER_MODEL_ENV = "FORGEWORKS_WHISPER_MODEL";
 
 export interface WhisperModel {
   id: string;
@@ -106,7 +106,7 @@ function defaultFileExists(path: string): boolean {
 }
 
 /**
- * Which model file a call runs: `ATOMIC_AGENT_WHISPER_MODEL` when set
+ * Which model file a call runs: `FORGEWORKS_WHISPER_MODEL` when set
  * (and no `requested` id overrides it), else the requested catalog id,
  * else the persisted default (`settings.json`, built-in `base`),
  * downloaded or not.

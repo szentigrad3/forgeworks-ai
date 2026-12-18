@@ -68,7 +68,7 @@ export function exitHint(
   platform: NodeJS.Platform = process.platform,
 ): string {
   if (GIT_BASH_PATTERNS.some((re) => re.test(text))) {
-    return " Claude Code on Windows needs Git for Windows (git-bash). Install it from https://git-scm.com/downloads/win or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe, or update Claude Code to 2.1.120 or newer (`claude update`), which no longer needs it. Then restart Atomic Agent.";
+    return " Claude Code on Windows needs Git for Windows (git-bash). Install it from https://git-scm.com/downloads/win or set CLAUDE_CODE_GIT_BASH_PATH to your bash.exe, or update Claude Code to 2.1.120 or newer (`claude update`), which no longer needs it. Then restart Forgeworks AI.";
   }
   if (NODE_MISSING_PATTERNS.some((re) => re.test(text))) return nodeMissingHint(binary, platform);
   const unknownOption = unknownOptionHint(binary, text);
@@ -87,10 +87,10 @@ function claudeNativeInstall(platform: NodeJS.Platform): string {
 function nodeMissingHint(binary: string, platform: NodeJS.Platform): string {
   const node = "Install Node.js 18 or newer from https://nodejs.org";
   if (knownCli(binary) === "claude") {
-    return ` Claude Code was installed with npm and needs Node.js, but Atomic Agent could not find \`node\` on PATH. ${node}, or reinstall Claude Code with its native installer (${claudeNativeInstall(platform)}), which does not need Node.js. Then restart Atomic Agent.`;
+    return ` Claude Code was installed with npm and needs Node.js, but Forgeworks AI could not find \`node\` on PATH. ${node}, or reinstall Claude Code with its native installer (${claudeNativeInstall(platform)}), which does not need Node.js. Then restart Forgeworks AI.`;
   }
   const product = knownCli(binary) === "codex" ? "The Codex CLI" : `"${binary}"`;
-  return ` ${product} needs Node.js, but Atomic Agent could not find \`node\` on PATH. ${node}, then restart Atomic Agent. If Node.js is installed, set llm.providers[].subscriptionCli.binPath to the CLI's absolute path in the folder where \`node\` is.`;
+  return ` ${product} needs Node.js, but Forgeworks AI could not find \`node\` on PATH. ${node}, then restart Forgeworks AI. If Node.js is installed, set llm.providers[].subscriptionCli.binPath to the CLI's absolute path in the folder where \`node\` is.`;
 }
 
 function commandNotFoundHint(binary: string, platform: NodeJS.Platform): string {
@@ -101,19 +101,19 @@ function commandNotFoundHint(binary: string, platform: NodeJS.Platform): string 
       : cli === "codex"
         ? "Reinstall the Codex CLI with `npm install -g @openai/codex`"
         : "Reinstall the CLI";
-  return ` Exit code 127 means a program the \`${cli ?? binary}\` launcher needs was not found on PATH. ${reinstall}, or set llm.providers[].subscriptionCli.binPath to the CLI's absolute path, then restart Atomic Agent.`;
+  return ` Exit code 127 means a program the \`${cli ?? binary}\` launcher needs was not found on PATH. ${reinstall}, or set llm.providers[].subscriptionCli.binPath to the CLI's absolute path, then restart Forgeworks AI.`;
 }
 
 function unknownOptionHint(binary: string, text: string): string {
   if (UNKNOWN_OPTION_PATTERNS.some((re) => re.test(text))) {
     const cli = knownCli(binary);
     if (cli === "claude") {
-      return " Your Claude Code may be older than this version of Atomic Agent needs; update it with `claude update` and retry.";
+      return " Your Claude Code may be older than this version of Forgeworks AI needs; update it with `claude update` and retry.";
     }
     if (cli === "codex") {
-      return ` Your Codex may be older than this version of Atomic Agent needs; update it the way you installed it (for example ${CODEX_UPDATE}) and retry.`;
+      return ` Your Codex may be older than this version of Forgeworks AI needs; update it the way you installed it (for example ${CODEX_UPDATE}) and retry.`;
     }
-    return ` Your "${binary}" may be older than this version of Atomic Agent needs; update it the way you installed it (for example \`claude update\` for Claude Code, or ${CODEX_UPDATE} for Codex) and retry.`;
+    return ` Your "${binary}" may be older than this version of Forgeworks AI needs; update it the way you installed it (for example \`claude update\` for Claude Code, or ${CODEX_UPDATE} for Codex) and retry.`;
   }
   return "";
 }

@@ -1,5 +1,5 @@
 /**
- * ATO-2448: the Codex part of `atag launch --config`, an `atomic` model
+ * ATO-2448: the Codex part of `fai launch --config`, an `atomic` model
  * provider in `~/.codex/config.toml`. Without a TOML library the edit is
  * text: two marked blocks, one at the top (`model_provider`, `model`: keys
  * that must come before the first table) and the provider table at the
@@ -8,10 +8,10 @@
  * those lines, and touches nothing else in the file.
  */
 
-export const TOML_BLOCK_START = "# >>> atomic-agent launch (atag launch codex --revert removes this) >>>";
-export const TOML_BLOCK_END = "# <<< atomic-agent launch <<<";
+export const TOML_BLOCK_START = "# >>> forgeworks-ai launch (fai launch codex --revert removes this) >>>";
+export const TOML_BLOCK_END = "# <<< forgeworks-ai launch <<<";
 /** Prefix of a line this edit commented out. */
-export const TOML_DISABLED = "# atomic-agent launch disabled: ";
+export const TOML_DISABLED = "# forgeworks-ai launch disabled: ";
 
 const KEYS_WE_SET = /^\s*(model_provider|model)\s*=/;
 const TABLE_HEADER = /^\s*\[/;

@@ -40,11 +40,11 @@ describe("the seo-rank-report starter skill", () => {
     expect(body).toMatch(/"notify": "telegram"/);
     expect(body).toMatch(/"expression": "0 9 \* \* 1"/);
     expect(body).toMatch(/tasks\.list` first/);
-    expect(body).toMatch(/atomic-agent task create --cron/);
+    expect(body).toMatch(/forgeworks-ai task create --cron/);
   });
 
   it("keeps state outside the skill folder that is replaced on boot", () => {
-    expect(body).toMatch(/~\/\.atomic-agent\/seo-rank-report\//);
+    expect(body).toMatch(/~\/\.forgeworks-ai\/seo-rank-report\//);
     expect(body).toMatch(/replaced on every agent start/);
   });
 
@@ -93,7 +93,7 @@ describe("the seo-rank-report starter skill", () => {
         encoding: "utf8",
         env: {
           ...process.env,
-          ATOMIC_AGENT_STATE_DIR: tmp,
+          FORGEWORKS_STATE_DIR: tmp,
           DATAFORSEO_LOGIN: "",
           DATAFORSEO_PASSWORD: "",
         },
@@ -126,13 +126,13 @@ describe("the seo-rank-report starter skill", () => {
     }
   });
 
-  it.skipIf(!python)("finds its state dir from --state-dir or ATOMIC_AGENT_STATE_DIR", () => {
+  it.skipIf(!python)("finds its state dir from --state-dir or FORGEWORKS_STATE_DIR", () => {
     const tmp = mkdtempSync(join(tmpdir(), "seo-rank-state-"));
     const run = (env: Record<string, string>, ...args: string[]) => {
       const out = spawnSync("python3", ["-I", script, ...args], {
         encoding: "utf8",
         cwd: tmp,
-        env: { ...process.env, ATOMIC_AGENT_STATE_DIR: "", ...env },
+        env: { ...process.env, FORGEWORKS_STATE_DIR: "", ...env },
       });
       expect(out.status, out.stderr).toBe(0);
       return JSON.parse(out.stdout);
@@ -140,9 +140,9 @@ describe("the seo-rank-report starter skill", () => {
     const rec = ["record", "--domain", "example.com", "--source", "gsc",
       "--json", '[{"keyword":"a","position":1}]'];
     try {
-      const fromEnv = run({ ATOMIC_AGENT_STATE_DIR: join(tmp, "env") }, ...rec);
+      const fromEnv = run({ FORGEWORKS_STATE_DIR: join(tmp, "env") }, ...rec);
       expect(fromEnv.db).toBe(join(tmp, "env", "seo-rank-report", "history.sqlite"));
-      const fromFlag = run({ ATOMIC_AGENT_STATE_DIR: join(tmp, "env") },
+      const fromFlag = run({ FORGEWORKS_STATE_DIR: join(tmp, "env") },
         "--state-dir", join(tmp, "flag"), ...rec);
       expect(fromFlag.db).toBe(join(tmp, "flag", "seo-rank-report", "history.sqlite"));
     } finally {

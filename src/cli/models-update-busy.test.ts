@@ -42,7 +42,7 @@ describe("runLocalModelsUpdate when the engine is busy (ATO-1348)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-update-busy-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
@@ -65,7 +65,7 @@ describe("runLocalModelsUpdate when the engine is busy (ATO-1348)", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 

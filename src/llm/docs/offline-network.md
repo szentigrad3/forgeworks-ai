@@ -7,7 +7,7 @@ Offline mode makes the agent refuse every outbound connection whose host is not 
 
 ## Turning it on
 
-- Config: `network.offline: true` (`atomic-agent config set network.offline true`). The CLI entry reads it from config.json (read-only, never writing the file) before any command runs, so commands that build no runtime (`update`, the skill and plugin hubs) are covered too; a runtime applies it again when it starts. A missing or malformed config.json counts as off.
+- Config: `network.offline: true` (`forgeworks-ai config set network.offline true`). The CLI entry reads it from config.json (read-only, never writing the file) before any command runs, so commands that build no runtime (`update`, the skill and plugin hubs) are covered too; a runtime applies it again when it starts. A missing or malformed config.json counts as off.
 - Environment: `ATOMIC_AGENT_OFFLINE=1` turns it on for that process from its first request, whatever the file says, and it cannot be turned off for that process.
 - Live: `runtime.offlineMode.setEnabled(on)` applies it to the next request and persists `network.offline`. Turning it on applies first (and stops the remote channels), then saves: if config.json cannot be written the call rejects with `OfflineModePersistError` and the process stays offline. Turning it off saves first, so a failed save keeps the process offline. The HTTP server exposes it as `GET /api/offline-mode` and `POST /api/offline-mode` with `{ "enabled": true }`; both answer `{ enabled, egress }`, and a failed save answers 500.
 

@@ -19,7 +19,7 @@ import {
 } from "./setup-bundle-format.js";
 
 /**
- * ATO-1073 — `atag setup export`: the agent setup as one `.tar.gz` a
+ * ATO-1073 — `fai setup export`: the agent setup as one `.tar.gz` a
  * person can hand to someone else (Hermes' `profile export`). The
  * manifest goes in first and lists every file, so the recipient (and
  * `setup import --dry-run`) sees what is inside before anything lands.

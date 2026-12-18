@@ -105,7 +105,7 @@ describe("runSkillEval", () => {
       now: () => new Date("2026-11-12T09:30:00.000Z"),
       clock: () => (t += 1000),
     });
-    expect(result.schema).toBe("atomic-agent.skill-eval/1");
+    expect(result.schema).toBe("forgeworks-ai.skill-eval/1");
     expect(result.runId).toBe("2026-11-12T09-30-00-000Z");
     expect(result.complete).toBe(true);
     expect(result.runs).toHaveLength(4);

@@ -19,15 +19,15 @@ export const SKILL_CURATOR_LIMITS = {
 /**
  * Whether the runtime runs the curator on its own at boot. Off: archiving
  * a skill nobody asked to archive is a product decision, and nothing in
- * the agent did that before. `ATOMIC_AGENT_SKILL_CURATOR=1` turns it on;
- * `atomic-agent skill curate` runs it by hand either way.
+ * the agent did that before. `FORGEWORKS_SKILL_CURATOR=1` turns it on;
+ * `forgeworks-ai skill curate` runs it by hand either way.
  */
 export const SKILL_CURATOR_AUTO_RUN_DEFAULT = false;
 
 export function skillCuratorAutoRunEnabled(
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
-  const raw = env.ATOMIC_AGENT_SKILL_CURATOR?.trim().toLowerCase();
+  const raw = env.FORGEWORKS_SKILL_CURATOR?.trim().toLowerCase();
   if (raw === "1" || raw === "true" || raw === "on") return true;
   if (raw === "0" || raw === "false" || raw === "off") return false;
   return SKILL_CURATOR_AUTO_RUN_DEFAULT;

@@ -25,7 +25,7 @@ export { normalizeOpenAiBaseUrl as normalizeAimlapiBaseUrl } from "../openai/nor
  * service can debug it, and it says nothing about who should be paid.
  */
 export function buildAimlapiAttributionHeaders(): Record<string, string> {
-  return { "X-AIMLAPI-Source": "agent/atomic-agent" };
+  return { "X-AIMLAPI-Source": "agent/forgeworks-ai" };
 }
 
 export type AimlapiProviderOptions = Omit<OpenAiProviderOptions, "baseUrl"> & {

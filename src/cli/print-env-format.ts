@@ -1,5 +1,5 @@
 /**
- * ATO-2758: the lines `atag launch --print-env` prints, in the syntax of
+ * ATO-2758: the lines `fai launch --print-env` prints, in the syntax of
  * the shell they are pasted into. `export NAME=value` works in sh, bash
  * and zsh only; on Windows the default is PowerShell (`$env:NAME = '...'`),
  * the shell Windows Terminal opens, and `--shell cmd` gives `set "NAME=..."`

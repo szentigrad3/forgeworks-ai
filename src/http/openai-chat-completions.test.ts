@@ -65,7 +65,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
   });
 
   it("returns 400 when messages are missing", async () => {
-    const response = await postChat(harness.baseUrl, { model: "atomic-agent" });
+    const response = await postChat(harness.baseUrl, { model: "forgeworks-ai" });
     expect(response.status).toBe(400);
     const body = (await response.json()) as { error: { message: string } };
     expect(body.error.message).toMatch(/messages/i);
@@ -73,7 +73,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
 
   it("refuses a per-turn model on the local model, which every project shares (ATO-1148)", async () => {
     const response = await postChat(harness.baseUrl, {
-      model: "atomic-agent",
+      model: "forgeworks-ai",
       messages: [{ role: "user", content: "hello" }],
       provider_id: "local-llama",
       provider_model: "other.gguf",
@@ -86,7 +86,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
 
   it("returns the assistant reply as an OpenAI chat.completion", async () => {
     const response = await postChat(harness.baseUrl, {
-      model: "atomic-agent",
+      model: "forgeworks-ai",
       messages: [{ role: "user", content: "hello" }],
     });
     expect(response.status).toBe(200);
@@ -107,7 +107,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
   it("derives a stable session id from the first user message", async () => {
     const expected = deriveChatSessionId(null, "hello");
     const response = await postChat(harness.baseUrl, {
-      model: "atomic-agent",
+      model: "forgeworks-ai",
       messages: [{ role: "user", content: "hello" }],
     });
     const body = (await response.json()) as { session_id: string };
@@ -121,7 +121,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
     const response = await postChat(
       harness.baseUrl,
       {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         messages: [{ role: "user", content: "hello" }],
       },
       { [SESSION_ID_HEADER]: session.id },
@@ -136,7 +136,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
   it("stamps the project's instructions on the session, keeps them when absent, clears them on null (ATO-42)", async () => {
     const session = harness.runtime.createSession({ metadata: { source: "test-preload" } });
     const send = (extra: Record<string, unknown>) =>
-      postChat(harness.baseUrl, { model: "atomic-agent", session_id: session.id, messages: [{ role: "user", content: "hello" }], ...extra });
+      postChat(harness.baseUrl, { model: "forgeworks-ai", session_id: session.id, messages: [{ role: "user", content: "hello" }], ...extra });
     expect((await send({ project_instructions: "Answer in French.", project_name: "Docs" })).status).toBe(200);
     expect(harness.runtime.sessionStore.load(session.id)?.metadata.project).toEqual({ name: "Docs", instructions: "Answer in French." });
     expect((await send({})).status).toBe(200);
@@ -147,7 +147,7 @@ describe("POST /v1/chat/completions (non-stream)", () => {
 
   it("refuses project_instructions that is not a string (ATO-42)", async () => {
     const response = await postChat(harness.baseUrl, {
-      model: "atomic-agent",
+      model: "forgeworks-ai",
       messages: [{ role: "user", content: "hello" }],
       project_instructions: { text: "x" },
     });
@@ -252,7 +252,7 @@ describe("POST /v1/chat/completions concurrency contract", () => {
       // queue re-reads the stored session at run time and turn 2 really
       // sees turn 1's history — and gating those would deadlock the test
       // against calls it never planned to release.
-      if (!params.prompt.includes("You are atomic-agent")) {
+      if (!params.prompt.includes("You are forgeworks-ai")) {
         return instantReply("aside");
       }
       userCallCount += 1;
@@ -381,7 +381,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
       const response = await postChat(
         harness.baseUrl,
         {
-          model: "atomic-agent",
+          model: "forgeworks-ai",
           stream: true,
           messages: [{ role: "user", content: "inspect the page" }],
         },
@@ -424,7 +424,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
       try {
         const response = await postChat(
           harness.baseUrl,
-          { model: "atomic-agent", stream: true, messages: [{ role: "user", content: "inspect the page" }] },
+          { model: "forgeworks-ai", stream: true, messages: [{ role: "user", content: "inspect the page" }] },
           { [EXTENSIONS_HEADER]: "1" },
         );
         const text = await readAllText(response);
@@ -447,13 +447,13 @@ describe("POST /v1/chat/completions (streaming)", () => {
     expect(untimed).not.toHaveProperty("generation");
   });
 
-  it("omits atomic-agent SSE extensions by default so OpenAI clients validate cleanly", async () => {
+  it("omits forgeworks-ai SSE extensions by default so OpenAI clients validate cleanly", async () => {
     const harness = await startTestHarness({
       llamaComplete: scriptedToolThenReply(),
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         messages: [{ role: "user", content: "inspect the page" }],
       });
@@ -492,7 +492,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
     }));
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         stream_options: { include_usage: true },
         messages: [{ role: "user", content: "inspect the page" }],
@@ -521,7 +521,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         messages: [{ role: "user", content: "inspect the page" }],
       });
@@ -541,7 +541,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         messages: [{ role: "user", content: "hi" }],
       });
@@ -567,7 +567,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
       const response = await postChat(
         harness.baseUrl,
         {
-          model: "atomic-agent",
+          model: "forgeworks-ai",
           stream: true,
           messages: [{ role: "user", content: "hi" }],
         },
@@ -620,7 +620,7 @@ describe("POST /v1/chat/completions (streaming)", () => {
       const response = await postChat(
         harness.baseUrl,
         {
-          model: "atomic-agent",
+          model: "forgeworks-ai",
           stream: true,
           messages: [{ role: "user", content: "hi" }],
         },
@@ -903,7 +903,7 @@ describe("POST /v1/chat/completions with a progress note mid-turn", () => {
       const response = await postChat(
         harness.baseUrl,
         {
-          model: "atomic-agent",
+          model: "forgeworks-ai",
           stream: true,
           messages: [{ role: "user", content: "build it" }],
         },
@@ -931,7 +931,7 @@ describe("POST /v1/chat/completions with a progress note mid-turn", () => {
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         messages: [{ role: "user", content: "build it" }],
       });
@@ -953,7 +953,7 @@ describe("POST /v1/chat/completions with a progress note mid-turn", () => {
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         messages: [{ role: "user", content: "build it" }],
       });
       expect(response.status).toBe(200);
@@ -1024,7 +1024,7 @@ describe("POST /v1/chat/completions with reply attachments", () => {
       const response = await postChat(
         harness.baseUrl,
         {
-          model: "atomic-agent",
+          model: "forgeworks-ai",
           stream: true,
           messages: [{ role: "user", content: "draw it" }],
         },
@@ -1054,7 +1054,7 @@ describe("POST /v1/chat/completions with reply attachments", () => {
     });
     try {
       const response = await postChat(harness.baseUrl, {
-        model: "atomic-agent",
+        model: "forgeworks-ai",
         stream: true,
         messages: [{ role: "user", content: "draw it" }],
       });

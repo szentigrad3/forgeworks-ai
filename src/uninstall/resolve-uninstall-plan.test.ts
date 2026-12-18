@@ -13,7 +13,7 @@ describe.skipIf(process.platform === "win32")("resolveUninstallPlan: desktop app
 
   beforeEach(() => {
     home = mkdtempSync(join(tmpdir(), "uninstall-desktop-"));
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     mkdirSync(stateDir);
   });
 
@@ -33,30 +33,30 @@ describe.skipIf(process.platform === "win32")("resolveUninstallPlan: desktop app
     });
 
   it("reports the desktop's record of this folder on the plan", async () => {
-    const userData = join(home, "Library", "Application Support", "Atomic Agent");
+    const userData = join(home, "Library", "Application Support", "Forgeworks AI");
     mkdirSync(userData, { recursive: true });
     writeFileSync(join(userData, "state-dirs.json"), JSON.stringify({ dirs: [stateDir] }));
-    mkdirSync(join(home, ".atomic-agent-desktop"));
+    mkdirSync(join(home, ".forgeworks-ai-desktop"));
 
     const plan = await resolveIn();
     expect(plan.desktop.sharesStateDir).toBe(true);
     expect(plan.desktop.signals).toEqual(["state-dirs-record", "legacy-dir"]);
-    expect(plan.desktop.legacyDir).toBe(join(home, ".atomic-agent-desktop"));
+    expect(plan.desktop.legacyDir).toBe(join(home, ".forgeworks-ai-desktop"));
   });
 
   it("removes exactly the same targets whether or not the desktop is there", async () => {
     const without = await resolveIn();
     expect(without.desktop.signals).toEqual([]);
 
-    const userData = join(home, "Library", "Application Support", "Atomic Agent");
+    const userData = join(home, "Library", "Application Support", "Forgeworks AI");
     mkdirSync(userData, { recursive: true });
     writeFileSync(join(userData, "state-dirs.json"), JSON.stringify({ dirs: [stateDir] }));
-    mkdirSync(join(home, ".atomic-agent-desktop"));
+    mkdirSync(join(home, ".forgeworks-ai-desktop"));
     const withDesktop = await resolveIn();
 
     expect(withDesktop.targets).toEqual(without.targets);
     expect(withDesktop.targets.map((t) => t.path)).not.toContain(
-      join(home, ".atomic-agent-desktop"),
+      join(home, ".forgeworks-ai-desktop"),
     );
   });
 });

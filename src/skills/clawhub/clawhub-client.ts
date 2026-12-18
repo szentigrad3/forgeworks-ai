@@ -234,7 +234,7 @@ export class ClawHubClient {
   private async apiFetch(path: string): Promise<Response> {
     const headers: Record<string, string> = {
       Accept: "application/json",
-      "User-Agent": "atomic-agent",
+      "User-Agent": "forgeworks-ai",
     };
     if (this.token) headers.Authorization = `Bearer ${this.token}`;
     const url = `${this.apiBase}${path}`;

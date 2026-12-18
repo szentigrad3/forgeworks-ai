@@ -10,13 +10,13 @@ import { exportSetup, importSetup, SetupBundleError, type ImportSetupResult, typ
 import { getAppVersion } from "../version.js";
 
 /**
- * ATO-1073 — `atag setup export|import`: share an agent setup (skills,
+ * ATO-1073 — `fai setup export|import`: share an agent setup (skills,
  * subagent profiles, MCP servers, cloud providers, personas) without the
  * keys, the way Hermes shares a profile. The logic lives in
  * src/setup-share/; this file only parses flags and prints.
  */
 const HELP = [
-  "Usage: atomic-agent setup <command>",
+  "Usage: forgeworks-ai setup <command>",
   "",
   "Share your agent setup with someone else. API keys, tokens and passwords are",
   "always taken out; chats, logs and caches never go in.",
@@ -73,7 +73,7 @@ async function runExport(rest: string[], write: (t: string) => void): Promise<nu
     return 1;
   }
   const includeMemory = rest.includes("--include-memory");
-  const out = readFlag(rest, "-o", "--out") ?? "atomic-agent-setup.tar.gz";
+  const out = readFlag(rest, "-o", "--out") ?? "forgeworks-ai-setup.tar.gz";
   const r = await exportSetup({
     stateDir: realpathSync(stateDir),
     outFile: out,
@@ -91,7 +91,7 @@ async function runExport(rest: string[], write: (t: string) => void): Promise<nu
 }
 
 function printImport(r: ImportSetupResult, write: (t: string) => void): void {
-  write(`bundle from Atomic Agent ${r.manifest.appVersion ?? "(unknown version)"}, made ${r.manifest.createdAt}\n`);
+  write(`bundle from Forgeworks AI ${r.manifest.appVersion ?? "(unknown version)"}, made ${r.manifest.createdAt}\n`);
   write(`${describeContents(r.manifest).join("\n")}\n`);
   for (const s of r.scan.findings) {
     write(`scan ${s.verdict}: ${s.item}\n`);

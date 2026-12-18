@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { getConfig } from "../../config/index.js";
 import type { AgentLoop } from "../../agent/agent-loop.js";
 import type { AgentLoopEvent, RunTurnResult } from "../../agent/agent-contract.js";
@@ -179,7 +179,7 @@ export interface RuntimeTurnDependencies {
 }
 
 export function createRuntimeTurnService(
-  config: AtomicAgentConfig,
+  config: ForgeworksAIConfig,
   deps: RuntimeTurnDependencies,
 ) {
   const { sessionStore, turnContext, turnRequests, turnPreviousReplies, turnsWithoutQuestions } = deps.sessions;
@@ -1163,7 +1163,7 @@ export function stoppedForMoney(stopCause: RunTurnResult["stopCause"]): boolean 
  * other llama-server entry, or external mode, is a server the operator
  * runs. A fixed word, never a URL.
  */
-export function resolveTurnLocalEngine(config: AtomicAgentConfig, providerId: string): LocalEngine | undefined {
+export function resolveTurnLocalEngine(config: ForgeworksAIConfig, providerId: string): LocalEngine | undefined {
   if (!providerIdIsLlamaServer(resolveLlmConfig(config), providerId)) return undefined;
   if (providerId !== "local-llama" || config.localModels.mode !== "managed") return "external";
   return config.localModels.managed.engine === "llama-server" ? "llama-server" : "atomic-core";

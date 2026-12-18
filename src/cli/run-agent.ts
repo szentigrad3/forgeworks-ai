@@ -428,7 +428,7 @@ async function runChatLoop(opts: ChatLoopOptions): Promise<SessionState> {
 }
 
 /**
- * CLI entry for `atomic-agent run`. Pure interactive chat: each stdin
+ * CLI entry for `forgeworks-ai run`. Pure interactive chat: each stdin
  * line is one user message, each `reply` from the model becomes one
  * assistant message. `/quit` exits, `/abort` cancels the current turn.
  */
@@ -553,7 +553,7 @@ export async function runAgentCommand(args: string[]): Promise<number> {
   });
 
   process.stderr.write(
-    `atomic-agent run (chat)\n` +
+    `forgeworks-ai run (chat)\n` +
       `  cwd:     ${parsed.workingDir}\n` +
       `  llama:   ${config.localModels.url}\n` +
       `  browser: ${config.browser.channel}${config.browser.headless ? " (headless)" : ""}\n` +

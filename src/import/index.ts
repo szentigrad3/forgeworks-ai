@@ -221,7 +221,7 @@ export type {
   ResolveOhMyPiOptionsInput,
 } from "./oh-my-pi/index.js";
 
-// Atomic Agent desktop state dir (ATO-416: merged once into the shared one).
+// Forgeworks AI desktop state dir (ATO-416: merged once into the shared one).
 export {
   ATOMIC_DESKTOP_DB_FILES,
   ATOMIC_DESKTOP_NOT_IMPORTED,
@@ -235,18 +235,18 @@ export type {
   ImportAtomicDesktopOptions,
 } from "./atomic-desktop/index.js";
 
-// Another Atomic Agent data folder ("import from another profile").
+// Another Forgeworks AI data folder ("import from another profile").
 export {
-  ATOMIC_AGENT_IMPORT_OPTIONS,
-  AtomicAgentImporter,
-  AtomicAgentOptionError,
-  resolveAtomicAgentOptions,
-} from "./atomic-agent/index.js";
+  FORGEWORKS_IMPORT_OPTIONS,
+  ForgeworksAIImporter,
+  ForgeworksAIOptionError,
+  resolveForgeworksAIOptions,
+} from "./forgeworks-ai/index.js";
 export type {
-  AtomicAgentImporterDeps,
-  AtomicAgentOptionId,
-  AtomicAgentRunOptions,
-} from "./atomic-agent/index.js";
+  ForgeworksAIImporterDeps,
+  ForgeworksAIOptionId,
+  ForgeworksAIRunOptions,
+} from "./forgeworks-ai/index.js";
 
 // Source detection (shared by the first-run flow and anything that
 // wants to name the sources without hard-coding their layouts).
@@ -261,7 +261,7 @@ export type {
   ImportAgentId,
 } from "./detect-import-agents.js";
 
-// Handoff: continue another coding agent's session (`atag handoff`).
+// Handoff: continue another coding agent's session (`fai handoff`).
 export * from "./handoff/index.js";
 
 // Google Jules export folder.

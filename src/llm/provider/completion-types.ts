@@ -184,7 +184,7 @@ export interface CompletionRequest {
    * The serving model's own recommended sampling (ATO-2202), attached by
    * the llama-server provider from the model profile. The llama-server
    * client uses it under this request's explicit fields and the
-   * `ATOMIC_AGENT_LLAMA_*` overrides, over its built-in defaults, and only
+   * `FORGEWORKS_LLAMA_*` overrides, over its built-in defaults, and only
    * when `localModels.modelSampling` is on. Ignored by other providers.
    */
   modelSampling?: ModelSamplingDefaults;
@@ -300,7 +300,7 @@ export interface CompletionTiming {
 /**
  * Why the runtime ended a completion itself, before the provider did.
  *
- * `fabricated_transcript`: the plain content kept writing atag's own text
+ * `fabricated_transcript`: the plain content kept writing fai's own text
  * transcript (`assistant_tool_call:` / `tool_result[...]:` lines) instead
  * of calling tools, so the stream was aborted
  * (`createFabricatedTranscriptWatcher`). `calls` / `results` are the
@@ -401,7 +401,7 @@ export interface CompletionResult {
   grammarSkipped?: true;
   /**
    * The subscription CLI that served this completion is older than the
-   * oldest version Atomic Agent supports (ATO-1685's `--version` check).
+   * oldest version Forgeworks AI supports (ATO-1685's `--version` check).
    * The agent loop turns it into one `cli_outdated` event per session
    * (ATO-2523), so the person is told before a flag it lacks breaks a
    * turn. Absent when the version is new enough or could not be read.
@@ -416,7 +416,7 @@ export interface CliOutdated {
   productName: string;
   /** `x.y.z` as `--version` printed it. */
   version: string;
-  /** The oldest `x.y.z` Atomic Agent works with. */
+  /** The oldest `x.y.z` Forgeworks AI works with. */
   minimum: string;
   /** The update command(s) for this platform, plain text, in the order to offer them. */
   updateCommands: readonly string[];

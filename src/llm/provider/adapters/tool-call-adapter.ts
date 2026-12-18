@@ -43,7 +43,7 @@ export interface ToolBatchOptions {
 }
 
 /**
- * Maps between atomic-agent tool descriptors and a provider's native
+ * Maps between forgeworks-ai tool descriptors and a provider's native
  * tool-calling wire shape. OpenAI-compatible providers use
  * `OpenAiToolCallAdapter`; future Anthropic/Gemini adapters implement
  * this interface with their own shapes.
@@ -51,7 +51,7 @@ export interface ToolBatchOptions {
 export interface ToolCallAdapter {
   /** Escape a qualified tool name for the provider's function-name regex. */
   nameEscape(qualifiedName: string): string;
-  /** Restore the atomic-agent qualified name from a provider function name. */
+  /** Restore the forgeworks-ai qualified name from a provider function name. */
   nameUnescape(providerName: string): string;
   /** Build provider-native tool definitions from prompt descriptors. */
   descriptorsToTools(

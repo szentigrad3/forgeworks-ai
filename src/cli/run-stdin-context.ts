@@ -1,5 +1,5 @@
 /**
- * `cat log | atomic-agent run "explain this"` (ATO-2440): with a prompt
+ * `cat log | forgeworks-ai run "explain this"` (ATO-2440): with a prompt
  * argument, piped stdin is part of the task, as in `codex exec`, Claude
  * Code `-p` and Gemini CLI. The prompt comes first, then the piped text
  * in a `<stdin>` block (Codex's shape).

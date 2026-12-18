@@ -23,7 +23,7 @@ import { lstatSync, mkdirSync, mkdtempSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-export const SANDBOX_CACHE_DIR_NAME = "atomic-agent-sandbox-cache";
+export const SANDBOX_CACHE_DIR_NAME = "forgeworks-ai-sandbox-cache";
 
 /**
  * The cache folder variables set inside the sandbox, each to its own

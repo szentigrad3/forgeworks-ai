@@ -10,7 +10,7 @@ import {
   type DangerousToolOptions,
 } from "../../../approval/dangerous-tool.js";
 import type {
-  AtomicAgentConfig,
+  ForgeworksAIConfig,
   HttpApprovalMode,
 } from "../../../config/index.js";
 import type { ToolDefinition } from "../../tool-registry.js";
@@ -51,7 +51,7 @@ type RunCommandFn = (
 ) => Promise<CommandResult>;
 
 export interface OsHttpRequestOptions extends DangerousToolOptions {
-  config: Pick<AtomicAgentConfig, "http">;
+  config: Pick<ForgeworksAIConfig, "http">;
   runCommand?: RunCommandFn;
   /** Injectable DNS lookup for SSRF tests (mirrors os.web.fetch). */
   lookup?: HostLookup;
@@ -463,7 +463,7 @@ function hasHeader(headers: Record<string, string>, name: string): boolean {
  */
 function heldForOutsideContent(
   options: OsHttpRequestOptions,
-  httpCfg: AtomicAgentConfig["http"],
+  httpCfg: ForgeworksAIConfig["http"],
   sessionId: string,
 ): boolean {
   if (httpCfg.approvalMode === "never" || httpCfg.hostAllowlist !== null) return false;

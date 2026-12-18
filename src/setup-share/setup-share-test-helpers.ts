@@ -90,7 +90,7 @@ export async function writeTar(file: string, entries: Array<{ header: Headers; c
 
 export function manifestFor(paths: string[]): string {
   return JSON.stringify({
-    format: "atomic-agent-setup",
+    format: "forgeworks-ai-setup",
     version: 1,
     createdAt: "2026-11-18T00:00:00.000Z",
     appVersion: null,

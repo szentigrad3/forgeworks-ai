@@ -2,8 +2,8 @@
  * ATO-1130: what lets the phone panel (`/panel`, ATO-1128) be added to a
  * phone's home screen and open full screen like an app, without an app
  * store: a web app manifest and the app icon. Strings, like
- * `panel-page.ts`, because `atag` ships as one binary with no files
- * beside it. The icon is the Atomic Agent mark from `assets/logo.svg`,
+ * `panel-page.ts`, because `fai` ships as one binary with no files
+ * beside it. The icon is the Forgeworks AI mark from `assets/logo.svg`,
  * drawn full-bleed (the phone rounds the corners itself).
  */
 
@@ -48,8 +48,8 @@ export const PANEL_ICON_PNG_BASE64 =
 
 export const PANEL_MANIFEST = JSON.stringify(
   {
-    name: "Atomic Agent",
-    short_name: "Atomic Agent",
+    name: "Forgeworks AI",
+    short_name: "Forgeworks AI",
     description: "Your agent's chats and approvals, from your phone.",
     id: "/panel",
     start_url: "/panel",

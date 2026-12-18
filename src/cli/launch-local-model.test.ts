@@ -29,7 +29,7 @@ describe("local model probe (ATO-2447)", () => {
   });
 
   it("tells the person what to do, never a raw status", () => {
-    expect(localModelProbeMessage("not_running", 8787)).toContain("atag models start");
+    expect(localModelProbeMessage("not_running", 8787)).toContain("fai models start");
     expect(localModelProbeMessage("no_route", 8787)).toContain("port 8787");
     expect(localModelProbeMessage("auth", 8787)).not.toMatch(/40[13]/);
   });

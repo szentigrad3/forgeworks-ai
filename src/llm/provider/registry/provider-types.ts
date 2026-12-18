@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { ModelMode } from "../../../config/model-mode.js";
 import type {
   UserSubscriptionCliOptions,
@@ -11,7 +11,7 @@ import type { StructuredLogger } from "../../../tracing/index.js";
 import type { LlmProvider } from "../llm-provider.js";
 
 export type ProviderFactoryContext = {
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   entry: LlmProviderConfigEntry;
   llamaClient?: LlamaServerClient;
   getProfile?: () => ModelProfile;
@@ -176,7 +176,7 @@ export function getProviderFactory(kind: string): ProviderFactory | undefined {
   return factories.get(kind);
 }
 
-export function resolveLlmConfig(config: AtomicAgentConfig): ResolvedLlmConfig {
+export function resolveLlmConfig(config: ForgeworksAIConfig): ResolvedLlmConfig {
   const llm = config.llm;
   if (llm) {
     return {

@@ -5,13 +5,13 @@ import { readCliOption } from "./models-handlers.js";
 import type { ModelsBenchDeps } from "./models-toolcall-bench.js";
 
 const USAGE =
-  'usage: atomic-agent models council "<question>" [--models <provider[:model]>[*N],...] [--judge <spec>]\n' +
+  'usage: forgeworks-ai models council "<question>" [--models <provider[:model]>[*N],...] [--judge <spec>]\n' +
   "         [--chairman <spec> | --no-chairman] [--no-rank] [--max-usd <n>] [--dry-run] [--json]\n";
 
 /** Shown when fewer than two models were named: the council needs `--models` (ATO-2770). */
 const MODELS_HINT =
   "A council compares two or more models. Name them with --models (a provider id, or <provider>/<model>; : works too), for example:\n" +
-  '  atomic-agent models council "<question>" --models openrouter:openai/gpt-6.2-sol,openrouter:anthropic/claude-sonnet-4.5\n';
+  '  forgeworks-ai models council "<question>" --models openrouter:openai/gpt-6.2-sol,openrouter:anthropic/claude-sonnet-4.5\n';
 
 /** Flags that take a value; their value is not part of the question. */
 const VALUE_FLAGS = new Set(["--models", "--judge", "--chairman", "--max-usd"]);
@@ -43,7 +43,7 @@ export function parseMaxUsd(raw: string | undefined): number | undefined | null 
 }
 
 /**
- * `atomic-agent models council "<question>" [--models a,b*2] [--judge c]
+ * `forgeworks-ai models council "<question>" [--models a,b*2] [--judge c]
  * [--chairman d | --no-chairman] [--no-rank] [--max-usd n] [--dry-run] [--json]`,
  * also reached as `models ask --council` (ATO-2232, ATO-2432).
  *

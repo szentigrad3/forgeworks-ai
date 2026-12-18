@@ -10,7 +10,7 @@ import { parseArgs } from "./serve-args.js";
 import { LAUNCH_APPROVAL_REFUSAL, refuseApproval } from "./serve-refuse-approvals.js";
 
 /**
- * ATO-2172 review: the serve `atag launch` starts has nobody to answer
+ * ATO-2172 review: the serve `fai launch` starts has nobody to answer
  * an approval (Claude Code, Codex and OpenCode never read /api/events),
  * so a prompt there must be refused at once, not wait forever.
  */
@@ -39,7 +39,7 @@ describe("serve --refuse-approvals", () => {
     expect(gate.isPending(decision.approvalId)).toBe(false);
   });
 
-  it("atag launch starts its serve with --refuse-approvals", async () => {
+  it("fai launch starts its serve with --refuse-approvals", async () => {
     const stateDir = mkdtempSync(join(tmpdir(), "atomic-launch-serve-"));
     try {
       let spawned: readonly string[] = [];

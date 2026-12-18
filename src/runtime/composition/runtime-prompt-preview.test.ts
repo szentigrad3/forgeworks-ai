@@ -16,7 +16,7 @@ describe("pure next-turn prompt preview", () => {
   let dir: string;
   beforeEach(async () => {
     dir = await mkdtemp(join(tmpdir(), "runtime-preview-"));
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
+    vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
     resetConfigCache();
   });
   afterEach(async () => {

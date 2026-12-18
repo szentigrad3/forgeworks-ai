@@ -47,15 +47,15 @@ describe("aqua registry entry", () => {
     for (const { t, goos, goarch } of targets.filter((x) => supported(x.goos, x.goarch))) {
       const override = pkg.overrides.find((o) => o.goos === goos);
       const format = override?.format ?? pkg.format;
-      expect(render(pkg.asset, goos, goarch, format)).toBe(`atomic-agent-${t.slug}.${t.archiveExt}`);
+      expect(render(pkg.asset, goos, goarch, format)).toBe(`forgeworks-ai-${t.slug}.${t.archiveExt}`);
     }
   });
 
   it("points the files at the binary inside the archive (a <slug>/ directory, the zip's root)", () => {
     for (const { t, goos, goarch } of targets.filter((x) => supported(x.goos, x.goarch))) {
       const files = pkg.overrides.find((o) => o.goos === goos)?.files ?? pkg.files;
-      const src = files.find((f) => f.name === "atomic-agent")!.src;
-      const expected = t.platform === "win32" ? "atomic-agent" : `${t.slug}/atomic-agent`;
+      const src = files.find((f) => f.name === "forgeworks-ai")!.src;
+      const expected = t.platform === "win32" ? "forgeworks-ai" : `${t.slug}/forgeworks-ai`;
       expect(render(src, goos, goarch, "")).toBe(expected);
     }
   });

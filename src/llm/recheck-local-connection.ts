@@ -66,7 +66,7 @@ const RECHECK_TIMEOUT_MS = 5_000;
  * Check the llama.cpp address again, the same way saving it does
  * (`checkLlamaServer` with `verifyAuth`, then `describeLlamaHealthFailure`
  * for the words), and say what is there. Behind the desktop's Reconnect
- * button and `atomic-agent models check` (ATO-873, variant B). Reads and
+ * button and `forgeworks-ai models check` (ATO-873, variant B). Reads and
  * writes no config.
  */
 export async function recheckLocalConnection(

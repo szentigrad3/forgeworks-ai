@@ -66,13 +66,13 @@ describe("LocalModelsOrchestrator adopts the daemon when the route moves onto it
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-route-adopt-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
 
   afterEach(() => {
     for (const inner of built.splice(0)) inner.supervisor.stop();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

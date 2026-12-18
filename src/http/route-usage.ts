@@ -12,7 +12,7 @@ import {
 
 /**
  * `GET /api/usage?days=N|all&compare=<model>` (ATO-2442): the report
- * `atomic-agent usage --models --tools --projects --json` prints, for
+ * `forgeworks-ai usage --models --tools --projects --json` prints, for
  * the desktop's Usage tab and any HTTP client: tokens and cloud cost
  * per day and model, sessions per day, tools, projects and the "saved
  * by local" estimate (`savedByLocal.estimate: true`). Read-only; it

@@ -1,14 +1,14 @@
 {
-  "name": "atomic-agent",
+  "name": "forgeworks-ai",
   "version": "0.12.0",
-  "description": "Lightweight local operator agent (browser + OS) runtime for Tauri apps. Connects to an external llama.cpp server via HTTP and exposes a sidecar NDJSON protocol plus a debug CLI.",
+  "description": "Forgeworks AI — a local-first AI agent that runs on your machine, with local or cloud models. Drives your browser, edits files, runs approved commands, and remembers context across sessions.",
   "license": "MIT",
   "type": "module",
   "main": "dist/sidecar/index.js",
   "bin": {
-    "atomic-agent": "dist/cli/index.js",
-    "atag": "dist/cli/index.js",
-    "atomic-agent-sidecar": "dist/sidecar/main.js"
+    "forgeworks-ai": "dist/cli/index.js",
+    "fai": "dist/cli/index.js",
+    "forgeworks-ai-sidecar": "dist/sidecar/main.js"
   },
   "files": [
     "dist/**",

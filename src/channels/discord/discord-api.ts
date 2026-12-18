@@ -231,7 +231,7 @@ export class DiscordApi {
         headers: {
           Authorization: `Bot ${this.opts.token}`,
           ...(multipart ? {} : { "Content-Type": "application/json" }),
-          "User-Agent": "DiscordBot (https://atomicagent.io, 0.5.5)",
+          "User-Agent": "DiscordBot (https://forgeworks.ai, 0.5.5)",
         },
         ...(body === undefined
           ? {}

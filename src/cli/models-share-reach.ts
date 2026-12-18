@@ -3,7 +3,7 @@ import type { ServeRecord } from "./serve-reaper.js";
 /**
  * ATO-2758 on top of ATO-2483: whether anything answers the shared model
  * right now, read from the records live servers leave in
- * `<stateDir>/serve/` (as `atag pair` does). `models share` only flips a
+ * `<stateDir>/serve/` (as `fai pair` does). `models share` only flips a
  * switch; the share listener that answers on the share port runs inside
  * a serve (or the desktop app's serve). Where it listens is the saved
  * mode: other-device addresses only for `--network`, like LM Studio,
@@ -52,8 +52,8 @@ export function formatShareSummary(input: {
   const lines: string[] = [];
   if (input.listening === false) {
     lines.push(
-      `Model sharing is switched on${rotated}, but nothing answers yet: atomic-agent serve (or the desktop app) is not running.`,
-      "Start it with: atomic-agent serve",
+      `Model sharing is switched on${rotated}, but nothing answers yet: forgeworks-ai serve (or the desktop app) is not running.`,
+      "Start it with: forgeworks-ai serve",
       "",
       "Then paste these into the other app (OpenAI-compatible):",
     );
@@ -67,10 +67,10 @@ export function formatShareSummary(input: {
     "",
     input.network
       ? "Other devices: a running serve (or the desktop app) opens this port on the network for the model routes only."
-      : "Only this computer can reach it. For other devices too: atomic-agent models share --network",
+      : "Only this computer can reach it. For other devices too: forgeworks-ai models share --network",
     "Warning: traffic on the local network is plain http; anyone on the same network can read it.",
     SHARE_KEY_NOTE,
-    "One request at a time: a second one gets 429 while the first runs. Stop with: atomic-agent models share --off",
+    "One request at a time: a second one gets 429 while the first runs. Stop with: forgeworks-ai models share --off",
   );
   return `${lines.join("\n")}\n`;
 }

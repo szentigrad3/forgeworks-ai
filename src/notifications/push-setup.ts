@@ -13,7 +13,7 @@ import {
 import { generatePushTopic, pushSubscribeUrl } from "./ntfy-client.js";
 
 /**
- * Turning phone push on and off (ATO-1129). Shared by `atomic-agent
+ * Turning phone push on and off (ATO-1129). Shared by `forgeworks-ai
  * push` and the TUI's download prompt, so both mint the topic the same
  * way: a random one the first time, kept on later `on`s so the phone
  * stays subscribed, replaced only on request (`--new-topic`).

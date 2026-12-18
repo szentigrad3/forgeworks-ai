@@ -42,7 +42,7 @@ describe("buildStarterSuggestions", () => {
       ...files("package.json", "README.md", ...many("src", "ts", 30)),
       { name: "src", kind: "dir" },
     ];
-    const out = buildStarterSuggestions("atomic-agent", listing(entries));
+    const out = buildStarterSuggestions("forgeworks-ai", listing(entries));
     expect(out[0]?.id).toBe("explain-project");
     expect(out.map((s) => s.id)).not.toContain("sort-files");
     // The README is the project's, not a document to summarise.

@@ -16,7 +16,7 @@ A task from a mail in the operator's own mailbox (ATO-601): Gmail with an app pa
 }
 ```
 
-Put the app password in `~/.atomic-agent/.env` (`GMAIL_APP_PASSWORD=...`). `auth: "xoauth2"` sends an OAuth access token from the same variable instead; nothing here runs an OAuth flow or refreshes a token.
+Put the app password in `~/.forgeworks-ai/.env` (`GMAIL_APP_PASSWORD=...`). `auth: "xoauth2"` sends an OAuth access token from the same variable instead; nothing here runs an OAuth flow or refreshes a token.
 
 - Off unless a binding declares `source: "imap"`, `tasks.enabled` is on and `email.allowedSenders` is not empty. Runs only in the process that leads the scheduler.
 - [imap-mail-trigger.ts](imap-mail-trigger.ts): only unread mail above the last handled UID is read. The first contact, a new mailbox or a new UIDVALIDITY skips what is already there. State: `<stateDir>/imap-mail-trigger.json` (0600).

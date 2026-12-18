@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 /**
- * The install scripts write `<stateDir>/install-page`: the atomicagent.io
+ * The install scripts write `<stateDir>/install-page`: the forgeworks.ai
  * article an install came from. The runtime accepts only
  * `/blog/<slug>/` and `/compare/<slug>/` (src/analytics/resolve-install-page.ts),
  * so the scripts' own rule is pinned here.
@@ -31,7 +31,7 @@ describe.skipIf(process.platform === "win32")(
     const fn = installSh.match(/^record_install_page\(\) \{[\s\S]*?^\}/m)?.[0];
 
     beforeEach(() => {
-      stateDir = mkdtempSync(join(tmpdir(), "atomic-install-page-"));
+      stateDir = mkdtempSync(join(tmpdir(), "forgeworks-install-page-"));
     });
 
     afterEach(() => {
@@ -43,8 +43,8 @@ describe.skipIf(process.platform === "win32")(
         env: {
           PATH: process.env.PATH,
           HOME: stateDir,
-          ATOMIC_AGENT_INSTALL_PAGE: page,
-          ATOMIC_AGENT_STATE_DIR: stateDir,
+          FORGEWORKS_INSTALL_PAGE: page,
+          FORGEWORKS_STATE_DIR: stateDir,
         },
       });
       try {
@@ -56,7 +56,7 @@ describe.skipIf(process.platform === "win32")(
 
     it("writes a normalised article path", () => {
       expect(fn).toBeDefined();
-      expect(run("https://atomicagent.io/Blog/Best-Local-Agents?utm_source=x#top")).toBe(
+      expect(run("https://forgeworks.ai/Blog/Best-Local-Agents?utm_source=x#top")).toBe(
         "/blog/best-local-agents/\n",
       );
     });

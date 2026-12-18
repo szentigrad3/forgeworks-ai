@@ -1,10 +1,10 @@
 /**
- * ATO-2448: `atag launch <agent> --config` writes a lasting setup into the
+ * ATO-2448: `fai launch <agent> --config` writes a lasting setup into the
  * CLI's own config file, so plain `claude` / `codex` / `opencode` use this
  * machine's model afterwards; `--revert` takes it out again. As in
  * `ollama launch --config`.
  *
- * Before the first write the file is copied to `<file>.atomic-agent-backup`
+ * Before the first write the file is copied to `<file>.forgeworks-ai-backup`
  * (kept, never overwritten). What each edit replaced is recorded in
  * `<stateDir>/launch-config/<agent>.json`; `--revert` restores exactly
  * that, keeps any key the person changed since, and deletes the record.
@@ -18,7 +18,7 @@ import { applyJsonEdits, parseSettings, revertJsonEdits, serializeSettings, type
 import type { PersistSpec } from "./launch-config-targets.js";
 import { hasForeignAtomicProvider, withOurEdits, withoutOurEdits } from "./launch-config-toml.js";
 
-export const BACKUP_SUFFIX = ".atomic-agent-backup";
+export const BACKUP_SUFFIX = ".forgeworks-ai-backup";
 
 interface ConfigRecord {
   readonly version: 1;
@@ -89,7 +89,7 @@ export function applyLaunchConfig(stateDir: string, id: string, spec: PersistSpe
   if (spec.kind === "json") {
     const parsed = parseSettings(before);
     if ("error" in parsed) {
-      return { ok: false, error: `${spec.file} was left as it is: ${parsed.error}. Fix it, or set it up by hand (see atag launch ${id} --print-env).` };
+      return { ok: false, error: `${spec.file} was left as it is: ${parsed.error}. Fix it, or set it up by hand (see fai launch ${id} --print-env).` };
     }
     const applied = applyJsonEdits(parsed, spec.edits);
     next = serializeSettings(applied.root);
@@ -106,7 +106,7 @@ export function applyLaunchConfig(stateDir: string, id: string, spec: PersistSpe
   fs.write(spec.file, next);
   const lines = [`Wrote ${spec.file}${existed ? ` (a copy of the old one is in ${backup})` : ""}.`];
   if (spec.note) lines.push(spec.note.trimEnd());
-  lines.push(`To undo: atag launch ${id} --revert`);
+  lines.push(`To undo: fai launch ${id} --revert`);
   return { ok: true, lines };
 }
 
@@ -114,7 +114,7 @@ export function applyLaunchConfig(stateDir: string, id: string, spec: PersistSpe
 export function revertLaunchConfig(stateDir: string, id: string, fs: LaunchConfigFs = nodeConfigFs): ConfigResult {
   const recordPath = configRecordPath(stateDir, id);
   const record = readRecord(fs, recordPath);
-  if (!record) return { ok: true, lines: [`Nothing to undo: atag launch ${id} --config has not written a setting here.`] };
+  if (!record) return { ok: true, lines: [`Nothing to undo: fai launch ${id} --config has not written a setting here.`] };
   const now = fs.read(record.file);
   const lines: string[] = [];
   if (now === null) {
@@ -132,7 +132,7 @@ export function revertLaunchConfig(stateDir: string, id: string, fs: LaunchConfi
     const clean = withoutOurEdits(now);
     if (!record.existed && clean.trim() === "") fs.remove(record.file);
     else fs.write(record.file, clean);
-    lines.push(`Removed the Atomic Agent provider from ${record.file}.`);
+    lines.push(`Removed the Forgeworks AI provider from ${record.file}.`);
   }
   fs.remove(recordPath);
   return { ok: true, lines };

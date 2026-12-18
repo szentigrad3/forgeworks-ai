@@ -22,7 +22,7 @@ import { extract as tarExtract, pack as tarPack } from "tar-stream";
 import { snapshotSqlite } from "../import/atomic-desktop/sqlite-snapshot.js";
 
 /**
- * ATO-579 — the whole state dir (`~/.atomic-agent`, shared by the terminal
+ * ATO-579 — the whole state dir (`~/.forgeworks-ai`, shared by the terminal
  * and the desktop) as one `.tar.gz`, and back.
  *
  * Into the archive: chats, memory, tasks, config.json, .env (API keys:
@@ -38,8 +38,8 @@ import { snapshotSqlite } from "../import/atomic-desktop/sqlite-snapshot.js";
  * manifest names where they came from, so a restore points the config
  * back at the default folder that now holds them.
  */
-export const ARCHIVE_ROOT = "atomic-agent";
-export const MANIFEST = "atomic-agent-backup.json";
+export const ARCHIVE_ROOT = "forgeworks-ai";
+export const MANIFEST = "forgeworks-ai-backup.json";
 /** Where models from outside the state dir land in the archive (`<dataDir>/models` by default). */
 export const ARCHIVED_MODELS_DIR = "models/models";
 const ALWAYS_SKIP = new Set(["browser-profile", "serve", "restore"]);
@@ -89,7 +89,7 @@ export async function backupStateDir(
   let bytes = 0;
   try {
     const manifest = Buffer.from(JSON.stringify({
-      kind: "atomic-agent-backup",
+      kind: "forgeworks-ai-backup",
       version: 1,
       createdAt: (opts.now ?? new Date()).toISOString(),
       appVersion: opts.appVersion ?? null,
@@ -160,9 +160,9 @@ export async function unpackBackup(archive: string, intoDir: string): Promise<Re
   });
   await pipeline(createReadStream(archive), createGunzip(), ex);
   const manifestPath = join(intoDir, MANIFEST);
-  if (!existsSync(manifestPath)) throw new Error(`${archive} is not an Atomic Agent backup (no ${MANIFEST} inside)`);
+  if (!existsSync(manifestPath)) throw new Error(`${archive} is not an Forgeworks AI backup (no ${MANIFEST} inside)`);
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Record<string, unknown>;
-  if (manifest.kind !== "atomic-agent-backup") throw new Error(`${archive} is not an Atomic Agent backup`);
+  if (manifest.kind !== "forgeworks-ai-backup") throw new Error(`${archive} is not an Forgeworks AI backup`);
   rmSync(manifestPath);
   for (const secret of ["config.json", ".env"]) {
     if (existsSync(join(intoDir, secret))) chmodSync(join(intoDir, secret), 0o600);

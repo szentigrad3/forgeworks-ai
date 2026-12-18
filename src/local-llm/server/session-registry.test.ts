@@ -70,8 +70,8 @@ describe("session-registry", () => {
     expect(readdirSync(dir)).toEqual([]);
   });
 
-  // ATO-416: the desktop shares the state dir and spawns `atag` with
-  // ATOMIC_AGENT_SESSION_PARENT_PID; its own marker is "self" for them.
+  // ATO-416: the desktop shares the state dir and spawns `fai` with
+  // FORGEWORKS_SESSION_PARENT_PID; its own marker is "self" for them.
   describe("session parent pid", () => {
     function writeMarker(pid: number): string {
       const dir = join(dataDir, "sessions");

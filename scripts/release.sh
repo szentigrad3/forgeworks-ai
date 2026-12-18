@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Bump the atomic-agent version, commit, and create a git tag.
+# Bump the forgeworks-ai version, commit, and create a git tag.
 #
 # Usage:
 #   ./scripts/release.sh patch        # 0.1.0 → 0.1.1
@@ -10,7 +10,7 @@
 #
 # The script will:
 #   1. Update version in package.json and package-lock.json (nothing else)
-#   2. Create a commit: "atomic-agent: release v<version>"
+#   2. Create a commit: "forgeworks-ai: release v<version>"
 #   3. Create an annotated git tag: v<version>
 #
 # After running, push with:
@@ -89,8 +89,8 @@ echo "Updated package.json and package-lock.json → $NEW_VERSION"
 
 # Commit and tag.
 git add "$PKG" "$APP_DIR/package-lock.json"
-git commit -m "atomic-agent: release $TAG"
-git tag -a "$TAG" -m "Atomic Agent $TAG"
+git commit -m "forgeworks-ai: release $TAG"
+git tag -a "$TAG" -m "Forgeworks AI $TAG"
 
 echo ""
 echo "Done! Created commit and tag $TAG."

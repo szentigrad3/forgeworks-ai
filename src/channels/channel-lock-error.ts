@@ -2,7 +2,7 @@
  * Shared vocabulary for "this channel is already running somewhere
  * else".
  *
- * Two atomic-agent processes on one bot token is not a failure — it is
+ * Two forgeworks-ai processes on one bot token is not a failure — it is
  * the normal shape of running the bots in one terminal and opening the
  * TUI in another. The channel in the second process genuinely cannot
  * start, so it reports `down`, but presenting that as a red error is
@@ -24,7 +24,7 @@ export const CHANNEL_LOCKED_PREFIX = "channel-locked:";
  * rendered on that channel's own row, where repeating it is noise.
  */
 export function formatChannelLockHeld(pid: number): string {
-  return `${CHANNEL_LOCKED_PREFIX} already running in another atomic-agent (pid ${pid})`;
+  return `${CHANNEL_LOCKED_PREFIX} already running in another forgeworks-ai (pid ${pid})`;
 }
 
 /** True when `reason` is a lock conflict rather than a real failure. */

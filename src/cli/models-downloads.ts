@@ -304,7 +304,7 @@ export async function followDownloadJob(
       if (detached) {
         if (tty) process.stderr.write("\n");
         process.stderr.write(
-          `detached — the download continues in the background (pid ${job.pid}); watch it with 'atomic-agent models downloads'\n`,
+          `detached — the download continues in the background (pid ${job.pid}); watch it with 'forgeworks-ai models downloads'\n`,
         );
         return 0;
       }

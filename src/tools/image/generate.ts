@@ -52,7 +52,7 @@ const CLOUD_STEPS = 0;
 const CLOUD_CFG_SCALE = 0;
 
 /** Until local image models can be installed (ATO-411), `model: "local"` gets this. */
-const NO_LOCAL_YET = "Local image models are not available in Atomic Agent yet; they come in a later update. Without `model`, the picture is made in the cloud with the OpenRouter key.";
+const NO_LOCAL_YET = "Local image models are not available in Forgeworks AI yet; they come in a later update. Without `model`, the picture is made in the cloud with the OpenRouter key.";
 const NO_KEY = "Image generation needs an OpenRouter API key for now (local image models come in a later update). Add one in the provider settings and try again.";
 
 export interface ImageGenerateToolOptions extends DangerousToolOptions {

@@ -59,7 +59,7 @@ export type PowerShellRunner = (
  * written back mangled. Going in, it rides an env var rather than the
  * command line so no quoting rule ever sees it.
  */
-const VALUE_ENV = "ATOMIC_AGENT_USER_PATH_B64";
+const VALUE_ENV = "FORGEWORKS_USER_PATH_B64";
 
 const READ_SCRIPT =
   "$v = [Environment]::GetEnvironmentVariable('Path', 'User'); " +

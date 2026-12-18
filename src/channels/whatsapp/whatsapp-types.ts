@@ -23,7 +23,7 @@ export const WHATSAPP_UNOFFICIAL_WARNING =
 
 export const WHATSAPP_MODULE_MISSING =
   "WhatsApp support is not available in this build (the baileys module could not be " +
-  "loaded). Run atomic-agent from npm or from source to use the WhatsApp channel.";
+  "loaded). Run forgeworks-ai from npm or from source to use the WhatsApp channel.";
 
 /** The adapter's own `channels.whatsapp.options`, validated. */
 export interface WhatsAppOptions {

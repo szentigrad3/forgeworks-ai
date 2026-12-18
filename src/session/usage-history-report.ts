@@ -3,7 +3,7 @@ import type { UsageBilling, UsageCounts, UsageHistoryFile } from "./usage-histor
 
 /**
  * The per-day view of `usage-history.json` (ATO-2352), for
- * `atomic-agent usage`: one line per day with input, output and cached
+ * `forgeworks-ai usage`: one line per day with input, output and cached
  * tokens, how many of the tokens a local model served, and the priced
  * cloud cost. Precedent: `ccusage daily` and Claude Code's `/usage`.
  */
@@ -74,7 +74,7 @@ export function summarizeUsageHistory(
   return { from, to: options.today, days, total: addTotals(days), sessions };
 }
 
-/** The table `atomic-agent usage` prints. */
+/** The table `forgeworks-ai usage` prints. */
 export function formatUsageHistory(
   summary: UsageHistorySummary,
   options: { models?: boolean; sessions?: boolean } = {},

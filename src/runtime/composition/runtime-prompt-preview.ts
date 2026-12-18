@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { createEmptySessionState, recordTurn, userTurn, type SessionState } from "../../session/index.js";
 import type { SessionStore } from "../../session/session-store.js";
 import { buildPrompt } from "../../prompt/build-prompt.js";
@@ -36,7 +36,7 @@ export interface RuntimePromptPreviewDependencies {
 }
 
 /** Build the next prompt without running memory prefetch, inference or persistence. */
-export function createRuntimePromptPreview(config: AtomicAgentConfig, deps: RuntimePromptPreviewDependencies) {
+export function createRuntimePromptPreview(config: ForgeworksAIConfig, deps: RuntimePromptPreviewDependencies) {
   const { workingDir, sessionStore } = deps;
   return (input: {
     sessionId: string | null;
@@ -69,7 +69,7 @@ export function createRuntimePromptPreview(config: AtomicAgentConfig, deps: Runt
 
 }
 
-export function buildRuntimePromptInput(config: AtomicAgentConfig, deps: RuntimePromptPreviewDependencies, session: SessionState, userMessage?: string): BuildPromptInput {
+export function buildRuntimePromptInput(config: ForgeworksAIConfig, deps: RuntimePromptPreviewDependencies, session: SessionState, userMessage?: string): BuildPromptInput {
     const transport = deps.resolveToolTransport(session.id);
     const modelMode = deps.resolveModelMode?.(session.id);
     const contextWindow = deps.resolveCatalogContextWindow(session.id);

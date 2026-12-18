@@ -31,7 +31,7 @@ export interface StarterAutostartInputs {
   onboarding: OnboardingDecision;
   /** `--onboarding`: the person asked for the first-run screen by name. */
   onboardingRequested: boolean;
-  /** `--skip-llama-setup` / `ATOMIC_AGENT_TUI_SKIP_LLAMA_SETUP=1`: a harness or a person opted out. */
+  /** `--skip-llama-setup` / `FORGEWORKS_TUI_SKIP_LLAMA_SETUP=1`: a harness or a person opted out. */
   setupSkipped: boolean;
   /** Ids of the catalog chat models whose weights are on disk. */
   downloadedChatModels: readonly string[];

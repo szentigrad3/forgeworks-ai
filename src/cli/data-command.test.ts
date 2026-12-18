@@ -14,7 +14,7 @@ const run = (args: string[]) => dataCommand(args, { stateDir: state, write, now:
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "data-cmd-"));
-  state = join(root, ".atomic-agent");
+  state = join(root, ".forgeworks-ai");
   mkdirSync(join(state, "models"), { recursive: true });
   mkdirSync(join(state, "browser-profile"));
   mkdirSync(join(state, "skills", "a"), { recursive: true });
@@ -30,7 +30,7 @@ beforeEach(() => {
 });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
-describe("atag data (ATO-579)", () => {
+describe("fai data (ATO-579)", () => {
   it("backup leaves out models and the browser profile; restore brings the rest back and keeps the models here", async () => {
     const archive = join(root, "b.tar.gz");
     expect(await run(["backup", archive])).toBe(0);
@@ -46,7 +46,7 @@ describe("atag data (ATO-579)", () => {
     const db = new Database(join(state, "sessions.sqlite"), { readonly: true });
     expect(db.prepare("select x from t").get()).toEqual({ x: 42 });
     db.close();
-    expect(readdirSync(root).some((n) => n.startsWith(".atomic-agent.before-restore-"))).toBe(true);
+    expect(readdirSync(root).some((n) => n.startsWith(".forgeworks-ai.before-restore-"))).toBe(true);
   });
 
   it("a file that is not a backup is refused and nothing changes", async () => {
@@ -76,12 +76,12 @@ describe("atag data (ATO-579)", () => {
     expect(await run(["reset", "--keep-models"])).toBe(2);
     expect(await run(["reset", "--keep-models", "--yes"])).toBe(0);
     expect(readdirSync(state)).toEqual(["models"]);
-    const aside = readdirSync(root).find((n) => n.startsWith(".atomic-agent.reset-"))!;
+    const aside = readdirSync(root).find((n) => n.startsWith(".forgeworks-ai.reset-"))!;
     expect(existsSync(join(root, aside, "config.json"))).toBe(true);
   });
 });
 
-describe("atag data, files that change during a backup", () => {
+describe("fai data, files that change during a backup", () => {
   it("a file appended to while backing up does not abort the backup", async () => {
     const big = join(state, "traces", "t.jsonl");
     mkdirSync(join(state, "traces"));
@@ -95,7 +95,7 @@ describe("atag data, files that change during a backup", () => {
   });
 });
 
-describe("atag data backup --with-models, models moved to another folder (ATO-2503)", () => {
+describe("fai data backup --with-models, models moved to another folder (ATO-2503)", () => {
   it("takes the moved folder too, and a restore points the config back at the default folder", async () => {
     const usb = join(root, "USB", "models");
     mkdirSync(join(usb, "qwen-a"), { recursive: true });

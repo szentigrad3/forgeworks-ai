@@ -15,14 +15,14 @@ describe("key gate and save agree on a reference's variable", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "provider-wizard-ref-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.OPENAI_COMPAT_API_KEY;
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.OPENAI_COMPAT_API_KEY;
     resetConfigCache();
   });

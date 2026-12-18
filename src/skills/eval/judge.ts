@@ -10,10 +10,10 @@ import type { ResolvedLlmConfig } from "../../llm/provider/registry/provider-typ
  * The judge is always one of the person's own models, never a built-in
  * paid endpoint:
  *
- * 1. `ATOMIC_AGENT_JUDGE_URL` (or `--judge-url`) with
- *    `ATOMIC_AGENT_JUDGE_MODEL` (or `--judge-model`): an OpenAI-compatible
+ * 1. `FORGEWORKS_JUDGE_URL` (or `--judge-url`) with
+ *    `FORGEWORKS_JUDGE_MODEL` (or `--judge-model`): an OpenAI-compatible
  *    endpoint the person names, the same knobs as the eval harness judge
- *    (`eval/harness/judge-client.ts`). Key from `ATOMIC_AGENT_JUDGE_API_KEY`
+ *    (`eval/harness/judge-client.ts`). Key from `FORGEWORKS_JUDGE_API_KEY`
  *    or `OPENROUTER_API_KEY`; a localhost URL needs none.
  * 2. `skills.eval.judgeProvider`: a configured provider id.
  * 3. The active text provider, when it is a cloud one.
@@ -98,16 +98,16 @@ export function resolveJudgeConfig(
   judgeProvider: string | null | undefined,
   env: NodeJS.ProcessEnv = process.env,
 ): SkillEvalJudgeConfig | { error: string } {
-  const timeout = Number.parseInt(env.ATOMIC_AGENT_JUDGE_TIMEOUT_MS ?? "", 10);
+  const timeout = Number.parseInt(env.FORGEWORKS_JUDGE_TIMEOUT_MS ?? "", 10);
   const timeoutMs = Number.isFinite(timeout) && timeout > 0 ? timeout : DEFAULT_JUDGE_TIMEOUT_MS;
-  const url = (flags.url ?? env.ATOMIC_AGENT_JUDGE_URL)?.trim();
+  const url = (flags.url ?? env.FORGEWORKS_JUDGE_URL)?.trim();
   if (url) {
     const baseUrl = url.replace(/\/+$/, "");
-    const model = (flags.model ?? env.ATOMIC_AGENT_JUDGE_MODEL)?.trim();
-    if (!model) return { error: `the judge at ${baseUrl} needs a model: set ATOMIC_AGENT_JUDGE_MODEL or pass --judge-model` };
-    const apiKey = env.ATOMIC_AGENT_JUDGE_API_KEY ?? env.OPENROUTER_API_KEY ?? null;
+    const model = (flags.model ?? env.FORGEWORKS_JUDGE_MODEL)?.trim();
+    if (!model) return { error: `the judge at ${baseUrl} needs a model: set FORGEWORKS_JUDGE_MODEL or pass --judge-model` };
+    const apiKey = env.FORGEWORKS_JUDGE_API_KEY ?? env.OPENROUTER_API_KEY ?? null;
     if (requiresApiKey(baseUrl) && !apiKey) {
-      return { error: `the judge at ${baseUrl} needs an API key: set ATOMIC_AGENT_JUDGE_API_KEY (or OPENROUTER_API_KEY)` };
+      return { error: `the judge at ${baseUrl} needs an API key: set FORGEWORKS_JUDGE_API_KEY (or OPENROUTER_API_KEY)` };
     }
     return { kind: "http", baseUrl, model, apiKey, timeoutMs };
   }
@@ -127,7 +127,7 @@ export function resolveJudgeConfig(
     error:
       "there is no judge: the active model is local. Set skills.eval.judgeProvider to one of your cloud providers " +
       `(${ids.filter((id) => llm.providers.find((p) => p.id === id)?.kind !== "llama-server").join(", ") || "none configured"}), ` +
-      "or ATOMIC_AGENT_JUDGE_URL and ATOMIC_AGENT_JUDGE_MODEL",
+      "or FORGEWORKS_JUDGE_URL and FORGEWORKS_JUDGE_MODEL",
   };
 }
 

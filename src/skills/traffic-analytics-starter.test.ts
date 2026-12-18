@@ -95,11 +95,11 @@ describe("the traffic-analytics starter skill", () => {
 
   it("reads the credentials file from the state dir", async () => {
     const mod = await import(pathToFileURL(scriptPath).href);
-    expect(mod.configPath({ ATOMIC_AGENT_STATE_DIR: "/s" })).toBe(
+    expect(mod.configPath({ FORGEWORKS_STATE_DIR: "/s" })).toBe(
       join("/s", "traffic-analytics.json"),
     );
     expect(
-      mod.configPath({ ATOMIC_AGENT_ANALYTICS_CONFIG: "/x/a.json", ATOMIC_AGENT_STATE_DIR: "/s" }),
+      mod.configPath({ FORGEWORKS_ANALYTICS_CONFIG: "/x/a.json", FORGEWORKS_STATE_DIR: "/s" }),
     ).toBe("/x/a.json");
   });
 
@@ -165,7 +165,7 @@ describe("the traffic-analytics starter skill", () => {
         JSON.stringify({ posthog: { host, projectId: "1", personalApiKey: "phx_test" } }),
         { mode },
       );
-      return { dir, config, env: { ATOMIC_AGENT_STATE_DIR: dir, ATOMIC_AGENT_ANALYTICS_CONFIG: config } };
+      return { dir, config, env: { FORGEWORKS_STATE_DIR: dir, FORGEWORKS_ANALYTICS_CONFIG: config } };
     }
 
     const bigBody = JSON.stringify({
@@ -223,7 +223,7 @@ describe("the traffic-analytics starter skill", () => {
           expect(clean.stdout).not.toMatch(/can be read by other users/);
 
           const fresh = join(dir, "fresh.json");
-          await runScript(["init"], { ...env, ATOMIC_AGENT_ANALYTICS_CONFIG: fresh });
+          await runScript(["init"], { ...env, FORGEWORKS_ANALYTICS_CONFIG: fresh });
           expect(statSync(fresh).mode & 0o777).toBe(0o600);
         } finally {
           rmSync(dir, { recursive: true, force: true });

@@ -9,14 +9,14 @@ import {
 } from "../llm/provider/subscription-cli/index.js";
 
 /**
- * ATO-1200 — `atomic-agent providers status`: is the Claude Code / Codex CLI
+ * ATO-1200 — `forgeworks-ai providers status`: is the Claude Code / Codex CLI
  * installed and signed in? The terminal wizard (ATO-1204) and the desktop use
  * the same answer. Runs `--version` and, for Codex, `codex login status`;
  * never a turn, so it never spends the plan. Exit 0 when every CLI asked
  * about is ready, 1 when one is not, 2 on a usage error.
  */
 const HELP = [
-  "Usage: atomic-agent providers status [--cli claude|codex] [--json]",
+  "Usage: forgeworks-ai providers status [--cli claude|codex] [--json]",
   "",
   "Checks the subscription CLIs (Claude Code, Codex): installed, signed in, version.",
   "Nothing is sent to Anthropic or OpenAI, so it does not use your plan.",

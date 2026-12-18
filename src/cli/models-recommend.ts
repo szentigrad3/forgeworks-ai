@@ -155,9 +155,9 @@ export function describeRecommendation(snap: RecommendSnapshot): string {
   );
   const d = snap.decision;
   if (d.action === "download") {
-    lines.push(`upgrade: ${d.model.id} is better than what runs now — 'atomic-agent models upgrade' fetches it in the background`);
+    lines.push(`upgrade: ${d.model.id} is better than what runs now — 'forgeworks-ai models upgrade' fetches it in the background`);
   } else if (d.action === "switch") {
-    lines.push(`upgrade: ${d.model.id} is already on disk — 'atomic-agent models use ${d.model.id}' switches to it`);
+    lines.push(`upgrade: ${d.model.id} is already on disk — 'forgeworks-ai models use ${d.model.id}' switches to it`);
   } else {
     lines.push(`upgrade: none (${NONE_WORDS[d.why]})`);
   }
@@ -192,11 +192,11 @@ export async function runModelsUpgrade(args: readonly string[]): Promise<number>
       dryRun
         ? `would download ${d.model.id} (${d.model.sizeLabel}) in the background\n`
         : `${job?.started ? "downloading" : "already downloading"} ${d.model.id} (${d.model.sizeLabel}) in the background\n` +
-            `  progress: atomic-agent models downloads\n` +
-            `  when done: atomic-agent models use ${d.model.id}\n`,
+            `  progress: forgeworks-ai models downloads\n` +
+            `  when done: forgeworks-ai models use ${d.model.id}\n`,
     );
   } else if (d.action === "switch") {
-    process.stdout.write(`${d.model.id} is already on disk — 'atomic-agent models use ${d.model.id}' switches to it\n`);
+    process.stdout.write(`${d.model.id} is already on disk — 'forgeworks-ai models use ${d.model.id}' switches to it\n`);
   } else {
     process.stdout.write(`nothing to upgrade: ${NONE_WORDS[d.why]}\n`);
   }

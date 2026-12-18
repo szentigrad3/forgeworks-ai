@@ -111,7 +111,7 @@ describe("Sidebar", () => {
     // rail's top-right corner — is where the hinge sits, one row above
     // the wordmark beside the mark's centre.
     expect(foldRow).toBe(1);
-    expect(lines[foldRow + 1]).toContain("atomic-agent");
+    expect(lines[foldRow + 1]).toContain("forgeworks-ai");
   });
 
   it("puts a + new chip on the Tasks header with the counter mid-gap", () => {

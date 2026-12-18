@@ -124,7 +124,7 @@ describe("verifyProfileNameFacts", () => {
   let store: ProfileStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-name-check-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-name-check-"));
     store = new ProfileStore({ dbFile: join(tmp, "memory.sqlite") });
   });
 

@@ -8,7 +8,7 @@ import { geminiServedModel } from "../gemini/gemini-redirected-models.js";
  *
  *  - OpenAI's reasoning models (`o1`, `o3`, `o4-mini`, `gpt-5`, `gpt-6`, …) reject
  *    `temperature` and reject `max_tokens` in favour of
- *    `max_completion_tokens`. atag's own `request-size-rejection.ts`
+ *    `max_completion_tokens`. fai's own `request-size-rejection.ts`
  *    quotes the second rejection verbatim and used to rely on the
  *    fallback chain to survive it; the first simply failed the turn.
  *  - Moonshot's Kimi K3.1 family accepts exactly one temperature, 1, and

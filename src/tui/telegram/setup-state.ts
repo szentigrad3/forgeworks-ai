@@ -103,7 +103,7 @@ export function deriveSetupState(panel: TelegramPanelState): SetupView {
     return {
       step: "needs_pairing",
       title: "One last step — confirm it's you",
-      body: "Open a pairing window, then send your bot /start and the 6-digit code it shows. Atomic Agent will recognise you as the owner.",
+      body: "Open a pairing window, then send your bot /start and the 6-digit code it shows. Forgeworks AI will recognise you as the owner.",
       cta: "Press Enter to open the pairing window",
       isTerminal: false,
     };
@@ -114,7 +114,7 @@ export function deriveSetupState(panel: TelegramPanelState): SetupView {
     title: panel.botUsername
       ? `✅ Telegram is connected as @${panel.botUsername}`
       : "✅ Telegram is connected",
-    body: "Send a message to the bot to control Atomic Agent. Use /help inside Telegram for available commands.",
+    body: "Send a message to the bot to control Forgeworks AI. Use /help inside Telegram for available commands.",
     cta: null,
     isTerminal: true,
   };

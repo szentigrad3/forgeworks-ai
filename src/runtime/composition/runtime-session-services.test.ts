@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as configuration from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import * as sessions from "../../session/index.js";
 import { SessionStore } from "../../session/session-store.js";
 import { StructuredLogger, type LogRecord } from "../../tracing/structured-logger.js";
@@ -14,7 +14,7 @@ import { privacyVaultFor, resetPrivacyVaults } from "../../privacy/index.js";
 
 describe("runtime session phases", () => {
   let dir: string;
-  let config: AtomicAgentConfig;
+  let config: ForgeworksAIConfig;
   let logger: StructuredLogger;
   let records: LogRecord[];
   const stores: SessionStore[] = [];

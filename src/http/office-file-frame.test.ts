@@ -49,7 +49,7 @@ describe("tool_result over SSE: office_file", () => {
       completionId: "cmpl-1",
       created: 0,
       session: { id: "s-1" },
-      request: { model: "atomic-agent", extensionsEnabled: true },
+      request: { model: "forgeworks-ai", extensionsEnabled: true },
     } as never;
     const hook = buildStreamEventHook(sse as never, env);
     const slides = Array.from({ length: 12 }, (_, i) => ({ title: `Slide ${i + 1}`, bullets: ["a long bullet line"] }));

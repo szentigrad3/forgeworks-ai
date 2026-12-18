@@ -101,7 +101,7 @@ describe("traceCommand", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-trace-cli-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     writeTraceFixture(join(stateDir, "traces"), "s-fixture");
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
@@ -110,8 +110,8 @@ describe("traceCommand", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
     delete process.env.ATOMIC_MAIL_API_KEY;
     resetConfigCache();
     vi.restoreAllMocks();
@@ -125,7 +125,7 @@ describe("traceCommand", () => {
     ).mock.calls
       .map((c) => c[0])
       .join("");
-    expect(written).toMatch(/atomic-agent trace/);
+    expect(written).toMatch(/forgeworks-ai trace/);
   });
 
   it("lists available traces", async () => {
@@ -239,7 +239,7 @@ describe("traceCommand", () => {
 
     // 4 tokens x 8 chars/token = 32 chars: the catalog is cut down to
     // the single always-kept first entry, which must shift the prefix.
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4";
     resetConfigCache();
     const narrowHash = await currentHashFromReplay();
     expect(narrowHash).not.toBe(wideHash);

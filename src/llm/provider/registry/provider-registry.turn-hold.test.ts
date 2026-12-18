@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { getConfig } from "../../../config/index.js";
 import { ProviderRegistry, registerProviderKind } from "./provider-registry.js";
 
@@ -32,7 +32,7 @@ function fixture() {
         { id: "cloud-b", kind: KIND, baseUrl: "https://b.example.invalid", defaultChatModel: "model-b", apiKey: "k" },
       ],
     },
-  } as AtomicAgentConfig;
+  } as ForgeworksAIConfig;
   const ctx = {
     config,
     llamaClient: {} as never,

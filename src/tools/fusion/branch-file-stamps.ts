@@ -9,7 +9,7 @@ import { join, relative, sep } from "node:path";
 import { VERIFY_COPY_EXCLUDED } from "../verify/verify-workspace-copy.js";
 
 /** Where conflicting sides are saved for the merge task, relative to the working directory. */
-export const BRANCH_MERGE_DIR = join(".atomic-agent", "fusion-merge");
+export const BRANCH_MERGE_DIR = join(".forgeworks-ai", "fusion-merge");
 
 /** Size and mtime of one file at workspace creation: what "changed" is measured against. */
 export interface FileStamp {

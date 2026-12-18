@@ -11,7 +11,7 @@ import type { ToolContext } from "../tool-registry.js";
 import { buildSubagentRunTool, type SubagentRunDeps } from "./index.js";
 
 /**
- * ATO-2440: `atag run --disallowed-tools os.shell.run` hides the shell
+ * ATO-2440: `fai run --disallowed-tools os.shell.run` hides the shell
  * from the chat's turn; a subagent that turn starts must not get it back.
  * The parent's `ToolContext.toolFilter` is ANDed into the worker's filter.
  */

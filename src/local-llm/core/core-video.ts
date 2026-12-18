@@ -206,7 +206,7 @@ export async function runCoreVideoJob(client: CoreControlClient, request: CoreVi
       opts.signal?.throwIfAborted();
       if (Date.now() > deadline) {
         await cancel();
-        throw new CoreVideoError(`The video was not ready after ${Math.round(timeoutMs / 60_000)} minutes, so Atomic Agent stopped waiting. OpenRouter may still finish and bill it.`, "TIMEOUT");
+        throw new CoreVideoError(`The video was not ready after ${Math.round(timeoutMs / 60_000)} minutes, so Forgeworks AI stopped waiting. OpenRouter may still finish and bill it.`, "TIMEOUT");
       }
       let job: CoreVideoJob | null;
       try {

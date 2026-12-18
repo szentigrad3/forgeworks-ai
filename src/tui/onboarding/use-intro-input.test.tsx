@@ -16,7 +16,7 @@ import type { TuiAppCallbacks } from "../tui-app.js";
 import { createInitialTuiState } from "../tui-state.js";
 import { createOnboardingState } from "./onboarding-state.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 const ESCAPE_KEY = "\u001b";
 /** F5 as xterm reports it — a key Ink has no `Key` field for. */
 const F5_KEY = "\u001b[15~";

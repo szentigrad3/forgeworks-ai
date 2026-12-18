@@ -40,11 +40,11 @@ async function closedPort(): Promise<number> {
 
 describe("probeServeHealth", () => {
   it("reads the health body off a live server", async () => {
-    const port = await startHealth({ runtime: "atomic-agent", pid: 7, ppid: 1, busyTurns: 0 });
+    const port = await startHealth({ runtime: "forgeworks-ai", pid: 7, ppid: 1, busyTurns: 0 });
     const out = await probeServeHealth({ host: "127.0.0.1", port });
     expect(out).toEqual({
       kind: "health",
-      health: { runtime: "atomic-agent", pid: 7, ppid: 1, busyTurns: 0 },
+      health: { runtime: "forgeworks-ai", pid: 7, ppid: 1, busyTurns: 0 },
     });
   });
 
@@ -59,16 +59,16 @@ describe("probeServeHealth", () => {
     // Unbracketed this is `http://::1:PORT/health`, which throws in the
     // URL parser — and a caught throw used to read as "nobody home",
     // silently dropping the record of a perfectly live server.
-    const port = await startHealth({ runtime: "atomic-agent", pid: 9 }, "::1");
+    const port = await startHealth({ runtime: "forgeworks-ai", pid: 9 }, "::1");
     const out = await probeServeHealth({ host: "::1", port });
-    expect(out).toEqual({ kind: "health", health: { runtime: "atomic-agent", pid: 9 } });
+    expect(out).toEqual({ kind: "health", health: { runtime: "forgeworks-ai", pid: 9 } });
   });
 
   it("maps a wildcard bind to loopback", async () => {
-    const port = await startHealth({ runtime: "atomic-agent", pid: 11 });
+    const port = await startHealth({ runtime: "forgeworks-ai", pid: 11 });
     expect(await probeServeHealth({ host: "0.0.0.0", port })).toEqual({
       kind: "health",
-      health: { runtime: "atomic-agent", pid: 11 },
+      health: { runtime: "forgeworks-ai", pid: 11 },
     });
   });
 

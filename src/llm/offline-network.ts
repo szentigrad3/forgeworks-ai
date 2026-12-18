@@ -34,7 +34,7 @@ import { OFFLINE_ENV } from "../config/network-config.js";
 
 const ON_VALUES = new Set(["1", "true", "yes", "on"]);
 
-/** True when `ATOMIC_AGENT_OFFLINE` asks for offline mode. */
+/** True when `FORGEWORKS_OFFLINE` asks for offline mode. */
 export function isOfflineRequestedByEnv(
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
@@ -63,7 +63,7 @@ let since = new Date();
 /**
  * Turn offline mode on or off for this process (config `network.offline`,
  * the TUI / desktop toggle). Turning it on resets the counters, so they
- * then read "since offline mode went on". `ATOMIC_AGENT_OFFLINE=1` keeps
+ * then read "since offline mode went on". `FORGEWORKS_OFFLINE=1` keeps
  * it on whatever this is told.
  */
 export function setOfflineNetwork(enabled: boolean): void {
@@ -132,7 +132,7 @@ export function hostOfUrl(target: string | URL): string | null {
   }
 }
 
-export const OFFLINE_ERROR_CODE = "ATOMIC_AGENT_OFFLINE";
+export const OFFLINE_ERROR_CODE = "FORGEWORKS_OFFLINE";
 
 /** The one refusal every enforcement point raises or reports. */
 export class OfflineNetworkError extends Error {
@@ -180,7 +180,7 @@ export function offlineBlockedMessage(host: string, what?: string): string {
   return (
     `${subject}offline mode: ${host} blocked. ` +
     "Only this machine (localhost, 127.0.0.0/8, ::1) is reachable while " +
-    "offline mode is on (config network.offline or ATOMIC_AGENT_OFFLINE)."
+    "offline mode is on (config network.offline or FORGEWORKS_OFFLINE)."
   );
 }
 

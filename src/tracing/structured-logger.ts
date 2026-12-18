@@ -70,7 +70,7 @@ export type LineWriter = Pick<NodeJS.WritableStream, "write">;
  *   [2026-10-02T07:15:29.123Z] WARN message {"context":"as JSON"}
  *
  * The desktop app reads the level back out of this shape (its agent.log
- * and Diagnostics label `atag serve`'s lines by it), so the shape is a
+ * and Diagnostics label `fai serve`'s lines by it), so the shape is a
  * contract, pinned by `tracing.test.ts`.
  *
  * A factory, and named like one, because of how it was once misused:

@@ -21,7 +21,7 @@ describe("looksLikeGithubToken", () => {
 
   it("rejects the things people paste by mistake", () => {
     // The token's name, a client secret, an SSH key, an empty field.
-    expect(looksLikeGithubToken("atomic-agent")).toBe(false);
+    expect(looksLikeGithubToken("forgeworks-ai")).toBe(false);
     expect(looksLikeGithubToken("Xy9_ThisLooksLikeAClientSecret123456")).toBe(
       false,
     );

@@ -3,8 +3,8 @@ import { posix as pathPosix, win32 as pathWin32 } from "node:path";
 
 /**
  * Since Desktop 0.0.3 / terminal 0.6.9 the desktop app runs on the
- * terminal agent's own state directory (`~/.atomic-agent`, or whatever
- * `ATOMIC_AGENT_STATE_DIR` names). Removing that directory therefore
+ * terminal agent's own state directory (`~/.forgeworks-ai`, or whatever
+ * `FORGEWORKS_STATE_DIR` names). Removing that directory therefore
  * removes the desktop's chats, memory, settings, API keys and models
  * as well. This module only finds out whether that is the case; it
  * never changes what the plan removes.
@@ -15,7 +15,7 @@ import { posix as pathPosix, win32 as pathWin32 } from "node:path";
  *   written on every launch; desktop/main/shared-state-notice.ts) lists
  *   the directory being removed.
  * - `app-installed`: the desktop app is installed in its usual place.
- * - `legacy-dir`: `~/.atomic-agent-desktop`, the directory desktops
+ * - `legacy-dir`: `~/.forgeworks-ai-desktop`, the directory desktops
  *   before 0.0.3 used, is still there.
  */
 export type DesktopSignal = "state-dirs-record" | "app-installed" | "legacy-dir";
@@ -33,14 +33,14 @@ export interface DesktopSharing {
    *
    * The legacy directory on its own does NOT set this. It proves only
    * that a desktop from before 0.0.3 ran here, and that desktop kept its
-   * data in `~/.atomic-agent-desktop`, not in this folder. An upgraded
+   * data in `~/.forgeworks-ai-desktop`, not in this folder. An upgraded
    * desktop shows up through the other two signals (it is installed, and
    * it records the directory on every launch), so claiming "the desktop
    * uses this folder" from the legacy directory alone would be a guess.
    */
   readonly sharesStateDir: boolean;
   /**
-   * `~/.atomic-agent-desktop` when it exists and is not itself the
+   * `~/.forgeworks-ai-desktop` when it exists and is not itself the
    * directory being removed. The plan never deletes it; the output only
    * says it was left in place.
    */
@@ -60,7 +60,7 @@ export interface DetectDesktopSharingInput {
 }
 
 /** The desktop's productName (desktop/electron-builder.cjs). */
-const PRODUCT_NAME = "Atomic Agent";
+const PRODUCT_NAME = "Forgeworks AI";
 
 /** A sharing result for a plan that was not checked (or found nothing). */
 export function noDesktopSharing(stateDir: string): DesktopSharing {
@@ -102,17 +102,17 @@ export function detectDesktopSharing(
     .some((candidate) => exists(candidate));
   if (installed) signals.push("app-installed");
 
-  const legacy = path.resolve(input.homeDir, ".atomic-agent-desktop");
+  const legacy = path.resolve(input.homeDir, ".forgeworks-ai-desktop");
   const legacyPresent = exists(legacy);
   if (legacyPresent) signals.push("legacy-dir");
 
   // An installed desktop that never recorded this folder still runs on
-  // its default, `~/.atomic-agent`, so it shares only that one. A
-  // custom ATOMIC_AGENT_STATE_DIR elsewhere is not the desktop's folder
+  // its default, `~/.forgeworks-ai`, so it shares only that one. A
+  // custom FORGEWORKS_STATE_DIR elsewhere is not the desktop's folder
   // unless its own record says so. (A still-installed desktop older
   // than 0.0.3 would also match here; warning about data it does not
   // keep in this folder is the safe side of that error.)
-  const isDesktopDefault = same(stateDir, path.resolve(input.homeDir, ".atomic-agent"));
+  const isDesktopDefault = same(stateDir, path.resolve(input.homeDir, ".forgeworks-ai"));
   const sharesStateDir = recorded || (installed && isDesktopDefault);
 
   return {
@@ -157,10 +157,10 @@ function userDataDir(
  * - macOS: the DMG drags it into `/Applications`; some people keep apps
  *   in `~/Applications` instead.
  * - Windows: NSIS, per user (`perMachine: false`, `oneClick: false`), so
- *   electron-builder installs into `%LOCALAPPDATA%\Programs\Atomic Agent`.
+ *   electron-builder installs into `%LOCALAPPDATA%\Programs\Forgeworks AI`.
  *   The installer lets the operator pick another folder; that install is
  *   still found through `state-dirs.json` once the app has been opened.
- * - Linux: the .deb installs into `/opt/Atomic Agent`. An AppImage has no
+ * - Linux: the .deb installs into `/opt/Forgeworks AI`. An AppImage has no
  *   fixed place on disk, so it is found only through `state-dirs.json`.
  */
 function installCandidates(
@@ -188,7 +188,7 @@ function installCandidates(
 
 /**
  * The record's `dirs`, as the desktop writes it:
- * `{"dirs":["/Users/op/.atomic-agent"]}`. Anything else (missing file,
+ * `{"dirs":["/Users/op/.forgeworks-ai"]}`. Anything else (missing file,
  * bad JSON, wrong shape) reads as an empty record, the same way the
  * desktop's own `readStateDirsRecord` treats it.
  */

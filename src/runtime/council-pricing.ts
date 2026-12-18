@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { isLocalServerUrl } from "../llm/provider/openai/local-server-url.js";
 import { resolveLlmConfig } from "../llm/provider/registry/provider-types.js";
 import { parseModelSpecs, type CouncilPrice } from "../llm/toolcall-bench/index.js";
@@ -12,7 +12,7 @@ import { resolveModelPricingFor } from "./resolve-model-pricing.js";
  * link is priced from `userModels`, the bundled catalogs or models.dev,
  * and is "unknown" when none of them knows the model.
  */
-export function councilPriceLookup(config: AtomicAgentConfig): (spec: string) => CouncilPrice {
+export function councilPriceLookup(config: ForgeworksAIConfig): (spec: string) => CouncilPrice {
   const resolved = resolveLlmConfig(config);
   return (raw) => {
     const spec = parseModelSpecs(raw, resolved.activeTextProvider)[0];

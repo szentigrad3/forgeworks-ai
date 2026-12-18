@@ -1,5 +1,5 @@
 import type { DangerousToolOptions } from "../../approval/dangerous-tool.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { ShellGuardPolicy } from "../os/shell-command-guard/index.js";
 import type { ToolSecretSource } from "../../config/tool-secrets.js";
 import type { ToolRegistry } from "../tool-registry.js";
@@ -99,7 +99,7 @@ export type { ProbeSample } from "./page-probe-script.js";
 export { renderVerifyRunSummary, VERIFY_RUN_SUMMARY_MAX_CHARS } from "./verify-run-summary.js";
 
 export interface RegisterVerifyToolsOptions extends DangerousToolOptions {
-  config: Pick<AtomicAgentConfig, "browser">;
+  config: Pick<ForgeworksAIConfig, "browser">;
   /** The shell guard's operator policy, shared with `os.shell.run`. */
   shellPolicy?: ShellGuardPolicy;
   /** Tool secrets for `{{secret:NAME}}` in a `verify.run` command or env (ATO-2530). */

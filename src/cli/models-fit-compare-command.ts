@@ -15,7 +15,7 @@ import {
 import { readCliOption } from "./models-handlers.js";
 
 export const FIT_COMPARE_USAGE =
-  "usage: atomic-agent models fit-test --compare <before.json> <after.json> [--before-model <id>] [--after-model <id>] [--json]\n";
+  "usage: forgeworks-ai models fit-test --compare <before.json> <after.json> [--before-model <id>] [--after-model <id>] [--json]\n";
 
 export interface FitCompareArgs {
   beforePath: string;

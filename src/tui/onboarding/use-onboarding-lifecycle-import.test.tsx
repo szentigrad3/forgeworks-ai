@@ -15,7 +15,7 @@ import {
 import type { TuiAction } from "../tui-action.js";
 import { useOnboardingLifecycle } from "./use-onboarding-lifecycle.js";
 
-const STATE_DIR_ENV = "ATOMIC_AGENT_STATE_DIR";
+const STATE_DIR_ENV = "FORGEWORKS_STATE_DIR";
 
 const ONE_AGENT: DetectedImportAgent[] = [
   { id: "hermes", label: "Hermes", dir: "/tmp/h" },

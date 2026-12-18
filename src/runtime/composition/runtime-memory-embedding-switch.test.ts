@@ -5,7 +5,7 @@ vi.mock("./runtime-memory-stores.js", async () => {
   return { ...actual, attachConfiguredEmbeddings: vi.fn() };
 });
 
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import { AgentMetrics } from "../../tracing/agent-metrics.js";
 import { MetricsCollector } from "../../tracing/metrics-collector.js";
 import * as stores from "./runtime-memory-stores.js";
@@ -15,7 +15,7 @@ import { createMemoryEmbeddingSwitch } from "./runtime-memory-embedding-switch.j
 const metrics = new AgentMetrics(new MetricsCollector({ sinks: [] }));
 const attach = vi.mocked(stores.attachConfiguredEmbeddings);
 
-type Cfg = Pick<AtomicAgentConfig, "paths" | "memory" | "localModels">;
+type Cfg = Pick<ForgeworksAIConfig, "paths" | "memory" | "localModels">;
 
 function cfg(modelId: string | null, enabled = true): Cfg {
   return {

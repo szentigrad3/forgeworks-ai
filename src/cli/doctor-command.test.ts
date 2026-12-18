@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { USER_CONFIG_DEFAULTS, type AtomicAgentConfig } from "../config/index.js";
+import { USER_CONFIG_DEFAULTS, type ForgeworksAIConfig } from "../config/index.js";
 import { doctorCommand } from "./doctor-command.js";
 import type { EngineProbes } from "./doctor-engine-checks.js";
 import type { OcrProbes } from "./doctor-ocr-check.js";
@@ -36,7 +36,7 @@ function withMcp(command: string): Record<string, any> {
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), "doctor-")); out = ""; });
 afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
 
-describe("atag doctor (ATO-577)", () => {
+describe("fai doctor (ATO-577)", () => {
   it("a valid config is ok and exits 0", async () => {
     save(USER_CONFIG_DEFAULTS);
     expect(await run([])).toBe(0);
@@ -98,7 +98,7 @@ describe("atag doctor (ATO-577)", () => {
   });
 });
 
-describe("atag doctor --json", () => {
+describe("fai doctor --json", () => {
   it("--fix --json prints only the findings on stdout", async () => {
     save(withBrokenActiveProvider());
     let err = "";
@@ -116,7 +116,7 @@ describe("atag doctor --json", () => {
   });
 });
 
-describe("atag doctor support id (ATO-1466)", () => {
+describe("fai doctor support id (ATO-1466)", () => {
   const ID = "11111111-2222-4333-8444-555555555555";
 
   it("ends the text output with the support id", async () => {
@@ -136,11 +136,11 @@ describe("atag doctor support id (ATO-1466)", () => {
   });
 });
 
-describe("atag doctor ocr line (ATO-2502 review round 1)", () => {
+describe("fai doctor ocr line (ATO-2502 review round 1)", () => {
   const cfg = {
     paths: { localModelsDataDir: "/models" },
     vision: { enabled: true, autoDetect: true, maxImageBytes: 1024, maxImagesPerCall: 4, indexFiles: true },
-  } as unknown as AtomicAgentConfig;
+  } as unknown as ForgeworksAIConfig;
   const fail = async (): Promise<never> => { throw new Error("probe broke"); };
   const brokenEngine: EngineProbes = {
     daemonStatus: fail,
@@ -153,7 +153,7 @@ describe("atag doctor ocr line (ATO-2502 review round 1)", () => {
     verifyKey: fail,
   };
   const ocr: OcrProbes = {
-    location: () => ({ root: "/opt/atomic-agent", sea: true }),
+    location: () => ({ root: "/opt/forgeworks-ai", sea: true }),
     installed: () => false,
     data: (dir) => ({ dir, missing: [], unknown: [], missingBytes: 0 }),
   };

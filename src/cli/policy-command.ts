@@ -2,16 +2,16 @@ import { resolveStateDir } from "../config/index.js";
 import { formatPolicy, loadPolicy, type EffectivePolicy } from "../policy/index.js";
 
 /**
- * ATO-587 — `atag policy show`: print the effective admin policy and
+ * ATO-587 — `fai policy show`: print the effective admin policy and
  * where each part came from (the machine-wide file, `<stateDir>/policy.json`,
  * `ATOMIC_POLICY_URL` or its cached copy). Read-only; `--json` for scripts.
  */
 const HELP = [
-  "Usage: atomic-agent policy show [--json]",
+  "Usage: forgeworks-ai policy show [--json]",
   "",
   "Print the organization policy this agent follows and where it came from:",
-  "  the machine-wide file (macOS /Library/Application Support/AtomicAgent/policy.json,",
-  "  Linux /etc/atomic-agent/policy.json, Windows %ProgramData%\\AtomicAgent\\policy.json),",
+  "  the machine-wide file (macOS /Library/Application Support/ForgeworksAI/policy.json,",
+  "  Linux /etc/forgeworks-ai/policy.json, Windows %ProgramData%\\ForgeworksAI\\policy.json),",
   "  <stateDir>/policy.json, and the URL in ATOMIC_POLICY_URL (last good copy when offline).",
 ].join("\n");
 

@@ -23,7 +23,7 @@ describe("LocalModelsOrchestrator auto-restart", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "local-models-autorestart-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     persistUserLocalModelsConfig({ mode: "managed", managed: { modelId: "qwen-3.5-4b" } });
   });
@@ -32,7 +32,7 @@ describe("LocalModelsOrchestrator auto-restart", () => {
 
   afterEach(() => {
     for (const inner of built.splice(0)) inner.supervisor.stop();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });

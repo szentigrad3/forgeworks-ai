@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../../config/index.js";
 import {
   buildSearchCacheKey,
   type SearchCache,
@@ -35,7 +35,7 @@ import {
 } from "./search-failure-report.js";
 
 export interface WebSearchOrchestratorInput {
-  config: Pick<AtomicAgentConfig, "web">;
+  config: Pick<ForgeworksAIConfig, "web">;
   deps: WebSearchHttpDeps;
   options: WebSearchProviderOptions;
   cache?: SearchCache;
@@ -261,7 +261,7 @@ export async function runWebSearchWithFallback(
  * go once the free limit is reached.
  */
 function buildProviderChain(
-  search: AtomicAgentConfig["web"]["search"],
+  search: ForgeworksAIConfig["web"]["search"],
   env: NodeJS.ProcessEnv,
 ): WebSearchProviderName[] {
   const seen = new Set<WebSearchProviderName>();
@@ -295,7 +295,7 @@ function buildProviderChain(
  */
 function isProviderUsable(
   name: WebSearchProviderName,
-  config: Pick<AtomicAgentConfig, "web">,
+  config: Pick<ForgeworksAIConfig, "web">,
   env: NodeJS.ProcessEnv,
 ): boolean {
   const search = config.web.search;

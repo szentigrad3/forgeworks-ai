@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 /**
  * Installed plugins live under `<stateDir>/plugins/`, which the desktop and
- * the terminal share (one `~/.atomic-agent`):
+ * the terminal share (one `~/.forgeworks-ai`):
  *
  *   plugins/plugins.json        install record + enabled flag per plugin
  *   plugins/installed/<name>/   the copied plugin files

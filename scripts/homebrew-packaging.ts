@@ -1,18 +1,18 @@
 /**
- * The Homebrew tap (`AtomicBot-ai/homebrew-tap`), the pure part: the formula
- * `atag` for the CLI and the cask `atomic-agent` for the desktop app, rendered
+ * The Homebrew tap (`szentigrad3/homebrew-tap`), the pure part: the formula
+ * `fai` for the CLI and the cask `forgeworks-ai` for the desktop app, rendered
  * from a release's checksums. `homebrew.ts` reads the files and writes the
  * Ruby; `.github/workflows/homebrew.yml` commits it to the tap when a release
  * is published. No I/O here, so `homebrew-packaging.test.ts` can cover it.
  *
- *   brew install atomicbot-ai/tap/atag                 # CLI, commands atag and atomic-agent
- *   brew install --cask atomicbot-ai/tap/atomic-agent  # desktop app
+ *   brew install szentigrad3/tap/fai                 # CLI, commands fai and forgeworks-ai
+ *   brew install --cask szentigrad3/tap/forgeworks-ai  # desktop app
  *
- * The formula installs the release bundle (`atomic-agent-darwin-<arch>.tar.gz`,
+ * The formula installs the release bundle (`forgeworks-ai-darwin-<arch>.tar.gz`,
  * the very archive install.sh fetches) whole under `libexec`, because the
  * runtime resolves grammars/, vendor/, starter-skills/ and node_modules/ next
- * to `process.execPath`, and links `bin/atag` and `bin/atomic-agent` to it
- * (Node resolves the symlink on macOS, as with install.sh's `atag`). It is
+ * to `process.execPath`, and links `bin/fai` and `bin/forgeworks-ai` to it
+ * (Node resolves the symlink on macOS, as with install.sh's `fai`). It is
  * macOS only: Linux has the deb, rpm and AUR packages, and Homebrew on Linux
  * would run a prebuilt ELF against its own glibc.
  *
@@ -21,13 +21,13 @@
  * carries one url per architecture and the Intel builds may come and go.
  */
 
-export const GITHUB_REPO = "AtomicBot-ai/atomic-agent";
-export const TAP_REPO = "AtomicBot-ai/homebrew-tap";
-export const FORMULA_NAME = "atag";
-export const CASK_NAME = "atomic-agent";
+export const GITHUB_REPO = "szentigrad3/forgeworks-ai";
+export const TAP_REPO = "szentigrad3/homebrew-tap";
+export const FORMULA_NAME = "fai";
+export const CASK_NAME = "forgeworks-ai";
 export const FORMULA_PATH = `Formula/${FORMULA_NAME}.rb`;
 export const CASK_PATH = `Casks/${CASK_NAME}.rb`;
-const HOMEPAGE = "https://atomicagent.io";
+const HOMEPAGE = "https://forgeworks.ai";
 
 export type MacArch = "arm64" | "x64";
 /** Homebrew's names for the two Mac architectures, in the order the files list them. */
@@ -55,12 +55,12 @@ export function parseReleaseTag(tag: string): { product: Product; version: strin
 
 /** The CLI release bundle of a Mac architecture (scripts/package-bundle.ts). */
 export function cliArchive(arch: MacArch): string {
-  return `atomic-agent-darwin-${arch}.tar.gz`;
+  return `forgeworks-ai-darwin-${arch}.tar.gz`;
 }
 
 /** The desktop DMG of a Mac architecture (desktop/electron-builder.cjs, `dmg.artifactName`). */
 export function desktopDmg(version: string, arch: MacArch): string {
-  return `Atomic-Agent-${version}-${arch}.dmg`;
+  return `ForgeworksAI-${version}-${arch}.dmg`;
 }
 
 /** The hash of one `shasum -a 256` line (`<hash>  <name>`). */
@@ -95,7 +95,7 @@ function releaseUrl(tag: string, file: string): string {
   return `https://github.com/${GITHUB_REPO}/releases/download/${tag}/${file}`;
 }
 
-/** The formula `atag` for CLI release `version`. */
+/** The formula `fai` for CLI release `version`. */
 export function renderFormula(version: string, digests: ArchDigests): string {
   if (!SEMVER.test(version)) throw new Error(`not a release version: ${version}`);
   const arches = requireDigests(digests, "CLI bundle");
@@ -103,8 +103,8 @@ export function renderFormula(version: string, digests: ArchDigests): string {
   const lines = [
     `# Generated from the ${tag} release of ${GITHUB_REPO} by scripts/homebrew.ts.`,
     "# Do not edit here: the next release overwrites it.",
-    "class Atag < Formula",
-    '  desc "Local-first AI agent for the terminal (Atomic Agent CLI)"',
+    "class Fai < Formula",
+    '  desc "Local-first AI agent for the terminal (Forgeworks AI CLI)"',
     `  homepage "${HOMEPAGE}"`,
     `  version "${version}"`,
     '  license "MIT"',
@@ -136,12 +136,12 @@ export function renderFormula(version: string, digests: ArchDigests): string {
     "    # The binary finds grammars/, vendor/, starter-skills/ and node_modules/",
     "    # next to itself, so the bundle stays together under libexec.",
     '    libexec.install Dir["*"]',
-    '    bin.install_symlink libexec/"atomic-agent"',
-    '    bin.install_symlink libexec/"atomic-agent" => "atag"',
+    '    bin.install_symlink libexec/"forgeworks-ai"',
+    '    bin.install_symlink libexec/"forgeworks-ai" => "fai"',
     "  end",
     "",
     "  test do",
-    '    assert_match version.to_s, shell_output("#{bin}/atag --version")',
+    '    assert_match version.to_s, shell_output("#{bin}/fai --version")',
     "  end",
     "end",
     "",
@@ -149,7 +149,7 @@ export function renderFormula(version: string, digests: ArchDigests): string {
   return lines.join("\n");
 }
 
-/** The cask `atomic-agent` for desktop release `version`. */
+/** The cask `forgeworks-ai` for desktop release `version`. */
 export function renderCask(version: string, digests: ArchDigests): string {
   if (!SEMVER.test(version)) throw new Error(`not a release version: ${version}`);
   const arches = requireDigests(digests, "DMG");
@@ -168,19 +168,19 @@ export function renderCask(version: string, digests: ArchDigests): string {
       `  sha256 arm:   "${digests.arm64}",`,
       `         intel: "${digests.x64}"`,
       "",
-      `  url "https://github.com/${GITHUB_REPO}/releases/download/desktop-v#{version}/Atomic-Agent-#{version}-#{arch}.dmg",`,
+      `  url "https://github.com/${GITHUB_REPO}/releases/download/desktop-v#{version}/ForgeworksAI-#{version}-#{arch}.dmg",`,
     );
   } else {
     lines.push(
       `  version "${version}"`,
       `  sha256 "${digests[only]}"`,
       "",
-      `  url "https://github.com/${GITHUB_REPO}/releases/download/desktop-v#{version}/Atomic-Agent-#{version}-${only}.dmg",`,
+      `  url "https://github.com/${GITHUB_REPO}/releases/download/desktop-v#{version}/ForgeworksAI-#{version}-${only}.dmg",`,
     );
   }
   lines.push(
     `      verified: "github.com/${GITHUB_REPO}/"`,
-    '  name "Atomic Agent"',
+    '  name "Forgeworks AI"',
     '  desc "Local-first AI agent desktop app"',
     `  homepage "${HOMEPAGE}"`,
     "",
@@ -195,18 +195,18 @@ export function renderCask(version: string, digests: ArchDigests): string {
     "  auto_updates true",
     ...(both ? [] : [`  depends_on arch: ${only === "arm64" ? ":arm64" : ":x86_64"}`]),
     "",
-    '  app "Atomic Agent.app"',
+    '  app "Forgeworks AI.app"',
     "",
-    "  # ~/.atomic-agent is shared with the CLI (atag), so zap leaves it alone.",
+    "  # ~/.forgeworks-ai is shared with the CLI (fai), so zap leaves it alone.",
     "  zap trash: [",
-    '    "~/Library/Application Support/Atomic Agent",',
-    '    "~/Library/Caches/atomic-agent-desktop-updater",',
-    '    "~/Library/Caches/io.atomicagent.desktop",',
-    '    "~/Library/Caches/io.atomicagent.desktop.ShipIt",',
-    '    "~/Library/HTTPStorages/io.atomicagent.desktop",',
-    '    "~/Library/Logs/Atomic Agent",',
-    '    "~/Library/Preferences/io.atomicagent.desktop.plist",',
-    '    "~/Library/Saved Application State/io.atomicagent.desktop.savedState",',
+    '    "~/Library/Application Support/Forgeworks AI",',
+    '    "~/Library/Caches/forgeworks-ai-desktop-updater",',
+    '    "~/Library/Caches/io.forgeworksai.desktop",',
+    '    "~/Library/Caches/io.forgeworksai.desktop.ShipIt",',
+    '    "~/Library/HTTPStorages/io.forgeworksai.desktop",',
+    '    "~/Library/Logs/Forgeworks AI",',
+    '    "~/Library/Preferences/io.forgeworksai.desktop.plist",',
+    '    "~/Library/Saved Application State/io.forgeworksai.desktop.savedState",',
     "  ]",
     "end",
     "",

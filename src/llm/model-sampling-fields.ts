@@ -7,7 +7,7 @@ import type { CompletionRequest } from "./provider/completion-types.js";
  * order of who decides (ATO-2202):
  *
  * 1. the request's own field (a side call pinning `temperature: 0`);
- * 2. the `ATOMIC_AGENT_LLAMA_*` environment override (evals, ops);
+ * 2. the `FORGEWORKS_LLAMA_*` environment override (evals, ops);
  * 3. the person's own set for this model (`request.userSampling`,
  *    ATO-2482), whether `useModelSampling` is on or not;
  * 4. the loaded model's recommended value from its catalog entry, GGUF

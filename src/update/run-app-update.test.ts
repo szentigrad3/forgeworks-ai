@@ -7,10 +7,10 @@ import {
 
 describe("canSelfUpdate", () => {
   it("allows the installed binary on POSIX", () => {
-    expect(canSelfUpdate("linux", "/home/u/.local/bin/atomic-agent")).toBe(
+    expect(canSelfUpdate("linux", "/home/u/.local/bin/forgeworks-ai")).toBe(
       true,
     );
-    expect(canSelfUpdate("darwin", "/Users/u/.local/bin/atomic-agent")).toBe(
+    expect(canSelfUpdate("darwin", "/Users/u/.local/bin/forgeworks-ai")).toBe(
       true,
     );
   });
@@ -19,7 +19,7 @@ describe("canSelfUpdate", () => {
     expect(
       canSelfUpdate(
         "win32",
-        "C:\\Users\\u\\AppData\\Local\\atomic-agent\\atomic-agent.exe",
+        "C:\\Users\\u\\AppData\\Local\\forgeworks-ai\\forgeworks-ai.exe",
       ),
     ).toBe(true);
   });
@@ -41,7 +41,7 @@ describe("buildUpdateInvocation", () => {
   it("builds a POSIX sh invocation against install.sh", () => {
     const inv = buildUpdateInvocation({
       platform: "linux",
-      repo: "AtomicBot-ai/atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
       installDir: "/home/u/.local/bin",
       baseEnv: {},
     });
@@ -50,11 +50,11 @@ describe("buildUpdateInvocation", () => {
     expect(inv.args[1]).toContain("install.sh");
     expect(inv.args[1]).toContain("curl -fsSL");
     expect(inv.args[1]).toContain("| sh");
-    expect(inv.env.ATOMIC_AGENT_INSTALL_DIR).toBe("/home/u/.local/bin");
-    expect(inv.env.ATOMIC_AGENT_NO_PATH).toBe("1");
-    expect(inv.env.ATOMIC_AGENT_REPO).toBe("AtomicBot-ai/atomic-agent");
-    expect(inv.env.ATOMIC_AGENT_VERSION).toBeUndefined();
-    expect(inv.env.ATOMIC_AGENT_EXPECTED_SHA256).toBeUndefined();
+    expect(inv.env.FORGEWORKS_INSTALL_DIR).toBe("/home/u/.local/bin");
+    expect(inv.env.FORGEWORKS_NO_PATH).toBe("1");
+    expect(inv.env.FORGEWORKS_REPO).toBe("szentigrad3/forgeworks-ai");
+    expect(inv.env.FORGEWORKS_VERSION).toBeUndefined();
+    expect(inv.env.FORGEWORKS_EXPECTED_SHA256).toBeUndefined();
   });
 
   it("hands the signed archive digest to the installer (ATO-680)", () => {
@@ -62,20 +62,20 @@ describe("buildUpdateInvocation", () => {
     for (const platform of ["linux", "win32"] as const) {
       const inv = buildUpdateInvocation({
         platform,
-        repo: "AtomicBot-ai/atomic-agent",
+        repo: "szentigrad3/forgeworks-ai",
         installDir: "/opt/x",
         expectedSha256: sha,
         baseEnv: {},
       });
-      expect(inv.env.ATOMIC_AGENT_EXPECTED_SHA256).toBe(sha);
+      expect(inv.env.FORGEWORKS_EXPECTED_SHA256).toBe(sha);
     }
   });
 
   it("builds a Windows powershell invocation against install.ps1", () => {
     const inv = buildUpdateInvocation({
       platform: "win32",
-      repo: "AtomicBot-ai/atomic-agent",
-      installDir: "C:\\Users\\u\\AppData\\Local\\atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
+      installDir: "C:\\Users\\u\\AppData\\Local\\forgeworks-ai",
       baseEnv: {},
     });
     // No %SystemRoot% to resolve against: fall back to the bare name.
@@ -86,10 +86,10 @@ describe("buildUpdateInvocation", () => {
     expect(psCommand).toContain("install.ps1");
     expect(psCommand).toContain("irm ");
     expect(psCommand).toContain("| iex");
-    expect(inv.env.ATOMIC_AGENT_INSTALL_DIR).toBe(
-      "C:\\Users\\u\\AppData\\Local\\atomic-agent",
+    expect(inv.env.FORGEWORKS_INSTALL_DIR).toBe(
+      "C:\\Users\\u\\AppData\\Local\\forgeworks-ai",
     );
-    expect(inv.env.ATOMIC_AGENT_NO_PATH).toBe("1");
+    expect(inv.env.FORGEWORKS_NO_PATH).toBe("1");
   });
 
   // Regression: the user's PATH decides what a bare `powershell.exe` means,
@@ -98,8 +98,8 @@ describe("buildUpdateInvocation", () => {
   it("runs the system PowerShell by absolute path when SystemRoot is set", () => {
     const inv = buildUpdateInvocation({
       platform: "win32",
-      repo: "AtomicBot-ai/atomic-agent",
-      installDir: "C:\\Users\\u\\AppData\\Local\\atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
+      installDir: "C:\\Users\\u\\AppData\\Local\\forgeworks-ai",
       baseEnv: { SystemRoot: "C:\\Windows" },
     });
     expect(inv.command).toBe(
@@ -112,7 +112,7 @@ describe("buildUpdateInvocation", () => {
   it("accepts an upper-case SYSTEMROOT spelling", () => {
     const inv = buildUpdateInvocation({
       platform: "win32",
-      repo: "AtomicBot-ai/atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
       installDir: "C:\\x",
       baseEnv: { SYSTEMROOT: "D:\\Windows" },
     });
@@ -124,7 +124,7 @@ describe("buildUpdateInvocation", () => {
   it("leaves the POSIX invocation untouched when SystemRoot is present", () => {
     const inv = buildUpdateInvocation({
       platform: "darwin",
-      repo: "AtomicBot-ai/atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
       installDir: "/usr/local/bin",
       baseEnv: { SystemRoot: "C:\\Windows" },
     });
@@ -134,12 +134,12 @@ describe("buildUpdateInvocation", () => {
   it("pins a version when provided", () => {
     const inv = buildUpdateInvocation({
       platform: "win32",
-      repo: "AtomicBot-ai/atomic-agent",
+      repo: "szentigrad3/forgeworks-ai",
       installDir: "C:\\x",
       version: "v0.1.60",
       baseEnv: {},
     });
-    expect(inv.env.ATOMIC_AGENT_VERSION).toBe("v0.1.60");
+    expect(inv.env.FORGEWORKS_VERSION).toBe("v0.1.60");
   });
 
   it("preserves the base environment", () => {
@@ -151,14 +151,14 @@ describe("buildUpdateInvocation", () => {
     });
     expect(inv.env.HOME).toBe("/home/u");
     expect(inv.env.PATH).toBe("/usr/bin");
-    expect(inv.env.ATOMIC_AGENT_REPO).toBe("owner/repo");
+    expect(inv.env.FORGEWORKS_REPO).toBe("owner/repo");
   });
 });
 
 describe("formatInstallFailure", () => {
   it("should attach the installer's own reason to the exit code", () => {
     const message = formatInstallFailure(1, [
-      "downloading atomic-agent-win32-x64.zip from AtomicBot-ai/atomic-agent ...",
+      "downloading forgeworks-ai-win32-x64.zip from szentigrad3/forgeworks-ai ...",
       "error: download failed: https://github.com/o/r/releases/latest/download/a.zip",
     ]);
     expect(message).toContain("install script exited with code 1");

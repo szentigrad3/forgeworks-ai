@@ -20,7 +20,7 @@ import {
  * Replaces Claude Code's own system prompt for the duration of one
  * completion. It has to be a replacement, not an append: the default is
  * a coding-agent prompt that plans, narrates and reaches for tools,
- * which competes with the complete two-zone prompt atomic-agent already
+ * which competes with the complete two-zone prompt forgeworks-ai already
  * built. This is also the only steering channel we have outside that
  * prompt, so it is spent on the output contract.
  */
@@ -48,13 +48,13 @@ function baseArgs(input: CliArgsInput): string[] {
     input.systemPrompt,
     // Safety-critical, not an optimisation: Claude Code's built-in
     // Bash/Edit/Write would otherwise run on the user's machine outside
-    // atomic-agent's approval ladder.
+    // forgeworks-ai's approval ladder.
     "--tools",
     "",
     // No --mcp-config is passed, so this drops the user's MCP servers
     // rather than inheriting them into a stateless completion.
     "--strict-mcp-config",
-    // atomic-agent owns session state and re-sends the whole prompt each
+    // forgeworks-ai owns session state and re-sends the whole prompt each
     // step; CLI-side history would double-count context and litter the
     // user's session list.
     "--no-session-persistence",
@@ -279,7 +279,7 @@ export const claudeCliAdapter: CliAdapterDescriptor = {
   ],
   buildStdin(prompt) {
     // Claude takes the steering through --system-prompt, so the prompt
-    // reaches the model exactly as atomic-agent built it.
+    // reaches the model exactly as forgeworks-ai built it.
     return prompt;
   },
   completeArgs(input) {

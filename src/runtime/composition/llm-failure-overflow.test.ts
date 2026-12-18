@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import { contextWindowExhaustedError } from "../../agent/turn/overflow-compaction.js";
 import { LlamaServerError } from "../../llm/llama-server-client.js";
 import { GrammarError } from "../../llm/reliability/llm-failures.js";
@@ -21,7 +21,7 @@ function llamaOverflow(counts: { contextWindow?: number; promptTokens?: number }
 }
 
 const noConfig = {
-  readConfig: (): AtomicAgentConfig => {
+  readConfig: (): ForgeworksAIConfig => {
     throw new Error("no config in this test");
   },
   readDaemonPidState: () => "no_pid" as const,

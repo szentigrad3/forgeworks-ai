@@ -45,12 +45,12 @@ describe("readSetupBundle", () => {
     return (err as Error).message;
   }
 
-  const manifest = (paths: string[]) => ({ header: { name: "atomic-agent-setup/manifest.json" }, content: manifestFor(paths) });
+  const manifest = (paths: string[]) => ({ header: { name: "forgeworks-ai-setup/manifest.json" }, content: manifestFor(paths) });
 
   it("refuses path traversal and absolute paths", async () => {
-    expect(await refused([manifest(["config.json"]), { header: { name: "atomic-agent-setup/../evil" }, content: "x" }])).toMatch(/path a setup may not write/);
-    expect(await refused([manifest(["config.json"]), { header: { name: "/evil" }, content: "x" }])).toMatch(/outside atomic-agent-setup/);
-    expect(await refused([manifest(["config.json"]), { header: { name: "atomic-agent-setup/skills/a/../../../evil" }, content: "x" }])).toMatch(/may not write/);
+    expect(await refused([manifest(["config.json"]), { header: { name: "forgeworks-ai-setup/../evil" }, content: "x" }])).toMatch(/path a setup may not write/);
+    expect(await refused([manifest(["config.json"]), { header: { name: "/evil" }, content: "x" }])).toMatch(/outside forgeworks-ai-setup/);
+    expect(await refused([manifest(["config.json"]), { header: { name: "forgeworks-ai-setup/skills/a/../../../evil" }, content: "x" }])).toMatch(/may not write/);
   });
 
   it("refuses a manifest that lists a traversal path", async () => {
@@ -58,15 +58,15 @@ describe("readSetupBundle", () => {
   });
 
   it("refuses links, unlisted entries and a missing or misplaced manifest", async () => {
-    expect(await refused([manifest(["config.json"]), { header: { name: "atomic-agent-setup/agents/x.md", type: "symlink", linkname: "/etc/passwd" } }])).toMatch(/symlink/);
-    expect(await refused([manifest(["config.json"]), { header: { name: "atomic-agent-setup/agents/x.md" }, content: "x" }])).toMatch(/not listed/);
-    expect(await refused([{ header: { name: "atomic-agent-setup/config.json" }, content: "{}" }])).toMatch(/first entry/);
-    expect(await refused([{ header: { name: "atomic-agent-setup/manifest.json" }, content: JSON.stringify({ format: "other" }) }])).toMatch(/not an Atomic Agent setup/);
+    expect(await refused([manifest(["config.json"]), { header: { name: "forgeworks-ai-setup/agents/x.md", type: "symlink", linkname: "/etc/passwd" } }])).toMatch(/symlink/);
+    expect(await refused([manifest(["config.json"]), { header: { name: "forgeworks-ai-setup/agents/x.md" }, content: "x" }])).toMatch(/not listed/);
+    expect(await refused([{ header: { name: "forgeworks-ai-setup/config.json" }, content: "{}" }])).toMatch(/first entry/);
+    expect(await refused([{ header: { name: "forgeworks-ai-setup/manifest.json" }, content: JSON.stringify({ format: "other" }) }])).toMatch(/not an Forgeworks AI setup/);
   });
 
   it("unpacks a well-formed bundle", async () => {
     const file = join(root, "ok.tar.gz");
-    await writeTar(file, [manifest(["config.json", "agents/x.md"]), { header: { name: "atomic-agent-setup/config.json" }, content: "{}" }, { header: { name: "atomic-agent-setup/agents/x.md" }, content: "hi" }]);
+    await writeTar(file, [manifest(["config.json", "agents/x.md"]), { header: { name: "forgeworks-ai-setup/config.json" }, content: "{}" }, { header: { name: "forgeworks-ai-setup/agents/x.md" }, content: "hi" }]);
     const m = await readSetupBundle(file, join(root, "stage"));
     expect(m.files).toHaveLength(2);
     expect(readFileSync(join(root, "stage", "agents", "x.md"), "utf8")).toBe("hi");

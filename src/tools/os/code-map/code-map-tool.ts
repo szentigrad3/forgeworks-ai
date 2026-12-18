@@ -118,9 +118,9 @@ export interface CodeMapDeps {
 
 let defaultBackend: Promise<OutlineBackend> | null = null;
 
-/** Regex always; tree-sitter on top when `ATOMIC_AGENT_TREE_SITTER_DIR` holds grammars and the module loads. */
+/** Regex always; tree-sitter on top when `FORGEWORKS_TREE_SITTER_DIR` holds grammars and the module loads. */
 export function resolveDefaultOutlineBackend(): Promise<OutlineBackend> {
-  defaultBackend ??= loadTreeSitterBackend(process.env.ATOMIC_AGENT_TREE_SITTER_DIR).then(
+  defaultBackend ??= loadTreeSitterBackend(process.env.FORGEWORKS_TREE_SITTER_DIR).then(
     (ts) => combineBackends(ts, regexOutlineBackend),
     () => regexOutlineBackend,
   );

@@ -8,7 +8,7 @@ import { parseUpdatePolicy, requiredUpdateReason } from "../src/update/update-po
 const ROOT = join(import.meta.dirname, "..");
 const raw = readFileSync(join(ROOT, "packaging", "update-policy.json"), "utf8");
 // What release.yml writes into the release body: the file as one compact JSON line.
-const body = `<!-- atomic-agent-update-policy: ${JSON.stringify(JSON.parse(raw))} -->\n\n## What's Changed`;
+const body = `<!-- forgeworks-ai-update-policy: ${JSON.stringify(JSON.parse(raw))} -->\n\n## What's Changed`;
 
 describe("packaging/update-policy.json (ATO-1007)", () => {
   const policy = parseUpdatePolicy(body);
@@ -31,6 +31,6 @@ describe("packaging/update-policy.json (ATO-1007)", () => {
   it("is written into every new release by release.yml", () => {
     const workflow = readFileSync(join(ROOT, ".github", "workflows", "release.yml"), "utf8");
     expect(workflow).toContain("packaging/update-policy.json");
-    expect(workflow).toContain("atomic-agent-update-policy:");
+    expect(workflow).toContain("forgeworks-ai-update-policy:");
   });
 });

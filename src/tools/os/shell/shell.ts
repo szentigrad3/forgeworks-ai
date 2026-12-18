@@ -173,7 +173,7 @@ export interface OsShellToolOptions extends DangerousToolOptions {
   /**
    * Safe Mode's OS sandbox switch (ATO-469), read per call so a switch
    * flipped mid-session applies to the next command. Omitted ⇒ read
-   * from `ATOMIC_AGENT_SANDBOX` / `ATOMIC_AGENT_SANDBOX_NETWORK`.
+   * from `FORGEWORKS_SANDBOX` / `FORGEWORKS_SANDBOX_NETWORK`.
    */
   sandbox?: () => OsSandboxSettings;
   /**

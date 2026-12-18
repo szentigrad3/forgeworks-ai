@@ -12,8 +12,8 @@ export const rootNames = ["AGENTS.md", "AGENT.md", "CLAUDE.md", ".claude/CLAUDE.
 /** Rules written for other tools: root only, lowest priority, never expanded for imports. */
 export const foreignRootNames = ["GEMINI.md", ".cursorrules", ".github/copilot-instructions.md"];
 export const cursorRulesDir = ".cursor/rules";
-/** Atomic Agent's own rule files: always on, or scoped to paths by `paths:` frontmatter (ATO-2247). */
-export const ownRulesDir = ".atomic-agent/rules";
+/** Forgeworks AI's own rule files: always on, or scoped to paths by `paths:` frontmatter (ATO-2247). */
+export const ownRulesDir = ".forgeworks-ai/rules";
 /** Only this many rule files per folder (sorted by name) are considered, so a large folder stays bounded. */
 const maxCursorRules = 16;
 const FOREIGN_PRIORITY = 0;
@@ -45,7 +45,7 @@ export function isCursorRule(path: string): boolean {
   return parts.length >= 3 && parts.slice(-3, -1).join("/") === cursorRulesDir;
 }
 
-/** A root `.atomic-agent/rules/*.md` file: applies to the whole workspace, like a root file. */
+/** A root `.forgeworks-ai/rules/*.md` file: applies to the whole workspace, like a root file. */
 export function isOwnRule(path: string): boolean {
   const parts = slashed(path).split("/");
   return parts.length === 3 && parts.slice(0, 2).join("/") === ownRulesDir;
@@ -100,7 +100,7 @@ export function ruleAlwaysApplies(path: string, content: string): boolean {
 }
 
 /**
- * Top-level `.cursor/rules/*.mdc` and `*.md` files and `.atomic-agent/rules/*.md`
+ * Top-level `.cursor/rules/*.mdc` and `*.md` files and `.forgeworks-ai/rules/*.md`
  * files, sorted by name and capped per folder. A folder is listed only when it
  * resolves inside the workspace. Rules scoped to paths go to `scoped`, so they
  * never take a file slot from a nested instruction file; Cursor rules picked

@@ -21,13 +21,13 @@ function disk(
   };
 }
 
-const MAC_RECORD = "/Users/op/Library/Application Support/Atomic Agent/state-dirs.json";
+const MAC_RECORD = "/Users/op/Library/Application Support/Forgeworks AI/state-dirs.json";
 
 function mac(
   overrides: Partial<DetectDesktopSharingInput> = {},
 ): DetectDesktopSharingInput {
   return {
-    stateDir: "/Users/op/.atomic-agent",
+    stateDir: "/Users/op/.forgeworks-ai",
     homeDir: "/Users/op",
     platform: "darwin",
     env: {},
@@ -42,12 +42,12 @@ describe("detectDesktopSharing", () => {
     expect(result.signals).toEqual([]);
     expect(result.sharesStateDir).toBe(false);
     expect(result.legacyDir).toBeNull();
-    expect(result.stateDir).toBe("/Users/op/.atomic-agent");
+    expect(result.stateDir).toBe("/Users/op/.forgeworks-ai");
   });
 
   it("finds the desktop through its state-dirs.json record", () => {
     const result = detectDesktopSharing(
-      mac(disk([], { [MAC_RECORD]: JSON.stringify({ dirs: ["/Users/op/.atomic-agent"] }) })),
+      mac(disk([], { [MAC_RECORD]: JSON.stringify({ dirs: ["/Users/op/.forgeworks-ai"] }) })),
     );
     expect(result.signals).toEqual(["state-dirs-record"]);
     expect(result.sharesStateDir).toBe(true);
@@ -55,7 +55,7 @@ describe("detectDesktopSharing", () => {
 
   it("matches a recorded path with a trailing slash", () => {
     const result = detectDesktopSharing(
-      mac(disk([], { [MAC_RECORD]: JSON.stringify({ dirs: ["/Users/op/.atomic-agent/"] }) })),
+      mac(disk([], { [MAC_RECORD]: JSON.stringify({ dirs: ["/Users/op/.forgeworks-ai/"] }) })),
     );
     expect(result.sharesStateDir).toBe(true);
   });
@@ -75,8 +75,8 @@ describe("detectDesktopSharing", () => {
     }
   });
 
-  it("compares against ATOMIC_AGENT_STATE_DIR, not the default folder", () => {
-    const record = JSON.stringify({ dirs: ["/Users/op/.atomic-agent"] });
+  it("compares against FORGEWORKS_STATE_DIR, not the default folder", () => {
+    const record = JSON.stringify({ dirs: ["/Users/op/.forgeworks-ai"] });
     const custom = detectDesktopSharing(
       mac({ stateDir: "/Volumes/work/agent", ...disk([], { [MAC_RECORD]: record }) }),
     );
@@ -93,7 +93,7 @@ describe("detectDesktopSharing", () => {
   });
 
   it("finds the app in /Applications or ~/Applications on macOS", () => {
-    for (const app of ["/Applications/Atomic Agent.app", "/Users/op/Applications/Atomic Agent.app"]) {
+    for (const app of ["/Applications/Forgeworks AI.app", "/Users/op/Applications/Forgeworks AI.app"]) {
       const result = detectDesktopSharing(mac(disk([app])));
       expect(result.signals).toEqual(["app-installed"]);
       expect(result.sharesStateDir).toBe(true);
@@ -102,30 +102,30 @@ describe("detectDesktopSharing", () => {
 
   it("does not claim an installed app shares a custom state folder it never recorded", () => {
     const result = detectDesktopSharing(
-      mac({ stateDir: "/Volumes/work/agent", ...disk(["/Applications/Atomic Agent.app"]) }),
+      mac({ stateDir: "/Volumes/work/agent", ...disk(["/Applications/Forgeworks AI.app"]) }),
     );
     expect(result.signals).toEqual(["app-installed"]);
     expect(result.sharesStateDir).toBe(false);
   });
 
   it("reports the legacy folder without calling it shared", () => {
-    const result = detectDesktopSharing(mac(disk(["/Users/op/.atomic-agent-desktop"])));
+    const result = detectDesktopSharing(mac(disk(["/Users/op/.forgeworks-ai-desktop"])));
     expect(result.signals).toEqual(["legacy-dir"]);
     expect(result.sharesStateDir).toBe(false);
-    expect(result.legacyDir).toBe("/Users/op/.atomic-agent-desktop");
+    expect(result.legacyDir).toBe("/Users/op/.forgeworks-ai-desktop");
   });
 
   it("does not report the legacy folder as left in place when it is the folder being removed", () => {
     const result = detectDesktopSharing(
-      mac({ stateDir: "/Users/op/.atomic-agent-desktop", ...disk(["/Users/op/.atomic-agent-desktop"]) }),
+      mac({ stateDir: "/Users/op/.forgeworks-ai-desktop", ...disk(["/Users/op/.forgeworks-ai-desktop"]) }),
     );
     expect(result.legacyDir).toBeNull();
   });
 
   it("reads %APPDATA% and %LOCALAPPDATA% on Windows, ignoring case", () => {
-    const record = "C:\\Users\\op\\AppData\\Roaming\\Atomic Agent\\state-dirs.json";
+    const record = "C:\\Users\\op\\AppData\\Roaming\\Forgeworks AI\\state-dirs.json";
     const base: DetectDesktopSharingInput = {
-      stateDir: "C:\\Users\\op\\.atomic-agent",
+      stateDir: "C:\\Users\\op\\.forgeworks-ai",
       homeDir: "C:\\Users\\op",
       platform: "win32",
       env: {
@@ -135,14 +135,14 @@ describe("detectDesktopSharing", () => {
     };
     const recorded = detectDesktopSharing({
       ...base,
-      ...disk([], { [record]: JSON.stringify({ dirs: ["c:\\users\\OP\\.atomic-agent"] }) }),
+      ...disk([], { [record]: JSON.stringify({ dirs: ["c:\\users\\OP\\.forgeworks-ai"] }) }),
     });
     expect(recorded.signals).toEqual(["state-dirs-record"]);
     expect(recorded.sharesStateDir).toBe(true);
 
     const installed = detectDesktopSharing({
       ...base,
-      ...disk(["C:\\Users\\op\\AppData\\Local\\Programs\\Atomic Agent"]),
+      ...disk(["C:\\Users\\op\\AppData\\Local\\Programs\\Forgeworks AI"]),
     });
     expect(installed.signals).toEqual(["app-installed"]);
     expect(installed.sharesStateDir).toBe(true);
@@ -150,23 +150,23 @@ describe("detectDesktopSharing", () => {
 
   it("reads $XDG_CONFIG_HOME on Linux and falls back to ~/.config", () => {
     const base: DetectDesktopSharingInput = {
-      stateDir: "/home/op/.atomic-agent",
+      stateDir: "/home/op/.forgeworks-ai",
       homeDir: "/home/op",
       platform: "linux",
       env: { XDG_CONFIG_HOME: "/home/op/xdg" },
     };
-    const record = JSON.stringify({ dirs: ["/home/op/.atomic-agent"] });
+    const record = JSON.stringify({ dirs: ["/home/op/.forgeworks-ai"] });
     expect(
       detectDesktopSharing({
         ...base,
-        ...disk([], { "/home/op/xdg/Atomic Agent/state-dirs.json": record }),
+        ...disk([], { "/home/op/xdg/Forgeworks AI/state-dirs.json": record }),
       }).sharesStateDir,
     ).toBe(true);
     expect(
       detectDesktopSharing({
         ...base,
         env: {},
-        ...disk([], { "/home/op/.config/Atomic Agent/state-dirs.json": record }),
+        ...disk([], { "/home/op/.config/Forgeworks AI/state-dirs.json": record }),
       }).sharesStateDir,
     ).toBe(true);
   });

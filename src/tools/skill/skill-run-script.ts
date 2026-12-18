@@ -121,7 +121,7 @@ export function buildSkillRunScriptTool(
         const plugin = readPluginState(options.pluginsStateDir).plugins[record.plugin];
         if (plugin?.runsCodeAccepted !== true) {
           throw new Error(
-            `skill.run_script: scripts from plugin ${record.plugin} are off until code is allowed for it (atomic-agent plugin allow-code ${record.plugin})`,
+            `skill.run_script: scripts from plugin ${record.plugin} are off until code is allowed for it (forgeworks-ai plugin allow-code ${record.plugin})`,
           );
         }
       }

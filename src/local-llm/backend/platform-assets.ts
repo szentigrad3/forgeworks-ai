@@ -98,8 +98,8 @@ export function isWindowsArm64(
  * build, so that one asset keeps coming from the nightly repo, where every
  * release is a prerelease.
  */
-export const STABLE_BACKEND_REPO = "AtomicBot-ai/atomic-llama-cpp-turboquant";
-export const NIGHTLY_BACKEND_REPO = "AtomicBot-ai/atomic-llama-cpp-turboquant-nightly";
+export const STABLE_BACKEND_REPO = "szentigrad3-ai/atomic-llama-cpp-turboquant";
+export const NIGHTLY_BACKEND_REPO = "szentigrad3-ai/atomic-llama-cpp-turboquant-nightly";
 
 export interface BackendReleaseSource {
   repo: string;

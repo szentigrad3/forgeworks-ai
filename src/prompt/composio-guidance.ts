@@ -93,6 +93,6 @@ export function buildComposioAccountsGuidance(
   });
   return [
     `Named Composio accounts: ${parts.join("; ")}.`,
-    "Say which account you acted through when it matters. If the user wants a different saved account, ask them to make it the default in Integrations (or `atomic-agent composio accounts default <app> <name>`); you cannot switch it yourself.",
+    "Say which account you acted through when it matters. If the user wants a different saved account, ask them to make it the default in Integrations (or `forgeworks-ai composio accounts default <app> <name>`); you cannot switch it yourself.",
   ].join("\n");
 }

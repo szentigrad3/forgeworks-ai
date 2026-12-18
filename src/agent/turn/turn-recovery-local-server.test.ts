@@ -45,7 +45,7 @@ function failure(link: string, code: string): TransportError {
   return err;
 }
 
-const SENTENCE = "Ollama isn't answering at http://localhost:11434. Open Ollama, or start it with: atomic-agent local-servers start ollama";
+const SENTENCE = "Ollama isn't answering at http://localhost:11434. Open Ollama, or start it with: forgeworks-ai local-servers start ollama";
 
 describe("turn recovery: Ollama / LM Studio not answering (ATO-4038)", () => {
   it("the waiting line names the app and how to start it, and the turn still waits", () => {

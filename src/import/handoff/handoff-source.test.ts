@@ -58,7 +58,7 @@ describe("handoff source", () => {
     rmSync(stateDir, { recursive: true, force: true });
   });
 
-  it("defaults to the same dirs and env vars as atag import", () => {
+  it("defaults to the same dirs and env vars as fai import", () => {
     expect(defaultHandoffSourceDir("claude-code", {}, "/h")).toBe("/h/.claude");
     expect(defaultHandoffSourceDir("codex", {}, "/h")).toBe("/h/.codex");
     expect(

@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { LlmProvider } from "../llm/provider/llm-provider.js";
 import { resolveLlmConfig } from "../llm/provider/registry/provider-types.js";
 import {
@@ -64,9 +64,9 @@ export type CouncilServiceResult =
   | { ok: false; reason: string; forecast?: CouncilCostForecast; costLine?: string; skipped?: string[] };
 
 export interface CouncilServiceDeps {
-  config: AtomicAgentConfig;
+  config: ForgeworksAIConfig;
   completePlain?: (input: PlainCompleteInput) => Promise<PlainCompleteResult>;
-  build?: (config: AtomicAgentConfig, specs: ReturnType<typeof parseModelSpecs>) => Promise<BuiltSpecs>;
+  build?: (config: ForgeworksAIConfig, specs: ReturnType<typeof parseModelSpecs>) => Promise<BuiltSpecs>;
 }
 
 /** The spec of "this chat's model": the active provider with no model named. */

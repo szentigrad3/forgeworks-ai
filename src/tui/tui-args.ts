@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { parseModelRingList, type ModelRingEntry } from "./model-ring/model-ring.js";
 
 /**
- * Parsed flags for the `atomic-agent tui` subcommand. Kept separate from
+ * Parsed flags for the `forgeworks-ai tui` subcommand. Kept separate from
  * the orchestrator so argument handling can be unit-tested without
  * booting the Ink runtime.
  */
@@ -35,12 +35,12 @@ export interface TuiArgs {
   fakeUpdateVersion: string | null;
   /**
    * `--session <id>`: open this saved chat instead of a fresh one
-   * (`atag handoff` uses it to land on the chat it just saved).
+   * (`fai handoff` uses it to land on the chat it just saved).
    */
   sessionId: string | null;
   /**
    * `--send <text>`: send this message once the TUI is up, as if typed.
-   * Used by `atag handoff` for the continuation message.
+   * Used by `fai handoff` for the continuation message.
    */
   send: string | null;
   /**
@@ -55,10 +55,10 @@ export type TuiArgsResult = TuiArgs | { error: string } | { help: true };
 
 export const TUI_HELP =
   [
-    "atomic-agent tui — the interactive terminal dashboard",
+    "forgeworks-ai tui — the interactive terminal dashboard",
     "",
     "Usage:",
-    "  atomic-agent tui [options]     (also the default when no command is given)",
+    "  forgeworks-ai tui [options]     (also the default when no command is given)",
     "",
     "Options:",
     "  --cwd <dir>          Working directory for OS tools (default: current directory;",
@@ -76,7 +76,7 @@ export const TUI_HELP =
     "  --models <list>      Favorite models for this session, comma-separated",
     "                       provider/model entries (ctrl+p walks them; not saved)",
     "",
-    "Needs an interactive terminal; in scripts use `atomic-agent run`.",
+    "Needs an interactive terminal; in scripts use `forgeworks-ai run`.",
   ].join("\n") + "\n";
 
 /**
@@ -202,10 +202,10 @@ export function parseTuiArgs(args: string[]): TuiArgsResult {
 
 /**
  * The one-sentence refusal for a stdin that is not a terminal, or `null`
- * when the TUI can mount. A pipe (CI, cron, `echo hi | atomic-agent`, a
+ * when the TUI can mount. A pipe (CI, cron, `echo hi | forgeworks-ai`, a
  * Dockerfile RUN) used to reach Ink's raw-mode requirement and die with a
- * React stack trace of minified bundle offsets — and bare `atomic-agent` /
- * `atomic-agent tui` are exactly the commands new users and scripts run
+ * React stack trace of minified bundle offsets — and bare `forgeworks-ai` /
+ * `forgeworks-ai tui` are exactly the commands new users and scripts run
  * first. Lives here rather than in tui-command.ts so it is unit-testable:
  * that module imports the SEA bridge, which vitest cannot load.
  */
@@ -213,12 +213,12 @@ export function nonInteractiveStdinError(
   stdin: { isTTY?: boolean } = process.stdin,
 ): string | null {
   if (stdin.isTTY) return null;
-  return "atomic-agent needs an interactive terminal — use 'atomic-agent run' for scripts.";
+  return "forgeworks-ai needs an interactive terminal — use 'forgeworks-ai run' for scripts.";
 }
 
 /**
- * TUI flags that may lead a bare `atomic-agent` launch (ATO-2500):
- * `atomic-agent --models a/b,c/d` opens the TUI as `atomic-agent tui
+ * TUI flags that may lead a bare `forgeworks-ai` launch (ATO-2500):
+ * `forgeworks-ai --models a/b,c/d` opens the TUI as `forgeworks-ai tui
  * --models ...` does, the way pi takes `pi --models`. Any other leading
  * flag is still an unknown command.
  */
@@ -239,7 +239,7 @@ const VALUE_FLAGS = new Set([
 
 /**
  * Argv for re-exec'ing the TUI after a self-update. Built from the
- * parsed `tui` args, not the process argv: `atag handoff` opens the TUI
+ * parsed `tui` args, not the process argv: `fai handoff` opens the TUI
  * in the same process, so its argv is still `handoff --from ...` and
  * replaying it would import the transcript again as a second chat
  * (ATO-1413). `--send` is dropped because that message already went out;

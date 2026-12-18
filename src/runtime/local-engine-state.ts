@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { LocalEngineState, LocalEngineVerdict } from "../agent/agent-contract.js";
 import {
   explainManagedEngineLiveness,
@@ -45,7 +45,7 @@ const ATOMIC_CHAT_LINK = "atomic-chat";
  */
 export function readLocalEngineState(
   providerId: string | undefined,
-  cfg: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  cfg: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   activeTextProvider: string,
   liveness: (dataDir: string) => ManagedEngineLiveness = readManagedEngineLiveness,
 ): LocalEngineState {
@@ -92,7 +92,7 @@ export type LocalEngineStateReason =
  */
 export function explainLocalEngineState(
   providerId: string | undefined,
-  cfg: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  cfg: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   activeTextProvider: string,
   explain: (dataDir: string) => ManagedEngineLivenessReport = explainManagedEngineLiveness,
   modelProcess: (dataDir: string) => ManagedModelProcess = readManagedModelProcess,

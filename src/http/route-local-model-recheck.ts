@@ -19,7 +19,7 @@ import { sendJson, type HttpHandler } from "./request-context.js";
  * Takes no body and never a client URL: it checks only the address in
  * the config file. The file is read fresh on every call (`loadConfig`,
  * not the process's cached `getConfig`), so an address the desktop just
- * saved with `atomic-agent config set` is the one checked; the cache is
+ * saved with `forgeworks-ai config set` is the one checked; the cache is
  * left alone. Writes nothing. Behind the API key like every `/api`
  * route, because it makes the agent send a request.
  */

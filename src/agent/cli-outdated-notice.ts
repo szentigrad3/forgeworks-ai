@@ -2,7 +2,7 @@ import type { CliOutdated } from "../llm/provider/completion-types.js";
 
 /**
  * ATO-2523. The Claude Code or Codex CLI that answered is older than the
- * oldest version Atomic Agent works with (ATO-1685's `--version` check).
+ * oldest version Forgeworks AI works with (ATO-1685's `--version` check).
  * Before this event an old CLI was only logged on a turn that worked, and
  * named in the error of one that failed, so the person learned it when a
  * flag it lacks broke a turn. Rides the `AgentLoopEvent` union, as
@@ -26,12 +26,12 @@ export interface CliOutdatedEvent {
 /**
  * The chat line for a `cli_outdated` event, shared by the TUI and the
  * HTTP frame: "Claude Code 2.1.10 is out of date: run `claude update`
- * (Atomic Agent needs 2.1.22 or newer)."
+ * (Forgeworks AI needs 2.1.22 or newer)."
  */
 export function cliOutdatedNotice(event: Pick<CliOutdatedEvent, "productName" | "version" | "minimum" | "updateCommands">): string {
   const commands = event.updateCommands.map((c) => `\`${c}\``).join(" or ");
   const run = commands.length > 0 ? `: run ${commands}` : "";
-  return `${event.productName} ${event.version} is out of date${run} (Atomic Agent needs ${event.minimum} or newer).`;
+  return `${event.productName} ${event.version} is out of date${run} (Forgeworks AI needs ${event.minimum} or newer).`;
 }
 
 /** Sessions and CLIs already told, so a long-lived loop says each once. */

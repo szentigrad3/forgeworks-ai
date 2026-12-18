@@ -1,5 +1,5 @@
 export type {
-  AtomicAgentConfig,
+  ForgeworksAIConfig,
   BrowserChannel,
   BrowserConnectMode,
   GitConfig,
@@ -147,6 +147,12 @@ export {
   parseCustomLocalModel,
   parseCustomLocalModels,
 } from "./custom-models-schema.js";
+
+export {
+  parseProjectSources,
+  resolveProjectSources,
+  type ProjectSourceEntry,
+} from "./project-sources.js";
 
 /** Swarm units — extra Telegram / Discord bots (config v52). */
 export type { SwarmConfig, SwarmUnitConfig } from "./config-schema.js";

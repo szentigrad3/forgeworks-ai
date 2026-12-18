@@ -12,7 +12,7 @@ import {
 } from "../session/index.js";
 
 /**
- * ATO-1104 — `atag data export-dataset --out <file.jsonl>`: your own chats
+ * ATO-1104 — `fai data export-dataset --out <file.jsonl>`: your own chats
  * as a chat fine-tuning file, for training a personal model. Opt-in by
  * construction: nothing runs it but this command. What you typed and the
  * agent's final answers go in (tool calls and tool output never do), keys,
@@ -20,7 +20,7 @@ import {
  * on this machine. See `src/session/dataset-export/`.
  */
 export const EXPORT_DATASET_HELP = [
-  "Usage: atomic-agent data export-dataset --out <file.jsonl> [--sessions <n>] [--since <date>]",
+  "Usage: forgeworks-ai data export-dataset --out <file.jsonl> [--sessions <n>] [--since <date>]",
   "",
   "Writes your chats as a fine-tuning file: one line per chat, {\"messages\":[{role, content}, ...]}.",
   "Only your messages and the agent's final answers go in; tool calls and tool output are left out.",

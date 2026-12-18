@@ -18,7 +18,7 @@ export interface MatrixCommandContext {
 }
 
 export const MATRIX_HELP_TEXT = [
-  "atomic-agent: Matrix remote control",
+  "forgeworks-ai: Matrix remote control",
   "",
   "Write to me in this room and I'll act on it. Every room is its own conversation.",
   "Encrypted rooms are not supported yet.",

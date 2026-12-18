@@ -12,7 +12,7 @@ export type ManagedEngine = "llama-server" | "atomic-core";
 export const CORE_VERSIONS = ["0.11.2", "0.13.6", "0.16.0", "0.18.6", "0.24.10", "0.24.16"] as const;
 export const CORE_VERSION = CORE_VERSIONS[CORE_VERSIONS.length - 1]!;
 export const CORE_PROTOCOL = 2;
-export const CORE_REPO = "AtomicBot-ai/atomic-chat-core";
+export const CORE_REPO = "szentigrad3-ai/atomic-chat-core";
 
 // The failure text lives with the structured error; re-exported for existing importers.
 export { CORE_RETRY_HINT, CoreUnavailableError } from "./core-errors.js";

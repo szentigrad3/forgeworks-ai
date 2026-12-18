@@ -19,7 +19,7 @@ import type { ChatMessage, RunOutcome } from "./tui-state.js";
 
 /**
  * `notifications.push` when it can send now, else `null`. Read from disk,
- * so `atomic-agent push on` in another terminal counts. Never throws.
+ * so `forgeworks-ai push on` in another terminal counts. Never throws.
  */
 export function readReadyPush(): PushNotifyConfig | null {
   const push = readCurrentPushConfig();

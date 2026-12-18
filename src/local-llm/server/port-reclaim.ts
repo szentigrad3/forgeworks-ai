@@ -26,7 +26,7 @@ import { hasOtherLiveSessions } from "./session-registry.js";
  *   - our own data dir's llama-server serving anything else → **stop** it:
  *     the config it was launched for is gone, and every session of this
  *     data dir reads the same config;
- *   - another atomic-agent data dir's llama-server that nothing of that
+ *   - another forgeworks-ai data dir's llama-server that nothing of that
  *     state dir is using (no live session marker, `sessions.sqlite` open
  *     by no process) → **stop** it: it outlived the run that started it;
  *   - a live Atomic Core session of our data dir on the port (Core owns it)
@@ -161,11 +161,11 @@ async function judgeHolder(
     return { kind: "leave", why: `port ${req.port} is held by a process that could not be identified` };
   }
   // The name, not the path: the line has to fit a feed row, and the
-  // state dir — the part that matters for an atomic-agent holder — is
+  // state dir — the part that matters for an forgeworks-ai holder — is
   // named separately below.
   const who = `pid ${holder.pid} (${holder.executable ? basename(holder.executable) : "unknown executable"})`;
   if (!holder.atagDataDir) {
-    return { kind: "leave", why: `port ${req.port} is held by ${who}, which is not an atomic-agent server` };
+    return { kind: "leave", why: `port ${req.port} is held by ${who}, which is not an forgeworks-ai server` };
   }
   if (holder.coreManaged) {
     // Core owns its children: no signal from here. A live session was
@@ -194,7 +194,7 @@ async function judgeHolder(
   if (deps.liveSessions(holder.atagDataDir) || (await deps.stateDirInUse(holder.atagDataDir))) {
     return {
       kind: "leave",
-      why: `port ${req.port} is held by ${who}, which another running atomic-agent (${holder.atagDataDir}) is using`,
+      why: `port ${req.port} is held by ${who}, which another running forgeworks-ai (${holder.atagDataDir}) is using`,
     };
   }
   return {

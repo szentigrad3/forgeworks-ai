@@ -70,10 +70,10 @@ describe("formatTurnNotification", () => {
       reason: "reply",
       stepCount: 7,
       durationMs: 95_000,
-      workingDirName: "atomic-agent",
+      workingDirName: "forgeworks-ai",
     });
-    expect(note.title).toBe("atomic-agent: turn done");
-    expect(note.body).toBe("reply · 7 steps · 1m35s · atomic-agent");
+    expect(note.title).toBe("forgeworks-ai: turn done");
+    expect(note.body).toBe("reply · 7 steps · 1m35s · forgeworks-ai");
   });
 
   it("says failed when it failed", () => {
@@ -83,7 +83,7 @@ describe("formatTurnNotification", () => {
       stepCount: 1,
       durationMs: 2_000,
     });
-    expect(note.title).toBe("atomic-agent: turn failed");
+    expect(note.title).toBe("forgeworks-ai: turn failed");
     expect(note.body).toBe("provider unreachable · 1 step · 2s");
   });
 });
@@ -110,12 +110,12 @@ describe("emitTerminalNotification", () => {
   it("writes an OSC 9 payload and a bare bell", () => {
     const writes: string[] = [];
     emitTerminalNotification((chunk) => writes.push(chunk), {
-      title: "atomic-agent: turn done",
+      title: "forgeworks-ai: turn done",
       body: "reply · 3 steps · 42s",
     });
     expect(writes).toHaveLength(2);
     expect(writes[0]).toBe(
-      `${ESC}]9;atomic-agent: turn done — reply · 3 steps · 42s${BEL}`,
+      `${ESC}]9;forgeworks-ai: turn done — reply · 3 steps · 42s${BEL}`,
     );
     expect(writes[1]).toBe(BEL);
   });

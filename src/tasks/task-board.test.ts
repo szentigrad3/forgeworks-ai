@@ -13,7 +13,7 @@ describe("TaskStore task board", () => {
   let store: TaskStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-task-board-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-task-board-"));
     dbFile = join(tmp, "tasks.sqlite");
     store = new TaskStore({ dbFile });
   });

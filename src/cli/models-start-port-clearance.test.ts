@@ -39,7 +39,7 @@ describe("models start port clearance", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-models-reclaim-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
       localModels: {
@@ -62,7 +62,7 @@ describe("models start port clearance", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
@@ -121,7 +121,7 @@ describe("models start port clearance", () => {
     const port = getConfig().localModels.managed.port;
     vi.mocked(localLlm.reclaimManagedPort).mockResolvedValue({
       kind: "held",
-      why: `port ${port} is held by pid 9 (LM Studio), which is not an atomic-agent server`,
+      why: `port ${port} is held by pid 9 (LM Studio), which is not an forgeworks-ai server`,
     });
     vi.mocked(localLlm.startChatAndEmbeddingDaemons).mockRejectedValue(new PortTakenError(port, ["other-model"]));
 

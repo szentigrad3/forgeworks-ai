@@ -14,7 +14,7 @@ describe("persona config writers (ATO-54)", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-personas-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
     const path = getUserConfigPath(stateDir);
     const file = ensureUserConfigFileSync(path);
@@ -33,7 +33,7 @@ describe("persona config writers (ATO-54)", () => {
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
   });
 

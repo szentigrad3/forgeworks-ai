@@ -120,10 +120,10 @@ export function releaseArchiveName(
   platform: NodeJS.Platform,
   arch: string,
 ): string | null {
-  if (platform === "win32") return "atomic-agent-win32-x64.zip";
+  if (platform === "win32") return "forgeworks-ai-win32-x64.zip";
   if (platform !== "darwin" && platform !== "linux") return null;
   if (arch !== "arm64" && arch !== "x64") return null;
-  return `atomic-agent-${platform}-${arch}.tar.gz`;
+  return `forgeworks-ai-${platform}-${arch}.tar.gz`;
 }
 
 export function releaseDownloadBase(repo: string, version?: string): string {
@@ -153,7 +153,7 @@ async function fetchAsset(
 ): Promise<Uint8Array | null> {
   const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS);
   const res = await fetchImpl(url, {
-    headers: { "User-Agent": "atomic-agent/self-update" },
+    headers: { "User-Agent": "forgeworks-ai/self-update" },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
   if (res.status === 404) return null;
@@ -180,7 +180,7 @@ export function signatureRequired(
 
 /**
  * The SHA-256 the release's signed SHA256SUMS gives for this host's archive,
- * for the installer to compare against (`ATOMIC_AGENT_EXPECTED_SHA256`).
+ * for the installer to compare against (`FORGEWORKS_EXPECTED_SHA256`).
  * `null` when the check is skipped: no embedded key (no network at all), no
  * archive for this host, or a tag older than the first signed release that
  * ships no signature. Throws {@link ReleaseSignatureError} when a signature is

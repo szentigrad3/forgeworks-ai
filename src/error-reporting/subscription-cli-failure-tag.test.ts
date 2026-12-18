@@ -231,7 +231,7 @@ describe("cli_reason agrees with the hint in the message (ATO-1679)", () => {
   const GIT_BASH =
     "Claude Code on Windows requires git-bash (https://git-scm.com/downloads/win). If installed but not in PATH, set environment variable pointing to your bash.exe, similar to: CLAUDE_CODE_GIT_BASH_PATH=C:\\Program Files\\Git\\bin\\bash.exe";
   const CASES: ReadonlyArray<readonly [string, string, string]> = [
-    ["unknown_option", UNKNOWN, "may be older than this version of Atomic Agent needs"],
+    ["unknown_option", UNKNOWN, "may be older than this version of Forgeworks AI needs"],
     ["git_bash_missing", GIT_BASH, "needs Git for Windows (git-bash)"],
   ];
 

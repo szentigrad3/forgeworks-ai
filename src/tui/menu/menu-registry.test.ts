@@ -24,7 +24,7 @@ const V0_2_2_SLASH_COMMANDS = [
   {
     name: "dump",
     description:
-      "write debug zip (TUI snapshot + recent trace NDJSON) to ~/Documents/atomic-agent-debug",
+      "write debug zip (TUI snapshot + recent trace NDJSON) to ~/Documents/forgeworks-ai-debug",
   },
   {
     name: "help",
@@ -61,7 +61,7 @@ const V0_2_2_SLASH_COMMANDS = [
   },
   {
     name: "quit",
-    description: "exit atomic-agent",
+    description: "exit forgeworks-ai",
     aliases: ["exit"],
   },
   {
@@ -282,7 +282,7 @@ const V0_2_2_SLASH_COMMANDS = [
   },
   {
     name: "window",
-    description: "open a new terminal window running atomic-agent (ctrl+n)",
+    description: "open a new terminal window running forgeworks-ai (ctrl+n)",
     aliases: ["newwindow"],
   },
   {
@@ -410,7 +410,7 @@ const V0_2_2_SLASH_COMMANDS = [
   {
     name: "uninstall",
     description:
-      "remove atomic-agent and all of its data from this machine — permanent, no undo",
+      "remove forgeworks-ai and all of its data from this machine — permanent, no undo",
   },
 ];
 

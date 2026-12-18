@@ -45,7 +45,7 @@ export function modelShareSettingsOf(managed: Partial<ShareFields> | undefined):
 
 /**
  * From the config file, not the process cache, as `isModelShareEnabled`
- * does: `atomic-agent models share` in another terminal changes it under a
+ * does: `forgeworks-ai models share` in another terminal changes it under a
  * running serve. A file that cannot be read reads as off.
  */
 export function readModelShareSettings(path: string = getConfig().paths.userConfigFile): ModelShareSettings {

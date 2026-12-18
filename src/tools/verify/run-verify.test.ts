@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { Browser } from "playwright-core";
 
 import { defaultBrowserLauncher, isLoopbackHost, type BrowserLauncher } from "./run-page-kind.js";
@@ -14,7 +14,7 @@ import { createVerifyWorkspace } from "./verify-workspace-copy.js";
 
 const NODE = process.execPath;
 
-const CONFIG: Pick<AtomicAgentConfig, "browser"> = {
+const CONFIG: Pick<ForgeworksAIConfig, "browser"> = {
   browser: {
     enabled: true,
     channel: "chrome",

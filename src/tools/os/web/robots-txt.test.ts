@@ -11,7 +11,7 @@ describe("parseRobotsTxt", () => {
     expect(allowed(txt, "https://x.com/public")).toBe(true);
   });
 
-  it("prefers a group that names atomic-agent over *", () => {
+  it("prefers a group that names forgeworks-ai over *", () => {
     const txt = "User-agent: *\nDisallow: /\n\nUser-agent: Atomic-Agent\nDisallow: /admin";
     expect(allowed(txt, "https://x.com/docs")).toBe(true);
     expect(allowed(txt, "https://x.com/admin/x")).toBe(false);

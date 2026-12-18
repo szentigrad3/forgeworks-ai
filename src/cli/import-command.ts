@@ -32,7 +32,7 @@ import {
   type OpenclawOptionId,
   type ImportReport,
 } from "../import/index.js";
-import { importAtomicAgent, importClaudeApp } from "./import-app-sources-command.js";
+import { importForgeworksAI, importClaudeApp } from "./import-app-sources-command.js";
 import { importAtomicDesktopCommand } from "./import-atomic-desktop-command.js";
 import { importOhMyPi, importPi } from "./import-pi-family-command.js";
 import { importJules } from "./import-jules-command.js";
@@ -40,7 +40,7 @@ import { processFinaleIo, writeImportFinale } from "./import-finale.js";
 
 const HELP =
   [
-    "atomic-agent import — one-shot import from another agent's state",
+    "forgeworks-ai import — one-shot import from another agent's state",
     "",
     "Subcommands:",
     "  hermes [options]          Import conversation history + cron jobs from ~/.hermes",
@@ -54,12 +54,12 @@ const HELP =
     "  claude-app --source <zip|dir> [options]",
     "                            Import chats + project instructions from a Claude data export",
     "                            (claude.ai / Claude desktop: Settings > Privacy > Export data)",
-    "  atomic-agent [--source <dir>] [options]",
+    "  forgeworks-ai [--source <dir>] [options]",
     "                            Import chats (with their projects and folders), memory, skills,",
-    "                            MCP servers and cloud providers from another Atomic Agent data",
-    "                            folder (default ~/.atomic-agent); --include cron, --migrate-secrets",
+    "                            MCP servers and cloud providers from another Forgeworks AI data",
+    "                            folder (default ~/.forgeworks-ai); --include cron, --migrate-secrets",
     "  atomic-desktop --source <dir> [--json]",
-    "                            Merge an old Atomic Agent desktop state dir's sessions, tasks,",
+    "                            Merge an old Forgeworks AI desktop state dir's sessions, tasks,",
     "                            memory notes + profile facts into this one (see atomic-desktop --help)",
     "",
     "Options (import hermes):",
@@ -142,20 +142,20 @@ const HELP =
     "turns this off. Re-running never duplicates a project, folder or chat.",
     "",
     "Examples:",
-    "  atomic-agent import hermes --dry-run",
-    "  atomic-agent import hermes --yes",
-    "  atomic-agent import hermes --migrate-secrets --overwrite",
-    "  atomic-agent import hermes --trust-plugin calculator --dry-run",
-    "  atomic-agent import openclaw --dry-run",
-    "  atomic-agent import openclaw --agent main --yes",
-    "  atomic-agent import claude-code --dry-run",
-    "  atomic-agent import claude-code --exclude sessions --yes",
-    "  atomic-agent import codex --limit 50 --yes",
-    "  atomic-agent import pi --dry-run",
-    "  atomic-agent import oh-my-pi --exclude mcp --yes",
-    "  atomic-agent import jules --dry-run",
-    "  atomic-agent import jules ~/Downloads/jules-export --migrate-secrets",
-    "  atomic-agent import atomic-desktop --source ~/.atomic-agent-desktop --json",
+    "  forgeworks-ai import hermes --dry-run",
+    "  forgeworks-ai import hermes --yes",
+    "  forgeworks-ai import hermes --migrate-secrets --overwrite",
+    "  forgeworks-ai import hermes --trust-plugin calculator --dry-run",
+    "  forgeworks-ai import openclaw --dry-run",
+    "  forgeworks-ai import openclaw --agent main --yes",
+    "  forgeworks-ai import claude-code --dry-run",
+    "  forgeworks-ai import claude-code --exclude sessions --yes",
+    "  forgeworks-ai import codex --limit 50 --yes",
+    "  forgeworks-ai import pi --dry-run",
+    "  forgeworks-ai import oh-my-pi --exclude mcp --yes",
+    "  forgeworks-ai import jules --dry-run",
+    "  forgeworks-ai import jules ~/Downloads/jules-export --migrate-secrets",
+    "  forgeworks-ai import atomic-desktop --source ~/.forgeworks-ai-desktop --json",
   ].join("\n") + "\n";
 
 export async function importCommand(args: string[]): Promise<number> {
@@ -188,8 +188,8 @@ export async function importCommand(args: string[]): Promise<number> {
   if (sub === "claude-app") {
     return importClaudeApp(args.slice(1));
   }
-  if (sub === "atomic-agent") {
-    return importAtomicAgent(args.slice(1));
+  if (sub === "forgeworks-ai") {
+    return importForgeworksAI(args.slice(1));
   }
   if (sub === "atomic-desktop") {
     return importAtomicDesktopCommand(args.slice(1));

@@ -50,7 +50,7 @@ export function createListBoardCommentsHandler(): HttpHandler {
 
 /**
  * `POST /api/tasks/:id/board/comments` with `{ text }`: a person's
- * comment on the card (the board, `atag task comment`). 201 with the
+ * comment on the card (the board, `fai task comment`). 201 with the
  * comment, 400 for empty or too long text, 404 unknown task, 503 when
  * comments are off for this file.
  */

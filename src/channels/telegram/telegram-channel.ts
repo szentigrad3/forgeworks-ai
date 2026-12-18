@@ -516,7 +516,7 @@ export class TelegramChannel implements Channel {
         // ignore — we are in the failure path already
       }
       const reason = scrubErrorMessage(err);
-      // A lock we could not take means another atomic-agent serves this
+      // A lock we could not take means another forgeworks-ai serves this
       // bot right now -- worth waiting out, not worth reporting twice.
       const kind = lockAcquired ? classifyTelegramFailure(err) : "locked";
       if (kind === "fatal") {

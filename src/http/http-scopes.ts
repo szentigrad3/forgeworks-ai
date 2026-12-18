@@ -11,7 +11,7 @@
  *  - `admin`: change settings, skills, MCP servers, memory, webhooks,
  *             channels; delete chats; read the config file.
  *
- * The serve API key (`--api-key` / `ATOMIC_AGENT_API_KEY`) is always
+ * The serve API key (`--api-key` / `FORGEWORKS_API_KEY`) is always
  * `admin`, so a server with no named tokens behaves exactly as before.
  */
 export type HttpScope = "read" | "chat" | "admin";
@@ -55,7 +55,7 @@ export const ROUTE_SCOPES: Readonly<Record<string, HttpScope>> = {
   "POST /v1/messages": "chat",
   "POST /v1/messages/count_tokens": "chat",
   "POST /v1/responses": "chat",
-  // ATO-2447: the bare local model for `atag launch` (route-local-model.ts).
+  // ATO-2447: the bare local model for `fai launch` (route-local-model.ts).
   "GET /local/v1/models": "chat",
   "POST /local/v1/chat/completions": "chat",
   "POST /local/v1/responses": "chat",

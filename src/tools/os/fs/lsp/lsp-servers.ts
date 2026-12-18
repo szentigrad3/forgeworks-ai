@@ -115,7 +115,7 @@ export function serverArgs(spec: LspServerSpec, rootDir: string): readonly strin
 
 function jdtlsDataDir(rootDir: string): string {
   const key = createHash("sha256").update(rootDir).digest("hex").slice(0, 16);
-  return join(tmpdir(), "atomic-agent-jdtls", key);
+  return join(tmpdir(), "forgeworks-ai-jdtls", key);
 }
 
 /** The server for `path`, or null when no supported language owns it. */

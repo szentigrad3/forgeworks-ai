@@ -154,15 +154,15 @@ export function describeCoreEmbeddingError(err: unknown, modelId: string): Error
   const why = err.message.replace(/\.$/, "");
   switch (err.code) {
     case "MODEL_FILE_NOT_FOUND":
-      return new Error(`embedding model ${modelId} not downloaded; run 'atomic-agent models pull-embedding ${modelId}'`, { cause: err });
+      return new Error(`embedding model ${modelId} not downloaded; run 'forgeworks-ai models pull-embedding ${modelId}'`, { cause: err });
     case "EMBEDDING_ENGINE_UNSUPPORTED":
-      return new Error(`Atomic Core found no llama.cpp build that runs ${modelId} (${why}). Check your connection and retry with: atomic-agent models start-embedding`, { cause: err });
+      return new Error(`Atomic Core found no llama.cpp build that runs ${modelId} (${why}). Check your connection and retry with: forgeworks-ai models start-embedding`, { cause: err });
     case "EMBEDDING_MODEL_NOT_EMBEDDING":
       return new Error(`The ${modelId} file is not an embedding model (${why}). Remove it and pull it again.`, { cause: err });
     case "EMBEDDING_UNAVAILABLE":
-      return new Error(`Atomic Core has no embedding module; update the engine with: atomic-agent models update (${why}).`, { cause: err });
+      return new Error(`Atomic Core has no embedding module; update the engine with: forgeworks-ai models update (${why}).`, { cause: err });
     default:
-      if (err.status === 404) return new Error("This Atomic Core has no embedding module; update the engine with: atomic-agent models update.", { cause: err });
+      if (err.status === 404) return new Error("This Atomic Core has no embedding module; update the engine with: forgeworks-ai models update.", { cause: err });
       return new Error(`Atomic Core could not start the embedding model: ${why}.`, { cause: err });
   }
 }
@@ -202,7 +202,7 @@ export async function startCoreEmbeddingOn(client: CoreControlClient, opts: Core
     }, opts.minBuild);
     if (!engine.installedNow) {
       // Installing again would change nothing: say so instead of a retry hint that loops.
-      throw new Error(`Atomic Core refused llama.cpp ${engine.build} for ${opts.modelId} (${err.message.replace(/\.$/, "")}). Update the engine with: atomic-agent models update, and report it if this persists.`, { cause: err });
+      throw new Error(`Atomic Core refused llama.cpp ${engine.build} for ${opts.modelId} (${err.message.replace(/\.$/, "")}). Update the engine with: forgeworks-ai models update, and report it if this persists.`, { cause: err });
     }
     status = await load();
   }
@@ -234,8 +234,8 @@ async function moduleCoreVersion(dataDir: string): Promise<string> {
   if (await activateCoreVersion(dataDir, CORE_VERSION)) return CORE_VERSION;
   if (!isNewerVersion(CORE_EMBEDDING_FIRST_VERSION, active)) return active;
   throw new Error(isCoreBackendInstalled(dataDir, CORE_VERSION)
-    ? `The embedding model needs Atomic Core ${CORE_VERSION}, which is installed but waits until local models stop. Run: atomic-agent models stop, then start again.`
-    : `The embedding model needs Atomic Core ${CORE_VERSION}. Install it with: atomic-agent models update`);
+    ? `The embedding model needs Atomic Core ${CORE_VERSION}, which is installed but waits until local models stop. Run: forgeworks-ai models stop, then start again.`
+    : `The embedding model needs Atomic Core ${CORE_VERSION}. Install it with: forgeworks-ai models update`);
 }
 
 /**

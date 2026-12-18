@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { readManagedEngineLiveness, type ManagedEngineLiveness } from "../local-llm/server/engine-liveness.js";
 import { isLoopbackUrlOnPort } from "../local-llm/server/managed-api-key.js";
 import { coreRecordClaimsPort } from "../local-llm/core/core-record-read.js";
@@ -47,7 +47,7 @@ export const FOREIGN_KEY_REFUSAL_ADVICE =
  */
 export function readOwnEngineState(
   url: string,
-  config: Pick<AtomicAgentConfig, "localModels" | "paths">,
+  config: Pick<ForgeworksAIConfig, "localModels" | "paths">,
   liveness: (dataDir: string) => ManagedEngineLiveness = readManagedEngineLiveness,
   coreClaims: (dataDir: string, port: number) => boolean = coreRecordClaimsPort,
 ): OwnEngineState {

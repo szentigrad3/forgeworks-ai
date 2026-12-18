@@ -44,7 +44,7 @@ export interface OhMyPiRunOptions {
 }
 
 /**
- * Orchestrates a one-shot Oh-My-Pi -> atomic-agent import: options are
+ * Orchestrates a one-shot Oh-My-Pi -> forgeworks-ai import: options are
  * processed independently into one `ImportReport`, re-runs skip on
  * match, and differing destinations require `overwrite`. Async because
  * `installSkill` copies skill directories through a promise API.

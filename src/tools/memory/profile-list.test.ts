@@ -21,7 +21,7 @@ describe("memory.profile.list", () => {
   let store: ProfileStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-tool-profile-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-tool-profile-"));
     store = new ProfileStore({ dbFile: join(tmp, "memory.sqlite") });
   });
 

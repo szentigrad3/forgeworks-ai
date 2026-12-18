@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../../config/config-schema.js";
+import type { ForgeworksAIConfig } from "../../config/config-schema.js";
 import { checkLlamaServer } from "../../llm/llama-server-health.js";
 import { getEmbeddingModelDef, isKnownEmbeddingModelId } from "../../local-llm/catalog/models-catalog.js";
 import { coreEmbeddingStatus, createCoreEmbeddingClient } from "../../local-llm/core/core-embedding.js";
@@ -33,7 +33,7 @@ export type MemoryEmbeddingConnection =
  * daemon cannot wedge a boot. Never throws.
  */
 export async function connectMemoryEmbeddings(
-  config: Pick<AtomicAgentConfig, "paths" | "memory" | "localModels">,
+  config: Pick<ForgeworksAIConfig, "paths" | "memory" | "localModels">,
 ): Promise<MemoryEmbeddingConnection> {
   const modelId = config.localModels.embeddings.modelId;
   if (

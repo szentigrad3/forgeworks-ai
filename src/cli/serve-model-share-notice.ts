@@ -15,13 +15,13 @@ import { LOCAL_ONLY_HINT, RAW_MODEL_PREFIX } from "../http/route-raw-model.js";
  */
 export function modelShareNotice(enabled: boolean, loopbackOnly: boolean, mode?: ModelShareMode): string {
   if (!enabled) return "";
-  const where = `[atomic-agent] model share: the local model is on ${RAW_MODEL_PREFIX} for the share key (atomic-agent models share)\n`;
+  const where = `[forgeworks-ai] model share: the local model is on ${RAW_MODEL_PREFIX} for the share key (forgeworks-ai models share)\n`;
   if (loopbackOnly) return where;
   if (mode === "local") {
-    return where + `[atomic-agent] note: serve listens on the network, but ${LOCAL_ONLY_HINT.toLowerCase()}\n`;
+    return where + `[forgeworks-ai] note: serve listens on the network, but ${LOCAL_ONLY_HINT.toLowerCase()}\n`;
   }
   return (
     where +
-    `[atomic-agent] warning: ${RAW_MODEL_PREFIX} is reachable from the local network over plain http; anyone on this network can read the traffic\n`
+    `[forgeworks-ai] warning: ${RAW_MODEL_PREFIX} is reachable from the local network over plain http; anyone on this network can read the traffic\n`
   );
 }

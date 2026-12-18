@@ -1,0 +1,23 @@
+{
+  "name": "forgeworks-ai",
+  "version": "0.0.0",
+  "description": "Forgeworks AI: a local-first AI agent for your terminal. Installs the fai command.",
+  "license": "MIT",
+  "homepage": "https://forgeworks.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/szentigrad3/forgeworks-ai.git"
+  },
+  "bugs": "https://github.com/szentigrad3/forgeworks-ai/issues",
+  "keywords": ["ai", "agent", "local", "llm", "cli", "terminal", "llama.cpp"],
+  "type": "module",
+  "bin": {
+    "fai": "bin/fai.js",
+    "forgeworks-ai": "bin/fai.js"
+  },
+  "files": ["bin", "lib", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {}
+}

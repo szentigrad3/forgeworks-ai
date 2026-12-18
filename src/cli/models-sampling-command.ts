@@ -20,7 +20,7 @@ import { listLocalModels, type LocalModelDef } from "../local-llm/catalog/models
 import { formatSamplingReport, type SamplingReport } from "./models-sampling-format.js";
 
 /**
- * `atomic-agent models sampling <id> [--temperature <n>] [--top-p <n>]
+ * `forgeworks-ai models sampling <id> [--temperature <n>] [--top-p <n>]
  * [--top-k <n>] [--min-p <n>] [--presence-penalty <n>] [--repeat-penalty <n>]
  * [--thinking | --no-thinking] [--set <json>] [--reset] [--json]` (ATO-2482).
  *
@@ -37,13 +37,13 @@ import { formatSamplingReport, type SamplingReport } from "./models-sampling-for
 
 export const SAMPLING_HELP =
   [
-    "atomic-agent models sampling: show or set one local model's sampling",
+    "forgeworks-ai models sampling: show or set one local model's sampling",
     "",
     "Usage:",
-    "  atomic-agent models sampling <id> [--json]",
-    "  atomic-agent models sampling <id> [--thinking | --no-thinking] --temperature <n> ...",
-    "  atomic-agent models sampling <id> --set '{\"temperature\":0.7,\"noThinking\":{\"topP\":0.8}}'",
-    "  atomic-agent models sampling <id> --reset",
+    "  forgeworks-ai models sampling <id> [--json]",
+    "  forgeworks-ai models sampling <id> [--thinking | --no-thinking] --temperature <n> ...",
+    "  forgeworks-ai models sampling <id> --set '{\"temperature\":0.7,\"noThinking\":{\"topP\":0.8}}'",
+    "  forgeworks-ai models sampling <id> --reset",
     "",
     "  --temperature <n>       0 to 5",
     "  --top-p <n>             above 0, up to 1",
@@ -117,7 +117,7 @@ export function parseSamplingArgs(
     } else if (out.id === "") out.id = flag;
     else return { error: `one model id only, got ${flag} too` };
   }
-  if (out.id === "") return { error: "name a model id (see atomic-agent models list)" };
+  if (out.id === "") return { error: "name a model id (see forgeworks-ai models list)" };
   const changes = [out.reset, out.replace !== undefined, Object.keys(out.values).length > 0];
   if (changes.filter(Boolean).length > 1) {
     return { error: "use one of --reset, --set or value flags" };
@@ -170,7 +170,7 @@ export async function runModelsSampling(args: readonly string[]): Promise<number
   const def = findModel(parsed.id);
   if (!def) {
     process.stderr.write(
-      `models sampling: no local model ${JSON.stringify(parsed.id)} (see atomic-agent models list)\n`,
+      `models sampling: no local model ${JSON.stringify(parsed.id)} (see forgeworks-ai models list)\n`,
     );
     return 2;
   }

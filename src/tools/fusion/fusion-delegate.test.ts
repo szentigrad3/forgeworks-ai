@@ -185,7 +185,7 @@ describe("fusion.delegate", () => {
   it("refuses a fan-out that would write in the agent's state directory (ATO-1267)", async () => {
     const runTurn = vi.fn(async () => turnResult());
     const tool = buildFusionDelegateTool(
-      deps({ runTurn, agentStateDir: "/home/u/.atomic-agent" }),
+      deps({ runTurn, agentStateDir: "/home/u/.forgeworks-ai" }),
     );
     const result = await tool.run(
       {
@@ -193,7 +193,7 @@ describe("fusion.delegate", () => {
           {
             id: "t1",
             title: "Tweak skills",
-            instructions: "Write /home/u/.atomic-agent/skills/x/SKILL.md",
+            instructions: "Write /home/u/.forgeworks-ai/skills/x/SKILL.md",
           },
         ],
       },
@@ -207,7 +207,7 @@ describe("fusion.delegate", () => {
   it("still runs a fan-out whose scope only sits next to the state directory", async () => {
     const runTurn = vi.fn(async () => turnResult());
     const tool = buildFusionDelegateTool(
-      deps({ runTurn, agentStateDir: "/repo-state/.atomic-agent" }),
+      deps({ runTurn, agentStateDir: "/repo-state/.forgeworks-ai" }),
     );
     const result = await tool.run({ tasks: [TASKS[0]!] }, ctx());
     expect(result.status).toBe("ok");
@@ -584,8 +584,8 @@ describe("fusion.delegate", () => {
    * and is not capped.
    */
   it("caps local workers at the reply allowance the pool was sized for", async () => {
-    const before = process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS;
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "96000";
+    const before = process.env.FORGEWORKS_LLAMA_MAX_TOKENS;
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "96000";
     resetConfigCache();
     try {
       const seen: Array<Record<string, unknown>> = [];
@@ -613,8 +613,8 @@ describe("fusion.delegate", () => {
         }),
       ).toMatchObject({ maxOutputTokens: 40_000 });
     } finally {
-      if (before === undefined) delete process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS;
-      else process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = before;
+      if (before === undefined) delete process.env.FORGEWORKS_LLAMA_MAX_TOKENS;
+      else process.env.FORGEWORKS_LLAMA_MAX_TOKENS = before;
       resetConfigCache();
     }
   });
@@ -2264,23 +2264,23 @@ describe("scopeInsideStateDir (ATO-1267)", () => {
   it("flags the state directory itself and anything under it", () => {
     expect(
       scopeInsideStateDir(
-        ["/repo", "/home/u/.atomic-agent", "/home/u/.atomic-agent/plugins"],
-        "/home/u/.atomic-agent",
+        ["/repo", "/home/u/.forgeworks-ai", "/home/u/.forgeworks-ai/plugins"],
+        "/home/u/.forgeworks-ai",
       ),
-    ).toEqual(["/home/u/.atomic-agent", "/home/u/.atomic-agent/plugins"]);
+    ).toEqual(["/home/u/.forgeworks-ai", "/home/u/.forgeworks-ai/plugins"]);
   });
 
   it("leaves a parent (home) and a look-alike sibling alone", () => {
     expect(
       scopeInsideStateDir(
-        ["/home/u", "/home/u/.atomic-agent-backup"],
-        "/home/u/.atomic-agent",
+        ["/home/u", "/home/u/.forgeworks-ai-backup"],
+        "/home/u/.forgeworks-ai",
       ),
     ).toEqual([]);
   });
 
   it("checks nothing when no state directory is known", () => {
-    expect(scopeInsideStateDir(["/home/u/.atomic-agent"], undefined)).toEqual([]);
+    expect(scopeInsideStateDir(["/home/u/.forgeworks-ai"], undefined)).toEqual([]);
   });
 });
 

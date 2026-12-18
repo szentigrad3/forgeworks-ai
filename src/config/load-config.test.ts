@@ -26,33 +26,33 @@ describe("loadConfig", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "atomic-load-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     resetConfigCache();
   });
 
   afterEach(() => {
     rmSync(stateDir, { recursive: true, force: true });
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
-    delete process.env.ATOMIC_AGENT_LLAMA_API_KEY;
-    delete process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS;
-    delete process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS;
-    delete process.env.ATOMIC_AGENT_BROWSER_CHANNEL;
-    delete process.env.ATOMIC_AGENT_GRAMMARS_DIR;
-    delete process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET;
+    delete process.env.FORGEWORKS_STATE_DIR;
+    delete process.env.FORGEWORKS_LLAMA_API_KEY;
+    delete process.env.FORGEWORKS_LLAMA_MAX_TOKENS;
+    delete process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS;
+    delete process.env.FORGEWORKS_BROWSER_CHANNEL;
+    delete process.env.FORGEWORKS_GRAMMARS_DIR;
+    delete process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET;
     delete process.env.ATOMIC_LOADCONFIG_TEST_KEY;
     resetConfigCache();
     vi.restoreAllMocks();
   });
 
-  it("network.offline: off by default, on from the file or ATOMIC_AGENT_OFFLINE (ATO-1084)", () => {
+  it("network.offline: off by default, on from the file or FORGEWORKS_OFFLINE (ATO-1084)", () => {
     expect(loadConfig().network?.offline).toBe(false);
     resetConfigCache();
-    process.env.ATOMIC_AGENT_OFFLINE = "1";
+    process.env.FORGEWORKS_OFFLINE = "1";
     try {
       expect(loadConfig().network?.offline).toBe(true);
     } finally {
-      delete process.env.ATOMIC_AGENT_OFFLINE;
+      delete process.env.FORGEWORKS_OFFLINE;
     }
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
@@ -107,23 +107,23 @@ describe("loadConfig", () => {
     });
     resetConfigCache();
     expect(loadConfig().agent.sessionSectionsMaxTokens).toBe(4096);
-    process.env.ATOMIC_AGENT_SESSION_SECTIONS_MAX_TOKENS = "99";
+    process.env.FORGEWORKS_SESSION_SECTIONS_MAX_TOKENS = "99";
     resetConfigCache();
     try {
       expect(loadConfig().agent.sessionSectionsMaxTokens).toBe(4096);
     } finally {
-      delete process.env.ATOMIC_AGENT_SESSION_SECTIONS_MAX_TOKENS;
+      delete process.env.FORGEWORKS_SESSION_SECTIONS_MAX_TOKENS;
     }
   });
 
-  it("maps ATOMIC_AGENT_LLAMA_MAX_TOKENS to completionMaxTokens with bounds", () => {
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "8192";
+  it("maps FORGEWORKS_LLAMA_MAX_TOKENS to completionMaxTokens with bounds", () => {
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "8192";
     resetConfigCache();
     expect(loadConfig().localModels.completionMaxTokens).toBe(8192);
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "10";
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "10";
     resetConfigCache();
     expect(loadConfig().localModels.completionMaxTokens).toBe(64);
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "999999999";
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "999999999";
     resetConfigCache();
     expect(loadConfig().localModels.completionMaxTokens).toBe(131_072);
   });
@@ -138,31 +138,31 @@ describe("loadConfig", () => {
     expect(config.localModels.firstTokenTimeoutMs).toBeGreaterThan(
       config.localModels.requestTimeoutMs,
     );
-    process.env.ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS = "90000";
+    process.env.FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS = "90000";
     try {
       resetConfigCache();
       expect(loadConfig().localModels.firstTokenTimeoutMs).toBe(90_000);
     } finally {
-      delete process.env.ATOMIC_AGENT_LLAMA_FIRST_TOKEN_TIMEOUT_MS;
+      delete process.env.FORGEWORKS_LLAMA_FIRST_TOKEN_TIMEOUT_MS;
     }
   });
 
-  it("clamps ATOMIC_AGENT_SKILLS_CATALOG_BUDGET to a positive range", () => {
+  it("clamps FORGEWORKS_SKILLS_CATALOG_BUDGET to a positive range", () => {
     // The budget multiplies into the skill catalog's char cap; 0 or a
     // negative value would collapse the catalog, so the loader clamps.
     expect(loadConfig().skills.catalogTokenBudget).toBe(
       ENV_DEFAULTS.SKILLS_CATALOG_BUDGET,
     );
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "0";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "0";
     resetConfigCache();
     expect(loadConfig().skills.catalogTokenBudget).toBe(1);
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "-64";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "-64";
     resetConfigCache();
     expect(loadConfig().skills.catalogTokenBudget).toBe(1);
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "999999999";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "999999999";
     resetConfigCache();
     expect(loadConfig().skills.catalogTokenBudget).toBe(100_000);
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "2048";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "2048";
     resetConfigCache();
     expect(loadConfig().skills.catalogTokenBudget).toBe(2048);
   });
@@ -179,12 +179,12 @@ describe("loadConfig", () => {
     expect(loadConfig().skills.catalogTokenBudget).toBe(2048);
   });
 
-  it("ATOMIC_AGENT_SKILLS_CATALOG_BUDGET overrides the file value", () => {
+  it("FORGEWORKS_SKILLS_CATALOG_BUDGET overrides the file value", () => {
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
       skills: { ...USER_CONFIG_DEFAULTS.skills, catalogTokenBudget: 2048 },
     });
-    process.env.ATOMIC_AGENT_SKILLS_CATALOG_BUDGET = "4096";
+    process.env.FORGEWORKS_SKILLS_CATALOG_BUDGET = "4096";
     resetConfigCache();
     expect(loadConfig().skills.catalogTokenBudget).toBe(4096);
   });
@@ -202,13 +202,13 @@ describe("loadConfig", () => {
     expect(loadConfig().browser.headlessSetting).toBe(true);
     expect(loadConfig().browser.headless).toBe(true);
     expect(loadConfig().browser.profile).toBe("temp");
-    process.env.ATOMIC_AGENT_BROWSER_HEADLESS = "0";
+    process.env.FORGEWORKS_BROWSER_HEADLESS = "0";
     resetConfigCache();
     try {
       expect(loadConfig().browser.headlessSetting).toBe(false);
       expect(loadConfig().browser.headless).toBe(false);
     } finally {
-      delete process.env.ATOMIC_AGENT_BROWSER_HEADLESS;
+      delete process.env.FORGEWORKS_BROWSER_HEADLESS;
     }
   });
 
@@ -224,7 +224,7 @@ describe("loadConfig", () => {
     expect(loadConfig().localModels.completionMaxTokens).toBe(8192);
   });
 
-  it("ATOMIC_AGENT_LLAMA_MAX_TOKENS overrides the file value", () => {
+  it("FORGEWORKS_LLAMA_MAX_TOKENS overrides the file value", () => {
     writeUserConfigFileSync(getUserConfigPath(stateDir), {
       ...USER_CONFIG_DEFAULTS,
       localModels: {
@@ -232,7 +232,7 @@ describe("loadConfig", () => {
         completionMaxTokens: 8192,
       },
     });
-    process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "16384";
+    process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "16384";
     resetConfigCache();
     expect(loadConfig().localModels.completionMaxTokens).toBe(16_384);
   });
@@ -260,9 +260,9 @@ describe("loadConfig", () => {
       expect(loadConfig().localModels.requestTimeoutMs).toBe(900_000);
     });
 
-    it("lets ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS override the file value", () => {
+    it("lets FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS override the file value", () => {
       writeLocal({ requestTimeoutMs: 900_000 });
-      process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS = "1200000";
+      process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS = "1200000";
       resetConfigCache();
       expect(loadConfig().localModels.requestTimeoutMs).toBe(1_200_000);
     });
@@ -282,8 +282,8 @@ describe("loadConfig", () => {
 
     it("names the env var as the source, and says so once when it beats the file", () => {
       writeLocal({ completionMaxTokens: 8192 });
-      process.env.ATOMIC_AGENT_LLAMA_MAX_TOKENS = "24576";
-      process.env.ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS = "1800000";
+      process.env.FORGEWORKS_LLAMA_MAX_TOKENS = "24576";
+      process.env.FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS = "1800000";
       resetConfigCache();
       const local = loadConfig().localModels;
       expect(local.valueSources).toEqual({
@@ -291,8 +291,8 @@ describe("loadConfig", () => {
         requestTimeoutMs: "env",
       });
       expect(describeLocalModelsValueSources(local)).toEqual([
-        "local completion cap 24576 from env ATOMIC_AGENT_LLAMA_MAX_TOKENS",
-        "local request timeout 1800000 ms from env ATOMIC_AGENT_LLAMA_REQUEST_TIMEOUT_MS",
+        "local completion cap 24576 from env FORGEWORKS_LLAMA_MAX_TOKENS",
+        "local request timeout 1800000 ms from env FORGEWORKS_LLAMA_REQUEST_TIMEOUT_MS",
       ]);
       const written = vi
         .mocked(process.stderr.write)
@@ -300,7 +300,7 @@ describe("loadConfig", () => {
       expect(
         written.some((line) =>
           line.includes(
-            "ATOMIC_AGENT_LLAMA_MAX_TOKENS=24576 overrides localModels.completionMaxTokens 8192",
+            "FORGEWORKS_LLAMA_MAX_TOKENS=24576 overrides localModels.completionMaxTokens 8192",
           ),
         ),
       ).toBe(true);
@@ -333,9 +333,9 @@ describe("loadConfig", () => {
       expect(loadConfig().localModels.apiKey).toBe(key);
     });
 
-    it("managed mode: ATOMIC_AGENT_LLAMA_API_KEY wins over the generated key", () => {
+    it("managed mode: FORGEWORKS_LLAMA_API_KEY wins over the generated key", () => {
       writeMode("managed");
-      process.env.ATOMIC_AGENT_LLAMA_API_KEY = "operator-key";
+      process.env.FORGEWORKS_LLAMA_API_KEY = "operator-key";
       resetConfigCache();
       expect(loadConfig().localModels.apiKey).toBe("operator-key");
     });
@@ -344,7 +344,7 @@ describe("loadConfig", () => {
       writeMode("managed");
       const managedKey = loadConfig().localModels.apiKey;
       // What the TUI persists when the operator moves to external mode
-      // on a daemon they started with `atomic-agent models start`.
+      // on a daemon they started with `forgeworks-ai models start`.
       writeUserConfigFileSync(getUserConfigPath(stateDir), {
         ...USER_CONFIG_DEFAULTS,
         localModels: {
@@ -457,8 +457,8 @@ describe("loadConfig", () => {
   });
 
   it("keeps non-user-facing knobs on environment variables", () => {
-    process.env.ATOMIC_AGENT_LLAMA_API_KEY = "secret";
-    process.env.ATOMIC_AGENT_BROWSER_CHANNEL = "msedge";
+    process.env.FORGEWORKS_LLAMA_API_KEY = "secret";
+    process.env.FORGEWORKS_BROWSER_CHANNEL = "msedge";
     const config = loadConfig();
     expect(config.localModels.apiKey).toBe("secret");
     expect(config.browser.channel).toBe("msedge");
@@ -622,10 +622,10 @@ describe("loadConfig", () => {
     }
   });
 
-  it("still lets ATOMIC_AGENT_GRAMMARS_DIR win over the packaged copy", () => {
+  it("still lets FORGEWORKS_GRAMMARS_DIR win over the packaged copy", () => {
     const override = join(stateDir, "custom-grammars");
     mkdirSync(override);
-    process.env.ATOMIC_AGENT_GRAMMARS_DIR = override;
+    process.env.FORGEWORKS_GRAMMARS_DIR = override;
     resetConfigCache();
     expect(loadConfig().paths.grammarsDir).toBe(override);
   });

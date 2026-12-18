@@ -42,14 +42,14 @@ let stateDir: string;
 
 beforeEach(() => {
   stateDir = mkdtempSync(join(tmpdir(), "integrations-secret-ref-"));
-  process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+  process.env.FORGEWORKS_STATE_DIR = stateDir;
   delete process.env.EXA_API_KEY;
   resetConfigCache();
   resetSecretRefCache();
 });
 
 afterEach(() => {
-  delete process.env.ATOMIC_AGENT_STATE_DIR;
+  delete process.env.FORGEWORKS_STATE_DIR;
   delete process.env.EXA_API_KEY;
   resetConfigCache();
   resetSecretRefCache();

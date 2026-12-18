@@ -1,5 +1,5 @@
 /**
- * "Use in Atomic Agent": run a model that Ollama or LM Studio already
+ * "Use in Forgeworks AI": run a model that Ollama or LM Studio already
  * downloaded on our own managed engine, without downloading it again
  * (ATO-2490). Gollama's link of Ollama models into LM Studio and LM Studio's
  * own "import a model file" are the precedent.
@@ -179,7 +179,7 @@ export function linkModelFile(source: string, dest: string, copy: boolean): Link
     return "copy";
   }
   const gb = (statSync(source).size / 1e9).toFixed(1);
-  throw new Error(`Could not link the model file into Atomic Agent's folder (it is on another disk). Copying it would take ${gb} GB; run again with --copy to do that.`);
+  throw new Error(`Could not link the model file into Forgeworks AI's folder (it is on another disk). Copying it would take ${gb} GB; run again with --copy to do that.`);
 }
 
 /** `q8_0` from `publisher/model@q8_0`, lower case without separators, or null. */

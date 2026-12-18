@@ -38,18 +38,18 @@ afterEach(() => {
 
 describe("isEngineImage", () => {
   it.each([
-    "C:\\Users\\me\\.atomic-agent\\models\\backend\\llama-server.exe",
+    "C:\\Users\\me\\.forgeworks-ai\\models\\backend\\llama-server.exe",
     "C:\\x\\core\\versions\\1\\data\\llamacpp\\backends\\b1\\build\\bin\\LLAMA-SERVER.EXE",
-    "/Users/me/.atomic-agent/models/backend/llama-server",
-    "/home/me/.atomic-agent/models/backend/llama-server (deleted)",
+    "/Users/me/.forgeworks-ai/models/backend/llama-server",
+    "/home/me/.forgeworks-ai/models/backend/llama-server (deleted)",
     "llama-server.exe",
   ])("accepts %s", (image) => {
     expect(isEngineImage(image)).toBe(true);
   });
 
   it.each([
-    "C:\\Program Files\\Atomic Agent\\Atomic Agent.exe",
-    "C:\\Users\\me\\AppData\\Local\\atag\\atag.exe",
+    "C:\\Program Files\\Forgeworks AI\\Forgeworks AI.exe",
+    "C:\\Users\\me\\AppData\\Local\\fai\\fai.exe",
     "node.exe",
     "/usr/bin/llama-server-wrapper",
     "/opt/llama-server/bin/ollama",
@@ -78,7 +78,7 @@ describe("judgeEnginePid", () => {
   });
 
   it("does not signal a pid another program took", async () => {
-    expect(await judgeEnginePid(4242, deps("C:\\Program Files\\Atomic Agent\\Atomic Agent.exe"))).toMatchObject({
+    expect(await judgeEnginePid(4242, deps("C:\\Program Files\\Forgeworks AI\\Forgeworks AI.exe"))).toMatchObject({
       signal: false,
       why: "not-engine",
     });

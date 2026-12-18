@@ -77,17 +77,17 @@ describe("parseRerankResponse", () => {
 describe("rerankerFromEnv", () => {
   it("is off when unset or blank", () => {
     expect(rerankerFromEnv({})).toBeNull();
-    expect(rerankerFromEnv({ ATOMIC_AGENT_RERANK_URL: "  " })).toBeNull();
+    expect(rerankerFromEnv({ FORGEWORKS_RERANK_URL: "  " })).toBeNull();
   });
 
   it("refuses a remote URL with a warning, so file text stays local", () => {
     const warnings: string[] = [];
-    expect(rerankerFromEnv({ ATOMIC_AGENT_RERANK_URL: "https://api.example.com" }, (m) => warnings.push(m))).toBeNull();
+    expect(rerankerFromEnv({ FORGEWORKS_RERANK_URL: "https://api.example.com" }, (m) => warnings.push(m))).toBeNull();
     expect(warnings).toHaveLength(1);
   });
 
   it("builds one for a local server", () => {
-    expect(rerankerFromEnv({ ATOMIC_AGENT_RERANK_URL: "http://127.0.0.1:8081" })).not.toBeNull();
+    expect(rerankerFromEnv({ FORGEWORKS_RERANK_URL: "http://127.0.0.1:8081" })).not.toBeNull();
   });
 });
 

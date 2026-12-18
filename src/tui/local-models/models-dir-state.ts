@@ -1,6 +1,6 @@
 /**
  * ATO-2504: Models › "models folder", the TUI's copy of the desktop card
- * and of `atomic-agent models dir` (ATO-2106). `F` opens it: it shows
+ * and of `forgeworks-ai models dir` (ATO-2106). `F` opens it: it shows
  * where the downloaded models are, takes a new folder (Enter moves every
  * model there), and an empty line goes back to the default folder. Same
  * shape as LM Studio's My Models › Models Directory › Change.

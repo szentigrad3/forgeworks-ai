@@ -17,7 +17,7 @@ describe("readSupportId", () => {
   beforeEach(() => {
     dir = mkdtempSync(join(tmpdir(), "support-id-"));
     home = join(dir, "home");
-    stateDir = join(home, ".atomic-agent");
+    stateDir = join(home, ".forgeworks-ai");
     mkdirSync(stateDir, { recursive: true });
   });
 
@@ -26,16 +26,16 @@ describe("readSupportId", () => {
   });
 
   it("prefers the shared install id file", () => {
-    writeFileSync(join(home, ".atomic-agent-install-id"), `${SHARED}\n`);
+    writeFileSync(join(home, ".forgeworks-ai-install-id"), `${SHARED}\n`);
     writeFileSync(join(stateDir, "analytics.json"), JSON.stringify({ installId: LOCAL }));
     expect(readSupportId({ stateDir, env: {}, home })).toBe(SHARED);
   });
 
-  it("honours the ATOMIC_AGENT_INSTALL_ID_FILE override", () => {
+  it("honours the FORGEWORKS_INSTALL_ID_FILE override", () => {
     const file = join(dir, "custom-id");
     writeFileSync(file, SHARED);
     expect(
-      readSupportId({ stateDir, env: { ATOMIC_AGENT_INSTALL_ID_FILE: file }, home }),
+      readSupportId({ stateDir, env: { FORGEWORKS_INSTALL_ID_FILE: file }, home }),
     ).toBe(SHARED);
   });
 
@@ -45,14 +45,14 @@ describe("readSupportId", () => {
   });
 
   it("ignores a malformed shared file and a malformed analytics.json", () => {
-    writeFileSync(join(home, ".atomic-agent-install-id"), "not-a-uuid");
+    writeFileSync(join(home, ".forgeworks-ai-install-id"), "not-a-uuid");
     writeFileSync(join(stateDir, "analytics.json"), "{oops");
     expect(readSupportId({ stateDir, env: {}, home })).toBeNull();
   });
 
   it("returns null and writes nothing on a fresh machine", () => {
     expect(readSupportId({ stateDir, env: {}, home })).toBeNull();
-    expect(existsSync(join(home, ".atomic-agent-install-id"))).toBe(false);
+    expect(existsSync(join(home, ".forgeworks-ai-install-id"))).toBe(false);
     expect(existsSync(join(stateDir, "analytics.json"))).toBe(false);
   });
 });

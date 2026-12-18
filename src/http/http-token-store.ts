@@ -6,7 +6,7 @@ import { isHttpRole, type HttpRole } from "./http-scopes.js";
 
 /**
  * ATO-583: `<stateDir>/http-tokens.json`, the named API tokens of
- * `atag serve` (`atag http tokens add|list|remove`). Only a SHA-256 of each
+ * `fai serve` (`fai http tokens add|list|remove`). Only a SHA-256 of each
  * token is stored; the token itself is printed once when it is made, the
  * way GitHub and OpenAI show a new key. Owner-only (0600), written with a
  * temp file and a rename.
@@ -95,7 +95,7 @@ const LOCK_WAIT_MS = 5_000;
 const LOCK_STALE_MS = 10_000;
 
 /**
- * ATO-2451: one writer at a time. `atag launch` adds a token per run and
+ * ATO-2451: one writer at a time. `fai launch` adds a token per run and
  * removes it when the CLI exits, so two launches can write at the same
  * moment; without this one of them could drop the other's token. A lock
  * file made with `wx`; one older than 10 s is a crashed writer's and is
@@ -177,7 +177,7 @@ export function removeHttpToken(stateDir: string, name: string): RemoveHttpToken
 
 /**
  * ATO-2451: remove every token `drop` picks (the per-run tokens of
- * `atag launch` runs that died without cleaning up). The names removed.
+ * `fai launch` runs that died without cleaning up). The names removed.
  */
 export function removeHttpTokensWhere(stateDir: string, drop: (token: StoredHttpToken) => boolean): string[] {
   return withTokensLock(stateDir, () => {

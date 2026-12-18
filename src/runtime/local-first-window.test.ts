@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import { createLocalFirstWindowResolver } from "./local-first-window.js";
 
 function config(mode: "managed" | "external", contextSize = 0) {
   return {
     localModels: { mode, managed: { contextSize } },
     paths: { localModelsDataDir: "/data/models" },
-  } as unknown as Pick<AtomicAgentConfig, "localModels" | "paths">;
+  } as unknown as Pick<ForgeworksAIConfig, "localModels" | "paths">;
 }
 
 describe("createLocalFirstWindowResolver (ATO-2537)", () => {

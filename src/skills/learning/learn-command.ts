@@ -23,7 +23,7 @@ import {
 } from "./pending-drafts.js";
 
 /**
- * `/learn` in the TUI and `atomic-agent skill learned` in the CLI
+ * `/learn` in the TUI and `forgeworks-ai skill learned` in the CLI
  * (ATO-67): the "Learned" list with its one-step undo, and the drafts
  * pending review with approve and discard. The words match OpenClaw's
  * `/learn undo <id>`.
@@ -99,7 +99,7 @@ function formatDraft(d: PendingDraft, stateDir?: string): string {
 /**
  * The list: drafts pending review first, then learned changes newest
  * first, at most `limit` rows. `prefix` is how the command is typed
- * (`/learn`, `atomic-agent skill learned`).
+ * (`/learn`, `forgeworks-ai skill learned`).
  */
 export function formatLearnedList(
   entries: readonly LearnedEntry[],
@@ -185,7 +185,7 @@ export async function runLearnCommand(
         const { name } = result.entry;
         const text =
           result.outcome === "removed"
-            ? `Undid ${command.id}: removed the learned skill ${name} (kept in the archive; \`atomic-agent skill restore ${name}\` brings it back).`
+            ? `Undid ${command.id}: removed the learned skill ${name} (kept in the archive; \`forgeworks-ai skill restore ${name}\` brings it back).`
             : result.outcome === "restored"
               ? `Undid ${command.id}: ${name} is back to the version before the patch${result.savedAs ? ` (the patched copy is saved as ${result.savedAs})` : ""}.`
               : `Undid ${command.id}: the learned skill ${name} was already gone.`;

@@ -127,7 +127,7 @@ export function buildOsScreenPointTool(options: OsScreenPointOptions): ToolDefin
 }
 
 export const NO_OVERLAY_MESSAGE =
-  "Marks on the screen need the Atomic Agent desktop app on this Mac, and this chat is not in it (a terminal, a channel or a desktop connected to another computer). Nothing was drawn: describe the place in words instead (which app, which part of the window, the button's label).";
+  "Marks on the screen need the Forgeworks AI desktop app on this Mac, and this chat is not in it (a terminal, a channel or a desktop connected to another computer). Nothing was drawn: describe the place in words instead (which app, which part of the window, the button's label).";
 
 function inputRefusal(key: string): string {
   return (

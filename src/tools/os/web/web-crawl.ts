@@ -15,7 +15,7 @@
 import { compressToolResult } from "../../../compressor/result-compressor.js";
 import { offlineRefusal } from "../../../llm/offline-network.js";
 import { runCommand as defaultRunCommand } from "../../../sandbox/command-runner.js";
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import type { ToolDefinition } from "../../tool-registry.js";
 import { CurlUnavailableError } from "./ensure-curl.js";
 import { CrawlPoliteness, TtlCache, type Sleep } from "./crawl-politeness.js";
@@ -38,7 +38,7 @@ import { runCrawl, type CrawlScope, type RenderedCrawlPage } from "./web-crawl-r
 export interface OsWebCrawlOptions {
   runCommand?: typeof defaultRunCommand;
   lookup?: HostLookup;
-  config?: Pick<AtomicAgentConfig, "web">;
+  config?: Pick<ForgeworksAIConfig, "web">;
   sleep?: Sleep;
   now?: () => number;
   /**

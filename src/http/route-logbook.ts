@@ -27,7 +27,7 @@ import { readJsonBody, sendError, sendJson, type HandlerContext, type HttpHandle
  *  - `GET   /api/logbook` the state (`off`, `on`, `paused`), settings,
  *    last outcome, kept days and whether this computer can run it.
  *  - `PATCH /api/logbook/settings` `{action: "start"|"stop"|"pause"|"resume", minutes?}`:
- *    the same changes as `atomic-agent logbook start|stop|pause|resume`;
+ *    the same changes as `forgeworks-ai logbook start|stop|pause|resume`;
  *    answers the new state. `409` with a plain sentence when the change
  *    cannot apply (start on an unsupported computer, pause while off).
  *    ATO-2526: also `intervalMinutes`, `retentionDays`, `excludeApps`,

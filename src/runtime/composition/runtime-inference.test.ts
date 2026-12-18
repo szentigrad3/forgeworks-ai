@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as configuration from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import type { LlmStreamParams } from "../../agent/step/step-contract.js";
 import { resolveLlmConfig } from "../../llm/provider/index.js";
 import { LlamaServerClient } from "../../llm/llama-server-client.js";
@@ -33,7 +33,7 @@ function completion(modelId = "priced-model"): CompletionResult {
 const params = { prompt: "request", grammar: "grammar", slotId: -1, sessionId: "turn" };
 
 describe("runtime provider/context/fallback/reload phases", () => {
-  let config: AtomicAgentConfig;
+  let config: ForgeworksAIConfig;
   let logger: StructuredLogger;
   const connected = { getLiveProfile: () => PLAIN_INSTRUCT_PROFILE, getLiveModelId: () => "local-id" };
   let local: { llama: LlamaServerClient; modelAlias: string | null };

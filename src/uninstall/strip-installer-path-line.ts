@@ -4,7 +4,7 @@
  * across a shell script and a TypeScript module, so the test asserts
  * the marker is still present in `scripts/install.sh`.
  */
-export const INSTALLER_PATH_MARKER = "# added by atomic-agent installer";
+export const INSTALLER_PATH_MARKER = "# added by forgeworks-ai installer";
 
 export interface StripResult {
   readonly content: string;

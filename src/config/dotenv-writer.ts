@@ -68,7 +68,7 @@ export interface SetDotenvKeyResult {
  * boolean — values do not leave this module through the return surface.
  *
  * When the operator opted into the OS keychain
- * (`atomic-agent config secrets keychain`), API keys and tokens go to
+ * (`forgeworks-ai config secrets keychain`), API keys and tokens go to
  * the keychain instead and `path` still names `.env`, which no longer
  * carries them. `keychain` is a test seam; production callers omit it.
  */
@@ -115,7 +115,7 @@ function setKeychainKey(
     if (listed) {
       if (!keychain.remove(key)) {
         process.stderr.write(
-          `atomic-agent: could not remove ${key} from the OS keychain; it is no longer loaded, delete the "atomic-agent" entry for it by hand.\n`,
+          `forgeworks-ai: could not remove ${key} from the OS keychain; it is no longer loaded, delete the "forgeworks-ai" entry for it by hand.\n`,
         );
       }
       writeSecretsStoreState(stateDir, {

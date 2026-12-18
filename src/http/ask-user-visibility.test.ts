@@ -42,7 +42,7 @@ describe("ask_user over POST /v1/chat/completions", () => {
     const response = await fetch(`${harness.baseUrl}/v1/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json", ...headers },
-      body: JSON.stringify({ model: "atomic-agent", messages: [{ role: "user", content: text }] }),
+      body: JSON.stringify({ model: "forgeworks-ai", messages: [{ role: "user", content: text }] }),
     });
     expect(response.status).toBe(200);
     await response.json();

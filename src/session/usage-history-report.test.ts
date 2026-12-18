@@ -8,7 +8,7 @@ import {
   summarizeUsageHistory,
 } from "./usage-history-report.js";
 
-/** ATO-2352: the per-day summary behind `atomic-agent usage`, checked against hand sums. */
+/** ATO-2352: the per-day summary behind `forgeworks-ai usage`, checked against hand sums. */
 function row(over: Partial<UsageHistoryRow>): UsageHistoryRow {
   return {
     billing: "cloud",

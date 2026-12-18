@@ -39,7 +39,7 @@ let connectedSwarm: SwarmRegistry[];
 beforeEach(async () => {
   connectedTelegram = []; connectedDiscord = []; connectedSwarm = []; previous = new Map();
   dir = mkdtempSync(join(tmpdir(), "atomic-channels-composition-"));
-  const workingDir = join(dir, "work"); mkdirSync(join(workingDir, ".atomic-agent/skills"), { recursive: true });
+  const workingDir = join(dir, "work"); mkdirSync(join(workingDir, ".forgeworks-ai/skills"), { recursive: true });
   const config = structuredClone(USER_CONFIG_DEFAULTS);
   config.telegram.enabled = false; config.discord.enabled = false; config.swarm.units = [];
   config.analytics.enabled = false;
@@ -49,8 +49,8 @@ beforeEach(async () => {
   config.mcp.servers = [];
   writeUserConfigFileSync(join(dir, "config.json"), config);
   previous = new Map();
-  for (const key of Object.keys(process.env)) if (key.startsWith("ATOMIC_AGENT_") || key === "TELEGRAM_BOT_TOKEN" || key === "DISCORD_BOT_TOKEN" || key === "GITHUB_TOKEN") { previous.set(key, process.env[key]); delete process.env[key]; }
-  for (const [key, value] of Object.entries({ ATOMIC_AGENT_STATE_DIR: dir, ATOMIC_AGENT_GRAMMARS_DIR: join(process.cwd(), "grammars"), ATOMIC_AGENT_BROWSER_ENABLED: "false", ATOMIC_AGENT_TASKS_SCHEDULER_ENABLED: "false", ATOMIC_AGENT_TASKS_RUN_ON_CREATE: "false" })) { if (!previous.has(key)) previous.set(key, process.env[key]); process.env[key] = value; }
+  for (const key of Object.keys(process.env)) if (key.startsWith("FORGEWORKS_") || key === "TELEGRAM_BOT_TOKEN" || key === "DISCORD_BOT_TOKEN" || key === "GITHUB_TOKEN") { previous.set(key, process.env[key]); delete process.env[key]; }
+  for (const [key, value] of Object.entries({ FORGEWORKS_STATE_DIR: dir, FORGEWORKS_GRAMMARS_DIR: join(process.cwd(), "grammars"), FORGEWORKS_BROWSER_ENABLED: "false", FORGEWORKS_TASKS_SCHEDULER_ENABLED: "false", FORGEWORKS_TASKS_RUN_ON_CREATE: "false" })) { if (!previous.has(key)) previous.set(key, process.env[key]); process.env[key] = value; }
   for (const key of ["TELEGRAM_BOT_TOKEN", "DISCORD_BOT_TOKEN"]) if (!previous.has(key)) previous.set(key, undefined);
   resetConfigCache();
   runtime = await createAgentRuntime({ workingDir, approvalLevel: 5, overrides: { browserBackend: browser, skipLlamaHealthCheck: true, llamaComplete: async () => unexpected() } });

@@ -47,7 +47,7 @@ export interface OpenclawRunOptions {
 }
 
 /**
- * Orchestrates a one-shot OpenClaw -> atomic-agent import. Each option is
+ * Orchestrates a one-shot OpenClaw -> forgeworks-ai import. Each option is
  * processed independently and contributes `ImportItemResult`s to a single
  * `ImportReport`. Safe to re-run: unchanged destinations skip on match,
  * differing ones require `overwrite`.

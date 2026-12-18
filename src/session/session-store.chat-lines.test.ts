@@ -15,7 +15,7 @@ describe("SessionStore.listChatLines", () => {
   let store: SessionStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-sess-lines-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-sess-lines-"));
     store = new SessionStore({ dbFile: join(tmp, "sessions.sqlite") });
   });
 

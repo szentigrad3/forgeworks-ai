@@ -33,7 +33,7 @@ describe("secrets migration", () => {
   it("moves API keys and tokens to the keychain and keeps settings in .env", () => {
     writeFileSync(
       envPath,
-      "# keep me\nOPENAI_API_KEY=sk-1\nTELEGRAM_BOT_TOKEN='123:a b'\nATOMIC_AGENT_LLAMA_MAX_TOKENS=4096\n",
+      "# keep me\nOPENAI_API_KEY=sk-1\nTELEGRAM_BOT_TOKEN='123:a b'\nFORGEWORKS_LLAMA_MAX_TOKENS=4096\n",
     );
 
     const result = moveSecretsToKeychain(stateDir, keychain());
@@ -47,7 +47,7 @@ describe("secrets migration", () => {
     expect(held("OPENAI_API_KEY")).toBe("sk-1");
     expect(held("TELEGRAM_BOT_TOKEN")).toBe("123:a b");
     expect(readFileSync(envPath, "utf8")).toBe(
-      "# keep me\nATOMIC_AGENT_LLAMA_MAX_TOKENS=4096\n",
+      "# keep me\nFORGEWORKS_LLAMA_MAX_TOKENS=4096\n",
     );
     expect(readSecretsStoreState(stateDir)).toEqual({
       store: "keychain",

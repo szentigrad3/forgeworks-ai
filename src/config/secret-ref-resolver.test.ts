@@ -78,7 +78,7 @@ describe("resolveSecretRefSync / resolveSecretRef", () => {
     expect(f.calls[0]!.options.env.BW_CLIENTSECRET).toBe(ENV.BW_CLIENTSECRET);
   });
 
-  it("passes the cmd:// key to the helper as ATOMIC_AGENT_SECRET_KEY, never as an argument", async () => {
+  it("passes the cmd:// key to the helper as FORGEWORKS_SECRET_KEY, never as an argument", async () => {
     const sources: SecretSources = {
       ...EMPTY_SECRET_SOURCES,
       command: ["/opt/helper", "get"],

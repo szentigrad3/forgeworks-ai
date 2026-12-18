@@ -132,15 +132,15 @@ describe("unsourcedLinks", () => {
 
   it("accepts a parent path of a known link, not a longer one", () => {
     const sources = linkSources(
-      turnWith("https://github.com/AtomicBot-ai/atomic-agent/blob/main/README.md"),
+      turnWith("https://github.com/szentigrad3/forgeworks-ai/blob/main/README.md"),
     );
     expect(
-      unsourcedLinks("https://github.com/AtomicBot-ai/atomic-agent", sources),
+      unsourcedLinks("https://github.com/szentigrad3/forgeworks-ai", sources),
     ).toEqual([]);
-    expect(unsourcedLinks("https://github.com/AtomicBot-ai/atomic", sources)).toHaveLength(1);
+    expect(unsourcedLinks("https://github.com/szentigrad3-ai/atomic", sources)).toHaveLength(1);
     expect(
       unsourcedLinks(
-        "https://github.com/AtomicBot-ai/atomic-agent/blob/main/README.md/extra",
+        "https://github.com/szentigrad3/forgeworks-ai/blob/main/README.md/extra",
         sources,
       ),
     ).toHaveLength(1);

@@ -17,7 +17,7 @@ describe("TaskStore board comments", () => {
   let store: TaskStore;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), "atomic-agent-board-comments-"));
+    tmp = mkdtempSync(join(tmpdir(), "forgeworks-ai-board-comments-"));
     dbFile = join(tmp, "tasks.sqlite");
     store = new TaskStore({ dbFile });
   });

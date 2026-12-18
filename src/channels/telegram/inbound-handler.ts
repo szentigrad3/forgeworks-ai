@@ -322,7 +322,7 @@ function helpText(ctx: InboundContext): string {
         "are not delivered while privacy mode is on (BotFather → /setprivacy → Disable, then re-add me).\n"
       : `In a group, @mention me, reply to one of my messages, or use ${cmd}.\n`;
   return (
-    "atomic-agent — Telegram remote control\n\n" +
+    "forgeworks-ai — Telegram remote control\n\n" +
     "DM me and I'll act on it.\n" +
     groupLine +
     "Every chat and forum topic is its own conversation.\n\n" +

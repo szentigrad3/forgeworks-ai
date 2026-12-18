@@ -29,18 +29,18 @@ export function formatTurnPush(p: {
   const facts = `${p.stepCount} step${p.stepCount === 1 ? "" : "s"} · ${took(p.durationMs)}${where}`;
   if (p.outcome === "failed") {
     return {
-      title: "Atomic Agent: turn failed",
+      title: "Forgeworks AI: turn failed",
       body: `${p.reason} · ${facts}`,
       tags: ["x"],
       priority: 4,
     };
   }
   if (p.outcome === "cancelled") {
-    return { title: "Atomic Agent: turn stopped", body: facts, tags: ["stop_sign"] };
+    return { title: "Forgeworks AI: turn stopped", body: facts, tags: ["stop_sign"] };
   }
   const reply = (p.reply ?? "").trim();
   return {
-    title: "Atomic Agent: turn done",
+    title: "Forgeworks AI: turn done",
     body: reply || facts,
     tags: ["white_check_mark"],
   };
@@ -52,8 +52,8 @@ export function formatTurnPush(p: {
  */
 export function formatApprovalPush(tool: string): PushMessage {
   return {
-    title: "Atomic Agent needs your approval",
-    body: `Waiting on ${tool}. Open Atomic Agent to answer.`,
+    title: "Forgeworks AI needs your approval",
+    body: `Waiting on ${tool}. Open Forgeworks AI to answer.`,
     tags: ["raised_hand"],
     priority: 4,
   };
@@ -72,13 +72,13 @@ export function formatTaskPush(p: {
   if (p.status === "completed") {
     return {
       title: `Task done${when}: ${job}`,
-      body: (p.replyText ?? "").trim() || "Finished. Open Atomic Agent for the result.",
+      body: (p.replyText ?? "").trim() || "Finished. Open Forgeworks AI for the result.",
       tags: ["white_check_mark"],
     };
   }
   return {
     title: `Task ${p.status === "failed" ? "failed" : "stopped"}${when}: ${job}`,
-    body: (p.errorMessage ?? "").trim() || "Open Atomic Agent to see why.",
+    body: (p.errorMessage ?? "").trim() || "Open Forgeworks AI to see why.",
     tags: [p.status === "failed" ? "x" : "warning"],
     priority: 4,
   };

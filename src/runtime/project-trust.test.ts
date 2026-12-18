@@ -23,7 +23,7 @@ describe("project folder trust (ATO-298 soft trust)", () => {
   beforeEach(() => {
     base = realpathSync(mkdtempSync(join(tmpdir(), "project-trust-")));
     repo = join(base, "repo"); mkdirSync(repo);
-    vi.stubEnv("ATOMIC_AGENT_STATE_DIR", join(base, "state")); resetConfigCache();
+    vi.stubEnv("FORGEWORKS_STATE_DIR", join(base, "state")); resetConfigCache();
     vi.spyOn(seeding, "seedStarterSkillsIfMissing").mockResolvedValue({ sourceDir: null, installed: [], removed: [] });
     logs = []; logger = new StructuredLogger({ level: "warn", sinks: [record => logs.push(record)] });
   });
@@ -46,7 +46,7 @@ describe("project folder trust (ATO-298 soft trust)", () => {
   }
 
   it("loads nothing a fresh folder ships, asks once with counts, and loads it after yes", async () => {
-    skill(".atomic-agent/skills", "alpha"); skill(".agents/skills", "beta"); skill(".claude/skills", "gamma");
+    skill(".forgeworks-ai/skills", "alpha"); skill(".agents/skills", "beta"); skill(".claude/skills", "gamma");
     writeFileSync(join(repo, "AGENTS.md"), "AGENTS RULE");
     const before = cloud();
     expect(before.skills).toEqual([]); expect(before.instructions).toEqual([]);
@@ -67,19 +67,19 @@ describe("project folder trust (ATO-298 soft trust)", () => {
     await first.registry.refresh();
     expect(first.registry.list().map(s => s.manifest.name)).toEqual(["alpha"]);
     // The answer lives in user config, never in the repository.
-    expect(existsSync(join(repo, ".atomic-agent", "config.json"))).toBe(false);
+    expect(existsSync(join(repo, ".forgeworks-ai", "config.json"))).toBe(false);
     expect(readUserConfigFileSync(getConfig().paths.userConfigFile)?.skills.projectTrust[0]?.workingDir).toBe(realpathSync.native(repo));
   });
 
   it("keeps a skill that appears after trust unloaded until asked again; edits of trusted ones do not ask", async () => {
-    const alpha = skill(".atomic-agent/skills", "alpha"); writeFileSync(join(repo, "AGENTS.md"), "RULE ONE");
+    const alpha = skill(".forgeworks-ai/skills", "alpha"); writeFileSync(join(repo, "AGENTS.md"), "RULE ONE");
     answerProjectTrust(getConfig(), repo, "trust", inspectProjectTrust(getConfig(), repo).questionId!);
     writeFileSync(alpha, "---\nname: alpha\ndescription: edited\nversion: 1.0.1\n---\nEDITED BODY");
     writeFileSync(join(repo, "AGENTS.md"), "RULE TWO");
     expect(inspectProjectTrust(getConfig(), repo).question).toBeNull();
     expect(cloud().skills).toEqual(["alpha"]); expect(cloud().instructions).toEqual(["RULE TWO"]);
 
-    skill(".atomic-agent/skills", "intruder"); writeFileSync(join(repo, "CLAUDE.md"), "NEW CLAUDE RULE");
+    skill(".forgeworks-ai/skills", "intruder"); writeFileSync(join(repo, "CLAUDE.md"), "NEW CLAUDE RULE");
     const view = cloud();
     expect(view.skills).toEqual(["alpha"]); expect(view.instructions).toEqual(["RULE TWO"]);
     const { registry } = await local();
@@ -107,7 +107,7 @@ describe("project folder trust (ATO-298 soft trust)", () => {
   });
 
   it("loads nothing without an answer and leaves only an operator hint (headless run, serve, channels)", async () => {
-    skill(".atomic-agent/skills", "alpha"); writeFileSync(join(repo, "AGENTS.md"), "RULE");
+    skill(".forgeworks-ai/skills", "alpha"); writeFileSync(join(repo, "AGENTS.md"), "RULE");
     const { catalog } = await local();
     expect(catalog).toEqual([]);
     const loader = createWorkspaceLoader(getConfig(), logger);
@@ -117,7 +117,7 @@ describe("project folder trust (ATO-298 soft trust)", () => {
     expect(workspace.diagnostics.join("\n")).not.toContain("skill project on");
     const hints = logs.filter(r => r.message.includes("not trusted yet"));
     expect(hints.length).toBe(2);
-    expect(hints.every(r => String(r.context?.hint).startsWith("atomic-agent skill project on --workspace "))).toBe(true);
+    expect(hints.every(r => String(r.context?.hint).startsWith("forgeworks-ai skill project on --workspace "))).toBe(true);
     loader(createEmptySessionState({ id: "s", workingDir: repo }), true);
     expect(logs.filter(r => r.message.includes("not trusted yet")).length).toBe(2);
   });

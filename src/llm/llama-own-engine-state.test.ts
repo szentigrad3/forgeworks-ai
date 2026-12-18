@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import {
   explainManagedEngineLiveness,
   type ManagedEngineLiveness,
@@ -10,7 +10,7 @@ import {
 } from "../local-llm/server/engine-liveness.js";
 import { readOwnEngineState } from "./llama-own-engine-state.js";
 
-type Cfg = Pick<AtomicAgentConfig, "localModels" | "paths">;
+type Cfg = Pick<ForgeworksAIConfig, "localModels" | "paths">;
 
 function config(mode: "managed" | "external", dataDir = "/data/local-models", port = 9931): Cfg {
   return {

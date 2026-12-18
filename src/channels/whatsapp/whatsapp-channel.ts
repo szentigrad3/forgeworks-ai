@@ -273,7 +273,7 @@ export class WhatsAppChannel implements Channel {
     // Linked (or stopped) while the QR was being drawn: nothing to show.
     if (!this.running || !this.pairing) return;
     const body = [
-      "Link Atomic Agent to WhatsApp",
+      "Link Forgeworks AI to WhatsApp",
       "",
       "On the phone with the bot's number: WhatsApp > Settings > Linked devices > Link a device,",
       "then scan this code. It changes about every 20 seconds; this file is rewritten each time.",

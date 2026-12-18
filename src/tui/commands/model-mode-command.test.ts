@@ -15,9 +15,9 @@ describe("model mode command persistence", () => {
   let dir: string;
   let previous: string | undefined;
   beforeEach(() => {
-    previous = process.env.ATOMIC_AGENT_STATE_DIR;
+    previous = process.env.FORGEWORKS_STATE_DIR;
     dir = mkdtempSync(join(tmpdir(), "atomic-model-mode-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = dir;
+    process.env.FORGEWORKS_STATE_DIR = dir;
     resetConfigCache();
     writeUserConfigFileSync(getUserConfigPath(dir), { ...USER_CONFIG_DEFAULTS, llm: {
       activeTextProvider: "remote", activeEmbeddingProvider: "remote", toolTransport: "auto",
@@ -25,8 +25,8 @@ describe("model mode command persistence", () => {
     } });
   });
   afterEach(() => {
-    if (previous === undefined) delete process.env.ATOMIC_AGENT_STATE_DIR;
-    else process.env.ATOMIC_AGENT_STATE_DIR = previous;
+    if (previous === undefined) delete process.env.FORGEWORKS_STATE_DIR;
+    else process.env.FORGEWORKS_STATE_DIR = previous;
     resetConfigCache(); rmSync(dir, { recursive: true, force: true });
   });
   it("parses without writing and switches both ways through the real submit route", () => {

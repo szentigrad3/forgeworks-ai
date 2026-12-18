@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { AtomicAgentConfig } from "../../../config/index.js";
+import type { ForgeworksAIConfig } from "../../../config/index.js";
 import { GeminiProvider } from "./gemini-provider.js";
 import {
   humanizeOpenAiHttpError,
@@ -28,7 +28,7 @@ async function buildGeminiProvider(fetchImpl: typeof fetch) {
   if (!factory) throw new Error("gemini provider kind is not registered");
   vi.stubGlobal("fetch", fetchImpl);
   return factory({
-    config: {} as AtomicAgentConfig,
+    config: {} as ForgeworksAIConfig,
     entry: {
       id: "gemini",
       kind: "gemini",
@@ -189,7 +189,7 @@ describe("GeminiProvider", () => {
       vi.fn(async () => new Response("unauthorized", { status: 401 })),
     );
     const provider = await factory({
-      config: {} as AtomicAgentConfig,
+      config: {} as ForgeworksAIConfig,
       entry: { id: "gemini", kind: "gemini", apiKey: key },
       logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() },
     });

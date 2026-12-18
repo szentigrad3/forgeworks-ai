@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetConfigCache } from "../../config/index.js";
-import type { AtomicAgentConfig } from "../../config/index.js";
+import type { ForgeworksAIConfig } from "../../config/index.js";
 import {
   TelegramChannel,
   type BotFactory,
@@ -87,7 +87,7 @@ describe("IntegrationsOrchestrator — live channel controls", () => {
       config: {
         paths: { stateDir },
         telegram: { enabled: false, ownerUserId: null, parseMode: "html" },
-      } as unknown as AtomicAgentConfig,
+      } as unknown as ForgeworksAIConfig,
       logger,
       botFactory: makeBotFactory(opts),
       lock: fakeLock(),
@@ -121,14 +121,14 @@ describe("IntegrationsOrchestrator — live channel controls", () => {
 
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "integrations-orch-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     delete process.env.TELEGRAM_BOT_TOKEN;
     resetConfigCache();
     logger = new StructuredLogger({ level: "warn", sinks: [] });
   });
 
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     delete process.env.TELEGRAM_BOT_TOKEN;
     resetConfigCache();
     vi.restoreAllMocks();

@@ -23,7 +23,7 @@ vi.mock("../prompt/plan-compaction.js", async (importOriginal) => {
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "context-compaction-no-slice-"));
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
+  vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
   resetConfigCache();
 });
 afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(dir, { recursive: true, force: true }); });

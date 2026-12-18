@@ -12,7 +12,7 @@ import { createHttpServer, type HttpServerHandle, type RouteDefinition } from ".
 import { sendJson } from "./request-context.js";
 
 /**
- * ATO-2308 review: `atag pair --remote` fronts serve's loopback port with
+ * ATO-2308 review: `fai pair --remote` fronts serve's loopback port with
  * cloudflared, so every internet caller arrives from 127.0.0.1. Wrong keys
  * must still be counted, by the `cf-connecting-ip` cloudflared adds.
  * The server's throttle is shared by every server in the process, so each

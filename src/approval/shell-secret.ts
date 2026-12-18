@@ -67,6 +67,6 @@ export function normalizeShellSecretLabel(raw: unknown): string {
 export function describeShellSecretPrompt(prompt: ShellSecretPrompt): string {
   const lines = [`Job ${prompt.jobId} (${prompt.commandLine}) asks for ${prompt.label}.`];
   if (prompt.promptLine.length > 0) lines.push(`It printed: ${prompt.promptLine}`);
-  lines.push("Type it in the Atomic Agent terminal or desktop window. The agent never sees it.");
+  lines.push("Type it in the Forgeworks AI terminal or desktop window. The agent never sees it.");
   return lines.join("\n");
 }

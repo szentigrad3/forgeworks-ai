@@ -30,7 +30,7 @@ describe("channel lock conflict", () => {
 
   it("strips the machine prefix for display", () => {
     const shown = describeChannelLockConflict(formatChannelLockHeld(7));
-    expect(shown).toBe("already running in another atomic-agent (pid 7)");
+    expect(shown).toBe("already running in another forgeworks-ai (pid 7)");
     expect(shown).not.toContain(CHANNEL_LOCKED_PREFIX);
   });
 });

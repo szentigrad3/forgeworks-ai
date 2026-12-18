@@ -493,7 +493,7 @@ export class TaskRunner {
         category: "tool",
         message:
           `approval_level_mismatch: started at approval level ${claimed.approvalLevel}, ` +
-          `this agent runs at ${processLevel}; start it again with \`atomic-agent overnight\``,
+          `this agent runs at ${processLevel}; start it again with \`forgeworks-ai overnight\``,
       });
       this.recordTerminal(blocked);
       this.maybeReport(blocked, null);

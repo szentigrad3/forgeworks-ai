@@ -18,7 +18,7 @@ import {
 import { runDiarize, type DiarizeRunResult } from "../tools/audio/diarize-run.js";
 
 /**
- * `atomic-agent diarize status|install|run|remove` (ATO-2514): who spoke
+ * `forgeworks-ai diarize status|install|run|remove` (ATO-2514): who spoke
  * when in a recording, on this computer, with sherpa-onnx. `install` is the
  * first-use download (the pinned build and two models, about 55 to 65 MB,
  * see diarize-release.ts); the desktop runs it when the person turns
@@ -27,7 +27,7 @@ import { runDiarize, type DiarizeRunResult } from "../tools/audio/diarize-run.js
  * and prints the speaker turns. `--json` prints one JSON object per line.
  */
 const HELP = [
-  "Usage: atomic-agent diarize <status|install|run|remove> [options]",
+  "Usage: forgeworks-ai diarize <status|install|run|remove> [options]",
   "",
   "  status [--json]                       What is installed, and the download size",
   "  install [--json]                      Download the sherpa-onnx diarizer and its two models",
@@ -83,7 +83,7 @@ export async function diarizeCommand(args: string[], deps: DiarizeCommandDeps = 
       { type: "status", installed, supported, downloadBytes: bytes, release: DIARIZE_RELEASE.tag, models: DIARIZE_MODELS.map((m) => ({ file: m.file, license: m.license, sizeBytes: m.sizeBytes })) },
       !supported ? `Speaker diarization has no prebuilt engine for ${platform}-${arch}.`
         : installed ? `Speaker diarization is installed (sherpa-onnx ${DIARIZE_RELEASE.tag}).`
-          : `Not installed. \`atomic-agent diarize install\` downloads ${Math.round(bytes / 1e6)} MB.`,
+          : `Not installed. \`forgeworks-ai diarize install\` downloads ${Math.round(bytes / 1e6)} MB.`,
     );
     return 0;
   }
@@ -137,7 +137,7 @@ export async function diarizeCommand(args: string[], deps: DiarizeCommandDeps = 
       return 2;
     }
     if (!diarizeInstalled(dataDir, platform)) {
-      out({ type: "error", code: "not-installed", message: "run `atomic-agent diarize install` first" }, "Not installed: run `atomic-agent diarize install` first.");
+      out({ type: "error", code: "not-installed", message: "run `forgeworks-ai diarize install` first" }, "Not installed: run `forgeworks-ai diarize install` first.");
       return 1;
     }
     const res: DiarizeRunResult = await (deps.run ?? runDiarize)(managedDiarizeBinary(dataDir, platform), {

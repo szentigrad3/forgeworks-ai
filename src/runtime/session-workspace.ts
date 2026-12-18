@@ -1,4 +1,4 @@
-import type { AtomicAgentConfig } from "../config/index.js";
+import type { ForgeworksAIConfig } from "../config/index.js";
 import type { SessionState } from "../session/session-state.js";
 import type { PathRule, SessionWorkspace, WorkspacePrepareOptions } from "../session/workspace-context.js";
 import { instructionTrust, projectTrustHint, readProjectTrust, skillTrust } from "../skills/project-trust.js";
@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { createGlobalPathRulesReader } from "./global-path-rules.js";
 
 /** Workspace preparation never fails a step except on cancellation; loaders degrade to diagnostics. */
-export function createWorkspaceLoader(config: AtomicAgentConfig, logger?: Pick<StructuredLogger, "warn">) {
+export function createWorkspaceLoader(config: ForgeworksAIConfig, logger?: Pick<StructuredLogger, "warn">) {
   // Steps re-prepare the workspace; instruction discovery is reused until a watched file changes.
   const loadProjectInstructions = createProjectInstructionsCache();
   const globalPathRules = createGlobalPathRulesReader(join(config.paths.stateDir, "rules"));
@@ -53,7 +53,7 @@ export function createWorkspaceLoader(config: AtomicAgentConfig, logger?: Pick<S
  * gate and discovery as the cloud workspace; the folder's other
  * instruction files are discovered (and cached) but not used here.
  */
-export function createPathRulesLoader(config: AtomicAgentConfig) {
+export function createPathRulesLoader(config: ForgeworksAIConfig) {
   const loadProjectInstructions = createProjectInstructionsCache();
   const globalPathRules = createGlobalPathRulesReader(join(config.paths.stateDir, "rules"));
   return (session: Pick<SessionState, "workingDir">, signal?: AbortSignal): readonly PathRule[] => {

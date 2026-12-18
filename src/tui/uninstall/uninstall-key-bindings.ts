@@ -78,7 +78,7 @@ export function handleUninstallKey(
   // `confirm`: a text field with one accepted value.
   if (key.return) {
     if (!isUninstallConfirmed(flow.typed)) return true;
-    // The word agreed to removing atomic-agent. Wiping a folder the
+    // The word agreed to removing forgeworks-ai. Wiping a folder the
     // desktop app still runs on is a separate question.
     if (flow.preview?.desktopSharedDir) {
       dispatch({ type: "uninstall_desktop_asked" });

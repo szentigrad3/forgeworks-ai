@@ -3,7 +3,7 @@
 Status: current
 Owner: src/skills/
 
-A cloned repository can ship skills (`.atomic-agent/skills`, `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.pi/skills`) and instruction files (`AGENTS.md`, `CLAUDE.md` and the other names in the [runtime workspace contract](../../runtime/docs/cloud-workspace.md)). Subagent profile files (`.atomic-agent/agents/*.md`, `.claude/agents/*.md`, [subagent profiles](../../agent-profiles/README.md)) are asked about the same way as instruction files, by workspace-relative path. Project slash command files (`.atomic-agent/commands/**/*.md`, `.claude/commands/**/*.md`, [user commands](../../plugins/docs/user-commands.md)) are their own items, `commands` in every list, kept as `skills.projectTrust[].trustedCommands` / `declinedCommands` entries of the form `<path>#<first 16 hex digits of the SHA-256 of the text>` (ATO-2531). A command is trusted for that text only: unlike a skill or an instruction file, an edited command file is pending again, the way Claude Code holds hook settings edited outside a session until they are reviewed. The lists show the paths; the hashes stay in the config and in `questionId`, so a file edited while the question was up is refused with `question_changed`. Nobody approved them, so they stay unloaded until the operator trusts the folder. Global skills in the state directory and skills in the shared `~/.agents/skills` folder are not covered and always load. A session started in the home folder reads `~/.agents/skills` as that shared folder, not as project content.
+A cloned repository can ship skills (`.forgeworks-ai/skills`, `.agents/skills`, `.claude/skills`, `.cursor/skills`, `.pi/skills`) and instruction files (`AGENTS.md`, `CLAUDE.md` and the other names in the [runtime workspace contract](../../runtime/docs/cloud-workspace.md)). Subagent profile files (`.forgeworks-ai/agents/*.md`, `.claude/agents/*.md`, [subagent profiles](../../agent-profiles/README.md)) are asked about the same way as instruction files, by workspace-relative path. Project slash command files (`.forgeworks-ai/commands/**/*.md`, `.claude/commands/**/*.md`, [user commands](../../plugins/docs/user-commands.md)) are their own items, `commands` in every list, kept as `skills.projectTrust[].trustedCommands` / `declinedCommands` entries of the form `<path>#<first 16 hex digits of the SHA-256 of the text>` (ATO-2531). A command is trusted for that text only: unlike a skill or an instruction file, an edited command file is pending again, the way Claude Code holds hook settings edited outside a session until they are reviewed. The lists show the paths; the hashes stay in the config and in `questionId`, so a file edited while the question was up is refused with `question_changed`. Nobody approved them, so they stay unloaded until the operator trusts the folder. Global skills in the state directory and skills in the shared `~/.agents/skills` folder are not covered and always load. A session started in the home folder reads `~/.agents/skills` as that shared folder, not as project content.
 
 ## Rule
 
@@ -21,10 +21,10 @@ The TUI asks at startup about the folder it was opened in ([prompt](../../tui/pr
 ## Commands
 
 ```sh
-atomic-agent skill list                         # project skills show untrusted/declined, with the command to trust
-atomic-agent skill list --workspace /path/repo  # also counts instruction files
-atomic-agent skill project on --workspace /path/repo   # trust everything the folder ships now
-atomic-agent skill project off --workspace /path/repo  # revoke: decline everything and switch project skills off
+forgeworks-ai skill list                         # project skills show untrusted/declined, with the command to trust
+forgeworks-ai skill list --workspace /path/repo  # also counts instruction files
+forgeworks-ai skill project on --workspace /path/repo   # trust everything the folder ships now
+forgeworks-ai skill project off --workspace /path/repo  # revoke: decline everything and switch project skills off
 ```
 
 ## HTTP

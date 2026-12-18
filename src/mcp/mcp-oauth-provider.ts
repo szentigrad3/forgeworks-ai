@@ -33,7 +33,7 @@ type ClientInformation = NonNullable<
 type Tokens = NonNullable<Awaited<ReturnType<OAuthClientProvider["tokens"]>>>;
 
 /** Name the agent registers itself under with an authorization server. */
-export const MCP_OAUTH_CLIENT_NAME = "Atomic Agent";
+export const MCP_OAUTH_CLIENT_NAME = "Forgeworks AI";
 /** Loopback host of the redirect. RFC 8252 prefers the IP over "localhost". */
 export const MCP_OAUTH_CALLBACK_HOST = "127.0.0.1";
 /** Path the loopback listener answers on. */

@@ -2,8 +2,8 @@
  * ATO-1073: the shape of a shareable setup bundle, shared by the export
  * and import sides so both agree on what may be inside.
  *
- * A bundle is a `.tar.gz` (the same tar-stream + gzip the `atag data
- * backup` archive uses) with every entry under `atomic-agent-setup/`:
+ * A bundle is a `.tar.gz` (the same tar-stream + gzip the `fai data
+ * backup` archive uses) with every entry under `forgeworks-ai-setup/`:
  *
  *   manifest.json      what is inside, what was redacted (always first)
  *   config.json        MCP servers, cloud providers, persona definitions; secrets blanked
@@ -13,8 +13,8 @@
  *
  * Anything else is refused on import, however it got into the archive.
  */
-export const BUNDLE_ROOT = "atomic-agent-setup";
-export const BUNDLE_FORMAT = "atomic-agent-setup";
+export const BUNDLE_ROOT = "forgeworks-ai-setup";
+export const BUNDLE_FORMAT = "forgeworks-ai-setup";
 export const BUNDLE_VERSION = 1;
 export const MANIFEST_NAME = "manifest.json";
 export const CONFIG_NAME = "config.json";
@@ -74,7 +74,7 @@ const SAFE_SEGMENT = /^[A-Za-z0-9._@+ -]+$/;
 const AGENT_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/;
 
 /**
- * Whether a bundle-relative path (no `atomic-agent-setup/` prefix) may be
+ * Whether a bundle-relative path (no `forgeworks-ai-setup/` prefix) may be
  * unpacked: relative, no `..`, no backslash or drive letter, plain
  * segment characters, and under an allow-listed destination.
  */
@@ -102,9 +102,9 @@ export function skillNameOf(path: string): string | null {
 export function manifestProblem(raw: unknown): string | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return "manifest is not an object";
   const m = raw as Partial<SetupManifest>;
-  if (m.format !== BUNDLE_FORMAT) return `not an Atomic Agent setup bundle (format ${JSON.stringify(m.format)})`;
+  if (m.format !== BUNDLE_FORMAT) return `not an Forgeworks AI setup bundle (format ${JSON.stringify(m.format)})`;
   if (typeof m.version !== "number" || m.version > BUNDLE_VERSION) {
-    return `bundle version ${String(m.version)} is newer than this app understands (${BUNDLE_VERSION}); update Atomic Agent`;
+    return `bundle version ${String(m.version)} is newer than this app understands (${BUNDLE_VERSION}); update Forgeworks AI`;
   }
   if (!Array.isArray(m.files)) return "manifest has no file list";
   for (const f of m.files) {

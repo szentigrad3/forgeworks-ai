@@ -78,6 +78,6 @@ describe("compareFitRuns", () => {
   it("parses a run file and refuses something else", () => {
     const r = run("m", [t("a", 3, 1, 1)]);
     expect(parseFitTestRun(JSON.parse(JSON.stringify(r)))).toEqual(r);
-    expect(() => parseFitTestRun({ kind: "atomic-agent.fit-task-set" })).toThrow(/not a fit-test run/);
+    expect(() => parseFitTestRun({ kind: "forgeworks-ai.fit-task-set" })).toThrow(/not a fit-test run/);
   });
 });

@@ -16,7 +16,7 @@ import {
  * Same shape of file as model-spotlight-seen.json.
  *
  * ATO-2500: one list for both apps. The desktop runs on the same state
- * dir (`~/.atomic-agent`) and its model picker's Favorites group reads
+ * dir (`~/.forgeworks-ai`) and its model picker's Favorites group reads
  * and writes this file through its main process
  * (desktop/main/model-favorites-store.ts), in this format: `{"models":
  * ["provider/model", ...]}`, oldest first, at most MODEL_RING_MAX. Each

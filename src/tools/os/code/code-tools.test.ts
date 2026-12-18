@@ -109,7 +109,7 @@ describe("resolveAstGrepPath", () => {
     const exists = (set: string[]) => (p: string) => set.includes(p);
     expect(
       resolveAstGrepPath({
-        env: { ATOMIC_AGENT_AST_GREP_PATH: "/opt/ag", PATH: "/usr/bin" },
+        env: { FORGEWORKS_AST_GREP_PATH: "/opt/ag", PATH: "/usr/bin" },
         platform: "darwin",
         fileExists: exists(["/opt/ag", "/usr/bin/ast-grep"]),
       }),

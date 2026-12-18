@@ -131,7 +131,7 @@ export async function fetchLatestRelease(opts?: {
   }
   const url = `https://api.github.com/repos/${repo}/releases?per_page=${RELEASES_PER_PAGE}`;
   const headers: Record<string, string> = {
-    "User-Agent": "atomic-agent/local-llm-backend",
+    "User-Agent": "forgeworks-ai/local-llm-backend",
     Accept: "application/vnd.github+json",
   };
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
@@ -495,7 +495,7 @@ async function stageAsset(
   const archivePath = join(stagingDir, asset.name);
   await downloadFile(asset.browser_download_url, archivePath, {
     ...opts,
-    userAgent: "atomic-agent/local-llm-backend-download",
+    userAgent: "forgeworks-ai/local-llm-backend-download",
   });
   await extractBackendArchive(archivePath, stagingDir, binaryName);
 }

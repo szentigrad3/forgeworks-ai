@@ -15,7 +15,7 @@ import {
 /**
  * Codex has no `--system-prompt`, so the steering has to ride inside the
  * prompt. Kept short and prepended once, ahead of the two-zone prompt
- * atomic-agent already built.
+ * forgeworks-ai already built.
  */
 export const CODEX_CLI_SYSTEM_PROMPT =
   "You are being used as a text completion engine, not as an agent. " +
@@ -32,7 +32,7 @@ export const CODEX_CLI_SYSTEM_PROMPT =
   // Codex tells the model its own sandbox is read-only. Without this the
   // model takes that as the user's workspace and refuses edits in prose
   // ("this session is read-only, reopen with write access") instead of
-  // emitting the write call atomic-agent would have run (#1177).
+  // emitting the write call forgeworks-ai would have run (#1177).
   "The read-only sandbox you see applies only to your own tools. The " +
   "user's workspace is reached only through the protocol's tool calls, " +
   "which the other program runs under its own permission rules, so " +

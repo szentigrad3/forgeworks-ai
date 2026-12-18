@@ -18,8 +18,8 @@ export const DEFAULT_OPENROUTER_BASE = "https://openrouter.ai/api";
  * marketplace boards. See https://openrouter.ai/docs/app-attribution.
  */
 export const OPENROUTER_APP_REFERER =
-  "https://github.com/AtomicBot-ai/atomic-agent";
-export const OPENROUTER_APP_TITLE = "Atomic Agent";
+  "https://github.com/szentigrad3/forgeworks-ai";
+export const OPENROUTER_APP_TITLE = "Forgeworks AI";
 export const OPENROUTER_APP_CATEGORIES = "cli-agent,personal-agent";
 
 /** Strips a trailing `/v1` so paths are not doubled (`/api/v1/v1/...`). */

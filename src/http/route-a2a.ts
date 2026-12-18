@@ -1,8 +1,8 @@
 /**
- * A2A (Agent2Agent protocol, v0.3) on `atag serve` (ATO-693): another
+ * A2A (Agent2Agent protocol, v0.3) on `fai serve` (ATO-693): another
  * agent finds this one through its agent card and hands it tasks.
  *
- * Off unless serve is started with `--a2a` (or ATOMIC_AGENT_SERVE_A2A=1),
+ * Off unless serve is started with `--a2a` (or FORGEWORKS_SERVE_A2A=1),
  * and serve refuses `--a2a` without an API key (serve-args.ts). With it on:
  *
  *  - `GET /.well-known/agent-card.json` answers the AgentCard. Public, as
@@ -141,26 +141,26 @@ class RpcError extends Error {
 export function buildAgentCard(baseUrl: string, version: string = getAppVersion()): Record<string, unknown> {
   return {
     protocolVersion: A2A_PROTOCOL_VERSION,
-    name: "Atomic Agent",
+    name: "Forgeworks AI",
     description:
       "A local AI agent that runs on its owner's machine. Send it a task in plain text; " +
       "it works on it with its own tools and answers with the result.",
     url: `${baseUrl}${A2A_RPC_PATH}`,
     preferredTransport: "JSONRPC",
     version,
-    documentationUrl: "https://atomicagent.io/docs",
-    provider: { organization: "AtomicBot", url: "https://atomicagent.io" },
+    documentationUrl: "https://forgeworks.ai/docs",
+    provider: { organization: "szentigrad3", url: "https://forgeworks.ai" },
     capabilities: {
       streaming: false,
       pushNotifications: false,
       stateTransitionHistory: false,
     },
-    // Same key as the rest of `atag serve`: a bearer token, or `x-api-key`.
+    // Same key as the rest of `fai serve`: a bearer token, or `x-api-key`.
     securitySchemes: {
       bearer: {
         type: "http",
         scheme: "bearer",
-        description: "The serve API key (--api-key / ATOMIC_AGENT_API_KEY) as a bearer token.",
+        description: "The serve API key (--api-key / FORGEWORKS_API_KEY) as a bearer token.",
       },
       apiKey: {
         type: "apiKey",

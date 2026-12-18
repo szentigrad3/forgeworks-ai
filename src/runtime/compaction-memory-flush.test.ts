@@ -18,7 +18,7 @@ import { localDay, MEMORY_FLUSH_MAX_LINES, MEMORY_FLUSH_TAG, parseObservations }
 let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "compaction-memory-flush-"));
-  vi.stubEnv("ATOMIC_AGENT_STATE_DIR", dir);
+  vi.stubEnv("FORGEWORKS_STATE_DIR", dir);
   resetConfigCache();
 });
 afterEach(() => { vi.unstubAllEnvs(); resetConfigCache(); rmSync(dir, { recursive: true, force: true }); });

@@ -84,7 +84,7 @@ function handlers(overrides: Partial<RawModelShareDeps> = {}) {
     return out;
   };
   const call = async (remoteAddress: string, key: string | null): Promise<number> => (await callFull(remoteAddress, key)).status();
-  /** A request through the `atag pair --remote` tunnel: loopback socket, cloudflared's header. */
+  /** A request through the `fai pair --remote` tunnel: loopback socket, cloudflared's header. */
   const callTunnel = async (key: string | null, caller = "203.0.113.9"): Promise<number> => {
     const out = fakeRes();
     await raw.models(fakeReq("127.0.0.1", key, { "cf-connecting-ip": caller }), out.res, {} as never);
@@ -109,7 +109,7 @@ describe("raw model route in local mode (ATO-2483)", () => {
     expect(first.status()).toBe(404);
     const error = (JSON.parse(first.body()) as { error: { code: string; message: string } }).error;
     expect(error.code).toBe("model_share_local_only");
-    expect(error.message).toContain("atomic-agent models share --network");
+    expect(error.message).toContain("forgeworks-ai models share --network");
     expect(lines).toHaveLength(1);
     expect(lines[0]).toContain("models share --network");
     expect(lines[0]).not.toContain(SHARE_KEY);
@@ -196,11 +196,11 @@ describe("raw model route, production wiring (ATO-2483)", () => {
   let stateDir: string;
   beforeEach(() => {
     stateDir = mkdtempSync(join(tmpdir(), "raw-model-wiring-"));
-    process.env.ATOMIC_AGENT_STATE_DIR = stateDir;
+    process.env.FORGEWORKS_STATE_DIR = stateDir;
     resetConfigCache();
   });
   afterEach(() => {
-    delete process.env.ATOMIC_AGENT_STATE_DIR;
+    delete process.env.FORGEWORKS_STATE_DIR;
     resetConfigCache();
     rmSync(stateDir, { recursive: true, force: true });
   });
