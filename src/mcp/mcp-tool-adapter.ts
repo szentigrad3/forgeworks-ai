@@ -50,6 +50,9 @@ import type {
 /** Hard cap on the synthetic `output` string projected from an MCP response. */
 const MAX_PROJECTED_OUTPUT_CHARS = 8_000;
 
+/** Cap on the error text of a refused or failed call, as the model reads it. */
+const MAX_ERROR_OUTPUT_CHARS = 4_000;
+
 /**
  * Per-call compressor bounds for MCP results.
  *
@@ -275,7 +278,8 @@ export function createMcpToolDefinition(
           {
             tool: meta.qualifiedName,
             status: "error",
-            output: scrubErrorMessage(err),
+            // A refused call says what to correct; the model needs all of it, not the 200 characters a status line gets.
+            output: scrubErrorMessage(err, MAX_ERROR_OUTPUT_CHARS),
             details: {
               server: meta.server,
               rawName: meta.rawName,
