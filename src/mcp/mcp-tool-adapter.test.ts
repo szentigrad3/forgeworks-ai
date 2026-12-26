@@ -334,6 +334,19 @@ describe("createMcpToolDefinition", () => {
     });
   });
 
+  it("gives the model the whole refusal, and still bounds a runaway one", async () => {
+    const run = (message: string) =>
+      createMcpToolDefinition(
+        metaOf("bridge", "blender_render"),
+        fakeClient(async () => {
+          throw new McpRequestError("bridge", "tools/call", message);
+        }),
+      ).run({}, ctx);
+    const list = Array.from({ length: 20 }, (_, i) => `parts[${i}].color must be 3 numbers`).join("\n");
+    expect((await run(list)).summary).toContain("parts[19].color must be 3 numbers");
+    expect((await run("x".repeat(50_000))).summary.length).toBeLessThanOrEqual(4_100);
+  });
+
   it("folds arbitrary thrown errors into a status=error result", async () => {
     const def = createMcpToolDefinition(
       metaOf("github", "create_issue"),
